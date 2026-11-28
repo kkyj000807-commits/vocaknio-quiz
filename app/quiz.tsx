@@ -1,6 +1,5 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { useQuizAnswerPosition, useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
-import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
 import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
@@ -32,7 +31,7 @@ import {
   Platform,
   type GestureResponderEvent,
 } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import Animated, {
   useSharedValue,
@@ -57,7 +56,7 @@ import { SynonymDetails } from "@/components/synonym-details";
 import { QuizEmptyState, QuizSessionHold, type QuizPreparationFailure } from "@/components/quiz-empty-state";
 import { SentenceCompletionAnswer, SentenceCompletionPrompt } from "@/components/sentence-completion-card";
 import { IconSymbol } from "@/components/ui/icon-symbol";
-import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, type QuizMode, type VocabItem } from "@/lib/vocab";
+import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, isPausedStudyMode, type QuizMode, type VocabItem } from "@/lib/vocab";
 import {
   buildQuizQuestions,
   getQuizCandidateItems,
@@ -140,7 +139,7 @@ export default function QuizScreen() {
   if (scope?.startsWith('wordbook:')) {
     try { mode = parseWordbookPracticeRequest(scope.slice('wordbook:'.length)).mode; } catch { /* normal validation below */ }
   }
-  return mode === 'sentence-completion' ? <OfficialLogicPractice /> : <VocabularyQuizScreen />;
+  return isPausedStudyMode(mode) ? <Redirect href="/" /> : <VocabularyQuizScreen />;
 }
 
 function VocabularyQuizScreen() {

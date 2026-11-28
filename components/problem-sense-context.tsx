@@ -60,7 +60,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
     </View>;
     return <View style={{ marginVertical: 5, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.background, gap: 6 }}>
       {showPrompt && <>
-        <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 15 }}>기출형 연습 · 자체 제작</Text>
+        <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 15 }}>예문 동의어 · 자체 제작</Text>
         <Text style={{ color: colors.foreground, fontSize: 17, lineHeight: 25 }}
           accessibilityLabel={span ? `${sentence.slice(0, span.start)}밑줄 시작, ${sentence.slice(span.start, span.end)}, 밑줄 끝${sentence.slice(span.end)}` : undefined}>
           {span ? <>{sentence.slice(0, span.start)}<Text style={{ textDecorationLine: "underline", fontWeight: "700" }}>{sentence.slice(span.start, span.end)}</Text>{sentence.slice(span.end)}</> : sentence}

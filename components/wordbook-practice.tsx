@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import { useColors } from '@/hooks/use-colors';
-import { COUNTS, DEFAULT_QUIZ_MODE, QUIZ_MODES, type QuizMode, type VocabItem } from '@/lib/vocab';
+import { COUNTS, DEFAULT_QUIZ_MODE, STUDY_QUIZ_MODES, type QuizMode, type VocabItem } from '@/lib/vocab';
 import type { SenseLearningState } from '@/lib/learning-state';
 import { useWordbookPractice } from '@/hooks/use-wordbook-practice';
 import { buildWordbookPracticeHref, type WordbookPracticeScope } from '@/lib/wordbook-practice';
@@ -18,7 +18,7 @@ export function WordbookPractice({ scope, label, items, learningState, hasLocalC
   const [typesOpen, setTypesOpen] = useState(false);
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
-  const selected = QUIZ_MODES.find(option => option.id === mode)!;
+  const selected = STUDY_QUIZ_MODES.find(option => option.id === mode)!;
   const availability = useWordbookPractice(open && !searchPending, items, learningState, scope.includeMastered);
   const available = availability.counts[mode];
   const actualCount = Math.min(count, available ?? 0);
@@ -42,7 +42,7 @@ export function WordbookPractice({ scope, label, items, learningState, hasLocalC
         <Text style={{ color: colors.primary }}>유형 선택 · {selected.title} {typesOpen ? '▴' : '▾'}</Text>
       </Pressable>
       {typesOpen && <>
-        <View style={styles.row}>{QUIZ_MODES.filter(option => option.id !== 'sentence-completion').map(option => <Pressable key={option.id}
+        <View style={styles.row}>{STUDY_QUIZ_MODES.map(option => <Pressable key={option.id}
           accessibilityRole="button" accessibilityLabel={`${option.title} 선택`} accessibilityState={{ selected: mode === option.id, disabled: availability.counts[option.id] === 0 }}
           disabled={availability.counts[option.id] === 0}
           onPress={() => { if (availability.counts[option.id] !== 0) setMode(option.id); }} style={[chip(mode === option.id), { opacity: availability.counts[option.id] === 0 ? 0.45 : 1 }]}>

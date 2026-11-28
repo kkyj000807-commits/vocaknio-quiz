@@ -11,7 +11,7 @@ import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { WordSectionLabel } from "@/components/word-section-label";
-import { getVocabItem, QUIZ_MODES, getSynonymSourceGroups } from "@/lib/vocab";
+import { getVocabItem, STUDY_QUIZ_MODES, getSynonymSourceGroups, isPausedStudyMode } from "@/lib/vocab";
 import { LearningDetails } from "@/components/learning-details";
 import { useColors } from "@/hooks/use-colors";
 import { getProductionSenseQuestions } from "@/lib/sense-questions";
@@ -125,19 +125,15 @@ export default function ResultScreen() {
           </Pressable>
         </View>
         {/* 오답 문제 풀이 바로 시작 */}
-        {wrongNums.length > 0 && (
+        {wrongNums.length > 0 && !isPausedStudyMode(params.reviewMode) && (
           <View style={{ paddingHorizontal: 16, marginBottom: 16 }}>
             <Pressable
               style={({ pressed }) => [s.btn, s.btnWrong, { width: "100%" }, pressed && { opacity: 0.85 }]}
               onPress={() => {
                 haptic();
-                if (params.reviewMode && QUIZ_MODES.some(option => option.id === params.reviewMode) && params.reviewKeys) {
+                if (params.reviewMode && STUDY_QUIZ_MODES.some(option => option.id === params.reviewMode) && params.reviewKeys) {
                   router.replace({ pathname: '/quiz', params: { mode: params.reviewMode, choiceLang: params.choiceLang === 'english' ? 'english' : 'korean',
                     rangeId: 'exact-result-review', bookmarkNums: wrongNums.join(','), reviewKeys: params.reviewKeys, count: Math.min(wrongNums.length, 20) } });
-                  return;
-                }
-                if (params.reviewMode === "sentence-completion") {
-                  router.replace({ pathname: "/quiz", params: { mode: "sentence-completion", rangeId: "sentence-review", bookmarkNums: wrongNums.join(","), count: Math.min(wrongNums.length, 20) } });
                   return;
                 }
                 if (wrongItems.some(item => item?.localBook)) {

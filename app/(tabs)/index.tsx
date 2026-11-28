@@ -16,7 +16,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import {
   COUNTS,
   DEFAULT_QUIZ_MODE,
-  QUIZ_MODES,
+  STUDY_QUIZ_MODES,
   RANGES,
   type QuizMode,
 } from "@/lib/vocab";
@@ -81,7 +81,7 @@ export default function HomeScreen() {
         <View style={s.section}>
           <Text style={s.sectionTitle}>학습 방식</Text>
           <View style={s.modeGrid}>
-            {QUIZ_MODES.map((mode) => {
+            {STUDY_QUIZ_MODES.map((mode) => {
               const active = selectedMode === mode.id;
               return (
                 <Pressable
@@ -114,13 +114,9 @@ export default function HomeScreen() {
             })}
           </View>
 
-          {selectedMode === "sentence-completion" ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 21, marginTop: 10 }}>
-            이 브라우저에 자료가 있으면 학교를 골라 바로 풉니다.
-          </Text> : null}
         </View>
 
         {/* ── 단어·숙어 범위 ────────────────────── */}
-        {selectedMode !== "sentence-completion" && <>
         <View style={s.section}>
           <View style={s.sectionTitleRow}>
             <Text style={s.sectionTitle}>단어·숙어 범위</Text>
@@ -180,7 +176,6 @@ export default function HomeScreen() {
         </View>
 
         {/* ── 시작 버튼 ─────────────────────────── */}
-        </>}
         <View style={s.startWrap}>
           <Pressable
             style={({ pressed }) => [
@@ -190,11 +185,11 @@ export default function HomeScreen() {
             onPress={handleStart}
           >
             <View style={s.startGlow} />
-            <Text style={s.startBtnText}>{selectedMode === "sentence-completion" ? "기출 열기" : "문제 풀기"}</Text>
+            <Text style={s.startBtnText}>문제 풀기</Text>
             <Text style={s.startBtnArrow}>→</Text>
           </Pressable>
           <Text style={s.startNote}>
-            {selectedMode === "sentence-completion" ? "처음 쓰는 브라우저에서만 기출 자료가 필요합니다." : selectedMode === "syn-context-basic"
+            {selectedMode === "syn-context-basic"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지와 한글 뜻을 함께 봅니다."
               : selectedMode === "syn-context"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지의 뜻과 해설은 채점 후에 나옵니다."

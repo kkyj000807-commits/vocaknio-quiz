@@ -158,14 +158,14 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
 export type LearningStatistics = ReturnType<typeof buildLearningStatistics>;
 
 /** View/action selection only: uses the engine's need, never a second weakness score. */
-export function statisticsReviewCandidates(model: LearningStatistics, groupId = "") {
-  return model.words.filter(word => (!groupId || word.groupId === groupId) && isRecommended(word))
+export function statisticsReviewCandidates(model: LearningStatistics, groupId = "", available: (mode: string) => boolean = () => true) {
+  return model.words.filter(word => (!groupId || word.groupId === groupId) && available(word.reviewMode) && isRecommended(word))
     .sort((a, b) => b.need.score - a.need.score);
 }
 
-export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance) {
-  let words = (word ? [word] : statisticsReviewCandidates(model, groupId))
-    .filter(row => row.status !== "MASTERED" && !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook &&
+export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance, available: (mode: string) => boolean = () => true) {
+  let words = (word ? [word] : statisticsReviewCandidates(model, groupId, available))
+    .filter(row => available(row.reviewMode) && row.status !== "MASTERED" && !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook &&
       QUIZ_MODES.some(option => option.id === row.reviewMode)).slice(0, 20);
   if (!words.length) return null;
   const mode = QUIZ_MODES.find(option => option.id === words[0].reviewMode)!.id;

@@ -14,7 +14,7 @@ import {
   clearMastered,
   startLearningTargetAgain,
 } from "@/lib/store";
-import { VOCAB, WORDBOOK_VOCAB, registerStudyItems } from "@/lib/vocab";
+import { VOCAB, WORDBOOK_VOCAB, registerStudyItems, isPausedStudyMode } from "@/lib/vocab";
 import { createIntegratedWordbook } from "@/lib/integrated-wordbook";
 import { BOOK_EDITION } from "@/lib/book-edition";
 import { getItemLearningTargets, getQuestionLearningTargetKey, parseLearningReviewKeys } from "@/lib/canonical-learning";
@@ -151,6 +151,9 @@ describe("adaptive quiz storage", () => {
     expect(await loadWrongWords()).toEqual([2]);
     const params = buildStatisticsReviewParams(model)!;
     expect(params.mode).toBe("sentence-completion"); expect(params.reviewKeys).toBe(JSON.stringify([key]));
+    const activeStudy = (mode: string) => !isPausedStudyMode(mode);
+    expect(buildStatisticsReviewParams(model, "", undefined, activeStudy)).toBeNull();
+    expect(buildStatisticsReviewParams(model, "", model.words[0], activeStudy)).toBeNull();
     const nums = await prepareAdaptiveQuizSession({ sessionId: "sc-review", rangeId: params.rangeId, mode: params.mode, count: 1,
       candidates: [{ num: item.num, word: item.w, learningKey: key, learningStatus: model.words[0].status }] });
     const review = buildQuizQuestions({ mode: params.mode, itemNums: nums, learningTargetKeys: parseLearningReviewKeys(params.reviewKeys, [item]), count: 1 })[0];

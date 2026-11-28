@@ -6,7 +6,7 @@ import React from "react";
 import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES } from "@/lib/vocab";
+import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES, isPausedStudyMode } from "@/lib/vocab";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
 
 // Exercise the actual setup component without mounting native modules, loading
@@ -44,7 +44,7 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     "react-native-reanimated": { __esModule: true, default: { View: element("div") }, FadeIn: { duration: () => ({}) } },
     "@/components/screen-container": { ScreenContainer: element("div") },
     "@/lib/layout": { SCROLL_END_PADDING: 16, STUDY_PAGE_GUTTER: 12, STUDY_CARD_PADDING: 12, MIN_TOUCH_TARGET: 44 },
-    "@/lib/vocab": { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, COUNTS: [5, 10, 20, 30] },
+    "@/lib/vocab": { DEFAULT_QUIZ_MODE, STUDY_QUIZ_MODES, RANGES, COUNTS: [5, 10, 20, 30] },
     "@/hooks/use-colors": { useColors: () => ({ primary: "#456", foreground: "#222", muted: "#666", card: "#fff", border: "#ddd" }) },
     "@/hooks/use-study-vocab": { useStudyVocab: () => localContent ? [{ localBook: true }] : [] },
     "@/constants/brand": { PRODUCT_NAME: "FINETUNE", PRODUCT_PHILOSOPHY: "Study" },
@@ -76,12 +76,12 @@ describe("study setup starts with Korean meaning and keeps other modes available
     expect(html).not.toContain('3초 인출');
     expect(buttons.find(button => button.label.includes('정확한 뜻 4택'))?.selected).toBe(true);
   });
-  it("keeps meaning as default and puts contextual synonyms and exams first", () => {
-    expect(QUIZ_MODES.map(mode => mode.id)).toEqual([
-      "kor-choice", "syn-context", "sentence-completion", "syn-context-basic", "syn-choice", "syn-kor-choice", "definition-choice",
+  it("keeps meaning as default and puts both contextual synonym modes first", () => {
+    expect(STUDY_QUIZ_MODES.map(mode => mode.id)).toEqual([
+      "kor-choice", "syn-context", "syn-context-basic", "syn-choice", "syn-kor-choice", "definition-choice",
     ]);
     const { html, buttons } = renderSetup();
-    const positions = QUIZ_MODES.map(mode => buttons.findIndex(button => button.label.includes(mode.desc)));
+    const positions = STUDY_QUIZ_MODES.map(mode => buttons.findIndex(button => button.label.includes(mode.desc)));
     expect(positions.every((at, i) => at >= 0 && (!i || at > positions[i - 1]))).toBe(true);
     expect(html).not.toMatch(/3초 인출|직접 입력|그 외 학습 방식/);
     expect(buttons.find(button => button.label.includes("정확한 뜻 4택"))?.selected).toBe(true);
@@ -113,19 +113,48 @@ describe("study setup starts with Korean meaning and keeps other modes available
     expect(view.push.mock.calls[0][0].params).toMatchObject({ mode: 'kor-choice', choiceLang: 'korean' });
     expect(view.save).not.toHaveBeenCalled();
   });
-  it.each(QUIZ_MODES.map(mode => [mode.id, mode.desc]))('can select and start retained mode %s', (id, description) => {
+  it.each(STUDY_QUIZ_MODES.map(mode => [mode.id, mode.desc]))('can select and start retained mode %s', (id, description) => {
     const view = renderSetup();
     view.buttons.find(button => button.label.includes(description))!.press(); view.render();
-    view.buttons.find(button => button.label === (id === 'sentence-completion' ? '기출 열기→' : '문제 풀기→'))!.press();
+    view.buttons.find(button => button.label === '문제 풀기→')!.press();
     expect(view.push.mock.calls[0][0].params.mode).toBe(id);
   });
-  it('explains first-time exam setup without asking for unrelated textbook data', () => {
-    const view = renderSetup(true);
-    view.buttons.find(button => button.label.includes('대학 기출'))!.press();
-    const html = view.render();
-    expect(html).toContain('처음 쓰는 브라우저에서만 기출 자료가 필요합니다.');
-    expect(html).not.toContain('불러온 교재의 신규 뜻');
-    expect(view.buttons.some(button => button.label === '기출 열기→')).toBe(true);
+  it('does not display exam entry or any exam file prompts', () => {
+    const { html, buttons } = renderSetup(true);
+    expect(html).not.toMatch(/대학 기출|기출 열기|기출 자료가 필요/);
+    expect(buttons.some(button => button.label === '문제 풀기→')).toBe(true);
+  });
+});
+
+describe("old exam entry points", () => {
+  const readRoute = (route: string, params: Record<string, string>) => {
+    const source = fs.readFileSync(new URL(route, import.meta.url), "utf8");
+    const compiled = ts.transpileModule(source, { compilerOptions: {
+      module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
+    } }).outputText;
+    const Redirect = () => null;
+    const exports: { default?: () => React.ReactElement<{ href?: string }> } = {};
+    vm.runInNewContext(compiled, { exports, require: (name: string) => {
+      if (name === "react/jsx-runtime") return jsx;
+      if (name === "expo-router") return { Redirect, useLocalSearchParams: () => params };
+      if (name === "@/lib/vocab") return { isPausedStudyMode };
+      if (name === "@/lib/wordbook-practice") return { parseWordbookPracticeRequest };
+      return {}; // Don't mount quiz runtime, storage, or native modules.
+    } });
+    const element = exports.default!();
+    return { redirected: element.type === Redirect, href: element.props.href };
+  };
+  it("returns old exam routes to study selection rather than mounting an import screen or quiz", () => {
+    expect(readRoute("../app/(tabs)/exam.tsx", {})).toEqual({ redirected: true, href: "/" });
+    expect(readRoute("../app/quiz.tsx", { mode: "sentence-completion" })).toEqual({ redirected: true, href: "/" });
+    const scope = { rangeId: RANGES.find(range => range.group === 'V301')!.id,
+      concept: '', query: '', bookmarksOnly: false, includeMastered: false };
+    expect(readRoute("../app/quiz.tsx", {
+      '#': `wordbook:${JSON.stringify({ ...scope, mode: "sentence-completion", count: 10 })}`,
+    })).toEqual({ redirected: true, href: "/" });
+    for (const mode of ["kor-choice", "syn-context", "syn-context-basic"]) {
+      expect(readRoute("../app/quiz.tsx", { mode }).redirected).toBe(false);
+    }
   });
 });
 
