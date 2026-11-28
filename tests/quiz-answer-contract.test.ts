@@ -82,10 +82,11 @@ describe("underlined contextual synonym questions", () => {
     expect(validateQuestion({ ...fresh, sense: original })).toBe(false);
   });
   it("does not inflate coverage with repeated rows or fall back to a non-substitutable answer", () => {
-    const options = { mode: "syn-context" as const, count: 100, rangeId: "all", allowMeaningFallback: true };
+    const options = { mode: "syn-context" as const, count: 200, rangeId: "all", allowMeaningFallback: true };
     const questions = buildQuizQuestions(options);
     expect(questions).toHaveLength(4 + CONTEXT_DRILLS.length);
     expect(new Set(questions.map(q => q.item.w)).size).toBe(questions.length);
+    expect(buildQuizQuestions({ ...options, count: 100 })).toHaveLength(Math.min(100, questions.length));
     const excluded = SENSE_QUESTIONS.find(entry => entry.id === "all-but.except.v1")!;
     const allBut = questions.find(q => q.item.w === "all but")!;
     expect(getQuizLearningTargets(allBut.item, options.mode)).toEqual([{ key: getQuestionLearningTargetKey(allBut) }]);
