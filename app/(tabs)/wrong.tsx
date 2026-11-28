@@ -108,10 +108,6 @@ export default function WrongScreen() {
   const handleStartQuiz = useCallback(() => {
     haptic();
     if (wrongItems.length === 0) return;
-    if (wrongItems.some(item => item.localBook)) {
-      router.push({ pathname: '/quiz', params: { mode: 'flashcard', bookmarkNums: wrongNums.join(','), count: Math.min(wrongItems.length, 20) } });
-      return;
-    }
     router.push({
       pathname: "/wrong-quiz",
       params: {

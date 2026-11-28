@@ -7,7 +7,7 @@ import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   writeExamPick, writeExamRevisit } from '@/lib/official-exam-images';
 
-const schools = ['중앙대','가천대','동국대','한양대','건국대'];
+const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
 
 function ExamButton({ label, action, selected = false, disabled = false, children }:
@@ -24,9 +24,10 @@ function ExamButton({ label, action, selected = false, disabled = false, childre
 
 export function OfficialLogicPractice() {
   const c = useColors(), router = useRouter();
-  const [school, setSchool] = useState(schools[0]);
+  const [school, setSchool] = useState(preferredSchools[0]);
   const [year, setYear] = useState(2026);
   const [kind, setKind] = useState<ExamKind>('vocabulary');
+  const [form, setForm] = useState('');
   const [sets, setSets] = useState<ScannedExamSet[]>([]);
   const [busy, setBusy] = useState(Platform.OS === 'web');
   const [notice, setNotice] = useState('');
@@ -53,9 +54,17 @@ export function OfficialLogicPractice() {
       if (mounted.current) setNotice('이 파일은 열 수 없습니다. PDF나 학습 기록 백업이 아닌 FINETUNE 기출 자료(.json)를 선택해 주세요.');
     } finally { if (mounted.current) setBusy(false); }
   };
-  const years = [...new Set(sets.filter(s=>s.school===school).map(s=>s.year))].sort((a,b)=>b-a);
+  const availableSchools = new Set(sets.map(set => set.school));
+  const schools = [...new Set([...preferredSchools, ...availableSchools])].filter(name => availableSchools.has(name));
+  const selectedSchool = schools.includes(school) ? school : schools[0];
+  const schoolSets = sets.filter(set => set.school === selectedSchool);
+  const years = [...new Set(schoolSets.map(set => set.year))].sort((a,b) => b-a);
   const selectedYear = years.includes(year) ? year : years[0];
-  const selected = sets.find(s=>s.school===school && s.year===selectedYear && s.kind===kind);
+  const yearSets = schoolSets.filter(set => set.year === selectedYear);
+  const kinds = (['vocabulary', 'logic'] as const).filter(value => yearSets.some(set => set.kind === value));
+  const selectedKind = kinds.includes(kind) ? kind : kinds[0];
+  const forms = yearSets.filter(set => set.kind === selectedKind);
+  const selected = forms.find(set => set.form === form) ?? forms[0];
   return <ScreenContainer containerClassName="bg-background">
     <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
       <Text accessibilityRole="header" style={{fontSize:24,fontWeight:'700',color:c.foreground}}>대학 기출</Text>
@@ -72,12 +81,14 @@ export function OfficialLogicPractice() {
           <ExamButton label="기출 불러오기" action={()=>fileInput.current?.click()} />
         </>}
       </> : <>
-        <View style={row}>{schools.map(name=><ExamButton key={name} label={name} selected={name===school} action={()=>{setSchool(name);setYear(2026);}} />)}</View>
-        <View style={row}>{years.map(y=><ExamButton key={y} label={`${y}학년도`} selected={y===selectedYear} action={()=>setYear(y)} />)}</View>
-        <View style={row}>
-          <ExamButton label="어휘" selected={kind==='vocabulary'} action={()=>setKind('vocabulary')} />
-          <ExamButton label="논리" selected={kind==='logic'} action={()=>setKind('logic')} />
-        </View>
+        <View style={row}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
+          action={() => { setSchool(name); setYear(0); setForm(''); }} />)}</View>
+        <View style={row}>{years.map(y => <ExamButton key={y} label={`${y}학년도`} selected={y === selectedYear}
+          action={() => { setYear(y); setForm(''); }} />)}</View>
+        <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
+          selected={value === selectedKind} action={() => { setKind(value); setForm(''); }} />)}</View>
+        {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={examSetId(set)}
+          label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => setForm(set.form)} />)}</View>}
         {selected ? <ExamQuestions key={examSetId(selected)} set={selected} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>}
       </>}
       {sets.length > 0 && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}

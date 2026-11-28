@@ -22,19 +22,16 @@ import {
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
-import { useStudyVocab } from "@/hooks/use-study-vocab";
 
 const DEFAULT_RANGE_ID = "all";
 const SETUP_RANGES = [...RANGES.filter(range => range.id === DEFAULT_RANGE_ID), ...RANGES.filter(range => range.id !== DEFAULT_RANGE_ID && range.id !== 'book-b')];
 
 export default function HomeScreen() {
-  const studyItems = useStudyVocab();
   const colors = useColors();
   const router = useRouter();
   const [selectedMode, setSelectedMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
   const [selectedCount, setSelectedCount] = useState(10);
-  const [showAuxiliary, setShowAuxiliary] = useState(false);
 
 
   const haptic = useCallback(() => {
@@ -83,18 +80,8 @@ export default function HomeScreen() {
         {/* ── 문제 풀이 방식 ─────────────────────── */}
         <View style={s.section}>
           <Text style={s.sectionTitle}>학습 방식</Text>
-          {[true, false].map(primary => <View key={String(primary)}>
-          {!primary && <Pressable accessibilityRole="button" accessibilityLabel="그 외 학습 방식"
-            accessibilityState={{ expanded: showAuxiliary }}
-            onPress={() => {
-              if (showAuxiliary && !QUIZ_MODES.find(mode => mode.id === selectedMode)?.primary) setSelectedMode(DEFAULT_QUIZ_MODE);
-              setShowAuxiliary(value => !value);
-            }} style={{ minHeight: 44, justifyContent: "center", marginTop: 8 }}>
-            <Text style={{ color: colors.primary, fontSize: 13 }}>그 외 {showAuxiliary ? "접기 ▴" : "펼치기 ▾"}</Text>
-          </Pressable>}
-          {(primary || showAuxiliary) &&
           <View style={s.modeGrid}>
-            {QUIZ_MODES.filter(mode => Boolean(mode.primary) === primary).map((mode) => {
+            {QUIZ_MODES.map((mode) => {
               const active = selectedMode === mode.id;
               return (
                 <Pressable
@@ -125,19 +112,18 @@ export default function HomeScreen() {
                 </Pressable>
               );
             })}
-          </View>}
-          </View>)}
+          </View>
 
           {selectedMode === "sentence-completion" ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 21, marginTop: 10 }}>
             이 브라우저에 자료가 있으면 학교를 골라 바로 풉니다.
           </Text> : null}
         </View>
 
-        {/* ── 단어 범위 ─────────────────────────── */}
+        {/* ── 단어·숙어 범위 ────────────────────── */}
         {selectedMode !== "sentence-completion" && <>
         <View style={s.section}>
           <View style={s.sectionTitleRow}>
-            <Text style={s.sectionTitle}>단어 범위</Text>
+            <Text style={s.sectionTitle}>단어·숙어 범위</Text>
           </View>
 
           <View style={s.rangeGrid}>
@@ -208,15 +194,12 @@ export default function HomeScreen() {
             <Text style={s.startBtnArrow}>→</Text>
           </Pressable>
           <Text style={s.startNote}>
-            {selectedMode !== "sentence-completion" && studyItems.some(item => item.localBook) ? '불러온 교재의 신규 뜻은 3초 인출(자기평가)로 학습합니다. 자동채점은 기존 검수 문항만 사용합니다. ' : ''}
             {selectedMode === "sentence-completion" ? "처음 쓰는 브라우저에서만 기출 자료가 필요합니다." : selectedMode === "syn-context-basic"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지와 한글 뜻을 함께 봅니다."
               : selectedMode === "syn-context"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지의 뜻과 해설은 채점 후에 나옵니다."
               : selectedMode === "syn-kor-choice"
               ? "영어 선지 아래에 한글 뜻이 함께 나옵니다."
-              : selectedMode === "flashcard"
-              ? "단어만 보고 뜻을 떠올린 뒤 스스로 확인합니다. 3초는 목표이며 시간으로 채점하지 않습니다."
               : "선택한 유형에서 출제 가능한 문항만 사용합니다. 자료가 부족하면 다른 유형을 직접 선택할 수 있습니다"}
           </Text>
         </View>

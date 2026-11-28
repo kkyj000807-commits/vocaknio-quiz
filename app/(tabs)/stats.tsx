@@ -48,11 +48,6 @@ export default function StatsScreen() {
     if (params) router.push({ pathname: "/quiz", params });
   };
   const studyGroup = (group: string) => {
-    if (studyVocab.some(item => item.localBook && item.book?.section === group)) {
-      const nums = studyVocab.filter(item => item.localBook && item.book?.section === group).slice(0, 200).map(item => item.num);
-      router.push({ pathname: '/quiz', params: { mode: 'flashcard', bookmarkNums: nums.join(','), count: 10 } });
-      return;
-    }
     const range = RANGES.find(row => row.kind === "section" && row.group === group);
     if (range) router.push({ pathname: "/quiz", params: { mode: "definition-choice", rangeId: range.id, rangeStart: range.start, rangeEnd: range.end, count: 10 } });
   };

@@ -7,11 +7,11 @@ import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES } from "@/lib/vocab";
-import { buildWordbookPracticeHref, type WordbookPracticeScope } from "@/lib/wordbook-practice";
+import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
 
 // Exercise the actual setup component without mounting native modules, loading
 // learner storage, or navigating a real session. The PNG is an inert fixture.
-function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeScope; label: string; availableCount: number; hasLocalContent: boolean; counts?: Record<string, number | undefined> }) {
+function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeScope; label: string; availableCount: number; hasLocalContent: boolean; counts?: Record<string, number | undefined>; searchPending?: boolean }) {
   const buttons: { label: string; selected?: boolean; press: () => void }[] = [];
   const push = vi.fn();
   const save = vi.fn();
@@ -73,21 +73,17 @@ describe("study setup starts with Korean meaning and keeps other modes available
   it('explains the device-book self-assessment boundary with the meaning default', () => {
     const { html, buttons } = renderSetup(true);
     expect(html).not.toContain('v1.5 단권화 전체 구성');
-    expect(html).toContain('신규 뜻은 3초 인출(자기평가)로 학습');
+    expect(html).not.toContain('3초 인출');
     expect(buttons.find(button => button.label.includes('정확한 뜻 4택'))?.selected).toBe(true);
   });
-  it("orders meaning, synonyms, definitions before the other retained modes", () => {
-    expect(QUIZ_MODES.filter(mode => mode.primary).map(mode => mode.id)).toEqual(["kor-choice", "syn-choice", "syn-kor-choice", "definition-choice", "sentence-completion", "syn-context", "syn-context-basic", "flashcard"]);
-    expect(QUIZ_MODES.map(mode => mode.id).sort()).toEqual([
-      "definition-choice", "flashcard", "kor-choice", "sentence-completion", "syn-choice", "syn-context", "syn-context-basic", "syn-kor-choice", "syn-type",
+  it("keeps meaning as default and puts contextual synonyms and exams first", () => {
+    expect(QUIZ_MODES.map(mode => mode.id)).toEqual([
+      "kor-choice", "syn-context", "sentence-completion", "syn-context-basic", "syn-choice", "syn-kor-choice", "definition-choice",
     ]);
     const { html, buttons } = renderSetup();
-    expect(html).toContain("동의어 실전형");
-    expect(html).toContain("동의어 기초형");
-    const positions = ["뜻고르기", "동의어 실전형", "동의어 기초형", "정의고르기", "대학 기출", "예문 동의어 실전형", "예문 동의어 기초형", "3초 인출", "그 외"].map(label => html.indexOf(label));
+    const positions = QUIZ_MODES.map(mode => buttons.findIndex(button => button.label.includes(mode.desc)));
     expect(positions.every((at, i) => at >= 0 && (!i || at > positions[i - 1]))).toBe(true);
-    expect(buttons.some(button => button.label.includes("3초 인출"))).toBe(true);
-    expect(buttons.some(button => button.label.includes("동의어 타이핑"))).toBe(false);
+    expect(html).not.toMatch(/3초 인출|직접 입력|그 외 학습 방식/);
     expect(buttons.find(button => button.label.includes("정확한 뜻 4택"))?.selected).toBe(true);
   });
 
@@ -119,7 +115,6 @@ describe("study setup starts with Korean meaning and keeps other modes available
   });
   it.each(QUIZ_MODES.map(mode => [mode.id, mode.desc]))('can select and start retained mode %s', (id, description) => {
     const view = renderSetup();
-    view.buttons.find(button => button.label.startsWith('그 외'))!.press(); view.render();
     view.buttons.find(button => button.label.includes(description))!.press(); view.render();
     view.buttons.find(button => button.label === (id === 'sentence-completion' ? '기출 열기→' : '문제 풀기→'))!.press();
     expect(view.push.mock.calls[0][0].params.mode).toBe(id);
@@ -132,23 +127,26 @@ describe("study setup starts with Korean meaning and keeps other modes available
     expect(html).not.toContain('불러온 교재의 신규 뜻');
     expect(view.buttons.some(button => button.label === '기출 열기→')).toBe(true);
   });
-  it('returns to meaning when collapsing a selected other mode', () => {
-    const view = renderSetup();
-    view.buttons.find(button => button.label.startsWith('그 외'))!.press(); view.render();
-    view.buttons.find(button => button.label.includes('동의어 타이핑'))!.press(); view.render();
-    view.buttons.find(button => button.label.startsWith('그 외'))!.press();
-    const html = view.render();
-    expect(html).not.toContain('동의어 타이핑');
-    expect(html).toContain('대학 기출');
-    expect(view.buttons.find(button => button.label.includes('정확한 뜻 4택'))?.selected).toBe(true);
-    expect(view.save).not.toHaveBeenCalled();
-  });
 });
 
 describe('wordbook section practice setup', () => {
   const scope: WordbookPracticeScope = { rangeId: RANGES.find(range => range.group === 'V301')!.id,
     concept: '선택 개념', query: 'selected', bookmarksOnly: true, includeMastered: false };
   const setup = (availableCount = 250) => renderSetup(true, { scope, label: 'V301', availableCount, hasLocalContent: true });
+  it('keeps the panel open but never starts practice on stale search rows', () => {
+    const fixture = { scope, label: 'V301', availableCount: 30, hasLocalContent: true, searchPending: true };
+    const view = renderSetup(true, fixture);
+    view.buttons[0].press();
+    expect(view.render()).toContain('검색 결과를 확인하는 중이에요.');
+    view.buttons.find(button => button.label === '검색 중…')!.press();
+    expect(view.push).not.toHaveBeenCalled();
+    expect(view.buttons.some(button => button.label.startsWith('뜻 확인 학습'))).toBe(false);
+    fixture.searchPending = false;
+    fixture.scope = { ...scope, query: 'new result' };
+    view.render();
+    view.buttons.find(button => button.label === '학습 시작 · 10문제')!.press();
+    expect(view.push).toHaveBeenCalledWith(buildWordbookPracticeHref(fixture.scope, 'kor-choice', 10));
+  });
   it('stays collapsed until opened and defaults to ten meaning questions', () => {
     const view = setup();
     expect(view.html).not.toContain('문제 수');
@@ -170,13 +168,11 @@ describe('wordbook section practice setup', () => {
   it('does not present school exam numbers as a filtered vocabulary section', () => {
     const view = setup(); view.buttons[0].press(); view.render();
     view.buttons.find(button => button.label.startsWith('유형 선택'))!.press(); view.render();
-    view.buttons.find(button => button.label.startsWith('그 외'))!.press();
     expect(view.render()).not.toContain('대학 기출');
   });
   it.each(QUIZ_MODES.filter(option => option.id !== 'sentence-completion').map(option => [option.id, option.title]))('starts explicit type %s without dropping section filters', (mode, title) => {
     const view = setup(); view.buttons[0].press(); view.render();
     view.buttons.find(button => button.label.startsWith('유형 선택'))!.press(); view.render();
-    view.buttons.find(button => button.label.startsWith('그 외'))!.press(); view.render();
     view.buttons.find(button => button.label === title)!.press(); view.render();
     view.buttons.find(button => button.label.startsWith('학습 시작'))!.press();
     expect(view.push).toHaveBeenCalledWith(buildWordbookPracticeHref(scope, mode as typeof DEFAULT_QUIZ_MODE, 10));
@@ -189,36 +185,20 @@ describe('wordbook section practice setup', () => {
     empty.buttons.find(button => button.label === '이 유형의 문제가 없어요')!.press();
     expect(empty.push).not.toHaveBeenCalled();
   });
-  it('lets new book words and idioms start existing self-assessment directly without automatic grading promotion', () => {
+  it("does not start an old recall mode or auto-grade unreviewed book items", () => {
     const view = renderSetup(true, { scope, label: '숙어', availableCount: 0, hasLocalContent: true,
       counts: { 'kor-choice': 0, flashcard: 7 } });
-    view.buttons[0].press();
-    expect(view.render()).toContain('뜻 확인 학습');
-    view.buttons.find(button => button.label === '뜻 확인 학습 · 7개')!.press();
-    expect(view.push).toHaveBeenCalledWith(buildWordbookPracticeHref(scope, 'flashcard', 7));
-    expect(view.save).not.toHaveBeenCalled();
-  });
-  it('offers book meaning recall even when the same range also has reviewed multiple-choice questions', () => {
-    const view = renderSetup(true, { scope, label: '숙어', availableCount: 0, hasLocalContent: true,
-      counts: { 'kor-choice': 2, flashcard: 30 } });
     view.buttons[0].press(); view.render();
-    view.buttons.find(button => button.label === '뜻 확인 학습 · 10개')!.press();
-    expect(view.push).toHaveBeenCalledWith(buildWordbookPracticeHref(scope, 'flashcard', 10));
+    view.buttons.find(button => button.label.startsWith('유형 선택'))!.press();
+    expect(view.render()).not.toMatch(/뜻 확인 학습|3초 인출|직접 입력/);
+    view.buttons.find(button => button.label === '이 유형의 문제가 없어요')!.press();
+    expect(view.push).not.toHaveBeenCalled();
     expect(view.save).not.toHaveBeenCalled();
   });
-  it('waits for validated recall counts and does not change ordinary empty meaning study', () => {
-    const pending = renderSetup(true, { scope, label: 'V301', availableCount: 0, hasLocalContent: true,
-      counts: { 'kor-choice': 0, flashcard: undefined } });
-    pending.buttons[0].press();
-    expect(pending.render()).toContain('뜻 확인 학습 준비 중');
-    pending.buttons.find(button => button.label === '확인 중…')!.press();
-    expect(pending.push).not.toHaveBeenCalled();
-    const ordinary = renderSetup(false, { scope, label: 'V101', availableCount: 0, hasLocalContent: false,
-      counts: { 'kor-choice': 0, flashcard: 7 } });
-    ordinary.buttons[0].press();
-    expect(ordinary.render()).not.toContain('뜻 확인 학습 ·');
-    ordinary.buttons.find(button => button.label === '이 유형의 문제가 없어요')!.press();
-    expect(ordinary.push).not.toHaveBeenCalled();
+  it.each(['flashcard', 'syn-type'] as const)('keeps previously saved %s links decodable', mode => {
+    const url = new URL(buildWordbookPracticeHref(scope, mode, 5), 'https://fixture.invalid');
+    const saved = decodeURIComponent(url.hash.slice(1)).slice('wordbook:'.length);
+    expect(parseWordbookPracticeRequest(saved)).toEqual({ ...scope, mode, count: 5 });
   });
   it('uses verified mode counts instead of visible rows and blocks unavailable or pending modes', () => {
     const view = renderSetup(true, { scope, label: 'V301', availableCount: 250, hasLocalContent: true,

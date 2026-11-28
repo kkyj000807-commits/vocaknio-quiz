@@ -233,17 +233,14 @@ export const QUIZ_MODES: {
   icon: string;
   title: string;
   desc: string;
-  primary?: boolean;
 }[] = [
-  { id: "kor-choice", icon: "🇰🇷", title: "뜻고르기", desc: "정확한 뜻 4택", primary: true },
-  { id: "syn-choice", icon: "≈", title: "동의어 실전형", desc: "영어 → 영어", primary: true },
-  { id: "syn-kor-choice", icon: "≈", title: "동의어 기초형", desc: "영어 → 영어 + 한글 뜻", primary: true },
-  { id: "definition-choice", icon: "EN", title: "정의고르기", desc: "영영 정의에서 정확한 단어 찾기", primary: true },
-  { id: "sentence-completion", icon: "∴", title: "대학 기출", desc: "학교별 어휘·논리 원문 문제", primary: true },
-  { id: "syn-context", icon: "≈", title: "예문 동의어 실전형", desc: "밑줄 표현 → 영어 선지", primary: true },
-  { id: "syn-context-basic", icon: "≈", title: "예문 동의어 기초형", desc: "밑줄 표현 → 영어 선지 + 한글 뜻", primary: true },
-  { id: "flashcard", icon: "⚡", title: "3초 인출", desc: "단어만 보고 뜻 떠올리기", primary: true },
-  { id: "syn-type", icon: "✍️", title: "직접 입력", desc: "동의어 타이핑" },
+  { id: "kor-choice", icon: "🇰🇷", title: "뜻고르기", desc: "정확한 뜻 4택" },
+  { id: "syn-context", icon: "≈", title: "예문 동의어 실전형", desc: "밑줄 표현 → 영어 선지" },
+  { id: "sentence-completion", icon: "∴", title: "대학 기출", desc: "학교별 어휘·논리 원문 문제" },
+  { id: "syn-context-basic", icon: "≈", title: "예문 동의어 기초형", desc: "밑줄 표현 → 영어 선지 + 한글 뜻" },
+  { id: "syn-choice", icon: "≈", title: "동의어 실전형", desc: "영어 → 영어" },
+  { id: "syn-kor-choice", icon: "≈", title: "동의어 기초형", desc: "영어 → 영어 + 한글 뜻" },
+  { id: "definition-choice", icon: "EN", title: "정의고르기", desc: "영영 정의에서 정확한 단어 찾기" },
 ];
 
 export function shuffle<T>(items: readonly T[]): T[] {

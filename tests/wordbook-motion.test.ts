@@ -77,15 +77,24 @@ it('preserves restore and storage protection semantics', async () => {
 });
 
 it('uses gentle settling transitions with system reduced-motion support, not delayed record writes', () => {
-  expect(source).toContain('FadeOut.duration(280).easing(Easing.inOut(Easing.cubic))');
-  expect(source).toContain('LinearTransition.duration(480).easing(Easing.inOut(Easing.cubic))');
+  expect(source).toContain('FadeOut.duration(170).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System)');
+  expect(source).toContain('LinearTransition.duration(CARD_SETTLE_MS).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System)');
   expect(source).toContain('itemLayoutAnimation={masteryMotionItem !== null ? CARD_LAYOUT : undefined}');
   expect(source).toContain('exiting={animateExit ? CARD_EXIT : undefined}');
-  expect(source).toContain('onChangeText={value => { setMasteryMotionItem(null); setSearchQuery(value); }}');
+  expect(source).toContain('setTimeout(() => setMasteryMotionItem(null), CARD_SETTLE_MS + 60)');
   expect(source).toContain('includeMastered: showMastered || !!searchQuery.trim()');
-  expect(source.match(/ReduceMotion.System/g)).toHaveLength(4);
-  expect(source).not.toContain('nextHidden ? 82 : -82');
+  expect(source).toContain('entering={animateMeaning ? MEANING_ENTER : undefined}');
+  expect(source).not.toContain('rotateY:');
   expect(source).toContain('setMeaningHidden(nextHidden)');
+});
+
+it('updates the visible search input separately and only applies the latest idle query', () => {
+  expect(source).toContain('value={searchDraft}');
+  expect(source).toContain('setSearchDraft(value)');
+  expect(source).toContain('const searchPending = requestedQuery !== searchQuery');
+  expect(source).toContain('setTimeout(() => setSearchQuery(requestedQuery), SEARCH_IDLE_MS)');
+  expect(source).toContain('return () => clearTimeout(timer)');
+  expect(source).toContain('searchPending={searchPending}');
 });
 
 it('reveals a guarded action on swipe rather than marking or deleting records on drag', () => {

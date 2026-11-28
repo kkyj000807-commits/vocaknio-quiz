@@ -1,7 +1,7 @@
 import { buildAdaptiveEvidenceIndex, mergeAdaptiveStats, type AdaptiveCandidate, type AdaptiveHistory, type AdaptiveItemStats } from "./adaptive-quiz";
 import { ADAPTIVE_POLICY, accuracyPercent, calculateLearningNeed, eventPerformance, learningDay, median, mergePerformance, responseBaseline, type EvidenceStatus, type PerformanceCounts } from "./learning-analytics";
 import { getLearningTargetState, type SenseLearningState } from "./learning-state";
-import { getVocabItem, isContextSynonymMode, type QuizMode } from "./vocab";
+import { getVocabItem, isContextSynonymMode, QUIZ_MODES } from "./vocab";
 import { getQuizLearningTargets } from "./canonical-learning";
 import { getSentenceCompletionByKey, LOGIC_TYPE_LABELS, DIFFICULTY_LABELS } from "./sentence-completion";
 
@@ -121,9 +121,10 @@ export function statisticsReviewCandidates(model: LearningStatistics, groupId = 
 
 export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance) {
   let words = word ? [word] : statisticsReviewCandidates(model, groupId).slice(0, 20);
+  words = words.filter(row => !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook);
   if (!words.length) return null;
-  const mode: QuizMode = ["sentence-completion", "definition-choice", "syn-choice", "syn-kor-choice", "syn-context", "syn-context-basic", "kor-choice", "syn-type", "flashcard"].includes(words[0].reviewMode) ? words[0].reviewMode as QuizMode : "kor-choice";
-  words = words.filter(row => row.key.startsWith('book:v1.5:') ? mode === 'flashcard' : row.reviewMode === mode || !["sentence-completion"].includes(row.reviewMode) && mode !== "sentence-completion");
+  const mode = QUIZ_MODES.find(option => option.id === words[0].reviewMode)?.id ?? 'kor-choice';
+  words = words.filter(row => (row.reviewMode === 'sentence-completion') === (mode === 'sentence-completion'));
   if (isContextSynonymMode(mode)) {
     words = words.filter(row => {
       const item = getVocabItem(row.num);

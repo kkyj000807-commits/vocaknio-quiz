@@ -25,13 +25,7 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withSequence,
-  runOnJS,
-} from "react-native-reanimated";
+import { runOnJS } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -133,11 +127,6 @@ export default function WrongQuizScreen() {
   const questionTimer = useQuestionTimer();
   useEffect(() => { questionTimer.reset(); }, [currentIdx, questionTimer]);
 
-  const cardScale = useSharedValue(1);
-  const cardAnimStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: cardScale.value }],
-  }));
-
   useEffect(() => {
     loadBookmarks().then(setBookmarks);
   }, []);
@@ -154,13 +143,6 @@ export default function WrongQuizScreen() {
     },
     [],
   );
-
-  const animateCard = useCallback(() => {
-    cardScale.value = withSequence(
-      withTiming(0.97, { duration: 80 }),
-      withTiming(1, { duration: 120 }),
-    );
-  }, [cardScale]);
 
   const q = questions[currentIdx];
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
@@ -200,7 +182,6 @@ export default function WrongQuizScreen() {
       if (answered || questionViewStatesRef.current.get(currentIdx)?.answered)
         return;
       haptic("light");
-      animateCard();
       questionViewStatesRef.current.set(currentIdx, {
         answered: true,
         selectedChoice: idx,
@@ -231,14 +212,13 @@ export default function WrongQuizScreen() {
         learningTargetKey: getQuestionLearningTargetKey(q),
       });
     },
-    [answered, currentIdx, q, haptic, animateCard, questionTimer],
+    [answered, currentIdx, q, haptic, questionTimer],
   );
 
   const handleSkip = useCallback(() => {
     if (answered || questionViewStatesRef.current.get(currentIdx)?.answered)
       return;
     haptic("error");
-    animateCard();
     questionViewStatesRef.current.set(currentIdx, {
       answered: true,
       selectedChoice: null,
@@ -259,7 +239,7 @@ export default function WrongQuizScreen() {
       learningTargetKey: getQuestionLearningTargetKey(q),
       learningEvent: "unknown",
     });
-  }, [answered, currentIdx, q, haptic, animateCard, questionTimer]);
+  }, [answered, currentIdx, q, haptic, questionTimer]);
 
   const handleNext = useCallback(async () => {
     if (isMovingRef.current || !answered) return;
@@ -281,7 +261,7 @@ export default function WrongQuizScreen() {
     const targetIndex = currentIdx + 1;
     restoreQuestionViewState(targetIndex);
     setCurrentIdx(targetIndex);
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
     releaseMovingLock();
   }, [
     answered,
@@ -304,7 +284,7 @@ export default function WrongQuizScreen() {
     const targetIndex = currentIdx - 1;
     restoreQuestionViewState(targetIndex);
     setCurrentIdx(targetIndex);
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
     releaseMovingLock();
   }, [
     captureQuestionViewState,
@@ -468,7 +448,7 @@ export default function WrongQuizScreen() {
           </View>
 
           {/* Question Card */}
-          <Animated.View style={[s.questionCard, cardAnimStyle]}>
+          <View style={s.questionCard}>
             <View style={s.questionHeader}>
               <Text style={s.questionNum}>
                 문제 {currentIdx + 1} ·{" "}
@@ -647,7 +627,7 @@ export default function WrongQuizScreen() {
                 ) : null}
               </View>
             )}
-          </Animated.View>
+          </View>
         </ScrollView>
       </NativeSwipeBoundary>
     </ScreenContainer>

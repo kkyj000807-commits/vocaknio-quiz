@@ -6,8 +6,8 @@ import fs from 'node:fs';
 vi.mock('react-native', () => ({ View: ({ children }: { children: React.ReactNode }) => <div>{children}</div>, StyleSheet: { create: (value: unknown) => value } }));
 vi.mock('react-native-reanimated', () => ({
   default: { View: ({ children }: { children: React.ReactNode }) => <div>{children}</div> },
-  useSharedValue: (value: number) => ({ value }), useAnimatedStyle: (fn: () => unknown) => fn(),
-  withTiming: (value: number) => value, interpolate: () => 0, Extrapolation: { CLAMP: 'clamp' },
+  FadeIn: { duration: () => ({ easing: () => ({ reduceMotion: () => ({}) }) }) },
+  Easing: { cubic: 'cubic', out: (value: unknown) => value }, ReduceMotion: { System: 'system' },
 }));
 import { FlipCard } from '../components/flip-card';
 
@@ -25,5 +25,8 @@ describe('existing flip card keeps the answer private until reveal and grows wit
     const source = fs.readFileSync('components/flip-card.tsx', 'utf8');
     expect(source).not.toContain('StyleSheet.absoluteFill');
     expect(source).toContain('flipped ? back : front');
+    expect(source).toContain('entering={flipped ? answerEnter : undefined}');
+    expect(source).not.toContain('rotateY');
+    expect(source).toContain('.reduceMotion(ReduceMotion.System)');
   });
 });

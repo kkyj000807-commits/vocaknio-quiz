@@ -175,6 +175,36 @@ describe('v1.5 uses existing vocabulary cards and learning contracts', () => {
     expect(getWordbookPracticeItems(scope(rangeId), new Set(), state).some(row => row.id === first.id)).toBe(false);
     expect(practiceMasteredKeys(state, true)).toContain(key);
   });
+  it('mixes exact-linked idioms into each numbered quiz range without cross-chapter or local-only grading', () => {
+    const source = JSON.parse(fs.readFileSync('public/data/book/book-1.7.4-0be56a709696210a.json', 'utf8')).current as BookEdition;
+    const rows = createIntegratedWordbook(VOCAB, { ...source, entries: source.entries.filter(row => row.section === '숙어') });
+    registerStudyItems(rows);
+    const linked = rows.filter(row => row.book?.section === '숙어' && !row.localBook);
+    const local = rows.find(row => row.localBook && row.book?.concept === '101')!;
+    const migrated = linked.find(row => row.book?.concept === '201' && row.group !== 'V201')!;
+    expect(migrated).toBeDefined();
+    expect(local).toBeDefined();
+    for (const chapter of ['101', '201', '301', '401', '501', '502', '601']) {
+      const range = RANGES.find(range => range.group === `V${chapter}`)!;
+      const options = { mode: 'kor-choice', rangeId: range.id, count: 10 } as const;
+      const candidates = getQuizCandidateItems(options);
+      const ids = new Set(candidates.map(row => row.id));
+      expect(ids.size).toBe(candidates.length);
+      expect(candidates.some(row => row.group === range.group && row.type === 'word')).toBe(true);
+      expect(linked.some(row => row.book?.concept === chapter)).toBe(true);
+      for (const row of linked) expect(ids.has(row.id)).toBe(row.book?.concept === chapter);
+      expect(ids.has(local.id)).toBe(false);
+    }
+    expect(getQuizCandidateItems({ mode: 'kor-choice', rangeId: 'idioms', count: 10 }).some(row => row.id === migrated.id)).toBe(true);
+    const v201 = RANGES.find(range => range.group === 'V201')!;
+    const ids201 = new Set(linked.filter(row => row.book?.concept === '201').map(row => row.id));
+    const idiomNums = getQuizCandidateItems({ mode: 'kor-choice', rangeId: v201.id, count: 10 })
+      .filter(row => ids201.has(row.id)).map(row => row.num);
+    const questions = buildQuizQuestions({ mode: 'kor-choice', itemNums: idiomNums, count: 5 });
+    expect(questions).toHaveLength(5);
+    expect(questions.every(question => ids201.has(question.item.id) && validateQuestion(question))).toBe(true);
+    expect(getVocabItem(migrated.num)?.group).toBe(migrated.group);
+  });
   it('keeps private search/concept text out of HTTP requests while surviving reload', () => {
     const selected = { ...scope(), concept: '개인 개념 & # 100%', query: '개인 검색 문구?' };
     const url = new URL(buildWordbookPracticeHref(selected, 'kor-choice', 20), 'https://fixture.invalid');

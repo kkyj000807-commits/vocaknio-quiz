@@ -2,6 +2,7 @@ import {
   RANGES,
   VOCAB,
   getRangeItems,
+  getStudyVocab,
   VOCAB_WITH_SYNONYMS,
   getRelatedWords,
   getSynonymDetails,
@@ -34,6 +35,7 @@ import {
   getQuestionLearningTargetKey,
 } from "@/lib/canonical-learning";
 import { getSentenceCompletion, isCurrentSentenceCompletion, sentenceCompletionKey, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
+import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 
 export type ChoiceLang = "korean" | "english";
 export type QuizAnswerKind = "synonym" | "meaning" | "target" | "self" | "completion";
@@ -511,7 +513,24 @@ function resolvePool(options: BuildQuizOptions): VocabItem[] {
   if (range?.kind === "all") return VOCAB;
   const start = range?.start ?? options.rangeStart ?? 0;
   const end = range?.end ?? options.rangeEnd ?? VOCAB.length - 1;
-  return VOCAB.slice(start, end + 1);
+  const canonical = VOCAB.slice(start, end + 1);
+  if (options.mode === "sentence-completion" || !range?.group || !/^V(?:101|201|301|401|501|502|601)$/.test(range.group)) return canonical;
+
+  // Current book placements decide the numbered range, not the original
+  // source slice. Only exact linked canonical rows retain grading authority.
+  const idiomChapters = new Map<number, string>();
+  const matchingIdioms: VocabItem[] = [];
+  for (const row of getStudyVocab()) {
+    if (row.book?.section !== "숙어" || row.book.historical || row.localBook) continue;
+    const original = getVocabItem(row.num);
+    if (!original || original.localBook || original.id !== row.id) continue;
+    const chapter = getIdiomBookPlacement(row.book.id)?.section ?? row.book.concept;
+    idiomChapters.set(original.num, chapter);
+    if (`V${chapter}` === range.group) matchingIdioms.push(original);
+  }
+  const pool = new Map(canonical.filter(item => !idiomChapters.has(item.num)).map(item => [item.num, item]));
+  for (const item of matchingIdioms) pool.set(item.num, item);
+  return [...pool.values()];
 }
 
 function canFallBackToMeaning(mode: QuizMode, choiceLang: ChoiceLang): boolean {
@@ -640,8 +659,8 @@ export function buildReviewQuestions(
       .filter((item): item is VocabItem => Boolean(item)),
   );
   for (const item of items) {
-    if (itemIsFullyMastered(item, masteredKeys)) continue;
-    const mode: QuizMode = item.localBook ? 'flashcard' : getActiveRecallSenses(item.id).some((entry) =>
+    if (item.localBook || itemIsFullyMastered(item, masteredKeys)) continue;
+    const mode: QuizMode = getActiveRecallSenses(item.id).some((entry) =>
       entry.prompts.some((prompt) => prompt.kind === "definition-recall"),
     ) || getDefinitionQuizEntry(item.id)
       ? "definition-choice"

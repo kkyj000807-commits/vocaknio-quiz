@@ -81,7 +81,9 @@ export function buildWordbookPracticeHref(scope: WordbookPracticeScope, mode: Qu
 export function parseWordbookPracticeRequest(encoded: string): WordbookPracticeScope & { mode: QuizMode; count: number } {
   const scope = parseWordbookPracticeScope(encoded);
   const value = JSON.parse(encoded);
-  if (!QUIZ_MODES.some(option => option.id === value.mode)
+  // The menu excludes these two modes, but already-saved practice URLs still decode.
+  const knownMode = value.mode === 'flashcard' || value.mode === 'syn-type' || QUIZ_MODES.some(option => option.id === value.mode);
+  if (!knownMode
     || !Number.isInteger(value.count) || value.count < 1 || value.count > 30) {
     throw new Error('Invalid wordbook study options');
   }

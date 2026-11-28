@@ -54,7 +54,7 @@ export default function BookmarksScreen() {
     router.push({
       pathname: "/quiz",
       params: {
-        mode: bookmarkedItems.some(item => item.localBook) ? 'flashcard' : 'syn-choice',
+        mode: 'kor-choice',
         rangeStart: 0,
         rangeEnd: VOCAB.length - 1,
         count: Math.min(bookmarkedItems.length, 20),

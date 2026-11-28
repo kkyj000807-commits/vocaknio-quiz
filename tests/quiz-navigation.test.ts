@@ -5,6 +5,16 @@ import ts from "typescript";
 import { classifyQuizSwipe, getNextQuizIndex, canReorderQuizQuestion } from "@/lib/quiz-navigation";
 
 describe("touch navigation without grading", () => {
+  it("starts the visual transition after the new question commits and never runs a second scroll animation", () => {
+    const source = readFileSync("app/quiz.tsx", "utf8");
+    const motion = source.slice(source.indexOf("  const presentedQuestionId"), source.indexOf("  const isBookmarked"));
+    expect(motion).toContain("useLayoutEffect");
+    expect(motion).toContain("scrollTo({ y: 0, animated: false })");
+    expect(motion).toContain("reduceMotion: ReduceMotion.System");
+    expect(motion).toContain("pendingCardDirection.current = null");
+    expect(motion).not.toMatch(/saveQuizSession|recordOneAnswer|setCurrentIdx/);
+    expect(source).not.toContain("scrollTo({ y: 0, animated: true })");
+  });
   it("moves forward before answering without modifying responses", () => {
     const states = [{ answered: false }, { answered: false }];
     expect(getNextQuizIndex(0, states)).toBe(1);

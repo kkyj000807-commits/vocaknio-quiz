@@ -141,7 +141,7 @@ export default function ResultScreen() {
                   return;
                 }
                 if (wrongItems.some(item => item?.localBook)) {
-                  router.replace({ pathname: '/quiz', params: { mode: 'flashcard', bookmarkNums: wrongNums.join(','), count: Math.min(wrongNums.length, 20) } });
+                  router.replace({ pathname: '/quiz', params: { mode: 'kor-choice', bookmarkNums: wrongNums.join(','), count: Math.min(wrongNums.length, 20) } });
                   return;
                 }
                 router.replace({

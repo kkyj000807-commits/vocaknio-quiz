@@ -14,6 +14,7 @@ import {
   useCallback,
   useRef,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
   type ReactElement,
@@ -35,7 +36,8 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
-  withSequence,
+  Easing,
+  ReduceMotion,
   runOnJS,
 } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -240,17 +242,13 @@ function VocabularyQuizScreen() {
     setMasteredOnCard(snapshot.mastered);
   }, []);
 
-  const cardScale = useSharedValue(1);
-  // 카드 슬라이드 전환용 shared values
-  const cardTranslateX = useSharedValue(0);
-  const cardOpacity = useSharedValue(1);
+  const pendingCardDirection = useRef<1 | -1 | null>(null);
+  const cardDirection = useSharedValue(1);
+  const cardProgress = useSharedValue(1);
 
   const cardAnimStyle = useAnimatedStyle(() => ({
-    transform: [
-      { scale: cardScale.value },
-      { translateX: cardTranslateX.value },
-    ],
-    opacity: cardOpacity.value,
+    transform: [{ translateX: 12 * cardDirection.value * (1 - cardProgress.value) }],
+    opacity: 0.88 + 0.12 * cardProgress.value,
   }));
 
   useEffect(() => {
@@ -434,25 +432,6 @@ function VocabularyQuizScreen() {
     [],
   );
 
-  const animateCard = useCallback(() => {
-    cardScale.value = withSequence(
-      withTiming(0.97, { duration: 80 }),
-      withTiming(1, { duration: 120 }),
-    );
-  }, [cardScale]);
-
-  // 문제 상태 전환은 애니메이션 완료 콜백에 의존하지 않는다.
-  // Safari/RN Web에서 완료 콜백이 누락돼도 학습 진행이 멈추지 않아야 한다.
-  const animateMoveCard = useCallback(
-    (direction: "next" | "previous") => {
-      cardTranslateX.value = direction === "next" ? 36 : -36;
-      cardOpacity.value = 0;
-      cardTranslateX.value = withTiming(0, { duration: 200 });
-      cardOpacity.value = withTiming(1, { duration: 200 });
-    },
-    [cardTranslateX, cardOpacity],
-  );
-
   const captureQuestionViewState = useCallback(
     (overrides: Partial<QuizQuestionViewState> = {}) => {
       const snapshot: QuizQuestionViewState = {
@@ -513,6 +492,20 @@ function VocabularyQuizScreen() {
   }, []);
 
   const q = questions[currentIdx];
+  const presentedQuestionId = q?.id;
+  useLayoutEffect(() => {
+    const direction = pendingCardDirection.current;
+    if (direction === null || !presentedQuestionId) return;
+    pendingCardDirection.current = null;
+    // The new question is committed now. Reset scroll before its one entrance.
+    // No choreography callbacks control navigation, scoring or persistence.
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    cardDirection.value = direction;
+    cardProgress.value = 0;
+    cardProgress.value = withTiming(1, {
+      duration: 175, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System,
+    });
+  }, [presentedQuestionId, currentIdx, cardDirection, cardProgress]);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
   const mnemonicVisual = getMnemonicVisual(
     q?.recall?.senseId ?? q?.sense?.senseId ?? q?.definitionRecall?.senseId,
@@ -585,7 +578,6 @@ function VocabularyQuizScreen() {
       )
         return;
       haptic("light");
-      animateCard();
       setSelectedChoice(idx);
       setAnswered(true);
       setSkipped(false);
@@ -622,7 +614,6 @@ function VocabularyQuizScreen() {
       currentIdx,
       q,
       haptic,
-      animateCard,
       captureQuestionViewState,
       makeAdaptiveAnswerContext,
       makeSessionSnapshot,
@@ -640,7 +631,6 @@ function VocabularyQuizScreen() {
     )
       return;
     haptic("error");
-    animateCard();
     setAnswered(true);
     setSkipped(true);
     setSelectedChoice(null);
@@ -658,7 +648,6 @@ function VocabularyQuizScreen() {
     currentIdx,
     q,
     haptic,
-    animateCard,
     captureQuestionViewState,
     makeAdaptiveAnswerContext,
     makeSessionSnapshot,
@@ -817,10 +806,9 @@ function VocabularyQuizScreen() {
         // Unreadable evidence never blocks a valid already-generated question.
       }
     }
+    pendingCardDirection.current = targetIndex > currentIdx ? 1 : -1;
     restoreQuestionViewState(targetIndex);
     setCurrentIdx(targetIndex);
-    animateMoveCard("next");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
     releaseMovingLock();
   }, [
     answered,
@@ -834,7 +822,6 @@ function VocabularyQuizScreen() {
     router,
     captureQuestionViewState,
     restoreQuestionViewState,
-    animateMoveCard,
     releaseMovingLock,
     finishSession,
     makeSessionSnapshot,
@@ -846,17 +833,15 @@ function VocabularyQuizScreen() {
     haptic("light");
     captureQuestionViewState();
     const targetIndex = currentIdx - 1;
+    pendingCardDirection.current = -1;
     restoreQuestionViewState(targetIndex);
     setCurrentIdx(targetIndex);
-    animateMoveCard("previous");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
     releaseMovingLock();
   }, [
     currentIdx,
     haptic,
     captureQuestionViewState,
     restoreQuestionViewState,
-    animateMoveCard,
     releaseMovingLock,
   ]);
 

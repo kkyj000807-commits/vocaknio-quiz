@@ -16,11 +16,6 @@ import Animated, {
   LinearTransition,
   Easing,
   ReduceMotion,
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  interpolate,
-  Extrapolation,
 } from "react-native-reanimated";
 import { useFocusEffect } from "expo-router";
 import ReanimatedSwipeable, { type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
@@ -78,8 +73,12 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-const CARD_EXIT = FadeOut.duration(280).easing(Easing.inOut(Easing.cubic)).reduceMotion(ReduceMotion.System);
-const CARD_LAYOUT = LinearTransition.duration(480).easing(Easing.inOut(Easing.cubic)).reduceMotion(ReduceMotion.System);
+const SEARCH_IDLE_MS = 145;
+const CARD_SETTLE_MS = 260;
+const CARD_EXIT = FadeOut.duration(170).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System);
+const CARD_LAYOUT = LinearTransition.duration(CARD_SETTLE_MS).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System);
+const MEANING_ENTER = FadeIn.duration(135).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System);
+const MASK_HINT_ENTER = FadeIn.duration(150).reduceMotion(ReduceMotion.System);
 const SWIPE_ANIMATION = { damping: 24, stiffness: 160, overshootClamping: true, reduceMotion: ReduceMotion.System };
 
 // ─── 단어 카드 ────────────────────────────────────────────────────────────────
@@ -118,6 +117,7 @@ function WordCard({
   const [relationDetailsOpen, setRelationDetailsOpen] = useState(false);
   const [duplicatesOpen, setDuplicatesOpen] = useState(false);
   const [meaningHidden, setMeaningHidden] = useState(maskMode);
+  const [animateMeaning, setAnimateMeaning] = useState(false);
   const swipeRef = useRef<SwipeableMethods>(null);
   const [swipeOpen, setSwipeOpen] = useState(false);
   const handleSwipeWillOpen = useCallback(() => {
@@ -134,34 +134,16 @@ function WordCard({
   const hasDictionarySynonyms = useMemo(() => !!dictionaryEntry && getDefinitionAnswerRelations(dictionaryEntry).synonyms.length > 0, [dictionaryEntry]);
   const reviewedSenses = useMemo(() => getProductionSenseQuestions(item.id).filter(sense => senseMatchesItem(sense, item)), [item]);
 
-  // 상태는 즉시 바꾸고 회전은 표시 효과만 담당해 Safari에서도 멈추지 않습니다.
-  const flipRotation = useSharedValue(0);
-  const meaningFlipStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 900 }, { rotateY: `${flipRotation.value}deg` }],
-    opacity: interpolate(
-      Math.abs(flipRotation.value),
-      [0, 18],
-      [1, 0.72],
-      Extrapolation.CLAMP,
-    ),
-    backfaceVisibility: "hidden",
-  }));
-
   const handleMeaningPress = useCallback(() => {
     const nextHidden = !meaningHidden;
+    setAnimateMeaning(true);
     setMeaningHidden(nextHidden);
-    flipRotation.value = nextHidden ? 18 : -18;
-    flipRotation.value = withTiming(0, {
-      duration: 240,
-      easing: Easing.out(Easing.cubic),
-      reduceMotion: ReduceMotion.System,
-    });
     if (nextHidden) onPlayHide();
     else onPlayReveal();
     if (Platform.OS !== "web") {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
-  }, [flipRotation, meaningHidden, onPlayHide, onPlayReveal]);
+  }, [meaningHidden, onPlayHide, onPlayReveal]);
 
   const handleSynonymToggle = useCallback(() => {
     setExpanded((value) => !value);
@@ -172,9 +154,9 @@ function WordCard({
 
   // 전체 가리기 전환 시 모든 카드가 같은 기준 상태에서 시작합니다.
   useEffect(() => {
-    flipRotation.value = 0;
+    setAnimateMeaning(false);
     setMeaningHidden(maskMode);
-  }, [flipRotation, item.num, maskMode]);
+  }, [item.num, maskMode]);
   useEffect(() => { swipeRef.current?.close(); }, [item.num, learningStatus]);
 
   const handleBookmark = useCallback(
@@ -228,7 +210,7 @@ function WordCard({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${item.w} 한글 뜻 ${meaningHidden ? "보기" : "가리기"}`}
-        accessibilityHint="누르면 카드가 뒤집힙니다"
+        accessibilityHint="누르면 한글 뜻을 보이거나 가립니다"
         accessibilityState={{ expanded: !meaningHidden }}
         onPress={handleMeaningPress}
         style={({ pressed }) => [
@@ -236,7 +218,8 @@ function WordCard({
           pressed && s.meaningTouchPressed,
         ]}
       >
-        <Animated.View style={[s.meaningFace, meaningFlipStyle]}>
+        <Animated.View key={meaningHidden ? "hidden" : "meaning"}
+          entering={animateMeaning ? MEANING_ENTER : undefined} style={s.meaningFace}>
           {meaningHidden ? (
             <View style={s.maskBox}>
               <Text style={s.maskHintText}>탭하여 한글 뜻 보기</Text>
@@ -451,7 +434,10 @@ export default function WordbookScreen() {
       : section === '보카바이블 B' ? range.id === 'book-b' : (range.group === 'APPENDIX' ? '부록' : range.group) === section)!)] : RANGE_OPTIONS, [edition]);
   const VOCAB = useStudyVocab();
   const VOCAB_HEADWORD_COUNT = useMemo(() => new Set(VOCAB.map(item => item.w)).size, [VOCAB]);
+  const [searchDraft, setSearchDraft] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const requestedQuery = searchDraft.trim();
+  const searchPending = requestedQuery !== searchQuery;
   const [selectedRange, setSelectedRange] = useState(Math.max(0, RANGE_OPTIONS.findIndex(range => range.id === 'all')));
   const [concept, setConcept] = useState('');
   const [bookmarks, setBookmarks] = useState<Set<number>>(new Set());
@@ -465,6 +451,16 @@ export default function WordbookScreen() {
   const masteryPending = useRef(false);
   const [isUpdatingMaster, setIsUpdatingMaster] = useState(false);
   const [masteryMotionItem, setMasteryMotionItem] = useState<number | null>(null);
+  useEffect(() => {
+    if (!searchPending) return;
+    const timer = setTimeout(() => setSearchQuery(requestedQuery), SEARCH_IDLE_MS);
+    return () => clearTimeout(timer);
+  }, [requestedQuery, searchPending]);
+  useEffect(() => {
+    if (masteryMotionItem === null || isUpdatingMaster) return;
+    const timer = setTimeout(() => setMasteryMotionItem(null), CARD_SETTLE_MS + 60);
+    return () => clearTimeout(timer);
+  }, [masteryMotionItem, isUpdatingMaster]);
   const openSwipeRef = useRef<SwipeableMethods | null>(null);
   const handleSwipeOpen = useCallback((swipe: SwipeableMethods) => {
     if (openSwipeRef.current !== swipe) openSwipeRef.current?.close();
@@ -721,7 +717,7 @@ export default function WordbookScreen() {
       {/* 마스크 모드 안내 배너 */}
       {maskMode && (
         <Animated.View
-          entering={FadeIn.duration(200)}
+          entering={MASK_HINT_ENTER}
           style={[
             styles.maskBanner,
             {
@@ -731,7 +727,7 @@ export default function WordbookScreen() {
           ]}
         >
           <Text style={[styles.maskBannerText, { color: colors.warning }]}>
-            카드 학습 — 한글 뜻 영역을 눌러 뒤집어 확인하세요
+            카드 학습 — 한글 뜻 영역을 눌러 확인하세요
           </Text>
         </Animated.View>
       )}
@@ -747,8 +743,8 @@ export default function WordbookScreen() {
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
             style={[styles.searchInput, { color: colors.foreground }]}
-            value={searchQuery}
-            onChangeText={value => { setMasteryMotionItem(null); setSearchQuery(value); }}
+            value={searchDraft}
+            onChangeText={value => { setMasteryMotionItem(null); setSearchDraft(value); }}
             placeholder="단어, 뜻, 동의어 검색..."
             placeholderTextColor={colors.muted}
             autoCapitalize="none"
@@ -876,8 +872,8 @@ export default function WordbookScreen() {
       {/* 결과 수 */}
       <View style={styles.resultRow}>
         <Text style={[styles.resultText, { color: colors.muted }]}>
-          {filteredVocab.length.toLocaleString()}개
-          {searchQuery ? ` · "${searchQuery}" 검색 결과` : ""}
+          {searchPending ? "검색 중…" : `${filteredVocab.length.toLocaleString()}개`}
+          {!searchPending && searchQuery ? ` · "${searchQuery}" 검색 결과` : ""}
           {showOnlyBookmarks ? " · 북마크만" : ""}
           {showMastered ? " · 외운 단어만" : searchQuery.trim() ? " · 외운 단어 포함" : " · 외운 단어 제외"}
           {isShuffled ? " · 랜덤 순서" : ""}
@@ -886,7 +882,7 @@ export default function WordbookScreen() {
       </View>
       {storageIssue && <Text style={{ color: colors.muted, paddingHorizontal: STUDY_PAGE_GUTTER, paddingBottom: 12 }}>학습은 계속할 수 있어요. 기존 기록은 보호됩니다.</Text>}
       <WordbookPractice scope={practiceScope} label={getRangeChipLabel(activeRange)} items={practiceItems} learningState={learningState}
-        hasLocalContent={practiceItems.some(item => item.localBook)} />
+        hasLocalContent={practiceItems.some(item => item.localBook)} searchPending={searchPending} />
     </>
   );
 
@@ -911,7 +907,7 @@ export default function WordbookScreen() {
           <View style={styles.emptyBox}>
             <Text style={styles.emptyIcon}>📭</Text>
             <Text style={[styles.emptyText, { color: colors.muted }]}>
-              {searchQuery ? "검색 결과가 없습니다" : "단어가 없습니다"}
+              {searchPending ? "검색 중…" : searchQuery ? "검색 결과가 없습니다" : "단어가 없습니다"}
             </Text>
           </View>
         }
