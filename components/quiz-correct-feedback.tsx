@@ -25,11 +25,12 @@ export function QuizCorrectFeedback({ question: q, answered, skipped, selectedCh
     ? "partisanship은 특정 당파나 입장을 편드는 태도이고, partiality는 어느 한쪽을 더 좋게 보거나 대하는 편향입니다. 여기서는 ‘공정하지 않고 한쪽에 기운다’는 점이 같습니다."
     : reviewed?.reasonKo || walkthrough?.quickKo || q.recall?.contextExplanationKo || q.recall?.conciseEnglishDefinition ||
       q.synonymRecall?.definition || q.definitionRecall?.definition ||
-      (q.answerKind === "synonym" && gloss ? `${q.item.w}의 ‘${q.item.k_short}’라는 뜻에 해당하는 표현입니다.` : "");
+      "";
   return <View accessibilityLabel="정답 해설" style={{ marginTop: 12, borderRadius: 10, borderWidth: 1, borderColor: "rgba(248,113,113,0.25)", backgroundColor: "rgba(248,113,113,0.08)", padding: 14, gap: 5 }}>
     <Text style={{ color: colors.error, fontSize: 12, fontWeight: "700" }}>정답</Text>
     <Text style={{ color: colors.foreground, fontSize: 17, fontWeight: "700" }}>{correct.label}</Text>
     {!!gloss && gloss !== correct.label && <Text style={{ color: colors.foreground }}>{gloss}</Text>}
+    {!q.sense && q.answerKind === "synonym" && <Text style={{ color: colors.foreground, lineHeight: 22 }}>본문 · {q.item.w}: {q.item.k_short}</Text>}
     {!!reason && reason !== gloss && <Text style={{ color: colors.foreground, lineHeight: 22 }}>{reason}</Text>}
     {contrast && <>
       <Text style={{ color: colors.foreground, fontWeight: "700" }}>{contrast.focus}</Text>

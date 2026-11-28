@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createEmptyAdaptiveHistory, deserializeAdaptiveHistory, recordAdaptiveAnswer, selectAdaptiveItemNums, serializeAdaptiveHistory, type AdaptiveHistory } from "@/lib/adaptive-quiz";
-import { ADAPTIVE_POLICY, calculateLearningNeed, learningDay, validResponseMs } from "@/lib/learning-analytics";
-import { buildLearningStatistics, type LearningItemMeta } from "@/lib/learning-statistics";
+import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, learningDay, REVIEW_SCHEDULE_POLICY, reviewScheduleKey, validResponseMs } from "@/lib/learning-analytics";
+import { buildLearningStatistics, statisticsReviewCandidates, type LearningItemMeta } from "@/lib/learning-statistics";
 import { applyLearningEvent, createEmptySenseLearningState, getLearningTargetState } from "@/lib/learning-state";
 
 const NOW = Date.parse("2026-10-05T12:00:00Z");
@@ -24,6 +24,49 @@ function forOutcome(outcome: "correct" | "wrong" | "skip", ms = 5000, count = 1)
   return Object.values(history.stats)[0];
 }
 describe("actual evidence drives selection and statistics", () => {
+  it("projects one schedule per sense and type, without postponing it on early success", () => {
+    const day = 86_400_000;
+    const base = { itemNum: 1, mode: "kor-choice", targetKey: "sense:abate", responseMs: 3000, groupId: "V301", sourceId: "TEST101" };
+    const add = (history: AdaptiveHistory, id: string, elapsed: number, outcome: "correct" | "wrong" | "skip" | "mastered", extra = {}) =>
+      recordAdaptiveAnswer(history, { ...base, sessionId: id, outcome, answeredAt: NOW + elapsed * day, ...extra });
+    let history = add(createEmptyAdaptiveHistory(), "first", 0, "correct");
+    const key = reviewScheduleKey(base.mode, base.targetKey);
+    const schedule = (at = 10) => buildReviewScheduleIndex(history.events ?? [], NOW + at * day);
+    expect(REVIEW_SCHEDULE_POLICY.stagesDays).toEqual([1, 4, 7, 14, 30]);
+    history = add(history, "early", 0.5, "correct");
+    expect(schedule().get(key)).toMatchObject({ intervalDays: 1, dueAt: NOW + day, delayedChecks: 0 });
+    history = add(history, "due", 1, "correct");
+    history = add(history, "other-sense", 1.1, "wrong", { targetKey: "sense:other" });
+    history = add(history, "other-type", 1.2, "wrong", { mode: "syn-context" });
+    history = add(history, "unlinked", 2, "correct", { targetKey: "" });
+    history = add(history, "manual", 2.2, "mastered", { targetKey: "sense:manual" });
+    expect(schedule(3).get(key)).toMatchObject({ intervalDays: 4, dueAt: NOW + day * 5, delayedCorrect: 1 });
+    expect(schedule(3).size).toBe(3);
+    history = add(history, "hinted", 5, "correct", { hintUsed: true });
+    history = add(history, "failure", 5.5, "wrong");
+    const before = serializeAdaptiveHistory(history);
+    expect(schedule().get(key)).toMatchObject({ intervalDays: 0.5, delayedChecks: 2, delayedCorrect: 1 });
+    const last = history.events!.find(event => event.sessionId === "failure")!;
+    expect(buildReviewScheduleIndex([last, ...history.events!], NOW + day * 10).get(key)).toEqual(schedule().get(key));
+    expect(serializeAdaptiveHistory(history)).toBe(before);
+    expect(schedule(0).get(key)).toMatchObject({ intervalDays: 1, delayedChecks: 0 });
+  });
+
+  it("keeps due review and cluster counts separate from manual mastery and unknown cluster membership", () => {
+    const cluster = { id: "decrease", section: "V301", major: "증감", detail: "감소" };
+    const items = [{ ...fixtureItems[0], groupId: "V301", cluster }];
+    const history = recordAdaptiveAnswer(createEmptyAdaptiveHistory(), {
+      sessionId: "due-fixture", mode: "kor-choice", itemNum: items[0].num, targetKey: items[0].learningKey,
+      answeredAt: NOW, outcome: "correct", groupId: "V301",
+    });
+    const later = NOW + 86_400_000;
+    const model = buildLearningStatistics(history, state, items, { now: later });
+    expect(statisticsReviewCandidates(model)).toHaveLength(1);
+    expect(model.words[0]).toMatchObject({ due: true, cluster });
+    expect(model.clusterPerformance).toMatchObject([{ targets: 1, weak: 1, due: 1 }]);
+    const mastered = applyLearningEvent(state, { targetKey: items[0].learningKey!, type: "mastered", occurredAt: NOW });
+    expect(statisticsReviewCandidates(buildLearningStatistics(history, mastered, items, { now: later }))).toEqual([]);
+  });
   it("V101 7/10 = 70%, V601 2/10 = 20%, distinct words != attempts", () => {
     const model = buildLearningStatistics(fixtureHistory(), state, fixtureItems, { now: NOW });
     expect(model.groups.find(g => g.id === "v101")).toMatchObject({ attempts: 10, correct: 7, accuracy: 70, uniqueWords: 1 });

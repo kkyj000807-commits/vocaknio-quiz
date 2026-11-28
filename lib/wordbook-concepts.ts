@@ -18,6 +18,33 @@ export function formatWordbookConcept(item: ConceptItem): string {
   return `원문 개념: ${entry.major}${entry.detail ? ` → ${entry.detail}` : ""}`;
 }
 
+export interface LearningCluster { id: string; section: string; major: string; detail: string }
+
+/** Keep source headings only; do not infer a cluster from a shared translation. */
+export function getLearningCluster(item: ConceptItem & { book?: BookEntry }): LearningCluster | undefined {
+  const section = item.book?.section ?? item.group;
+  if (section !== "V301" && section !== "V502") return;
+  if (item.book?.historical) return;
+  const heading = item.book ? { major: item.book.concept, detail: item.book.chunk } : getWordbookConcept(item);
+  const major = heading?.major?.trim();
+  const detail = heading?.detail?.trim() ?? "";
+  if (major) return { id: JSON.stringify([section, major, detail]), section, major, detail };
+}
+
+/** The same printed headings used by the existing section filter, in book order. */
+export function getPrintedConceptOverview(entries: readonly BookEntry[], section: string | undefined) {
+  const groups = new Map<string, { name: string; entries: number; chunks: Map<string, number> }>();
+  if (section !== "V301" && section !== "V502") return [];
+  for (const entry of entries) {
+    if (entry.section !== section || entry.historical || !entry.concept?.trim()) continue;
+    const group = groups.get(entry.concept) ?? { name: entry.concept, entries: 0, chunks: new Map<string, number>() };
+    group.entries++;
+    if (entry.chunk?.trim()) group.chunks.set(entry.chunk, (group.chunks.get(entry.chunk) ?? 0) + 1);
+    groups.set(entry.concept, group);
+  }
+  return [...groups.values()];
+}
+
 /** A memory cue, NOT the grading key. Only run after the answer is disclosed. */
 export function quizBookCategory(item: ConceptItem & { book?: BookEntry }, answered: boolean): string | null {
   if (!answered) return null;

@@ -1,11 +1,12 @@
 import { buildAdaptiveEvidenceIndex, mergeAdaptiveStats, type AdaptiveCandidate, type AdaptiveHistory, type AdaptiveItemStats } from "./adaptive-quiz";
-import { ADAPTIVE_POLICY, accuracyPercent, calculateLearningNeed, eventPerformance, learningDay, median, mergePerformance, responseBaseline, type EvidenceStatus, type PerformanceCounts } from "./learning-analytics";
+import { ADAPTIVE_POLICY, accuracyPercent, buildReviewScheduleIndex, calculateLearningNeed, eventPerformance, learningDay, median, mergePerformance, responseBaseline, reviewScheduleKey, type EvidenceStatus, type PerformanceCounts, type ReviewSchedule } from "./learning-analytics";
 import { getLearningTargetState, type SenseLearningState } from "./learning-state";
 import { getVocabItem, isContextSynonymMode, QUIZ_MODES } from "./vocab";
 import { getQuizLearningTargets } from "./canonical-learning";
 import { getSentenceCompletionByKey, LOGIC_TYPE_LABELS, DIFFICULTY_LABELS } from "./sentence-completion";
+import type { LearningCluster } from "./wordbook-concepts";
 
-export interface LearningItemMeta extends AdaptiveCandidate { word: string; groupId: string; sourceId: string; mode?: string }
+export interface LearningItemMeta extends AdaptiveCandidate { word: string; groupId: string; sourceId: string; mode?: string; cluster?: LearningCluster }
 export interface StatisticsFilter { groupId?: string; mode?: string; period?: "lifetime" | "today" | "7days"; now?: number; legacyWrongNums?: number[] }
 export interface PerformanceRow extends PerformanceCounts { id: string; accuracy: number | null; recentAccuracy: number | null; recentCount: number; uniqueWords: number; meanMs: number | null; weakCount: number; relearningCount: number }
 export interface WordPerformance {
@@ -15,7 +16,14 @@ export interface WordPerformance {
   lastResponseMs: number | null; meanMs: number | null;
   /** Question type whose existing adaptive need selected the displayed score. */
   reviewMode: string;
+  schedule?: ReviewSchedule;
+  due: boolean;
+  cluster?: LearningCluster;
 }
+const isRecommended = (word: WordPerformance) => word.status !== "MASTERED" && !word.key.startsWith("book:v1.5:") &&
+  QUIZ_MODES.some(mode => mode.id === word.reviewMode) &&
+  (word.due || word.status === "WEAK" || word.status === "RELEARNING" || word.need.level === "높음" || word.need.level === "매우 높음");
+
 export function buildLearningStatistics(history: AdaptiveHistory, learning: SenseLearningState, items: LearningItemMeta[], filter: StatisticsFilter = {}) {
   const now = filter.now ?? Date.now();
   const today = learningDay(now);
@@ -55,23 +63,39 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
     .map(id => rowFor(id, selected.filter(r => meta(r).groupId === id), "group"));
   const modes = [...new Set(selected.map(r => r.mode).concat(days.map(r => r.mode)))].map(id => rowFor(id, selected.filter(r => r.mode === id), "mode"));
   const index = buildAdaptiveEvidenceIndex(history, items.filter(item => !item.mode));
-  const wordRows = new Map<string, { item: LearningItemMeta; modes: AdaptiveItemStats[] }>();
+  const schedules = buildReviewScheduleIndex(history.events ?? [], now);
+  type WordBucket = { item: LearningItemMeta; modes: AdaptiveItemStats[]; clusters: Map<string, LearningCluster>; unclassified: boolean };
+  const wordRows = new Map<string, WordBucket>();
   for (const row of selected) {
     const item = meta(row); const key = row.evidence?.targetKey || item.learningKey || `num:${row.num}`;
-    const record = wordRows.get(key) ?? { item, modes: [] }; record.modes.push(row); wordRows.set(key, record);
+    const record: WordBucket = wordRows.get(key) ?? { item, modes: [], clusters: new Map(), unclassified: false };
+    if (item.cluster) record.clusters.set(item.cluster.id, item.cluster);
+    else record.unclassified = true;
+    record.modes.push(row); wordRows.set(key, record);
   }
   const baselineByMode = new Map([...new Set(all.map(s => s.mode))].map(mode => [mode, responseBaseline(history.events ?? [], mode)]));
   const recentByMode = new Map([...new Set(all.map(s => s.mode))].map(mode => [mode, new Set(history.recentSessions.filter(s => s.mode === mode).slice(-3).flatMap(s => s.itemNums))]));
   const legacyWrong = new Set(filter.legacyWrongNums ?? []);
-  const words: WordPerformance[] = [...wordRows].map(([key, { item, modes: raw }]) => {
+  const words: WordPerformance[] = [...wordRows].map(([key, { item, modes: raw, clusters, unclassified }]) => {
     const modes = [...new Set(raw.map(r => r.mode))].map(mode => mergeAdaptiveStats(raw.filter(r => r.mode === mode))!);
     const stats = mergeAdaptiveStats(modes)!;
     const target = getLearningTargetState(learning, key);
     const status = target.status === "NEW" && stats.attempts ? "ACTIVE" : target.status;
-    const typed = modes.map(row => ({ row, need: calculateLearningNeed(index.get(`${row.mode}\u0000${key}`) ?? row, { status, now, lastStudiedAt: target.lastStudiedAt, baselineMs: baselineByMode.get(row.mode), recentlySeen: recentByMode.get(row.mode)?.has(item.num), legacyWrong: legacyWrong.has(item.num) }) })).sort((a, b) => b.need.score - a.need.score);
+    const typed = modes.map(row => {
+      const schedule = schedules.get(reviewScheduleKey(row.mode, key));
+      return { row, schedule, need: calculateLearningNeed(index.get(`${row.mode}\u0000${key}`) ?? row,
+        { status, now, lastStudiedAt: target.lastStudiedAt, baselineMs: baselineByMode.get(row.mode),
+          recentlySeen: recentByMode.get(row.mode)?.has(item.num), legacyWrong: legacyWrong.has(item.num), schedule }) };
+    }).sort((a, b) => b.need.score - a.need.score);
+    const selectable = typed.filter(entry => QUIZ_MODES.some(mode => mode.id === entry.row.mode));
+    // A high score in a not-yet-due mode must not hide an actually due mode.
+    const suggested = selectable.find(entry => entry.schedule && now >= entry.schedule.dueAt) ?? selectable[0] ?? typed[0];
     const recentResults = stats.evidence?.recent ?? [];
     return { key, word: item.word, num: item.num, groupId: item.groupId, sourceId: item.sourceId, status, stats, modes,
-      need: typed[0].need, reviewMode: typed[0].row.mode, recentAccuracy: recentResults.length ? Math.round(100 * recentResults.filter(r => r.outcome === "correct" || r.outcome === "mastered").length / recentResults.length) : null,
+      need: suggested.need, reviewMode: suggested.row.mode, schedule: suggested.schedule,
+      due: !!suggested.schedule && now >= suggested.schedule.dueAt,
+      cluster: clusters.size === 1 && !unclassified ? clusters.values().next().value : undefined,
+      recentAccuracy: recentResults.length ? Math.round(100 * recentResults.filter(r => r.outcome === "correct" || r.outcome === "mastered").length / recentResults.length) : null,
       lastResponseMs: stats.evidence?.lastResponseMs ?? null,
       meanMs: stats.evidence?.responseCount ? stats.evidence.responseTotalMs / stats.evidence.responseCount : null };
   });
@@ -97,8 +121,29 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
       ...counts, accuracy: accuracyPercent(counts), meanMs: counts.responseCount ? counts.responseTotalMs / counts.responseCount : null,
       weakest: [...members].sort((a,b) => b.need.score - a.need.score)[0] };
   });
+  const clusters = new Map<string, { cluster: LearningCluster; targets: number; weak: number; due: number; weakest?: WordPerformance }>();
+  let delayedChecks = 0, delayedCorrect = 0;
+  for (const word of words) {
+    for (const row of word.modes) {
+      const schedule = schedules.get(reviewScheduleKey(row.mode, word.key));
+      delayedChecks += schedule?.delayedChecks ?? 0;
+      delayedCorrect += schedule?.delayedCorrect ?? 0;
+    }
+    if (!word.cluster) continue;
+    const value = clusters.get(word.cluster.id) ?? { cluster: word.cluster, targets: 0, weak: 0, due: 0 };
+    value.targets++;
+    if (word.status !== "MASTERED" && word.due) value.due++;
+    if (isRecommended(word)) {
+      value.weak++;
+      if (!value.weakest || word.need.score > value.weakest.need.score) value.weakest = word;
+    }
+    clusters.set(word.cluster.id, value);
+  }
+  const clusterPerformance = [...clusters.values()].sort((a,b) =>
+    b.weak - a.weak || b.due - a.due || a.cluster.id.localeCompare(b.cluster.id));
   return { performance, accuracy: accuracyPercent(performance), recent, recentAccuracy: accuracyPercent(recent), today, todayPerformance,
     groups, modes, words, stateCounts, trend, stableMaster, dueMaster: stateCounts.MASTERED - stableMaster,
+    clusterPerformance, delayedChecks, delayedCorrect, delayedAccuracy: accuracyPercent({ attempts: delayedChecks, correct: delayedCorrect }),
     allLifetimeAttempts: countsFor(all).attempts,
     missingStateTargets: words.filter(word => getLearningTargetState(learning, word.key).status === "NEW").length,
     masterRetention: performance.masterChecks ? Math.round(100 * performance.masterRetained / performance.masterChecks) : null,
@@ -114,17 +159,17 @@ export type LearningStatistics = ReturnType<typeof buildLearningStatistics>;
 
 /** View/action selection only: uses the engine's need, never a second weakness score. */
 export function statisticsReviewCandidates(model: LearningStatistics, groupId = "") {
-  return model.words.filter(word => (!groupId || word.groupId === groupId) &&
-    (word.status === "WEAK" || word.status === "RELEARNING" || word.need.level === "높음" || word.need.level === "매우 높음"))
+  return model.words.filter(word => (!groupId || word.groupId === groupId) && isRecommended(word))
     .sort((a, b) => b.need.score - a.need.score);
 }
 
 export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance) {
-  let words = word ? [word] : statisticsReviewCandidates(model, groupId).slice(0, 20);
-  words = words.filter(row => !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook);
+  let words = (word ? [word] : statisticsReviewCandidates(model, groupId))
+    .filter(row => row.status !== "MASTERED" && !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook &&
+      QUIZ_MODES.some(option => option.id === row.reviewMode)).slice(0, 20);
   if (!words.length) return null;
-  const mode = QUIZ_MODES.find(option => option.id === words[0].reviewMode)?.id ?? 'kor-choice';
-  words = words.filter(row => (row.reviewMode === 'sentence-completion') === (mode === 'sentence-completion'));
+  const mode = QUIZ_MODES.find(option => option.id === words[0].reviewMode)!.id;
+  words = words.filter(row => row.reviewMode === mode);
   if (isContextSynonymMode(mode)) {
     words = words.filter(row => {
       const item = getVocabItem(row.num);

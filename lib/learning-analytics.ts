@@ -96,11 +96,84 @@ export function eventPerformance(event: LearningAnswerEvent, baseline: number = 
 export interface PriorityInput {
   attempts: number; correct: number; wrong: number; skips: number; wrongStreak: number;
   lastOutcome: string | null; lastAnsweredAt: number; evidence?: ItemEvidence;
+  confusions?: ReadonlyArray<{ count: number }>;
 }
+
+const DAY_MS = 86_400_000;
+export interface ReviewSchedulePolicy {
+  stagesDays: readonly [number, ...number[]];
+  wrongDays: number;
+  unknownDays: number;
+  assistedFraction: number;
+  overdueBoost: number;
+  overdueCap: number;
+  confusionBoost: number;
+  confusionCap: number;
+  timeCostCap: number;
+}
+
+/** Versioned seed settings. Not fitted to this learner or a calibrated memory model. */
+export const REVIEW_SCHEDULE_POLICY: ReviewSchedulePolicy = Object.freeze({
+  stagesDays: Object.freeze([1, 4, 7, 14, 30] as const),
+  wrongDays: 0.5, unknownDays: 0.25, assistedFraction: 0.5,
+  overdueBoost: 0.4, overdueCap: 2, confusionBoost: 0.1, confusionCap: 3, timeCostCap: 1.35,
+});
+export interface ReviewSchedule {
+  stage: number;
+  intervalDays: number;
+  dueAt: number;
+  lastReviewedAt: number;
+  estimatedResponseMs: number | null;
+  delayedChecks: number;
+  delayedCorrect: number;
+}
+export const reviewScheduleKey = (mode: string, targetKey: string) => `${mode}\u0000${targetKey}`;
+
+/** Rebuild from the bounded answer log only. Early success does not postpone a
+ * review. Old unlinked data and manual MASTER marks are not recall evidence. */
+export function buildReviewScheduleIndex(events: readonly LearningAnswerEvent[], now: number,
+  policy = REVIEW_SCHEDULE_POLICY) {
+  const valid = events.filter(e => typeof e.targetKey === "string" && e.targetKey.trim() && e.id && e.mode &&
+    Number.isFinite(e.answeredAt) && e.answeredAt > 0 && e.answeredAt <= now &&
+    (e.outcome === "correct" || e.outcome === "wrong" || e.outcome === "skip"))
+    .sort((a, b) => a.answeredAt - b.answeredAt || a.id.localeCompare(b.id));
+  const baselines = new Map([...new Set(valid.map(e => e.mode))].map(mode => [mode, responseBaseline(valid, mode)]));
+  const seen = new Set<string>();
+  const out = new Map<string, ReviewSchedule>();
+  for (const e of valid) {
+    if (seen.has(e.id)) continue;
+    seen.add(e.id);
+    const key = reviewScheduleKey(e.mode, e.targetKey);
+    const prior = out.get(key);
+    const time = validResponseMs(e.responseMs);
+    const assisted = e.hintUsed || (time !== null && time > baselines.get(e.mode)! * ADAPTIVE_POLICY.slowRatio);
+    const due = !!prior && e.answeredAt >= prior.dueAt;
+    const correct = e.outcome === "correct";
+    const delayedChecks = (prior?.delayedChecks ?? 0) + (due && !e.hintUsed ? 1 : 0);
+    const delayedCorrect = (prior?.delayedCorrect ?? 0) + (due && !e.hintUsed && correct ? 1 : 0);
+    const estimatedResponseMs = time ?? prior?.estimatedResponseMs ?? null;
+    if (prior && correct && !assisted && !due) {
+      out.set(key, { ...prior, estimatedResponseMs });
+      continue;
+    }
+    const stage = correct
+      ? assisted ? Math.max(0, (prior?.stage ?? 0) - 1) : Math.min(policy.stagesDays.length - 1, (prior?.stage ?? -1) + 1)
+      : Math.max(-1, (prior?.stage ?? 0) - 1);
+    const intervalDays = correct ? policy.stagesDays[Math.max(0, stage)] * (assisted ? policy.assistedFraction : 1)
+      : e.outcome === "wrong" ? policy.wrongDays : policy.unknownDays;
+    const proposedDue = e.answeredAt + intervalDays * DAY_MS;
+    const dueAt = prior && !due && (assisted || !correct) ? Math.min(prior.dueAt, proposedDue) : proposedDue;
+    out.set(key, { stage, intervalDays: (dueAt - e.answeredAt) / DAY_MS, dueAt,
+      lastReviewedAt: e.answeredAt, estimatedResponseMs, delayedChecks, delayedCorrect });
+  }
+  return out;
+}
+
 /** Explainable scheduling heuristic, not a calibrated probability of remembering. */
 export function calculateLearningNeed(stats: PriorityInput | undefined, options: {
   status?: EvidenceStatus; now?: number; lastStudiedAt?: number;
   baselineMs?: number; recentlySeen?: boolean; legacyWrong?: boolean;
+  schedule?: ReviewSchedule; reviewPolicy?: ReviewSchedulePolicy;
 } = {}) {
   const now = options.now ?? Date.now();
   const status = options.status === "NEW" && stats?.attempts ? "ACTIVE" : options.status ?? (stats?.attempts ? "ACTIVE" : "NEW");
@@ -129,8 +202,17 @@ export function calculateLearningNeed(stats: PriorityInput | undefined, options:
   const successReward = Math.pow(ADAPTIVE_POLICY.spacedSuccessReward, Math.min(ADAPTIVE_POLICY.maximumRewardSuccesses, evidence?.spacedSuccesses ?? 0));
   const lapseWeight = 1 + Math.min(ADAPTIVE_POLICY.maximumLapses, evidence?.lapses ?? 0) * ADAPTIVE_POLICY.lapsePenalty;
   const cooldown = options.recentlySeen && stats?.lastOutcome !== "wrong" && stats?.lastOutcome !== "skip" ? ADAPTIVE_POLICY.recentPenalty : 1;
+  const schedule = options.schedule;
+  const reviewPolicy = options.reviewPolicy ?? REVIEW_SCHEDULE_POLICY;
+  const due = !!schedule && now >= schedule.dueAt;
+  const dueBoost = due ? Math.min(reviewPolicy.overdueCap, 1 + reviewPolicy.overdueBoost *
+    (1 + Math.max(0, now - schedule.dueAt) / (schedule.intervalDays * DAY_MS))) : 1;
+  const confusionCount = Math.min(reviewPolicy.confusionCap, (stats?.confusions ?? []).reduce((n, c) => n + c.count, 0));
+  // Response time is a limited cost signal, not a reason to avoid hard items.
+  const cost = schedule?.estimatedResponseMs ? Math.min(reviewPolicy.timeCostCap, Math.max(1, schedule.estimatedResponseMs / baseline)) : 1;
   const score = Math.max(ADAPTIVE_POLICY.minimumWeight,
-    forgettingRisk * difficulty * recentWeight * repeated * lastPenalty * stateWeight * successReward * lapseWeight * cooldown + (options.legacyWrong ? ADAPTIVE_POLICY.legacyWrongBonus : 0));
+    forgettingRisk * difficulty * recentWeight * repeated * lastPenalty * stateWeight * successReward * lapseWeight * cooldown *
+      dueBoost * (1 + reviewPolicy.confusionBoost * confusionCount) / cost + (options.legacyWrong ? ADAPTIVE_POLICY.legacyWrongBonus : 0));
   const reasons: string[] = [];
   if (!attempts) reasons.push("아직 풀이 기록이 없습니다");
   if (stats?.lastOutcome === "skip") reasons.push("마지막 응답이 모름입니다");
@@ -144,5 +226,7 @@ export function calculateLearningNeed(stats: PriorityInput | undefined, options:
   if (evidence?.lapses) reasons.push(`MASTER 이후 기억 실패 ${evidence.lapses}회`);
   if (status === "MASTERED" && elapsedDays >= stabilityDays) reasons.push("시간이 지나 기억 재검증 예정");
   if (evidence?.spacedSuccesses) reasons.push(`시간 간격을 둔 성공 ${evidence.spacedSuccesses}회`);
+  if (due) reasons.unshift("복습 예정 시점에 도달했습니다");
+  if (confusionCount) reasons.push("이 유형에서 헷갈린 선택지가 기록되었습니다");
   return { score, level: score >= ADAPTIVE_POLICY.veryHighNeed ? "매우 높음" : score >= ADAPTIVE_POLICY.highNeed ? "높음" : score >= 1 ? "보통" : "낮음", reasons, stabilityDays, elapsedDays };
 }

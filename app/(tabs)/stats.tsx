@@ -11,16 +11,20 @@ import { getItemLearningTargets } from "@/lib/canonical-learning";
 import { buildLearningStatistics, buildStatisticsReviewParams, type LearningItemMeta, type WordPerformance } from "@/lib/learning-statistics";
 import { useColors } from "@/hooks/use-colors";
 import { sentenceCompletionMetadata } from "@/lib/sentence-completion";
+import { getLearningCluster } from "@/lib/wordbook-concepts";
 
 let itemMetadata: LearningItemMeta[] | null = null;
 let metadataRevision = -1;
 function statisticsItems() {
   if (!itemMetadata || metadataRevision !== getStudyRevision()) {
     metadataRevision = getStudyRevision();
-    itemMetadata = getStudyVocab().flatMap(item => getItemLearningTargets(item).map(target => ({
-    num: item.num, word: item.w, groupId: item.localBook ? item.book!.section : item.group, sourceId: item.id,
-    learningKey: target.key, conceptId: item.conceptId,
-  }))).concat(sentenceCompletionMetadata());
+    itemMetadata = getStudyVocab().flatMap<LearningItemMeta>(item => {
+      const cluster = getLearningCluster(item);
+      return getItemLearningTargets(item).map(target => ({
+        num: item.num, word: item.w, groupId: item.localBook ? item.book!.section : item.group, sourceId: item.id,
+        learningKey: target.key, conceptId: item.conceptId, cluster,
+      }));
+    }).concat(sentenceCompletionMetadata());
   }
   return itemMetadata;
 }

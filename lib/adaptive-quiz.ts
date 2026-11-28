@@ -1,4 +1,4 @@
-import { ADAPTIVE_POLICY, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, validResponseMs,
+import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, reviewScheduleKey, validResponseMs,
   type ItemEvidence, type LearningAnswerEvent, type DailyPerformance, type EvidenceStatus } from "./learning-analytics";
 
 export const ADAPTIVE_HISTORY_SCHEMA_VERSION = 1 as const;
@@ -20,6 +20,8 @@ export interface AdaptiveCandidate {
   learningPriority?: number;
   learningStatus?: EvidenceStatus;
   lastStudiedAt?: number;
+  /** A generic multi-sense prompt is not pinned to a scheduled sense. */
+  scheduleEligible?: boolean;
 }
 
 export interface AdaptiveConfusion {
@@ -1158,6 +1160,8 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
   const history = options.history;
   const index = buildAdaptiveEvidenceIndex(history, candidates);
   const baseline = responseBaseline(history.events ?? [], options.mode);
+  const now = options.now ?? Date.now();
+  const schedules = buildReviewScheduleIndex((history.events ?? []).filter(event => event.mode === options.mode), now);
   const random = options.random ?? Math.random;
   const legacy = new Set(options.legacyWrongNums ?? []);
   const recent = new Set(history.recentSessions.filter(s => s.mode === options.mode).slice(-3).flatMap(s => s.itemNums));
@@ -1165,7 +1169,8 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
     const key = candidate.learningKey || normalizePromptWord(candidate.word) || `num:${candidate.num}`;
     const stats = index.get(`${options.mode}\u0000${key}`);
     const need = calculateLearningNeed(stats, { status: candidate.learningStatus ?? (candidate.learningPriority && candidate.learningPriority >= 120 ? "RELEARNING" : candidate.learningPriority && candidate.learningPriority >= 90 ? "WEAK" : undefined),
-      now: options.now, lastStudiedAt: candidate.lastStudiedAt, baselineMs: baseline, recentlySeen: recent.has(candidate.num), legacyWrong: legacy.has(candidate.num) });
+      now, lastStudiedAt: candidate.lastStudiedAt, baselineMs: baseline, recentlySeen: recent.has(candidate.num), legacyWrong: legacy.has(candidate.num),
+      schedule: candidate.learningKey && candidate.scheduleEligible !== false ? schedules.get(reviewScheduleKey(options.mode, candidate.learningKey)) : undefined });
     const draw = Math.max(Number.EPSILON, Math.min(1 - Number.EPSILON, random()));
     return { candidate, key, rank: -Math.log(draw) / need.score, isNew: !stats?.attempts && (!candidate.learningStatus || candidate.learningStatus === "NEW") };
   }).sort((a, b) => a.rank - b.rank || a.candidate.num - b.candidate.num);

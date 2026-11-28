@@ -1,4 +1,5 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
+import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
 import {
@@ -506,6 +507,7 @@ function VocabularyQuizScreen() {
       duration: 175, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System,
     });
   }, [presentedQuestionId, currentIdx, cardDirection, cardProgress]);
+  const answerRevealStyle = useQuizAnswerReveal(presentedQuestionId, currentIdx, answered);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
   const mnemonicVisual = getMnemonicVisual(
     q?.recall?.senseId ?? q?.sense?.senseId ?? q?.definitionRecall?.senseId,
@@ -1094,6 +1096,8 @@ function VocabularyQuizScreen() {
                     {q.choices.map((choice, idx) => {
                       const choiceIsCorrect = isChoiceCorrect(q, choice);
                       const gloss = choiceGloss(q, choice, answered);
+                      const preAnswerGloss = choiceGloss(q, choice, false);
+                      const reservesGloss = !preAnswerGloss && !!choiceGloss(q, choice, true);
                       let choiceStyle = s.choiceBtn;
                       let textStyle = s.choiceText;
                       if (answered) {
@@ -1147,10 +1151,10 @@ function VocabularyQuizScreen() {
                             <Text style={textStyle} numberOfLines={q.sentenceCompletion ? undefined : 3}>
                               {choice.label}
                             </Text>
-                            {gloss ? (
-                              <Text style={s.choiceKorText}>
-                                {gloss}
-                              </Text>
+                            {gloss || reservesGloss ? (
+                              <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
+                                {!!gloss && <Text style={s.choiceKorText}>{gloss}</Text>}
+                              </Animated.View>
                             ) : null}
                           </View>
                         </Pressable>
@@ -1165,7 +1169,9 @@ function VocabularyQuizScreen() {
                     </Pressable>
                   )}
 
-                  <QuizCorrectFeedback question={q} answered={answered} skipped={skipped} selectedChoice={selectedChoice} />
+                  {answered && <Animated.View style={answerRevealStyle}>
+                    <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />
+                  </Animated.View>}
                 </>
               )}
 
@@ -1291,6 +1297,7 @@ function VocabularyQuizScreen() {
               )}
 
               {/* 해설 패널 */}
+              {answered && <Animated.View style={answerRevealStyle}>
               {answered && q.sentenceCompletion ? <SentenceCompletionAnswer question={q.sentenceCompletion} selectedId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} /> : null}
               {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
               {answered && q.definitionRecall ? (
@@ -1299,7 +1306,8 @@ function VocabularyQuizScreen() {
               {answered && q.synonymRecall ? (
                 <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
               ) : null}
-              {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered />}
+              {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered
+                selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
               {answered && !q.sentenceCompletion && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && questionMode !== "flashcard" && (
                 <View style={s.explPanel}>
                   <Text style={s.explHeader}>해설</Text>
@@ -1307,7 +1315,7 @@ function VocabularyQuizScreen() {
                     <Text style={s.explWord}>{q.item.w}</Text>
                     <WordPronunciation item={q.item} context="answer" ipaStyle={s.explIpa} />
                   </View>
-                  <Text style={s.explKor} numberOfLines={3}>
+                  <Text style={s.explKor}>
                     {q.item.k_short}
                   </Text>
                   {q.item.s.length > 0 && (
@@ -1317,6 +1325,7 @@ function VocabularyQuizScreen() {
               )}
 
               {answered && !q.sentenceCompletion && !q.recall && !q.definitionRecall && <LearningDetails itemId={q.item.id} bookEntry={q.item.book} />}
+              </Animated.View>}
 
             </Animated.View>
           </ScrollView>

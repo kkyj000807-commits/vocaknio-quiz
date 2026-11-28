@@ -30,7 +30,7 @@ import { SemanticRelationCluster } from "@/components/semantic-relation-cluster"
 import { SynonymDetails } from "@/components/synonym-details";
 import { getDefinitionQuizEntry, getDefinitionAnswerRelations } from "@/lib/definition-quiz";
 import { WordSectionLabel } from "@/components/word-section-label";
-import { formatWordbookConcept } from "@/lib/wordbook-concepts";
+import { formatWordbookConcept, getPrintedConceptOverview } from "@/lib/wordbook-concepts";
 import { WordbookPractice } from "@/components/wordbook-practice";
 import { getWordbookPracticeItems, getWordbookMasteryProgress, getWordbookScopeMasteryProgress } from "@/lib/wordbook-practice";
 import { BOOK_EDITION } from "@/lib/book-edition";
@@ -440,6 +440,7 @@ export default function WordbookScreen() {
   const searchPending = requestedQuery !== searchQuery;
   const [selectedRange, setSelectedRange] = useState(Math.max(0, RANGE_OPTIONS.findIndex(range => range.id === 'all')));
   const [concept, setConcept] = useState('');
+  const [showConceptOverview, setShowConceptOverview] = useState(false);
   const [bookmarks, setBookmarks] = useState<Set<number>>(new Set());
   const [showOnlyBookmarks, setShowOnlyBookmarks] = useState(false);
   const [showMastered, setShowMastered] = useState(false);
@@ -624,6 +625,8 @@ export default function WordbookScreen() {
   const conceptSection = activeRange.kind === 'idioms' ? '숙어' : activeBookSection;
   const concepts = useMemo(() => edition.privateContent && (conceptSection === 'V301' || conceptSection === 'V502' || conceptSection === '숙어')
     ? [...new Set(edition.entries.filter(entry => entry.section === conceptSection).map(entry => entry.concept).filter(Boolean))] : [], [edition, conceptSection]);
+  const overview = useMemo(() => edition.privateContent ? getPrintedConceptOverview(edition.entries, conceptSection) : [], [edition, conceptSection]);
+  const currentOverview = showConceptOverview ? overview.find(group => group.name === concept) : undefined;
 
   const listHeader = (
     <>
@@ -850,6 +853,16 @@ export default function WordbookScreen() {
         </Pressable>)}
       </ScrollView>}
 
+      {overview.length > 0 && <View style={styles.masteryPanel}>
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: showConceptOverview }}
+          onPress={() => setShowConceptOverview(value => !value)} style={{ minHeight: 44, justifyContent: "center" }}>
+          <Text style={{ color: colors.primary, fontWeight: "700" }}>개념 개괄 {showConceptOverview ? "접기 −" : "보기 +"}</Text>
+        </Pressable>
+        {showConceptOverview && <Text style={{ color: colors.muted }}>{overview.length}개 상위 개념 · 위 개념을 고르면 하위 청크와 단어를 볼 수 있어요.</Text>}
+        {currentOverview && [...currentOverview.chunks].slice(0, 12).map(([chunk, count]) =>
+          <Text key={chunk} style={{ color: colors.foreground, lineHeight: 21 }}>{chunk} · {count}개</Text>)}
+        {currentOverview && currentOverview.chunks.size > 12 && <Text style={{ color: colors.muted }}>외 {currentOverview.chunks.size - 12}개 청크는 아래 단어 목록에서 확인할 수 있어요.</Text>}
+      </View>}
       {(activeRange.id !== 'all' || concept) && <View style={styles.masteryPanel}>
         <View style={styles.masteryHeading}>
           <Text style={{ color: colors.foreground, fontWeight: '700', flex: 1 }}>{getRangeChipLabel(activeRange)}{concept ? ` · ${concept}` : ''} 암기</Text>

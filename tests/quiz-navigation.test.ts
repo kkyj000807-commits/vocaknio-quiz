@@ -5,6 +5,24 @@ import ts from "typescript";
 import { classifyQuizSwipe, getNextQuizIndex, canReorderQuizQuestion } from "@/lib/quiz-navigation";
 
 describe("touch navigation without grading", () => {
+  it("fades a fresh answer once but not a restored answer or a different card", () => {
+    const source = readFileSync("hooks/use-quiz-answer-reveal.ts", "utf8");
+    const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const calls: { duration: number; reduceMotion: string }[] = [];
+    const progress = { value: 1 };
+    const previous = { current: null };
+    const exports: { useQuizAnswerReveal?: (id: string, index: number, answered: boolean) => { opacity: number } } = {};
+    vm.runInNewContext(compiled, { exports, require: (name: string) => name === "react"
+      ? { useRef: () => previous, useLayoutEffect: (apply: () => void) => apply() }
+      : { useSharedValue: () => progress, useAnimatedStyle: (style: () => unknown) => style(),
+        withTiming: (value: number, options: typeof calls[number]) => { calls.push(options); return value; },
+        Easing: { out: () => null }, ReduceMotion: { System: "system" } } });
+    const update = exports.useQuizAnswerReveal!;
+    expect(update("a", 0, true)).toEqual({ opacity: 1 });
+    update("b", 1, false); update("b", 1, true); update("b", 1, true); update("a", 0, true);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ duration: 210, reduceMotion: "system" });
+  });
   it("starts the visual transition after the new question commits and never runs a second scroll animation", () => {
     const source = readFileSync("app/quiz.tsx", "utf8");
     const motion = source.slice(source.indexOf("  const presentedQuestionId"), source.indexOf("  const isBookmarked"));

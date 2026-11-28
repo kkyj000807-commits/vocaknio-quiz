@@ -63,6 +63,7 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
     ["최근 응답 중앙값", timeLabel(model.medianMs), "2분 초과·누락 제외"],
     ["최근 평균 응답", timeLabel(model.recentMeanMs), `유효 시간 ${model.recent.responseCount}건`],
     ["MASTER 유지율", percentLabel(model.masterRetention), `${model.performance.masterRetained}/${model.performance.masterChecks} 재검증 성공`],
+    ["간격을 둔 인출 정답률", percentLabel(model.delayedAccuracy), `${model.delayedCorrect}/${model.delayedChecks} · 최근 기록의 예정 시점 이후 무힌트 응답`],
   ];
   const table = (title: string, rows: PerformanceRow[], kind: "group" | "mode") => <View style={card}>
     <Text style={heading}>{title}</Text>
@@ -77,11 +78,20 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
         {[["현재 MASTER", `${model.stateCounts.MASTERED.toLocaleString()}개`, `WEAK ${model.stateCounts.WEAK} · RELEARNING ${model.stateCounts.RELEARNING}`],
           ["최근 최대 100문제", percentLabel(model.recentAccuracy), `${model.recent.correct}/${model.recent.attempts} 정답`],
-          ["복습 후보", `${reviewWords.length.toLocaleString()}개`, `MASTER 재검증 가능 ${model.dueMaster}개 별도`]].map(([label, value, sample]) => <View key={label} style={{ flexBasis: 145, flexGrow: 1 }}><Text style={note}>{label}</Text><Text style={{ color: colors.foreground, fontSize: 30, fontWeight: "600", marginVertical: 5 }}>{value}</Text><Text style={note}>{sample}</Text></View>)}
+          ["복습 후보", `${reviewWords.length.toLocaleString()}개`, `예정 도달 ${reviewWords.filter(word => word.due).length}개 · MASTER는 자동 복습 제외`]].map(([label, value, sample]) => <View key={label} style={{ flexBasis: 145, flexGrow: 1 }}><Text style={note}>{label}</Text><Text style={{ color: colors.foreground, fontSize: 30, fontWeight: "600", marginVertical: 5 }}>{value}</Text><Text style={note}>{sample}</Text></View>)}
       </View>
       <Text style={note}>누적 {percentLabel(lifetime.totalAnswered ? Math.round(100 * lifetime.totalCorrect / lifetime.totalAnswered) : null)} · {lifetime.totalCorrect}/{lifetime.totalAnswered} 정답{groupId || mode || period !== "lifetime" ? " · 아래 요약에 상세 필터 적용 중" : ""}</Text>
       {onReview && reviewWords.length ? <Pressable accessibilityRole="button" accessibilityLabel="약점 복습 시작" onPress={() => onReview()} style={{ minHeight: 48, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: colors.primary }}><Text style={{ color: colors.onPrimary, fontSize: 16, fontWeight: "600" }}>약점 복습 시작 · 최대 10문제</Text></Pressable> : <Text style={text}>지금 필요한 약점 복습이 없습니다. 새 학습 기록이 쌓이면 우선순위가 표시됩니다.</Text>}
     </View>
+    {model.clusterPerformance.length ? <View style={card}>
+      <Text style={heading}>301·502 개념별 복습</Text>
+      {model.clusterPerformance.slice(0, 5).map(({ cluster, targets, weak, due, weakest }) => <View key={cluster.id} style={{ paddingVertical: 8 }}>
+        <Text style={text}>{cluster.section} · {cluster.major}{cluster.detail && cluster.detail !== cluster.major ? ` → ${cluster.detail}` : ""}</Text>
+        <Text style={note}>학습한 뜻 {targets}개 · 우선 복습 {weak}개 · 예정 도달 {due}개</Text>
+        {weakest ? reviewAction(`${weakest.word}부터 복습`, weakest.groupId, weakest) : null}
+      </View>)}
+      <Text style={note}>교재 분류가 확인된 학습 기록만 표시합니다.</Text>
+    </View> : null}
     {!showDetails ? <>
       {weakGroups.length ? <View style={{ marginBottom: 18 }}><Text style={heading}>먼저 볼 범위</Text>{weakGroups.map(({ row }) => <View key={row.id} style={{ borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: 10 }}>
         <Pressable accessibilityRole="button" accessibilityLabel={`${row.id.toUpperCase()} 상세 통계`} onPress={() => { onGroup(row.id); setShowDetails(true); }} style={{ minHeight: 44 }}><View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={text}>{row.id.toUpperCase()}</Text><Text style={text}>{percentLabel(row.accuracy)}</Text></View><Text style={note}>{row.correct}/{row.attempts} 정답 · 최근 {percentLabel(row.recentAccuracy)}{row.attempts < 5 ? " · 표본 부족" : ""}</Text></Pressable>
@@ -145,6 +155,7 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
           <Text style={note}>{word.groupId} · 원본 항목 {word.sourceId || word.num}</Text>
           <Text style={text}>오답 {word.stats.wrong} · 모름 {word.stats.skips} · 연속 정답 {word.stats.evidence?.correctStreak ?? "기록 없음"}</Text>
           <Text style={text}>최근 응답 {timeLabel(word.lastResponseMs)} · 최근 실패 {word.stats.evidence?.lastFailureAt ? learningDate(word.stats.evidence.lastFailureAt) : "기록 없음"}</Text>
+          <Text style={note}>{word.schedule ? `${word.due ? "복습 예정 도달" : "다음 복습"} · ${new Date(word.schedule.dueAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", hour12: false })}` : "복습 예정일을 계산할 기록이 없습니다."}</Text>
           {word.modes.map(row => <Text key={row.mode} style={text}>{QUESTION_TYPE_LABELS[row.mode] ?? row.mode}: {percentLabel(accuracyPercent(row))} ({row.correct}/{row.attempts}) · 평균 {timeLabel(row.evidence?.responseCount ? row.evidence.responseTotalMs / row.evidence.responseCount : null)}</Text>)}
           {word.need.reasons.map(reason => <Text key={reason} style={note}>• {reason}</Text>)}
           {reviewAction(`${word.word} 복습 시작`, word.groupId, word)}
@@ -159,6 +170,7 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
       <Text style={note}>전체 {lifetime.totalAnswered}응답 중 유형·항목 연결 기록 {model.allLifetimeAttempts}건. 연결 정보 없는 예전 {Math.max(0, lifetime.totalAnswered - model.allLifetimeAttempts)}건은 전체 누적에 보존하고 범위·유형별로 추정 배분하지 않습니다.</Text>
       <Text style={note}>일별 집계 시작: {model.dateCoverageStart ?? "기록 없음"}. 최근 원자료는 최대 1,000건, 최근 성과는 조건에 맞는 그중 최대 100건입니다. 날짜 집계는 최근 365일이며 누적 기록은 삭제하지 않습니다.</Text>
       <Text style={note}>시간은 이 유형의 평소 속도와 비교합니다. 2분 초과·누락은 정답률에는 포함하고 시간 계산에서만 제외합니다. 학습 필요도는 출제 가중치이지 실제 기억 확률이나 시험 점수가 아닙니다. 기기 로컬 기록이며 자동 계정 동기화되지 않습니다.</Text>
+      <Text style={note}>복습 일정은 남아 있는 응답으로 다시 계산합니다. 초기 정책이며 시험 중요도·확신도는 추정하지 않습니다.</Text>
     </View>
     </> : null}
   </View>;

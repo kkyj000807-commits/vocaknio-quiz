@@ -1,5 +1,7 @@
 import React from "react";
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
+import { ProblemSenseContext } from "@/components/problem-sense-context";
+import { CONTEXT_DRILLS } from "@/lib/sense-questions";
 import { buildQuizQuestions } from "@/lib/quiz-engine";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -57,6 +59,17 @@ const render = (element: React.ReactElement) => renderToStaticMarkup(element.typ
 const occurrences = (text: string, value: string) => text.split(value).length - 1;
 
 describe("reviewed learning evidence and explanation boundaries", () => {
+  it("separates the target expression, answer, and chosen distractor using the current context only", () => {
+    const sense = CONTEXT_DRILLS.find(entry => entry.headword === "ratify")!;
+    const wrong = sense.choices.find(choice => choice.id !== sense.correctId)!;
+    const correct = sense.choices.find(choice => choice.id === sense.correctId)!;
+    const prompt = render(<ProblemSenseContext sense={sense} contextSynonym />);
+    const feedback = render(<ProblemSenseContext sense={sense} contextSynonym answered selectedOptionId={`${sense.id}:${wrong.id}`} />);
+    expect(prompt).not.toContain(wrong.reasonKo);
+    expect(prompt).not.toContain(correct.ko);
+    for (const part of ["본문 표현 · ratify", sense.evidence, "정답 표현", correct.en, correct.ko, "내가 고른 오답", wrong.ko, wrong.reasonKo])
+      expect(feedback).toContain(part);
+  });
   it.each([[96,"substituted a map","남는 건 지도"],[97,"replaced the photo","남는 건 지도"],
     [296,"I suspect the figures","무게를 둔다"],[297,"doubts they are wrong","무게를 둔다"]] as const)(
     "reuses the printed contrast only after a missed or skipped V101 question %i", (num, en, ko) => {

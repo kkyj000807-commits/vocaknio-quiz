@@ -1,4 +1,5 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
+import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
 import {
   ActiveRecallAnswer,
@@ -25,7 +26,7 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
-import { runOnJS } from "react-native-reanimated";
+import Animated, { runOnJS } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -145,6 +146,7 @@ export default function WrongQuizScreen() {
   );
 
   const q = questions[currentIdx];
+  const answerRevealStyle = useQuizAnswerReveal(q?.id, currentIdx, answered);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
 
   const captureQuestionViewState = useCallback(() => {
@@ -492,6 +494,7 @@ export default function WrongQuizScreen() {
               {q.choices.map((choice, idx) => {
                 const choiceIsCorrect = isChoiceCorrect(q, choice);
                 const gloss = choiceGloss(q, choice, answered);
+                const reservesGloss = !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
                 let choiceStyle = s.choiceBtn;
                 let textStyle = s.choiceText;
                 if (answered) {
@@ -538,8 +541,10 @@ export default function WrongQuizScreen() {
                       <Text style={textStyle} numberOfLines={2}>
                         {choice.label}
                       </Text>
-                      {gloss ? (
-                        <Text style={s.choiceMeaning}>{gloss}</Text>
+                      {gloss || reservesGloss ? (
+                        <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
+                          {!!gloss && <Text style={s.choiceMeaning}>{gloss}</Text>}
+                        </Animated.View>
                       ) : null}
                     </View>
                   </Pressable>
@@ -554,7 +559,8 @@ export default function WrongQuizScreen() {
               </Pressable>
             )}
 
-            <QuizCorrectFeedback question={q} answered={answered} skipped={skipped} selectedChoice={selectedChoice} />
+            {answered && <Animated.View style={answerRevealStyle}>
+            <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />
 
             {/* Explanation Panel */}
             {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
@@ -564,7 +570,8 @@ export default function WrongQuizScreen() {
             {answered && q.synonymRecall ? (
               <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
             ) : null}
-            {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered />}
+            {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered
+              selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
             {answered && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && (
               <View style={s.explPanel}>
                 <Text style={s.explHeader}>해설</Text>
@@ -572,7 +579,7 @@ export default function WrongQuizScreen() {
                   <Text style={s.explWord}>{q.item.w}</Text>
                   <WordPronunciation item={q.item} context="answer" ipaStyle={s.explIpa} />
                 </View>
-                <Text style={s.explKor} numberOfLines={3}>
+                <Text style={s.explKor}>
                   {q.item.k_short}
                 </Text>
                 {q.item.s.length > 0 && (
@@ -588,6 +595,7 @@ export default function WrongQuizScreen() {
             )}
 
             {answered && !q.recall && !q.definitionRecall && <LearningDetails itemId={q.item.id} bookEntry={q.item.book} reviewPreview />}
+            </Animated.View>}
 
             {(currentIdx > 0 || answered) && (
               <View style={s.questionNavRow}>
