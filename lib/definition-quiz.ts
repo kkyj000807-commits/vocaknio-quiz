@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import rawCatalog from "@/assets/vocab-definition-quiz-oewn-2025.json";
-import { VOCAB_BY_ID } from "@/lib/vocab";
+import { getRelatedWords, getVocabHeadwordRows, meaningsOverlap, VOCAB_BY_ID } from "@/lib/vocab";
 
 const nonempty = z.string().trim().min(1);
 
@@ -190,7 +190,7 @@ function isSafeDistractor(target: DefinitionQuizEntry, candidate: DefinitionQuiz
 
   const targetSynset = new Set(target.synsetMembers.map(normalized));
   if (targetSynset.has(candidateHeadword)) return false;
-  if (candidate.synsetMembers.map(normalized).includes(targetHeadword)) return false;
+  if (candidate.synsetMembers.map(normalized).some(word => word === targetHeadword || targetSynset.has(word))) return false;
   return true;
 }
 
@@ -239,9 +239,20 @@ export function getDefinitionQuizDistractors(
   count = 3,
 ): DefinitionQuizCandidate[] {
   const used = new Set([normalized(target.headword)]);
+  const rowId = representativeItemId.get(normalized(target.headword));
+  const row = rowId ? VOCAB_BY_ID.get(rowId) : undefined;
+  const related = row ? getRelatedWords(row) : new Set<string>();
+  const means = getVocabHeadwordRows(target.headword).map(item => item.k);
+  const differentDomain = (candidate: DefinitionQuizEntry) =>
+    candidate.lexicographerFile !== target.lexicographerFile &&
+    !related.has(normalized(candidate.headword)) &&
+    !getVocabHeadwordRows(candidate.headword).some(item =>
+      (!!item.conceptId && item.conceptId === row?.conceptId) ||
+      item.s.some(word => related.has(normalized(word))) ||
+      means.some(meaning => meaningsOverlap(meaning, item.k)));
   const antonymPool = target.antonyms
     .map((headword) => catalog.entries[normalized(headword)])
-    .filter((entry): entry is DefinitionQuizEntry => Boolean(entry));
+    .filter((entry): entry is DefinitionQuizEntry => Boolean(entry) && entry.partOfSpeech === target.partOfSpeech);
   const selected = pickFromPool(target, antonymPool, count, used, "antonym");
   if (selected.length < count) {
     selected.push(
@@ -251,7 +262,7 @@ export function getDefinitionQuizDistractors(
         count - selected.length,
         used,
         "unrelated",
-        (candidate) => candidate.lexicographerFile !== target.lexicographerFile,
+        differentDomain,
       ),
     );
   }
@@ -263,7 +274,7 @@ export function getDefinitionQuizDistractors(
         count - selected.length,
         used,
         "unrelated",
-        (candidate) => candidate.partOfSpeech !== target.partOfSpeech,
+        differentDomain,
       ),
     );
   }

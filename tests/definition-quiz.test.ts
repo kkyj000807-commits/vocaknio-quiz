@@ -133,8 +133,7 @@ describe("영영 정의 → 정확한 표제어", () => {
       relation: "antonym",
     }));
     expect(distractors.filter((candidate) => candidate.relation === "unrelated").every(
-      (candidate) => candidate.partOfSpeech !== target.partOfSpeech ||
-        candidate.lexicographerFile !== target.lexicographerFile,
+      (candidate) => candidate.lexicographerFile !== target.lexicographerFile,
     )).toBe(true);
   });
 

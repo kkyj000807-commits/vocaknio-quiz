@@ -9,7 +9,7 @@ import { ProblemSenseContext } from "@/components/problem-sense-context";
 import { SENSE_QUESTIONS } from "@/lib/sense-questions";
 
 // Isolated presentation and route contracts: no corpus, learner disk or browser.
-const native = vi.hoisted(() => ({ buttons: [] as { label: string; press: () => void }[] }));
+const native = vi.hoisted(() => ({ buttons: [] as { label: string; press: () => void }[], openDetails: false }));
 vi.mock("react-native", () => {
   const component = (tag: string) => function MockNative({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) {
     if (tag === "button") native.buttons.push({ label: String(props.accessibilityLabel), press: props.onPress as () => void });
@@ -19,6 +19,11 @@ vi.mock("react-native", () => {
   return { View: component("div"), ScrollView: component("div"), Text: component("span"), Pressable: component("button"), StyleSheet: { create: <T,>(value: T) => value } };
 });
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ foreground: "#222", dim: "#666", primary: "#536" }) }));
+vi.mock("@/components/korean-reveal", async importOriginal => {
+  const { KoreanReveal } = await importOriginal<typeof import("@/components/korean-reveal")>();
+  return { KoreanReveal: (props: React.ComponentProps<typeof KoreanReveal>) =>
+    <KoreanReveal {...props} defaultOpen={native.openDetails || props.defaultOpen} /> };
+});
 
 const request = { mode: "definition-choice" as const, choiceLang: "korean" as const, rangeId: "v501", rangeStart: 18000, rangeEnd: 19000, count: 10 };
 
@@ -30,10 +35,21 @@ it("underlines only the tested expression; translation, evidence and per-choice 
   expect(prompt).not.toContain(sense.contextKo);
   expect(prompt).not.toContain("문장 단서 · ");
   for (const choice of sense.choices) expect(prompt).not.toContain(choice.reasonKo);
-  const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered />);
-  expect(feedback).toContain(sense.contextKo);
+  const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" />);
+  expect(feedback).not.toContain(sense.contextKo);
   expect(feedback).toContain(sense.evidence);
-  for (const choice of sense.choices) expect(feedback).toContain(choice.reasonKo);
+  expect(feedback).toContain(sense.choices.find(choice => choice.id === sense.correctId)!.reasonKo);
+  const folded = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
+  expect(folded).toContain("본문 해석·오답 해설 보기");
+  expect(folded).not.toContain(sense.contextKo);
+  native.openDetails = true;
+  try {
+    const detail = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
+    expect(detail).toContain(sense.contextKo);
+    for (const choice of sense.choices.filter(choice => choice.id !== sense.correctId)) expect(detail).toContain(choice.reasonKo);
+  } finally {
+    native.openDetails = false;
+  }
 });
 
 it.each(["syn-context", "syn-context-basic"] as const)("never substitutes a non-context question in empty %s", mode => {

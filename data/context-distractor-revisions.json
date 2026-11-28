@@ -1,0 +1,44 @@
+{
+  "ctx-appendix-take-into-account-v1": [
+    {"replaces":"other-2","oldEn":"estimate","en":"archive","ko":"기록으로 보관하다","kind":"different-domain","reasonKo":"걷는 시간을 기록으로 남기는 일이다. 그 시간을 시간표 결정에 고려한다는 뜻은 아니다."}
+  ],
+  "ctx-exam-style-ratify-v1": [
+    {"replaces":"other-1","oldEn":"informally endorse","en":"translate verbatim","ko":"직역하다","kind":"different-domain","reasonKo":"조약을 다른 언어로 옮기는 작업이다. 양국 의회가 표결로 조약을 비준하는 것과는 다르다."},
+    {"replaces":"other-2","oldEn":"revise substantially","en":"publish online","ko":"온라인에 공개하다","kind":"different-domain","reasonKo":"조약을 어디에 공개하는지의 문제다. 공개만으로 조약에 효력이 생기지는 않는다."}
+  ],
+  "ctx-exam-style-disprove-v1": [
+    {"replaces":"other-1","oldEn":"qualify","en":"transcribe","ko":"받아 적다","kind":"different-domain","reasonKo":"주장을 글로 옮기는 행위다. 우물에서 물이 나왔다는 반례로 주장이 틀렸음을 입증하는 것과 다르다."},
+    {"replaces":"other-2","oldEn":"question","en":"summarize","ko":"요약하다","kind":"different-domain","reasonKo":"주장의 내용을 줄여 말하는 행위다. 사실인지 거짓인지 판단하는 단어는 아니다."}
+  ],
+  "ctx-exam-style-cogent-v1": [
+    {"replaces":"other-1","oldEn":"authoritative","en":"unconvincing","ko":"설득력이 없는","kind":"opposite","reasonKo":"두 관찰 결과를 예외 없이 설명했다는 것이 설득력의 근거다. 설득력이 없다는 선지는 반대 방향이다."},
+    {"replaces":"other-2","oldEn":"provisional","en":"anonymous","ko":"작성자가 밝혀지지 않은","kind":"different-domain","reasonKo":"설명을 누가 했는지의 문제다. 설명이 관찰 결과를 얼마나 잘 뒷받침하는지와 다르다."}
+  ],
+  "ctx-exam-style-gloss-over-v1": [
+    {"replaces":"other-2","oldEn":"leave entirely unreported","en":"translate word for word","ko":"단어 하나하나를 직역하다","kind":"different-domain","reasonKo":"언어를 옮기는 방식이다. 각주에 결과를 짧게 언급해 그 중요성을 축소한 것과는 다르다."}
+  ],
+  "ctx-exam-style-wrap-up-v1": [
+    {"replaces":"other-3","oldEn":"summarize","en":"record on video","ko":"영상으로 기록하다","kind":"different-domain","reasonKo":"회의를 어떤 매체로 남기는지의 문제다. 추가 증언을 받지 않고 회의를 끝내는 것과 다르다."}
+  ],
+  "ctx-exam-style-intractable-v1": [
+    {"replaces":"other-2","oldEn":"devoid of any possible remedy","en":"widely publicized","ko":"널리 알려진","kind":"different-domain","reasonKo":"분쟁이 얼마나 알려졌는지에 관한 말이다. 여러 차례의 중재에도 분쟁을 해결하기 어렵다는 뜻은 아니다."}
+  ],
+  "ctx-exam-style-inconspicuous-v1": [
+    {"replaces":"other-1","oldEn":"concealed from view","en":"powered by batteries","ko":"배터리로 작동하는","kind":"different-domain","reasonKo":"센서의 전원 방식이다. 센서가 벽과 비슷해 눈에 잘 띄지 않았다는 단서와 무관하다."}
+  ],
+  "ctx-exam-style-extenuate-v1": [
+    {"replaces":"other-2","oldEn":"justify fully","en":"document","ko":"기록으로 남기다","kind":"different-domain","reasonKo":"위반을 기록하는 일이다. 모호한 지시가 위반의 심각성을 덜어 준다는 뜻은 아니다."}
+  ],
+  "ctx-exam-style-esoteric-v1": [
+    {"replaces":"other-1","oldEn":"confidential","en":"alphabetically arranged","ko":"알파벳순으로 배열된","kind":"different-domain","reasonKo":"용어의 배열 방식이다. 강연을 공개했어도 용어 뜻을 특정 연구자만 이해할 수 있다는 단서와 다르다."}
+  ],
+  "ctx-exam-style-sycophancy-v1": [
+    {"replaces":"other-2","oldEn":"genuine admiration","en":"meticulous recordkeeping","ko":"꼼꼼한 기록 관리","kind":"different-domain","reasonKo":"기록을 정확히 남기는 일이다. 자기 이익을 얻으려 상대를 치켜세우는 태도와는 다르다."}
+  ],
+  "ctx-exam-style-conflate-v1": [
+    {"replaces":"other-1","oldEn":"compare systematically","en":"label alphabetically","ko":"알파벳순으로 이름표를 붙이다","kind":"different-domain","reasonKo":"지표에 붙이는 이름의 순서를 말한다. 고용과 소득을 같은 지표인 것처럼 바꾸어 쓰는 행동과 다르다."}
+  ],
+  "ctx-v101-teem-with-v1": [
+    {"replaces":"other-3","oldEn":"are surrounded by","en":"are photographed alongside","ko":"…와 나란히 사진에 찍힌다","kind":"different-domain","reasonKo":"사진에 어떻게 담기는지의 문제다. 바위 웅덩이 안에 새우가 가득하다는 뜻은 아니다."}
+  ]
+}

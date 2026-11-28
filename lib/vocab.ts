@@ -351,6 +351,11 @@ export function isAcceptedSynonym(item: VocabItem, candidate: string): boolean {
   return item.s.some((synonym) => normalizeWord(synonym) === normalized);
 }
 
+/** Actual dictionary occurrences, independent of the context-selected display gloss. */
+export function getVocabHeadwordRows(word: string): readonly VocabItem[] {
+  return ITEMS_BY_WORD.get(normalizeWord(word)) ?? [];
+}
+
 export function getRelatedWords(item: VocabItem): Set<string> {
   const related = new Set<string>([normalizeWord(item.w), ...item.s.map(normalizeWord)]);
   const wordsToExpand = [...related];

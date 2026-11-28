@@ -1,27 +1,89 @@
 import React from "react";
 import { Linking, Pressable, Text, View } from "react-native";
+import { KoreanReveal } from "@/components/korean-reveal";
+import { useQuizBookReference } from "@/components/quiz-choice-meta";
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
 
+// The edited explanations are presentation-only: saved questions and keys stay unchanged.
+const editorial: Record<string, { focus: string; reason: string }> = {
+  "sanction.penalize.v1": {
+    focus: "‘승인하다’와 ‘제재하다’ 중, 감독기관이 은행에 어떤 조치를 하는지 판단합니다.",
+    reason: "for concealing losses는 제재 이유(손실을 숨겨서), by imposing a substantial fine은 제재 수단(상당한 벌금을 부과해서)입니다. 은행에 벌금을 물리므로 ‘제재를 가하다’인 penalize가 맞습니다.",
+  },
+  "ctx-appendix-take-into-account-v1": {
+    focus: "‘고려하다, 참작하다’는 사정을 알아보는 데서 끝나지 않고 판단에 넣는다는 뜻입니다.",
+    reason: "집에서 정류장까지 걷는 시간을 시간표를 정하는 조건에 넣습니다. 그래서 factor in(요인으로 반영하다)이 맞고, estimate(추산하다)처럼 시간을 어림잡는 데서 끝나지 않습니다.",
+  },
+  "ctx-exam-style-tooth-and-nail-v1": {
+    focus: "‘필사적으로’는 싸우는 방식과 정도를 말합니다. 이겼는지를 뜻하지 않습니다.",
+    reason: "이의 제기와 소송비 모금은 주민들이 온 힘을 다했다는 단서입니다. but 뒤에서 도서관은 결국 문을 닫으므로, 노력의 강도와 결과를 구분해야 합니다.",
+  },
+  "ctx-exam-style-conflate-v1": {
+    focus: "‘통합하다’의 넓은 뜻 중, 구별해야 할 둘을 하나인 것처럼 취급한다는 뜻입니다.",
+    reason: "고용과 소득이 함께 움직여도 같은 지표는 아닙니다. interchangeably(서로 바꿔 써서)가 단서이므로 ‘동일시하다’인 equate가 맞습니다.",
+  },
+};
+
 /** Same prompt/feedback in main and review; unrelated senses stay in the wordbook. */
-export function ProblemSenseContext({ sense, answered = false, contextSynonym = false, selectedOptionId }: {
+export function ProblemSenseContext({ sense, answered = false, contextSynonym = false, selectedOptionId, skipped,
+  placement, itemId, itemMeaning }: {
   sense?: SenseQuestion; answered?: boolean; contextSynonym?: boolean; selectedOptionId?: string;
+  placement?: "prompt" | "details"; itemId?: string; itemMeaning?: string; skipped?: boolean;
 }) {
   const colors = useColors();
+  const reference = useQuizBookReference(sense?.headword ?? "", itemMeaning || sense?.definitionKo || "", answered && placement !== "details", itemId);
   if (!sense) return null;
-  const span = contextSynonym && !answered ? contextTargetSpan(sense) : null;
+  const span = contextSynonym ? contextTargetSpan(sense) : null;
   const sentence = sense.contextEn;
   const correct = sense.choices.find(choice => choice.id === sense.correctId);
   const distractors = sense.choices.filter(choice => choice.id !== sense.correctId);
   const selected = distractors.find(choice => selectedOptionId === `${sense.id}:${choice.id}` || selectedOptionId === choice.id);
   const orderedDistractors = selected ? [selected, ...distractors.filter(choice => choice !== selected)] : distractors;
+  const showPrompt = !answered || placement === "prompt";
+  const explanation = editorial[sense.id];
+  if (contextSynonym) {
+    const text = { color: colors.foreground, fontSize: 14, lineHeight: 21 };
+    const detail = <View style={{ gap: 8 }}>
+      <Text style={text}><Text style={{ fontWeight: "700" }}>본문 해석 · </Text>{sense.contextKo}</Text>
+      {orderedDistractors.map(c => <View key={c.id}>
+        <Text style={[text, { color: c === selected ? colors.error : colors.foreground, fontWeight: "700" }]}>
+          {c === selected ? "내가 고른 오답 · " : "오답 · "}{c.en} — {c.ko}
+        </Text>
+        <Text style={text}>{c.reasonKo}</Text>
+      </View>)}
+      {sense.relation && <Text style={text}>{sense.relation.constraintKo}</Text>}
+      {sense.sources.map(source => <Pressable key={source.publisher} accessibilityRole="link" accessibilityLabel={`${source.publisher} 뜻 근거 열기`}
+        onPress={() => { void Linking.openURL(source.url); }} style={{ minHeight: 48, justifyContent: "center" }}>
+        <Text style={{ color: colors.primary }}>{source.publisher} 뜻 근거 ↗</Text>
+      </Pressable>)}
+    </View>;
+    return <View style={{ marginVertical: 5, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.background, gap: 6 }}>
+      {showPrompt && <>
+        <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 15 }}>기출형 연습 · 자체 제작</Text>
+        <Text style={{ color: colors.foreground, fontSize: 17, lineHeight: 25 }}
+          accessibilityLabel={span ? `${sentence.slice(0, span.start)}밑줄 시작, ${sentence.slice(span.start, span.end)}, 밑줄 끝${sentence.slice(span.end)}` : undefined}>
+          {span ? <>{sentence.slice(0, span.start)}<Text style={{ textDecorationLine: "underline", fontWeight: "700" }}>{sentence.slice(span.start, span.end)}</Text>{sentence.slice(span.end)}</> : sentence}
+        </Text>
+      </>}
+      {answered && placement !== "details" && <View accessibilityLabel="본문 해설" style={{ gap: 4, marginTop: 4 }}>
+        {correct && <Text style={[text, { color: colors.success, fontWeight: "700" }]}>
+          {skipped ? "패스 · " : selected ? "오답 · " : ""}정답 표현 · {correct.en} — {correct.ko}
+        </Text>}
+        <Text style={text}><Text style={{ color: colors.primary, fontWeight: "700" }}>본문 표현 · {sense.headword}</Text>
+          {" — "}{reference?.gloss || sense.definitionKo}
+          {reference?.scope ? <Text style={{ color: colors.primary, fontSize: 12 }}> · 단어장 {reference.scope}</Text> : null}
+        </Text>
+        <Text style={text}><Text style={{ fontWeight: "700" }}>출제 포인트 · </Text>{explanation?.focus || sense.bridgeKo}</Text>
+        <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
+      </View>}
+      {answered && placement !== "prompt" && <KoreanReveal key={sense.id} label="본문 해석·오답 해설">{detail}</KoreanReveal>}
+    </View>;
+  }
   return (
     <View style={{ marginVertical: 12, padding: 14, borderRadius: 12, backgroundColor: colors.background, gap: 10 }}>
-      <Text style={{ color: colors.muted, fontSize: 12 }}>{answered ? "뜻과 오답 해설" : contextSynonym ? "기출형 연습 · 자체 제작" : `문맥 속 의미 판별 · ${sense.partOfSpeech}`}</Text>
-      {!answered && <Text style={{ color: colors.foreground, fontSize: 17, lineHeight: 27 }}
-        accessibilityLabel={span ? `${sentence.slice(0, span.start)}밑줄 시작, ${sentence.slice(span.start, span.end)}, 밑줄 끝${sentence.slice(span.end)}` : undefined}>
-        {span ? <>{sentence.slice(0, span.start)}<Text style={{ textDecorationLine: "underline", fontWeight: "700" }}>{sentence.slice(span.start, span.end)}</Text>{sentence.slice(span.end)}</> : sentence}
-      </Text>}
+      <Text style={{ color: colors.muted, fontSize: 12 }}>{answered ? "뜻과 오답 해설" : `문맥 속 의미 판별 · ${sense.partOfSpeech}`}</Text>
+      {!answered && <Text style={{ color: colors.foreground, fontSize: 17, lineHeight: 27 }}>{sentence}</Text>}
       {answered && <>
         <Text style={{ color: colors.primary, fontWeight: "700", lineHeight: 22 }}>본문 표현 · {sense.headword}</Text>
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>이 문장에서 · {sense.definitionKo}</Text>
@@ -39,7 +101,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
           </Text>
           <Text style={{ color: colors.foreground, lineHeight: 23 }}>{c.reasonKo}</Text>
         </View>)}
-        {!contextSynonym && <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 18 }}>사전 뜻 교차 대조 · 자체 작성 문항/AI 편집 검수 · 시험 효과 미검증</Text>}
+        <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 18 }}>사전 뜻 교차 대조 · 자체 작성 문항/AI 편집 검수 · 시험 효과 미검증</Text>
         {sense.sources.map(source => <Pressable key={source.publisher} accessibilityRole="link" accessibilityLabel={`${source.publisher} 뜻 근거 열기`} onPress={() => { void Linking.openURL(source.url); }} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: colors.primary }}>{source.publisher} 뜻 근거 ↗</Text></Pressable>)}
       </>}
     </View>

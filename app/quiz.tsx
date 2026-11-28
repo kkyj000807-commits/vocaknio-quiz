@@ -1,7 +1,8 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
-import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
+import { useQuizAnswerPosition, useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
+import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -507,7 +508,9 @@ function VocabularyQuizScreen() {
       duration: 175, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System,
     });
   }, [presentedQuestionId, currentIdx, cardDirection, cardProgress]);
-  const answerRevealStyle = useQuizAnswerReveal(presentedQuestionId, currentIdx, answered);
+  const { trackScroll, trackCard, returnToPassage } = useQuizAnswerPosition(scrollRef);
+  const answerRevealStyle = useQuizAnswerReveal(presentedQuestionId, currentIdx, answered,
+    q && isContextSynonymMode(q.mode) ? returnToPassage : undefined);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
   const mnemonicVisual = getMnemonicVisual(
     q?.recall?.senseId ?? q?.sense?.senseId ?? q?.definitionRecall?.senseId,
@@ -987,6 +990,8 @@ function VocabularyQuizScreen() {
               Platform.OS === "web" && ({ touchAction: "pan-y" } as any),
             ]}
             onLayout={(event) => setScrollViewportHeight(event.nativeEvent.layout.height)}
+            onScroll={trackScroll}
+            scrollEventThrottle={32}
             contentContainerStyle={{ paddingBottom: 24, minHeight: scrollViewportHeight ? scrollViewportHeight + 44 : undefined }}
             alwaysBounceVertical
             overScrollMode="always"
@@ -1047,7 +1052,7 @@ function VocabularyQuizScreen() {
             </View>
 
             {/* Question Card */}
-            <Animated.View style={[s.questionCard, cardAnimStyle]}>
+            <Animated.View onLayout={trackCard} style={[s.questionCard, cardAnimStyle]}>
               <View style={s.questionHeader}>
                 <Text style={s.questionNum}>
                   문제 {currentIdx + 1} · {getModeLabel()}
@@ -1066,13 +1071,17 @@ function VocabularyQuizScreen() {
                 </View>
                 {(questionMode !== "flashcard" || revealed) && <PronunciationButton itemId={q.item.id} text={q.item.w} />}
               </View> : null}
-              {categoryFeedback ? <Text accessibilityLiveRegion="polite" style={{ color: colors.primary, fontWeight: "700", marginVertical: 6 }}>{categoryFeedback}</Text> : null}
+              {!contextSynonym && !q.sentenceCompletion && answered && (categoryFeedback
+                ? <Text style={{ color: colors.primary, fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
+                : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
 
               {/* 4지선다 모드 */}
               {q.sentenceCompletion ? <SentenceCompletionPrompt question={q.sentenceCompletion} /> : null}
               {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
               {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
-              <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} />
+              <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
+                skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
+                answered={contextSynonym && answered} itemId={q.item.id} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
               {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && !answered ? (
                 <View style={s.mnemonicHintArea}>
                   {!imageRevealed ? (
@@ -1097,7 +1106,7 @@ function VocabularyQuizScreen() {
                       const choiceIsCorrect = isChoiceCorrect(q, choice);
                       const gloss = choiceGloss(q, choice, answered);
                       const preAnswerGloss = choiceGloss(q, choice, false);
-                      const reservesGloss = !preAnswerGloss && !!choiceGloss(q, choice, true);
+                      const reservesGloss = !contextSynonym && !preAnswerGloss && !!choiceGloss(q, choice, true);
                       let choiceStyle = s.choiceBtn;
                       let textStyle = s.choiceText;
                       if (answered) {
@@ -1148,12 +1157,12 @@ function VocabularyQuizScreen() {
                             </Text>
                           </View>
                           <View style={{ flex: 1 }}>
-                            <Text style={textStyle} numberOfLines={q.sentenceCompletion ? undefined : 3}>
+                            <Text style={textStyle}>
                               {choice.label}
                             </Text>
-                            {gloss || reservesGloss ? (
+                            {gloss || reservesGloss || (answered && !q.sentenceCompletion) ? (
                               <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
-                                {!!gloss && <Text style={s.choiceKorText}>{gloss}</Text>}
+                                <QuizChoiceMeta word={q.sentenceCompletion ? "" : choice.word} meaning={choice.meaning} gloss={gloss} answered={answered} />
                               </Animated.View>
                             ) : null}
                           </View>
@@ -1169,7 +1178,7 @@ function VocabularyQuizScreen() {
                     </Pressable>
                   )}
 
-                  {answered && <Animated.View style={answerRevealStyle}>
+                  {answered && !contextSynonym && <Animated.View style={answerRevealStyle}>
                     <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />
                   </Animated.View>}
                 </>
@@ -1306,7 +1315,7 @@ function VocabularyQuizScreen() {
               {answered && q.synonymRecall ? (
                 <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
               ) : null}
-              {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered
+              {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
                 selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
               {answered && !q.sentenceCompletion && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && questionMode !== "flashcard" && (
                 <View style={s.explPanel}>
@@ -1522,17 +1531,18 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       fontSize: 13,
       lineHeight: 19,
       color: colors.metadata,
-      marginBottom: 10,
+      marginBottom: 6,
     },
     choicesContainer: {
-      gap: 8,
+      gap: 6,
     },
     choiceBtn: {
       backgroundColor: colors.card,
       borderWidth: 2,
       borderColor: colors.border,
       borderRadius: 12,
-      padding: 12,
+      paddingVertical: 6,
+      paddingHorizontal: 12,
       flexDirection: "row",
       alignItems: "center",
       gap: 12,
@@ -1564,16 +1574,16 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       fontSize: 16,
       color: colors.foreground,
       flex: 1,
-      lineHeight: 24,
+      lineHeight: 23,
       minWidth: 0,
     },
     skipBtn: {
-      marginTop: 12,
+      marginTop: 8,
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 10,
-      paddingVertical: 11,
-      minHeight: 44,
+      paddingVertical: 6,
+      minHeight: 48,
       justifyContent: "center",
       alignItems: "center",
       backgroundColor: "rgba(255,255,255,0.03)",
@@ -1795,7 +1805,7 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       gap: 10,
       flexShrink: 0,
       paddingHorizontal: 16,
-      paddingVertical: 8,
+      paddingVertical: 5,
       borderTopWidth: 1,
       borderTopColor: colors.border,
       backgroundColor: colors.background,
@@ -1820,7 +1830,7 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       flex: 1,
       backgroundColor: colors.primary,
       borderRadius: 12,
-      paddingVertical: 15,
+      paddingVertical: 8,
       minHeight: 50,
       alignItems: "center",
       justifyContent: "center",
@@ -1830,12 +1840,6 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       fontWeight: "700",
       color: "#fff",
       letterSpacing: 0.5,
-    },
-    choiceKorText: {
-      fontSize: 11,
-      color: colors.dim,
-      marginTop: 3,
-      lineHeight: 15,
     },
     masteredInfo: {
       marginTop: 14,

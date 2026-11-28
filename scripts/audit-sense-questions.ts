@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
-import { CONTEXT_DRILLS, SENSE_QUESTIONS, contextTargetSpan, getContextSynonymSenses, getSenseQuestionCoverage, senseMatchesItem } from "../lib/sense-questions";
+import { CONTEXT_DRILLS, SENSE_QUESTIONS, contextDistractorRevisionCount, contextTargetSpan, getContextSynonymSenses, getSenseQuestionCoverage, senseMatchesItem } from "../lib/sense-questions";
 import { canonicalSenseKey, getItemLearningTargets } from "../lib/canonical-learning";
 import { VOCAB, WORDBOOK_VOCAB, normalizeWord, type VocabItem } from "../lib/vocab";
 import { createIntegratedWordbook } from "../lib/integrated-wordbook";
@@ -73,5 +73,6 @@ if (process.argv.includes("--book-coverage")) {
 }
 console.log(JSON.stringify({ status: "pass", ...getSenseQuestionCoverage(),
   supplementalContextDrills: CONTEXT_DRILLS.length,
+  contextualDistractorRevisions: contextDistractorRevisionCount,
   contextualCanonicalCoverage, ...(contextualPrintedCoverage ? { contextualPrintedCoverage } : {}),
   limitations: "Schema and mappings only; semantic plausibility requires editorial review. Legacy vocabulary questions are not A-certified." }, null, 2));

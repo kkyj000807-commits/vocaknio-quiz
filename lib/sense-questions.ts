@@ -1,6 +1,7 @@
 import { z } from "zod";
 import catalog from "../data/sense-questions.json";
 import contextCatalog from "../data/context-synonym-drills.json";
+import distractorRevisions from "../data/context-distractor-revisions.json";
 import type { VocabItem } from "./vocab";
 
 const nonempty = z.string().trim().min(1);
@@ -49,6 +50,30 @@ export const SENSE_QUESTIONS = z.object({ schema: z.literal(1), entries: z.array
   .parse(catalog).entries;
 export const CONTEXT_DRILLS = z.object({ schema: z.literal(1), entries: z.array(senseQuestionSchema) })
   .parse(contextCatalog).entries;
+const authoredContextQuestions = [...SENSE_QUESTIONS, ...CONTEXT_DRILLS];
+const authoredById = new Map(authoredContextQuestions.map(sense => [sense.id, sense]));
+const revisedById = new Map<string, SenseQuestion>();
+const revisionSchema = z.array(z.object({
+  replaces: nonempty, oldEn: nonempty, en: nonempty, ko: nonempty, reasonKo: nonempty,
+  kind: z.enum(["opposite", "different-domain"]),
+})).min(1).max(3);
+for (const [id, draft] of Object.entries(distractorRevisions)) {
+  const original = authoredById.get(id);
+  const changes = revisionSchema.parse(draft);
+  if (!original || original.status !== "production" || !original.contextBinding ||
+    new Set(changes.map(change => change.replaces)).size !== changes.length ||
+    changes.some(change => change.replaces === original.correctId ||
+      !original.choices.some(choice => choice.id === change.replaces && choice.en === change.oldEn))) {
+    throw new Error(`Stale or invalid contextual distractor revision: ${id}`);
+  }
+  const choices = original.choices.map(choice => {
+    const revision = changes.find(change => change.replaces === choice.id);
+    return revision ? { ...choice, id: `${choice.id}-contrast`, en: revision.en,
+      ko: revision.ko, reasonKo: revision.reasonKo } : choice;
+  });
+  revisedById.set(id, senseQuestionSchema.parse({ ...original, choices }));
+}
+export const contextDistractorRevisionCount = revisedById.size;
 
 // Only reviewed answers that replace the target expression in its sentence.
 // all-but.except.v1 answers a counting question, not a synonym question.
@@ -71,7 +96,8 @@ export function contextTargetSpan(sense: Pick<SenseQuestion, "contextEn" | "head
 }
 
 const contextByItem = new Map<string, SenseQuestion[]>();
-for (const sense of [...SENSE_QUESTIONS, ...CONTEXT_DRILLS]) {
+for (const original of authoredContextQuestions) {
+  const sense = revisedById.get(original.id) ?? original;
   if (!(contextSynonymIds.has(sense.id) || sense.contextBinding) || sense.status !== "production" || !contextTargetSpan(sense)) continue;
   for (const id of sense.itemIds) contextByItem.set(id, [...(contextByItem.get(id) ?? []), sense]);
 }
@@ -102,8 +128,13 @@ export function senseMatchesItem(sense: SenseQuestion, item: SourceItem): boolea
 export function isCurrentSenseQuestion(sense: SenseQuestion, item: SourceItem, contextual = false): boolean {
   const parsed = senseQuestionSchema.safeParse(sense);
   const current = (contextual ? getContextSynonymSenses(item) : getProductionSenseQuestions(item.id)).find(q => q.id === sense.id);
-  return parsed.success && !!current && senseMatchesItem(current, item) &&
-    JSON.stringify(parsed.data) === JSON.stringify(current);
+  if (!parsed.success || !current || !senseMatchesItem(current, item)) return false;
+  const serialized = JSON.stringify(parsed.data);
+  if (serialized === JSON.stringify(current)) return true;
+  // Accept only the exact archived authored version for already displayed
+  // distractors. A new session always uses the reviewed replacement choices.
+  return contextual && revisedById.has(current.id) &&
+    serialized === JSON.stringify(authoredById.get(current.id));
 }
 
 /** These counts measure reviewed content, not proof of learning efficacy. */

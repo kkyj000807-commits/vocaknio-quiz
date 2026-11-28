@@ -1,8 +1,10 @@
 import React from "react";
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { CONTEXT_DRILLS } from "@/lib/sense-questions";
+import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { CONTEXT_DRILLS, SENSE_QUESTIONS } from "@/lib/sense-questions";
 import { buildQuizQuestions } from "@/lib/quiz-engine";
+import { getQuizBookReference } from "@/lib/quiz-book-reference";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -69,6 +71,46 @@ describe("reviewed learning evidence and explanation boundaries", () => {
     expect(prompt).not.toContain(correct.ko);
     for (const part of ["본문 표현 · ratify", sense.evidence, "정답 표현", correct.en, correct.ko, "내가 고른 오답", wrong.ko, wrong.reasonKo])
       expect(feedback).toContain(part);
+  });
+  it("keeps the sentence visible after grading and gives the intended sanction contrast before the optional details", () => {
+    const sense = SENSE_QUESTIONS.find(entry => entry.id === "sanction.penalize.v1")!;
+    const previousOpen = disclosure.forceOpen;
+    disclosure.forceOpen = false;
+    const prompt = render(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" />);
+    const feedback = render(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" answered />);
+    const details = render(<ProblemSenseContext sense={sense} contextSynonym placement="details" answered />);
+    disclosure.forceOpen = previousOpen;
+    expect(prompt).toContain("The regulator will");
+    expect(prompt).not.toContain("출제 포인트");
+    expect(prompt).not.toContain("penalize");
+    expect(feedback).toContain("The regulator will");
+    for (const part of ["출제 포인트", "승인하다", "정답 근거", "제재 이유", "제재 수단", "penalize"])
+      expect(feedback).toContain(part);
+    expect(details).toContain("본문 해석·오답 해설 보기");
+    expect(details).not.toContain(sense.contextKo);
+    expect(details).not.toContain("출제 포인트");
+  });
+  it("puts the answer and conflate reasoning directly under the source sentence", () => {
+    const sense = CONTEXT_DRILLS.find(entry => entry.id === "ctx-exam-style-conflate-v1")!;
+    const html = render(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" selectedOptionId="other-2" />);
+    expect(html.indexOf("The study risks")).toBeLessThan(html.indexOf("오답 · 정답 표현"));
+    expect(html).toContain("interchangeably");
+    expect(html).toContain("equate");
+    expect(html).not.toContain("본문 해석·오답 해설");
+  });
+  it("labels an exact section, ignores historical locations, and does not borrow another gloss", () => {
+    const row = (num: number, section: string, meaning: string, historical = false): { book: BookEntry } => ({
+      book: { id: `study-${num}`, order: num, word: "estimate", appIds: [],
+        concept: "", chunk: "", chapter: null, section, automaticGrading: false, historical,
+        display: { meaning_display: meaning, annotations: [], examples: [], patterns: [] } },
+    });
+    const rows = [row(1, "V201", "추산하다"), row(2, "V601", "평가하다", true)];
+    expect(getQuizBookReference("estimate", "추산하다", undefined, rows)).toEqual({scope: "201", gloss: "추산하다"});
+    expect(getQuizBookReference("estimate", "어림잡다", undefined, rows)).toEqual({scope: "201", gloss: undefined});
+    expect(getQuizBookReference("estimate", "다른 뜻", undefined, [...rows, row(3, "V401", "견적")]).scope).toBeUndefined();
+    expect(getQuizBookReference("factor in", "반영하다", undefined, rows).scope).toBeUndefined();
+    expect(render(<QuizChoiceMeta answered={false} word="estimate" meaning="추산하다" gloss="" />)).toBe("");
+    expect(render(<QuizChoiceMeta answered={false} word="estimate" meaning="추산하다" gloss="추산하다" />)).toContain("추산하다");
   });
   it.each([[96,"substituted a map","남는 건 지도"],[97,"replaced the photo","남는 건 지도"],
     [296,"I suspect the figures","무게를 둔다"],[297,"doubts they are wrong","무게를 둔다"]] as const)(
@@ -681,6 +723,13 @@ describe("reviewed learning evidence and explanation boundaries", () => {
 
   it("binds every newly written example to its printed meaning and keeps a closed ordinary card quiet", () => {
     const rows = JSON.parse(fs.readFileSync('public/'+bookManifest.file,'utf8')).current.entries as BookEntry[];
+    const screenshotWords = new Set(["take into account", "estimate", "disregard", "publish", "factor in"]);
+    const screenshotRows = rows.filter(book => screenshotWords.has(book.word)).map(book => ({ book }));
+    expect(getQuizBookReference("take into account", "~를 고려하다, 참작하다", "APPROW02130", screenshotRows)).toMatchObject({ scope: "부록" });
+    expect(getQuizBookReference("disregard", "고려하지 않다", undefined, screenshotRows)).toMatchObject({ scope: "부록" });
+    expect(getQuizBookReference("estimate", "어림잡다", undefined, screenshotRows)).toMatchObject({ scope: "201" });
+    expect(getQuizBookReference("publish", "공개하다", undefined, screenshotRows).scope).toBeUndefined();
+    expect(getQuizBookReference("factor in", "요인으로 반영하다", undefined, screenshotRows).scope).toBeUndefined();
     const originals = new Map(vocabulary.map(v => [v.id,v]));
     for (const ex of projected) for (const link of ex.links.filter(l => !l.id.startsWith('study-'))) {
       const v = originals.get(link.id)!;

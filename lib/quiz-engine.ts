@@ -6,6 +6,7 @@ import {
   VOCAB_WITH_SYNONYMS,
   getRelatedWords,
   getSynonymDetails,
+  getVocabHeadwordRows,
   getVocabItem,
   isAcceptedSynonym,
   isContextSynonymMode,
@@ -196,9 +197,15 @@ function buildSynonymChoices(
       const word = normalizeWord(option.word);
       if (related.has(word) || isAcceptedSynonym(item, option.word))
         return false;
-      return !targetMeanings.some((meaning) =>
-        meaningsOverlap(meaning, option.meaning),
-      );
+      const occurrences = getVocabHeadwordRows(option.word);
+      if (!occurrences.length || (item.conceptId && option.conceptId === item.conceptId)) return false;
+      // A different gloss in the selected row isn't enough: another known
+      // sense or a reverse synonym link can still make the option correct.
+      return !occurrences.some(row =>
+        (!!row.conceptId && row.conceptId === item.conceptId) ||
+        row.s.some(alias => related.has(normalizeWord(alias))) ||
+        targetMeanings.some(meaning => meaningsOverlap(meaning, row.k))) &&
+        !targetMeanings.some(meaning => meaningsOverlap(meaning, option.meaning));
     },
   );
   if (distractors.length !== 3) return null;
@@ -225,7 +232,10 @@ function buildMeaningChoices(item: VocabItem): QuizChoice[] | null {
       if (related.has(normalizeWord(candidate.w))) return false;
       if (candidate.conceptId && candidate.conceptId === item.conceptId)
         return false;
-      if (meaningsOverlap(item.k, candidate.k)) return false;
+      if (getVocabHeadwordRows(candidate.w).some(row =>
+        (!!row.conceptId && row.conceptId === item.conceptId) ||
+        row.s.some(alias => related.has(normalizeWord(alias))) ||
+        meaningsOverlap(item.k, row.k))) return false;
       usedMeanings.add(normalizedMeaning);
       return true;
     },

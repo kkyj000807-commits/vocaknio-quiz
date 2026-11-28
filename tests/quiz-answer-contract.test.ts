@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildQuizQuestions, choiceGloss, isChoiceCorrect, validateQuestion, type QuizQuestion } from "@/lib/quiz-engine";
 import { createEmptyQuestionViewState, parseQuizSession, summarizeQuizSession, type QuizSession } from "@/lib/quiz-session";
 import { canonicalSenseKey, getQuestionLearningTargetKey, getQuizLearningTargets } from "@/lib/canonical-learning";
-import { CONTEXT_DRILLS, contextTargetSpan, SENSE_QUESTIONS } from "@/lib/sense-questions";
+import { CONTEXT_DRILLS, contextDistractorRevisionCount, contextTargetSpan, SENSE_QUESTIONS } from "@/lib/sense-questions";
 import { SECTION_RANGES } from "@/lib/vocab";
 
 function question(mode: "kor-choice" | "syn-choice"): QuizQuestion {
@@ -36,8 +36,9 @@ describe("underlined contextual synonym questions", () => {
       expect(sense.contextEn.slice(span.start, span.end).toLowerCase()).toBe(sense.headword);
       expect(getQuestionLearningTargetKey(q)).toBe(key);
       expect(q.choices.filter(c => isChoiceCorrect(q, c)).map(c => c.value)).toEqual([q.correct]);
+      expect(q.sense?.choices.find(choice => choice.id === sense.correctId)).toEqual(sense.choices.find(choice => choice.id === sense.correctId));
       for (const c of q.choices) {
-        const source = sense.choices.find(o => c.id === `${sense.id}:${o.id}`)!;
+        const source = q.sense!.choices.find(o => c.id === `${sense.id}:${o.id}`)!;
         expect(c.label).toBe(source.en);
         expect(source.reasonKo).toBeTruthy();
         expect(choiceGloss(q, c, false)).toBe(mode === "syn-context-basic" ? source.ko : "");
@@ -60,6 +61,25 @@ describe("underlined contextual synonym questions", () => {
       expect(buildQuizQuestions({ mode, count: 1, itemNums: [q.item.num], learningTargetKeys: [key],
         masteredTargetKeys: [key], allowMeaningFallback: true })).toEqual([]);
     }
+  });
+  it("separates new oblique distractors without regrading old saved choices", () => {
+    expect(contextDistractorRevisionCount).toBe(13);
+    const original = CONTEXT_DRILLS.find(entry => entry.id === "ctx-exam-style-ratify-v1")!;
+    const [fresh] = buildQuizQuestions({ mode: "syn-context", count: 1, rangeId: "all",
+      learningTargetKeys: [canonicalSenseKey(original.senseId)] });
+    expect(fresh.choices.map(choice => choice.label).sort()).toEqual(
+      ["formally approve", "publish online", "reject outright", "translate verbatim"].sort());
+    const old: QuizQuestion = { ...fresh, sense: original, choices: original.choices.map(choice => ({
+      id: `${original.id}:${choice.id}`, value: choice.en, label: choice.en, word: choice.en, meaning: choice.ko,
+      isCorrect: choice.id === original.correctId,
+    })) };
+    const session = saved(old);
+    session.states[0] = { ...session.states[0], answered: true, selectedChoice: old.choices.findIndex(choice => choice.word === "informally endorse") };
+    expect(parseQuizSession(JSON.parse(JSON.stringify(session)))).toEqual(session);
+    expect(summarizeQuizSession(session)).toMatchObject({ wrongCount: 1, correctCount: 0 });
+    expect(fresh.correct).toBe(old.correct);
+    expect(getQuestionLearningTargetKey(old)).toBe(getQuestionLearningTargetKey(fresh));
+    expect(validateQuestion({ ...fresh, sense: original })).toBe(false);
   });
   it("does not inflate coverage with repeated rows or fall back to a non-substitutable answer", () => {
     const options = { mode: "syn-context" as const, count: 100, rangeId: "all", allowMeaningFallback: true };

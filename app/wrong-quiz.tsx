@@ -1,6 +1,7 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
-import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
+import { useQuizAnswerPosition, useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
+import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -146,7 +147,9 @@ export default function WrongQuizScreen() {
   );
 
   const q = questions[currentIdx];
-  const answerRevealStyle = useQuizAnswerReveal(q?.id, currentIdx, answered);
+  const { trackScroll, trackCard, returnToPassage } = useQuizAnswerPosition(scrollRef);
+  const answerRevealStyle = useQuizAnswerReveal(q?.id, currentIdx, answered,
+    q && isContextSynonymMode(q.mode) ? returnToPassage : undefined);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
 
   const captureQuestionViewState = useCallback(() => {
@@ -384,6 +387,8 @@ export default function WrongQuizScreen() {
             Platform.OS === "web" && ({ touchAction: "pan-y" } as any),
           ]}
           contentContainerStyle={{ paddingBottom: 32 }}
+          onScroll={trackScroll}
+          scrollEventThrottle={32}
           showsVerticalScrollIndicator={false}
           onTouchStart={handleWebTouchStart}
           onTouchMove={handleWebTouchMove}
@@ -450,7 +455,7 @@ export default function WrongQuizScreen() {
           </View>
 
           {/* Question Card */}
-          <View style={s.questionCard}>
+          <View onLayout={trackCard} style={s.questionCard}>
             <View style={s.questionHeader}>
               <Text style={s.questionNum}>
                 문제 {currentIdx + 1} ·{" "}
@@ -483,7 +488,10 @@ export default function WrongQuizScreen() {
 
             {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
             {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
-            <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} />
+            {!contextSynonym && answered && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
+            <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
+              skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
+              answered={contextSynonym && answered} itemId={q.item.id} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
 
             <Text style={s.hintText}>
               {contextSynonym ? "밑줄 친 표현과 문맥상 뜻이 가장 가까운 것은?" : q.recall || q.definitionRecall ? "영영 정의에 정확히 맞는 표현은?" : q.sense ? "이 문맥에서 뜻이 같은 것은?" : q.answerKind === "synonym"
@@ -494,7 +502,7 @@ export default function WrongQuizScreen() {
               {q.choices.map((choice, idx) => {
                 const choiceIsCorrect = isChoiceCorrect(q, choice);
                 const gloss = choiceGloss(q, choice, answered);
-                const reservesGloss = !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
+                const reservesGloss = !contextSynonym && !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
                 let choiceStyle = s.choiceBtn;
                 let textStyle = s.choiceText;
                 if (answered) {
@@ -509,6 +517,7 @@ export default function WrongQuizScreen() {
                 return (
                   <Pressable
                     key={choice.id}
+                    accessibilityRole="button"
                     style={choiceStyle}
                     onPress={() => handleChoiceSelect(idx)}
                     disabled={answered}
@@ -538,12 +547,12 @@ export default function WrongQuizScreen() {
                       </Text>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={textStyle} numberOfLines={2}>
+                      <Text style={textStyle}>
                         {choice.label}
                       </Text>
-                      {gloss || reservesGloss ? (
+                      {gloss || reservesGloss || answered ? (
                         <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
-                          {!!gloss && <Text style={s.choiceMeaning}>{gloss}</Text>}
+                          <QuizChoiceMeta word={choice.word} meaning={choice.meaning} gloss={gloss} answered={answered} />
                         </Animated.View>
                       ) : null}
                     </View>
@@ -560,7 +569,7 @@ export default function WrongQuizScreen() {
             )}
 
             {answered && <Animated.View style={answerRevealStyle}>
-            <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />
+            {!contextSynonym && <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />}
 
             {/* Explanation Panel */}
             {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
@@ -570,7 +579,7 @@ export default function WrongQuizScreen() {
             {answered && q.synonymRecall ? (
               <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
             ) : null}
-            {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered
+            {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
               selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
             {answered && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && (
               <View style={s.explPanel}>
@@ -813,10 +822,10 @@ const styles = (colors: ReturnType<typeof useColors>) =>
     hintText: {
       fontSize: 12,
       color: colors.dim,
-      marginBottom: 14,
+      marginBottom: 6,
     },
     choicesContainer: {
-      gap: 10,
+      gap: 6,
     },
     choiceBtn: {
       minHeight: 52,
@@ -824,7 +833,8 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       borderWidth: 2,
       borderColor: colors.border,
       borderRadius: 12,
-      padding: 14,
+      paddingVertical: 6,
+      paddingHorizontal: 12,
       flexDirection: "row",
       alignItems: "center",
       gap: 12,
@@ -852,16 +862,10 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       color: colors.dim,
     },
     choiceText: {
-      fontSize: 14,
+      fontSize: 16,
       color: colors.foreground,
       flex: 1,
-      lineHeight: 20,
-    },
-    choiceMeaning: {
-      fontSize: 11,
-      color: colors.dim,
-      marginTop: 3,
-      lineHeight: 16,
+      lineHeight: 23,
     },
     explPanel: {
       backgroundColor: colors.card,
