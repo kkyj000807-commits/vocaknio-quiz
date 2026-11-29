@@ -4,7 +4,6 @@ import { useColors } from "@/hooks/use-colors";
 import { accuracyPercent, type EvidenceStatus } from "@/lib/learning-analytics";
 import type { LearningStatistics, PerformanceRow, WordPerformance } from "@/lib/learning-statistics";
 import { statisticsReviewCandidates } from "@/lib/learning-statistics";
-import { isPausedStudyMode } from "@/lib/vocab";
 
 export const QUESTION_TYPE_LABELS: Record<string, string> = {
   "sentence-completion": "Sentence Completion · 논리",
@@ -16,7 +15,6 @@ export const QUESTION_TYPE_LABELS: Record<string, string> = {
 const statusLabels: Record<EvidenceStatus, string> = { NEW: "미학습", ACTIVE: "학습 중", MASTERED: "MASTER", WEAK: "WEAK", RELEARNING: "RELEARNING" };
 export const percentLabel = (value: number | null) => value === null ? "기록 없음" : `${value}%`;
 const timeLabel = (value: number | null) => value === null ? "기록 없음" : `${(value / 1000).toFixed(1)}초`;
-const availableForReview = (mode: string) => !isPausedStudyMode(mode);
 
 export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod, groupId, mode, period, onReview, onStudyGroup, detailsInitiallyOpen = false }: {
   model: LearningStatistics; lifetime: { totalAnswered: number; totalCorrect: number };
@@ -42,12 +40,11 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
       <Text style={{ fontSize: 13, fontWeight: "600", color: selected === value ? colors.onPrimary : colors.foreground }}>{label}</Text>
     </Pressable>);
   const controls = { flexDirection: "row" as const, flexWrap: "wrap" as const, gap: 6, marginBottom: 10 };
-  const reviewWords = useMemo(() => statisticsReviewCandidates(model, "", availableForReview), [model]);
+  const reviewWords = useMemo(() => statisticsReviewCandidates(model), [model]);
   const weakGroups = useMemo(() => model.groups.filter(row => row.attempts > 0).map(row => ({ row,
     need: Math.max(0, ...reviewWords.filter(word => word.groupId === row.id).map(word => word.need.score)),
   })).sort((a, b) => b.need - a.need).slice(0, 3), [model.groups, reviewWords]);
-  const reviewAction = (label: string, group?: string, word?: WordPerformance) => onReview &&
-    (word ? availableForReview(word.reviewMode) : statisticsReviewCandidates(model, group, availableForReview).length) ? <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => onReview(group, word)} style={{ minHeight: 44, justifyContent: "center", paddingVertical: 10 }}><Text style={{ ...text, color: colors.primary, fontWeight: "600" }}>{label} →</Text></Pressable> : null;
+  const reviewAction = (label: string, group?: string, word?: WordPerformance) => onReview ? <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => onReview(group, word)} style={{ minHeight: 44, justifyContent: "center", paddingVertical: 10 }}><Text style={{ ...text, color: colors.primary, fontWeight: "600" }}>{label} →</Text></Pressable> : null;
   const words = useMemo(() => {
     const result = model.words.filter(w => (!status || w.status === status) && (!query || w.word.toLowerCase().includes(query.toLowerCase().trim())) && (!outcome || w.stats.lastOutcome === outcome));
     const rate = (w: WordPerformance) => accuracyPercent(w.stats) ?? 101;
@@ -98,7 +95,7 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
     {!showDetails ? <>
       {weakGroups.length ? <View style={{ marginBottom: 18 }}><Text style={heading}>먼저 볼 범위</Text>{weakGroups.map(({ row }) => <View key={row.id} style={{ borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: 10 }}>
         <Pressable accessibilityRole="button" accessibilityLabel={`${row.id.toUpperCase()} 상세 통계`} onPress={() => { onGroup(row.id); setShowDetails(true); }} style={{ minHeight: 44 }}><View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={text}>{row.id.toUpperCase()}</Text><Text style={text}>{percentLabel(row.accuracy)}</Text></View><Text style={note}>{row.correct}/{row.attempts} 정답 · 최근 {percentLabel(row.recentAccuracy)}{row.attempts < 5 ? " · 표본 부족" : ""}</Text></Pressable>
-        {reviewAction(`${row.id.toUpperCase()} 약점 복습`, row.id)}
+        {statisticsReviewCandidates(model, row.id).length ? reviewAction(`${row.id.toUpperCase()} 약점 복습`, row.id) : null}
       </View>)}</View> : null}
       {reviewWords.length ? <View style={{ marginBottom: 14 }}><Text style={heading}>우선 복습할 단어</Text>{reviewWords.slice(0, 3).map(word => <View key={word.key} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border }}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: expanded === word.key }} onPress={() => setExpanded(expanded === word.key ? null : word.key)} style={{ minHeight: 44 }}><Text style={text}>{word.word} · {word.need.level}</Text><Text style={note}>{word.need.reasons.slice(0, 2).join(" · ")}</Text></Pressable>

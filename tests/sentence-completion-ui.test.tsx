@@ -31,7 +31,7 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
       expect(answer).toContain(VOCAB_BY_ID.get(q.itemId)!.w);
     }
   });
-  it("keeps recorded 70%/20% logic scores and samples visible without a restart action", () => {
+  it("renders 70%/20% logic scores with samples and one-action exact review", () => {
     let history = createEmptyAdaptiveHistory(); let learning = createEmptySenseLearningState();
     const sources = SENTENCE_COMPLETION_QUESTIONS.slice(0, 2);
     for (const [index, correct] of [[0, 7], [1, 2]]) for (let i = 0; i < 10; i++) {
@@ -44,8 +44,8 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
     const html = renderToStaticMarkup(<AdaptiveStatistics detailsInitiallyOpen model={model} lifetime={{ totalAnswered: 20, totalCorrect: 9 }} groupId="" mode="" period="lifetime" onGroup={() => {}} onMode={() => {}} onPeriod={() => {}} onReview={review} />);
     expect(html).toContain("순접·부연 · 70%"); expect(html).toContain("역접·양보 · 20%");
     expect(html).toContain("7/10 정답"); expect(html).toContain("2/10 정답"); expect(html).toContain("4.2초");
-    expect(controls.buttons.some(b => b.label === "역접·양보 복습" || b.label === "약점 복습 시작")).toBe(false);
-    expect(review).not.toHaveBeenCalled();
+    controls.buttons.find(b => b.label === "역접·양보 복습")!.press();
+    expect(review.mock.calls[0][1].key).toBe(sentenceCompletionKey(sources[1]));
   });
   it("counts the linked word once while keeping logic and word performance separate", () => {
     const q = SENTENCE_COMPLETION_QUESTIONS[0]; const item = VOCAB_BY_ID.get(q.itemId)!;

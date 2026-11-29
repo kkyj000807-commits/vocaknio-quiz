@@ -5,7 +5,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import { AdaptiveStatistics } from "@/components/adaptive-statistics";
 import { SCROLL_END_PADDING } from "@/lib/layout";
 import { loadLearningSnapshot, loadStudyTime, formatStudyTime, type StudyTimeData } from "@/lib/store";
-import { getStudyVocab, getStudyRevision, isPausedStudyMode, RANGES } from "@/lib/vocab";
+import { getStudyVocab, getStudyRevision, RANGES } from "@/lib/vocab";
 import { useStudyVocab } from "@/hooks/use-study-vocab";
 import { getItemLearningTargets } from "@/lib/canonical-learning";
 import { buildLearningStatistics, buildStatisticsReviewParams, type LearningItemMeta, type WordPerformance } from "@/lib/learning-statistics";
@@ -48,7 +48,7 @@ export default function StatsScreen() {
   const model = useMemo(() => snapshot ? buildLearningStatistics(snapshot.history, snapshot.learning, statisticsItems(), { groupId, mode, period, legacyWrongNums: snapshot.legacyWrongNums }) : null, [snapshot, groupId, mode, period, studyVocab]);
   const review = (group = "", word?: WordPerformance) => {
     if (!model) return;
-    const params = buildStatisticsReviewParams(model, group, word, mode => !isPausedStudyMode(mode));
+    const params = buildStatisticsReviewParams(model, group, word);
     if (params) router.push({ pathname: "/quiz", params });
   };
   const studyGroup = (group: string) => {

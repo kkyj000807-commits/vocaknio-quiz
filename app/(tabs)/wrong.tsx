@@ -25,7 +25,7 @@ import {
   clearWrongWords,
   loadLearningSnapshot,
 } from "@/lib/store";
-import { buildLearningStatistics, statisticsReviewCandidates, type WordPerformance } from "@/lib/learning-statistics";
+import { buildLearningStatistics, buildStatisticsReviewParams, statisticsReviewCandidates, type WordPerformance } from "@/lib/learning-statistics";
 import { getSentenceCompletionByKey, LOGIC_TYPE_LABELS, sentenceCompletionMetadata } from "@/lib/sentence-completion";
 import { getItemLearningTargets } from "@/lib/canonical-learning";
 import { useColors } from "@/hooks/use-colors";
@@ -135,10 +135,15 @@ export default function WrongScreen() {
   }, [hideMode]);
 
   const logicHeader = logicWords.length ? <View style={{ marginBottom: 16, gap: 8 }}>
-    <Text style={{ color: colors.foreground, fontSize: 17, fontWeight: "600" }}>이전 논리 오답</Text>
+    <Text style={{ color: colors.foreground, fontSize: 17, fontWeight: "600" }}>Sentence Completion · 논리 복습</Text>
+    <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19 }}>실제 논리 응답에서 필요한 문항 · 단어 암기 목록과 별도로 유지</Text>
     {logicWords.slice(0, 12).map(word => <View key={word.key} style={{ borderBottomWidth: 1, borderColor: colors.border, paddingBottom: 8 }}>
       <Text style={{ color: colors.foreground, fontSize: 14 }}>{word.word} · {LOGIC_TYPE_LABELS[getSentenceCompletionByKey(word.key)!.logicType]} · {word.need.level}</Text>
       <WordSectionLabel groups={[word.groupId]} />
+      <Pressable accessibilityRole="button" accessibilityLabel={`${word.word} 논리 복습 시작`} style={{ minHeight: 44, justifyContent: "center" }} onPress={() => {
+        const params = logicModel ? buildStatisticsReviewParams(logicModel, "", word) : null;
+        if (params) router.push({ pathname: "/quiz", params });
+      }}><Text style={{ color: colors.primary }}>이 논리 문제 복습 →</Text></Pressable>
     </View>)}
   </View> : null;
 

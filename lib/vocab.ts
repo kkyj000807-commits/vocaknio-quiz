@@ -243,12 +243,8 @@ export const QUIZ_MODES: {
   { id: "definition-choice", icon: "EN", title: "정의고르기", desc: "영영 정의에서 정확한 단어 찾기" },
 ];
 
-// Keep the old mode recognizable to saved records and URLs, but don't offer it for study.
-export function isPausedStudyMode(mode: string | undefined): boolean {
-  return mode === "sentence-completion";
-}
-
-export const STUDY_QUIZ_MODES = QUIZ_MODES.filter(mode => !isPausedStudyMode(mode.id));
+// Only the study-mode picker hides this entry. Old URLs and records still use QUIZ_MODES.
+export const STUDY_QUIZ_MODES = QUIZ_MODES.filter(mode => mode.id !== "sentence-completion");
 
 export function shuffle<T>(items: readonly T[]): T[] {
   const shuffled = [...items];

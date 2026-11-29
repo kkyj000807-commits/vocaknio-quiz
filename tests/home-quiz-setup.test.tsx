@@ -6,7 +6,7 @@ import React from "react";
 import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES, isPausedStudyMode } from "@/lib/vocab";
+import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
 
 // Exercise the actual setup component without mounting native modules, loading
@@ -127,33 +127,31 @@ describe("study setup starts with Korean meaning and keeps other modes available
 });
 
 describe("old exam entry points", () => {
-  const readRoute = (route: string, params: Record<string, string>) => {
-    const source = fs.readFileSync(new URL(route, import.meta.url), "utf8");
+  const opensExam = (params: Record<string, string>) => {
+    const source = fs.readFileSync(new URL("../app/quiz.tsx", import.meta.url), "utf8");
     const compiled = ts.transpileModule(source, { compilerOptions: {
       module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
     } }).outputText;
-    const Redirect = () => null;
-    const exports: { default?: () => React.ReactElement<{ href?: string }> } = {};
+    const OfficialLogicPractice = () => null;
+    const exports: { default?: () => React.ReactElement } = {};
     vm.runInNewContext(compiled, { exports, require: (name: string) => {
       if (name === "react/jsx-runtime") return jsx;
-      if (name === "expo-router") return { Redirect, useLocalSearchParams: () => params };
-      if (name === "@/lib/vocab") return { isPausedStudyMode };
+      if (name === "expo-router") return { useLocalSearchParams: () => params };
+      if (name === "@/components/official-logic-practice") return { OfficialLogicPractice };
       if (name === "@/lib/wordbook-practice") return { parseWordbookPracticeRequest };
       return {}; // Don't mount quiz runtime, storage, or native modules.
     } });
-    const element = exports.default!();
-    return { redirected: element.type === Redirect, href: element.props.href };
+    return exports.default!().type === OfficialLogicPractice;
   };
-  it("returns old exam routes to study selection rather than mounting an import screen or quiz", () => {
-    expect(readRoute("../app/(tabs)/exam.tsx", {})).toEqual({ redirected: true, href: "/" });
-    expect(readRoute("../app/quiz.tsx", { mode: "sentence-completion" })).toEqual({ redirected: true, href: "/" });
+  it("leaves old exam links intact even while the study-mode menu hides exams", () => {
+    expect(opensExam({ mode: "sentence-completion" })).toBe(true);
     const scope = { rangeId: RANGES.find(range => range.group === 'V301')!.id,
       concept: '', query: '', bookmarksOnly: false, includeMastered: false };
-    expect(readRoute("../app/quiz.tsx", {
+    expect(opensExam({
       '#': `wordbook:${JSON.stringify({ ...scope, mode: "sentence-completion", count: 10 })}`,
-    })).toEqual({ redirected: true, href: "/" });
+    })).toBe(true);
     for (const mode of ["kor-choice", "syn-context", "syn-context-basic"]) {
-      expect(readRoute("../app/quiz.tsx", { mode }).redirected).toBe(false);
+      expect(opensExam({ mode })).toBe(false);
     }
   });
 });
