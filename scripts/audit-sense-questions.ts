@@ -42,13 +42,15 @@ for (const q of all) {
 // A repeated source row does not improve headword coverage. A headword with
 // one question still does not imply that all of its meanings are covered.
 function measureContextCoverage(rows: Iterable<VocabItem>, scopes: (row: VocabItem) => string[]) {
-  const contextual = new Map<string, { words: Set<string>; covered: Set<string>; questionIds: Set<string> }>();
+  const contextual = new Map<string, { words: Set<string>; gradableRows: Set<string>; covered: Set<string>; questionIds: Set<string> }>();
   for (const row of rows) {
     const key = normalizeWord(row.w);
-    const questions = row.localBook || row.referenceOnly ? [] : getContextSynonymSenses(row);
+    const hasGradableRow = !row.localBook && !row.referenceOnly;
+    const questions = hasGradableRow ? getContextSynonymSenses(row) : [];
     for (const group of ["all", ...scopes(row)]) {
-      const entry = contextual.get(group) ?? { words: new Set<string>(), covered: new Set<string>(), questionIds: new Set<string>() };
+      const entry = contextual.get(group) ?? { words: new Set<string>(), gradableRows: new Set<string>(), covered: new Set<string>(), questionIds: new Set<string>() };
       entry.words.add(key);
+      if (hasGradableRow) entry.gradableRows.add(key);
       if (questions.length) entry.covered.add(key);
       for (const question of questions) entry.questionIds.add(question.id);
       contextual.set(group, entry);
@@ -57,6 +59,10 @@ function measureContextCoverage(rows: Iterable<VocabItem>, scopes: (row: VocabIt
   return Object.fromEntries([...contextual].map(([group, entry]) => [group, {
     uniqueExpressions: entry.words.size, coveredExpressions: entry.covered.size,
     expressionsWithoutQuestion: entry.words.size - entry.covered.size, questions: entry.questionIds.size,
+    // At expression grain: a second reference-only spelling row must never
+    // move a known gradable expression back into the linkage queue.
+    linkedButWithoutQuestion: entry.gradableRows.size - entry.covered.size,
+    withoutGradableRow: entry.words.size - entry.gradableRows.size,
   }]));
 }
 const contextualCanonicalCoverage = measureContextCoverage(VOCAB.filter(row => !row.referenceOnly && row.k.trim()),
@@ -75,4 +81,4 @@ console.log(JSON.stringify({ status: "pass", ...getSenseQuestionCoverage(),
   supplementalContextDrills: CONTEXT_DRILLS.length,
   contextualDistractorRevisions: contextDistractorRevisionCount,
   contextualCanonicalCoverage, ...(contextualPrintedCoverage ? { contextualPrintedCoverage } : {}),
-  limitations: "Schema and mappings only; semantic plausibility requires editorial review. Legacy vocabulary questions are not A-certified." }, null, 2));
+  limitations: "Expression-level exact bindings only, not complete sense coverage. linkedButWithoutQuestion does not guarantee a reviewed sense for every gloss. Semantic plausibility requires editorial review; legacy questions are not A-certified." }, null, 2));

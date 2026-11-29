@@ -106,6 +106,17 @@ describe("underlined contextual synonym questions", () => {
     expect(validateQuestion({...q,item:{...q.item,k:"그저 불편한"}})).toBe(false);
     expect(buildQuizQuestions({mode:"kor-choice",itemNums:[1423], count:1})[0]?.sense?.id).toBeUndefined();
   });
+  it("offers the previously empty 601 idiom in both contextual modes, with its original learning key", () => {
+    const sense = CONTEXT_DRILLS.find(entry => entry.id === "ctx-gap-double-entendre-v1")!;
+    const key = canonicalSenseKey(sense.senseId);
+    const rangeId = SECTION_RANGES.find(range => range.group === "V601")!.id;
+    for (const mode of ["syn-context", "syn-context-basic"] as const) {
+      const [q] = buildQuizQuestions({ mode, rangeId, count: 1, learningTargetKeys: [key] });
+      expect(q?.sense?.id).toBe(sense.id);
+      expect(q?.item.id).toBe("JBKROW035277");
+      expect(getQuestionLearningTargetKey(q)).toBe(key);
+    }
+  });
 });
 
 describe("legacy question answer contract", () => {
