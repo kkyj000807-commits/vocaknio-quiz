@@ -19,6 +19,12 @@ const rowsById = new Map(VOCAB.map(row => [row.id, row]));
 assert.equal(new Set(all.map(q => q.id)).size, all.length, "duplicate question ID");
 assert.equal(new Set(CONTEXT_DRILLS.map(q => q.contextEn.trim().toLowerCase())).size, CONTEXT_DRILLS.length,
   "duplicate authored context");
+const activeContextBySense = new Map<string, string>();
+for (const q of CONTEXT_DRILLS.filter(q => q.status === "production" && q.contextBinding)) {
+  const previous = activeContextBySense.get(q.senseId);
+  assert.ok(!previous, `duplicate active contextual sense ${q.senseId}: ${previous} and ${q.id}`);
+  activeContextBySense.set(q.senseId, q.id);
+}
 for (const q of all) {
   for (const id of q.itemIds) {
     const row = rowsById.get(id);
