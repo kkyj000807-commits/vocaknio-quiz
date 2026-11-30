@@ -18,6 +18,41 @@ export const ADAPTIVE_POLICY = Object.freeze({
 });
 
 export type EvidenceStatus = "NEW" | "ACTIVE" | "WEAK" | "MASTERED" | "RELEARNING";
+export const LOGIC_ERROR_TYPES = [
+  "supported", "sequence", "scope", "degree", "polarity", "modality",
+  "causality", "relation", "unsupported", "sense",
+] as const;
+export type LogicErrorType = (typeof LOGIC_ERROR_TYPES)[number];
+export const LOGIC_MUTATION_TYPES = ["frequency", "category", "roles", "attribution", "ellipsis"] as const;
+export type LogicMutationType = (typeof LOGIC_MUTATION_TYPES)[number];
+export type LogicPracticeKind = "mixed" | "focused" | "review";
+const mutationParents: Record<LogicMutationType, LogicErrorType> = {
+  frequency: "scope", category: "scope", roles: "relation", attribution: "relation", ellipsis: "relation",
+};
+
+export function validLogicMutation(value: unknown, parent: LogicErrorType | undefined): LogicMutationType | undefined {
+  return parent ? LOGIC_MUTATION_TYPES.find(type => type === value && mutationParents[type] === parent) : undefined;
+}
+
+export function validLogicChoiceId(value: unknown) {
+  return typeof value === "string" && /^[a-z0-9-]{1,64}$/.test(value) ? value : undefined;
+}
+
+export function validLogicPracticeKind(value: unknown): LogicPracticeKind | undefined {
+  return value === "mixed" || value === "focused" || value === "review" ? value : undefined;
+}
+
+/** The selected option's authored classification, not a diagnosis of why the
+ * learner chose it. Missing or contradictory annotations never change a grade.
+ */
+export function validLogicErrorType(value: unknown, mode: string, outcome: string): LogicErrorType | undefined {
+  if (mode !== "sentence-completion" || typeof value !== "string" ||
+      !LOGIC_ERROR_TYPES.some(type => type === value)) return undefined;
+  if (outcome === "correct" && value === "supported") return value;
+  if (outcome === "wrong" && value !== "supported") return value as LogicErrorType;
+  return undefined;
+}
+
 export interface ItemEvidence {
   targetKey: string; groupId: string; sourceId: string;
   correctStreak: number; spacedSuccesses: number; lastSuccessAt: number;
@@ -33,6 +68,13 @@ export interface LearningAnswerEvent {
   presentedAt: number | null; answeredAt: number; responseMs: number | null;
   statusBefore: EvidenceStatus | null; statusAfter: EvidenceStatus | null;
   hintUsed: boolean;
+  /** Only recorded from the actual selected logic option; absent in older data. */
+  logicErrorType?: LogicErrorType;
+  logicChoiceId?: string;
+  logicMutation?: LogicMutationType;
+  logicPracticeKind?: LogicPracticeKind;
+  /** Lifetime first allocation and first response both verified at write time. */
+  logicFreshContext?: true;
 }
 export interface PerformanceCounts {
   attempts: number; correct: number; wrong: number; unknown: number;

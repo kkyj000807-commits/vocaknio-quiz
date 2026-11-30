@@ -169,6 +169,1000 @@
       "correctChoiceId":"d", "evidence":["In its first year", "number of reports submitted", "now rejects reports without independent checks", "even when this lowers the total accepted"],
       "translationKo":"첫해에는 제출된 보고서 수로 사업의 성공을 판단했다. 지금은 승인되는 총수가 줄더라도 독립적인 점검을 받지 않은 보고서는 거절한다. 제출 수를 세던 기준에서 독립적인 점검을 요구하는 기준으로 옮겨 갔다.",
       "relationKo":"first year와 now로 과거·현재 기준을 대조한다. even when은 승인 수가 줄어도 점검 요구를 유지한다는 양보 관계다. 수량 감소를 품질 감소로 바꾸거나 점검 절차를 정확성 입증으로 강화하지 않는다.", "requiredMeaningKo":"제출 수량을 중시하던 기준에서 독립적인 점검을 필수로 요구하는 기준으로 이동함. 점검 결과가 성공적이었다는 단정은 필요하지 않다.", "authorship":"generated", "sourceNote":"FINETUNE 자체 창작 · AI 작성 후 문맥/선택지 대조 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-hierarchy-juror-v1", "itemId": "JBKROW019189", "relatedSenseId": "jury-foreman:leader-of-jury", "logicType": "general-specific", "difficulty": "medium",
+      "logicSkill": "hierarchy", "decisionRuleKo": "하위 범주의 구성원에게 상위 범주의 공통 속성을 적용할 수 있다. 상위 범주에 속한다는 이유만으로 하위 범주에 속한다고 역추론하지 않는다.",
+      "proposition": {"subjectKo": "배심원 대표 오언", "relationKo": "배심원에 포함되며 선서를 마침", "objectKo": "이 배심원단의 배심원 집합", "qualifiersKo": ["모든 대표는 배심원", "이 배심원단의 12명 모두 선서를 마침", "대표만 선서했다고 말하지 않음"]},
+      "passageEn": "Every jury foreman is a juror, and every juror on this twelve-member panel has taken an oath. Owen is the jury foreman of this panel. The information therefore establishes that ____.",
+      "promptKo": "포함관계와 공통 속성을 모두 보존하는 결론을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "Owen belongs to the group of jurors who have taken the oath", "errorType": "supported", "explanationKo": "오언은 대표이고 대표는 배심원이므로, 이 배심원단의 모든 배심원에게 적용되는 선서 속성이 오언에게도 적용된다. 하위 범주에서 상위 범주로 가는 추론이다."},
+        {"id": "b", "text": "every person who has taken the oath is a jury foreman", "errorType": "relation", "explanationKo": "배심원이면 선서했다는 관계를 선서했으면 대표라는 관계로 뒤집었다. 대표가 아닌 배심원도 선서했을 수 있다."},
+        {"id": "c", "text": "Owen is a juror instead of being the panel's jury foreman", "errorType": "relation", "explanationKo": "상위 범주인 배심원과 하위 범주인 대표를 서로 배타적인 대칭 항목으로 만들었다. 오언은 두 범주에 동시에 속한다."},
+        {"id": "d", "text": "Owen is the only juror on the panel who has taken the oath", "errorType": "scope", "explanationKo": "대표에게 적용되는 속성을 대표만의 속성으로 바꾸었다. 지문은 이 배심원단의 모든 배심원이 선서했다고 말한다."}
+      ],
+      "correctChoiceId": "a", "evidence": ["Every jury foreman is a juror", "every juror on this twelve-member panel has taken an oath", "Owen is the jury foreman of this panel"],
+      "translationKo": "모든 배심원 대표는 배심원이고 이 배심원단의 12명은 모두 선서를 마쳤다. 오언은 이 배심원단의 대표다. 따라서 오언은 선서를 마친 배심원 집합에 속한다.",
+      "relationKo": "오언 → 배심원 대표 → 배심원 → 선서를 마친 사람이라는 포함·속성 적용 방향이다. 대표/일반 배심원은 역할 구분이지만 대표/배심원 자체는 하위/상위 관계이므로 반대말처럼 처리하지 않는다.",
+      "requiredMeaningKo": "하위 범주 구성원에게 상위 범주의 공통 속성을 적용한 결론.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-hierarchy-guideline-v1", "itemId": "APPROW01877", "relatedSenseId": "rule-of-thumb:practical-approximate-guide", "logicType": "general-specific", "difficulty": "high",
+      "logicSkill": "hierarchy", "decisionRuleKo": "상위 개념만 주어졌다면 그 안의 어느 하위 유형인지는 추가 단서가 있어야 결정된다. 넓은 말을 좁은 말로 바꿀 때는 포함 방향을 점검한다.",
+      "proposition": {"subjectKo": "박물관이 사용한 지침", "relationKo": "실용적 지침에 속함", "objectKo": "경험적 어림 기준과 정확한 계산 지침을 포함하는 범주", "qualifiersKo": ["박물관은 구체적 유형을 밝히지 않음", "rule of thumb은 이 범주의 한 하위 유형"]},
+      "passageEn": "Practical guidelines include rules of thumb based on experience as well as procedures requiring exact calculation. The museum says only that it used a practical guideline; it does not identify the type. That description ____.",
+      "promptKo": "상위 범주에 속한다는 정보만으로 허용되는 판단을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "establishes that the museum relied on an approximate rule of thumb", "errorType": "scope", "explanationKo": "실용적 지침이라는 상위 범주를 경험적 어림 기준이라는 한 하위 유형으로 좁혔다. 경험에 근거한 근사 지침이라는 추가 단서가 필요하다."},
+        {"id": "b", "text": "leaves open which kind of practical guideline the museum used", "errorType": "supported", "explanationKo": "본문은 실용적 지침에 서로 다른 유형이 포함된다고 했고 박물관이 유형을 밝히지 않았다고 했다. 상위 범주 소속은 확인되지만 하위 유형은 미정이다."},
+        {"id": "c", "text": "establishes that the museum relied on a procedure for exact calculation", "errorType": "scope", "explanationKo": "또 다른 하위 유형인 정확한 계산 절차를 임의로 선택했다. practical이라는 말만으로 정확한 계산을 했다고 할 수 없다."},
+        {"id": "d", "text": "excludes the possibility that the museum used any rule of thumb", "errorType": "polarity", "explanationKo": "한 하위 유형이라고 확정할 수 없다는 것과 그 유형을 배제할 수 있다는 것은 다르다. rule of thumb도 여전히 가능한 유형이다."}
+      ],
+      "correctChoiceId": "b", "evidence": ["include rules of thumb based on experience as well as procedures requiring exact calculation", "says only that it used a practical guideline", "does not identify the type"],
+      "translationKo": "실용적 지침에는 경험에 근거한 어림 기준도 있고 정확한 계산을 요구하는 절차도 있다. 박물관은 실용적 지침을 사용했다고만 했을 뿐 유형을 밝히지 않았다. 따라서 어느 종류의 지침을 사용했는지는 결정되지 않는다.",
+      "relationKo": "rule of thumb은 practical guideline의 한 유형이다. 하위 → 상위는 가능하지만 상위 → 특정 하위는 추가 정보 없이 성립하지 않는다. 미확정을 배제나 거짓으로 바꾸지 않는다.",
+      "requiredMeaningKo": "상위 범주는 알려졌으나 하위 유형은 아직 특정되지 않음.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-symmetry-lighting-v1", "itemId": "JBKROW002322", "relatedSenseId": "conducive-to:make-result-more-likely", "logicType": "cause-effect", "difficulty": "medium",
+      "logicSkill": "symmetry", "decisionRuleKo": "A가 B에 유리하다는 관계는 B가 A에 유리하다는 관계와 다르다. 대상의 순서를 바꾸려면 관계 표현도 그에 맞게 바꾸어야 한다.",
+      "proposition": {"subjectKo": "조절 가능한 조명", "relationKo": "유리한 조건을 제공함", "objectKo": "면밀한 검사", "qualifiersKo": ["검사가 조명에 주는 영향은 언급되지 않음", "서로 돕는 양방향 관계로 확장하지 않음"]},
+      "passageEn": "In the workshop, adjustable lighting is conducive to careful inspection. No claim is made about how inspection affects the lighting. A restatement that preserves the direction is that ____.",
+      "promptKo": "관계의 방향을 보존한 재진술을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "adjustable lighting benefits from careful inspection", "errorType": "relation", "explanationKo": "조명 → 검사라는 유리한 조건의 방향을 검사 → 조명으로 바꾸었다. 원문은 검사가 조명에 어떤 영향을 주는지 말하지 않는다."},
+        {"id": "b", "text": "careful inspection and adjustable lighting favor each other", "errorType": "relation", "explanationKo": "한 방향으로 주어진 관계에 반대 방향을 더해 상호 관계로 만들었다. each other를 쓰려면 두 방향이 모두 확인되어야 한다."},
+        {"id": "c", "text": "careful inspection benefits from adjustable lighting", "errorType": "supported", "explanationKo": "조명이 검사에 유리하다는 내용을 검사가 조명으로부터 도움을 받는다고 표현했다. 주어의 표면 위치는 달라졌지만 도움의 출발점과 대상은 같다."},
+        {"id": "d", "text": "careful inspection makes adjustable lighting unnecessary", "errorType": "unsupported", "explanationKo": "검사에 유리한 조건이라는 사실을 그 조건이 불필요해진다는 주장으로 바꾸었다. 필요성이나 대체 가능성을 판단할 근거는 없다."}
+      ],
+      "correctChoiceId": "c", "evidence": ["adjustable lighting is conducive to careful inspection", "No claim is made about how inspection affects the lighting"],
+      "translationKo": "작업장에서 조절 가능한 조명은 면밀한 검사에 유리한 조건을 제공한다. 검사가 조명에 주는 영향에 관한 주장은 없다. 관계를 유지하면 면밀한 검사가 조절 가능한 조명의 도움을 받는다고 표현할 수 있다.",
+      "relationKo": "A favors B와 B benefits from A는 같은 방향을 다른 구문으로 표현한다. A favors B와 B favors A는 서로 다른 주장이다. 문장 배열의 대칭을 의미 관계의 대칭으로 혼동하지 않는다.",
+      "requiredMeaningKo": "도움의 출발점은 조명, 도움을 받는 활동은 검사라는 관계를 유지함.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-symmetry-reviews-v1", "itemId": "JBKROW002838", "relatedSenseId": "gloss-over:avoid-unpleasant-detail", "logicType": "comparison", "difficulty": "high",
+      "logicSkill": "symmetry", "decisionRuleKo": "대칭 비교에서는 각 자리의 기능을 대응시킨다. 소재가 달라도 관계가 같을 수 있고, 관계가 같다고 소재·원인·결과까지 같아지는 것은 아니다.",
+      "proposition": {"subjectKo": "평가문 A / 평가문 B", "relationKo": "일부 측면을 자세히 다루고 다른 측면을 피상적으로 다룸", "objectKo": "편익과 비용 / 안전장치와 위험", "qualifiersKo": ["두 평가문의 소재는 다름", "공통점은 정보를 다루는 방식", "피상적 언급과 완전한 누락은 다름"]},
+      "passageEn": "Review A glosses over the costs but examines the benefits in detail. Review B glosses over the risks but examines the safeguards in detail. Their shared pattern is ____.",
+      "promptKo": "두 문장에 공통으로 적용되는 관계를 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "an assessment of identical topics using different levels of detail", "errorType": "relation", "explanationKo": "공통된 서술 방식을 동일한 소재로 바꾸었다. A는 비용·편익, B는 위험·안전장치를 다루므로 구체적 대상은 다르다."},
+        {"id": "b", "text": "a complete omission of every cost, risk, benefit, and safeguard", "errorType": "degree", "explanationKo": "gloss over는 충분히 자세히 다루지 않는다는 뜻이지 모든 언급을 없앤다는 뜻이 아니다. 편익과 안전장치는 자세히 다룬다고도 했다."},
+        {"id": "c", "text": "a causal process in which each review determines the other's conclusions", "errorType": "causality", "explanationKo": "두 평가문 사이의 구조적 유사성을 서로의 결론을 결정하는 인과관계로 바꾸었다. 상호 영향에 관한 정보는 없다."},
+        {"id": "d", "text": "a detailed treatment of one side paired with a superficial treatment of another", "errorType": "supported", "explanationKo": "A에서는 편익/비용, B에서는 안전장치/위험이 각각 자세한 설명/피상적 설명의 자리에 대응한다. 단어가 달라도 서술 관계는 같다."}
+      ],
+      "correctChoiceId": "d", "evidence": ["glosses over the costs but examines the benefits in detail", "glosses over the risks but examines the safeguards in detail"],
+      "translationKo": "평가문 A는 비용을 얼버무리지만 편익은 자세히 검토한다. 평가문 B는 위험을 얼버무리지만 안전장치는 자세히 검토한다. 공통된 방식은 한쪽을 자세히 다루고 다른 쪽을 피상적으로 다루는 것이다.",
+      "relationKo": "편익 : 자세한 검토 = 안전장치 : 자세한 검토, 비용 : 피상적 취급 = 위험 : 피상적 취급으로 기능을 대응시킨다. 이 대응은 비용과 위험이 동의어라거나 두 평가문이 서로를 야기한다는 뜻이 아니다.",
+      "requiredMeaningKo": "서로 다른 소재에서 같은 정보 선택·서술 방식이 반복됨.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-opposition-river-v1", "itemId": "JBKROW003863", "relatedSenseId": "teem-with:contain-many-active-things", "logicType": "polarity", "difficulty": "medium",
+      "logicSkill": "opposition", "decisionRuleKo": "풍부하지 않다는 판단을 전혀 없다는 판단으로 강화하지 않는다. 양의 많고 적음과 존재 여부는 다른 축이다.",
+      "proposition": {"subjectKo": "강의 물고기 개체군", "relationKo": "풍부한 상태에서 소수만 남은 상태로 바뀜", "objectKo": "물고기의 양", "qualifiersKo": ["현재도 소수 개체가 확인됨", "no longer teems는 수량 0을 뜻하지 않음"]},
+      "passageEn": "The river once teemed with fish. It no longer does, although surveys still find a small population. The change is from ____.",
+      "promptKo": "대립의 축과 현재의 존재 여부를 모두 지키는 표현을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "abundant fish to a reduced population, not to complete absence", "errorType": "supported", "explanationKo": "과거에는 물고기가 많았고 현재는 소수 개체가 발견된다. 풍부함은 사라졌지만 존재 자체가 사라진 것은 아니다."},
+        {"id": "b", "text": "abundant fish to complete absence throughout the river", "errorType": "degree", "explanationKo": "더는 풍부하지 않음을 완전한 부재로 강화했다. still find a small population은 현재도 물고기가 있다는 직접 반례다."},
+        {"id": "c", "text": "a small fish population to a more abundant one", "errorType": "polarity", "explanationKo": "once와 no longer가 나타내는 변화의 방향을 뒤집었다. 과거가 풍부하고 현재가 소수다."},
+        {"id": "d", "text": "uncertainty about fish to proof of unchanged abundance", "errorType": "relation", "explanationKo": "현재 소수 개체의 존재를 과거 수준의 풍부함 유지로 바꾸었다. 존재 확인과 풍부함 확인은 다르다."}
+      ],
+      "correctChoiceId": "a", "evidence": ["once teemed with fish", "It no longer does", "surveys still find a small population"],
+      "translationKo": "강은 예전에 물고기로 가득했다. 지금은 그렇지 않지만 조사에서는 여전히 소수 개체가 발견된다. 변화는 풍부함에서 개체 수 감소로의 변화이지 완전한 부재로의 변화가 아니다.",
+      "relationKo": "abundant와 scarce는 수량의 대립이고 present와 absent는 존재의 대립이다. 풍부하지 않다는 부정만으로 완전히 없다고 결론 내릴 수 없으며, 이 지문은 소수 개체의 존재까지 명시한다.",
+      "requiredMeaningKo": "풍부함의 부정과 존재의 부정을 구분한 수량 변화.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-opposition-target-v1", "itemId": "JBKROW022793", "relatedSenseId": "fall-short-of:below-required-standard", "logicType": "comparison", "difficulty": "medium",
+      "logicSkill": "opposition", "decisionRuleKo": "기준에 미달하지 않는 경우에는 기준과 같거나 기준을 넘는 경우가 포함된다. 부정문만으로 초과를 단정하지 않고 경계값을 확인한다.",
+      "proposition": {"subjectKo": "올해 생산량", "relationKo": "목표와 정확히 일치함", "objectKo": "100개라는 목표", "qualifiersKo": ["지난해는 100개 미만", "올해는 exactly 100", "미달하지 않음과 초과는 다름"]},
+      "passageEn": "Last year output fell short of the target of 100 units. This year it reached exactly 100 units. This year's output therefore ____.",
+      "promptKo": "기준점에서의 정확한 관계를 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "exceeded the target because it no longer fell short", "errorType": "degree", "explanationKo": "미달하지 않는다는 사실을 초과로 바꾸었다. exactly 100은 목표와 같다는 뜻이며 초과라면 100보다 커야 한다."},
+        {"id": "b", "text": "met the target without exceeding it", "errorType": "supported", "explanationKo": "목표가 100개이고 생산량도 정확히 100개이므로 기준에 도달했지만 넘지는 않았다. 미달/일치/초과를 구분한 판단이다."},
+        {"id": "c", "text": "remained below the target despite reaching 100 units", "errorType": "polarity", "explanationKo": "목표와 같은 값을 기준 미달로 처리했다. 목표가 100개보다 높았다면 검토할 수 있지만 지문에는 그런 변경이 없다."},
+        {"id": "d", "text": "matched last year's output because the target stayed at 100 units", "errorType": "relation", "explanationKo": "목표 수치의 동일성을 실제 생산량의 동일성으로 바꾸었다. 지난해는 목표 미만이고 올해는 정확히 목표에 도달했다."}
+      ],
+      "correctChoiceId": "b", "evidence": ["fell short of the target of 100 units", "This year it reached exactly 100 units"],
+      "translationKo": "지난해 생산량은 목표인 100개에 미치지 못했다. 올해는 정확히 100개에 도달했다. 따라서 올해 생산량은 목표를 충족했지만 초과하지는 않았다.",
+      "relationKo": "기준 미달은 목표보다 작음, 충족 경계는 같음, 초과는 더 큼이다. 미달의 부정에는 같음과 더 큼이 모두 들어가므로 반대 방향 단어 하나로 기계적으로 치환하면 안 된다.",
+      "requiredMeaningKo": "정확히 기준에 도달한 상태이며 기준 초과는 아님.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-precision-cooperation-v1", "itemId": "JBKROW004080", "relatedSenseId": "conducive-to:make-result-more-likely", "logicType": "concession", "difficulty": "high",
+      "logicSkill": "precision", "decisionRuleKo": "유리한 조건이나 촉진 요인을 결과의 충분조건으로 바꾸지 않는다. 가능성을 높인다는 말과 모든 경우의 성공 보장은 다르다.",
+      "proposition": {"subjectKo": "유연한 근무시간", "relationKo": "협력에 유리한 조건을 제공함", "objectKo": "시범 팀의 협력", "qualifiersKo": ["두 구성원은 여전히 협력하지 않음", "효과의 크기와 필요조건 여부는 제시되지 않음"]},
+      "passageEn": "Flexible hours were conducive to cooperation in the pilot team, yet two members still failed to cooperate. The evidence supports the view that flexible hours ____.",
+      "promptKo": "촉진과 보장의 강도를 정확히 구분한 판단을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "ensure cooperation whenever they are introduced", "errorType": "modality", "explanationKo": "협력에 유리한 조건이라는 말을 모든 도입 사례의 협력 보장으로 강화했다. 두 구성원의 비협력도 보장 주장에 대한 반례다."},
+        {"id": "b", "text": "are required before any cooperation can occur", "errorType": "relation", "explanationKo": "협력을 돕는 조건을 협력이 가능하기 위한 필수 조건으로 바꾸었다. 유연한 시간이 없는 경우에는 협력이 불가능하다는 근거가 없다."},
+        {"id": "c", "text": "can favor cooperation without ensuring it in every case", "errorType": "supported", "explanationKo": "conducive to가 협력에 유리한 방향을 나타내고, yet 이하가 그 조건만으로 모든 구성원의 협력이 보장되지는 않는다는 점을 보여 준다."},
+        {"id": "d", "text": "caused every instance of failed cooperation in the team", "errorType": "causality", "explanationKo": "유연한 시간이 있었는데도 실패했다는 사실을 그 조건 때문에 실패했다는 인과로 바꾸고, 실패 범위도 every로 확대했다."}
+      ],
+      "correctChoiceId": "c", "evidence": ["were conducive to cooperation", "yet two members still failed to cooperate"],
+      "translationKo": "유연한 근무시간은 시범 팀의 협력에 유리한 조건이었지만 두 구성원은 여전히 협력하지 않았다. 유연한 시간은 협력을 도울 수 있으나 모든 경우의 협력을 보장하지는 않는다.",
+      "relationKo": "도움이 되는 조건과 결과의 보장을 분리한다. 관찰된 실패는 보장이 아님을 보여 주지만 그 조건이 아무 도움도 없었다거나 실패의 원인이라고 입증하지는 않는다.",
+      "requiredMeaningKo": "유리한 방향의 기여는 유지하되 필수성·충분성·보장을 덧붙이지 않음.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-precision-permit-v1", "itemId": "JBKROW002049", "relatedSenseId": "abide-by:follow-governing-rule", "logicType": "condition", "difficulty": "high",
+      "logicSkill": "precision", "decisionRuleKo": "Only A are B는 B라면 A라는 필요조건 관계다. A가 확인됐다는 이유로 B나 그 이후의 결과까지 확정하지 않는다.",
+      "proposition": {"subjectKo": "신청자 누르", "relationKo": "안전 규칙을 지킴", "objectKo": "자격의 한 필요조건", "qualifiersKo": ["자격이 있으면 규칙을 지켜야 함", "규칙 준수만으로 자격은 확정되지 않음", "자격만으로 승인도 보장되지 않음"]},
+      "passageEn": "Only applicants who abide by the safety rules are eligible for a permit. Eligibility alone does not guarantee approval. The council has confirmed that Noor abides by the rules, but has said nothing more about the application. It follows that ____.",
+      "promptKo": "필요조건·자격·승인을 구분한 결론을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "Noor's compliance establishes both eligibility and eventual approval", "errorType": "relation", "explanationKo": "규칙 준수라는 필요조건을 자격의 충분조건으로 바꾸고, 자격을 승인 보장으로 다시 강화했다. 두 연결 모두 지문이 허용하지 않는다."},
+        {"id": "b", "text": "Noor's lack of confirmed approval establishes a failure to follow the rules", "errorType": "polarity", "explanationKo": "승인 미확인을 규칙 위반으로 바꾸었다. 지문은 누르의 규칙 준수를 확인했으며, 승인에 대한 침묵은 거절이나 위반의 증거가 아니다."},
+        {"id": "c", "text": "Noor can be eligible regardless of whether the safety rules are followed", "errorType": "scope", "explanationKo": "only가 설정한 제한을 없앴다. 규칙을 지키지 않는 신청자는 자격을 가질 수 없다는 필요조건을 유지해야 한다."},
+        {"id": "d", "text": "Noor meets one necessary condition while eligibility and approval remain unconfirmed", "errorType": "supported", "explanationKo": "규칙 준수는 자격이 있는 사람에게 반드시 요구되는 조건이다. 누르는 그 조건을 충족했지만 규칙 준수만으로 자격이 생긴다는 충분조건은 주어지지 않았고, 승인도 확인되지 않았다."}
+      ],
+      "correctChoiceId": "d", "evidence": ["Only applicants who abide by the safety rules are eligible for a permit", "Eligibility alone does not guarantee approval", "Noor abides by the rules", "has said nothing more about the application"],
+      "translationKo": "안전 규칙을 지키는 신청자만 허가 자격이 있으며, 자격만으로 승인이 보장되지는 않는다. 당국은 누르가 규칙을 지킨다는 점만 확인했다. 누르는 한 필요조건을 충족했지만 자격과 승인은 아직 확인되지 않았다.",
+      "relationKo": "자격 → 규칙 준수라는 방향은 주어졌지만 규칙 준수 → 자격이라는 역방향은 주어지지 않았다. 또한 자격과 승인을 분리했으므로 어느 단계도 건너뛸 수 없다. 미확인은 거짓이나 거절과 다르다.",
+      "requiredMeaningKo": "필수 조건 하나의 충족과 전체 자격·최종 승인 확정을 구분함.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다. 학습용 가상 상황입니다."
+    },
+    {
+      "id": "sc-paraphrase-scanner-v1", "itemId": "JBKROW004038", "relatedSenseId": "work-out:solve-problem", "logicType": "elaboration", "difficulty": "high",
+      "logicSkill": "paraphrase", "decisionRuleKo": "같은 의미는 다른 동사·구문으로 표현될 수 있다. 표현이 바뀌어도 해결안의 도출과 실제 성공의 검증을 구분하고, 같은 단어가 반복된다는 이유만으로 정답을 고르지 않는다.",
+      "proposition": {"subjectKo": "기술자들", "relationKo": "해결 방법을 생각해 냄", "objectKo": "전원 전환 중 스캐너 작동을 유지하는 방법", "qualifiersKo": ["제안한 방법은 아직 시험되지 않음", "방법의 실제 성공은 미검증"]},
+      "passageEn": "The engineers worked out how to keep the scanner running during a power change, but the proposed method has not yet been tested. Their achievement so far is ____.",
+      "promptKo": "표현을 바꾸되 확인된 성과의 범위를 지킨 재진술을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "devising a method while leaving its practical success unverified", "errorType": "supported", "explanationKo": "worked out how to는 문제를 해결할 방법을 생각해 냈다는 뜻이다. 아직 시험하지 않았으므로 방법 도출과 실제 성공 검증을 분리해야 한다."},
+        {"id": "b", "text": "working out that the scanner has already passed a practical test", "errorType": "modality", "explanationKo": "working out이라는 표면 표현을 반복했지만 has not yet been tested와 반대되는 완료된 시험을 추가했다. 같은 단어가 있다고 같은 뜻은 아니다."},
+        {"id": "c", "text": "identifying why an old method failed without proposing an alternative", "errorType": "relation", "explanationKo": "새로 사용할 방법을 도출했다는 정보를 과거 실패의 원인 분석으로 바꾸고, 방법 제안 자체를 부정했다."},
+        {"id": "d", "text": "putting a tested replacement into use during the power change", "errorType": "scope", "explanationKo": "해결 방법을 생각한 것을 검증된 대체 장치의 실제 사용으로 확대했다. 시험 완료·대체 장치·실행 모두 지문에 없는 성과다."}
+      ],
+      "correctChoiceId": "a", "evidence": ["worked out how to keep the scanner running", "the proposed method has not yet been tested"],
+      "translationKo": "기술자들은 전원 전환 중에도 스캐너를 작동시키는 방법을 생각해 냈지만 제안한 방법은 아직 시험하지 않았다. 지금까지의 성과는 방법을 도출한 것이며 실제 성공은 검증되지 않았다.",
+      "relationKo": "worked out how to와 devised a method는 해결 방법 도출이라는 의미를 공유한다. has not yet been tested의 시간·검증 제약도 유지해야 한다. 재진술은 독립적인 새 증거가 아니라 같은 내용을 다른 표현으로 보존한 것이다.",
+      "requiredMeaningKo": "해결 방법은 도출했으나 실제 작동 성공까지 확인한 것은 아님.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-paraphrase-deadlines-v1", "itemId": "JBKROW005017", "relatedSenseId": "gloss-over:avoid-unpleasant-detail", "logicType": "elaboration", "difficulty": "medium",
+      "logicSkill": "paraphrase", "decisionRuleKo": "재진술에서는 어휘의 모양보다 주장 대상·부정·정도의 일치를 본다. 일부를 언급하고 자세한 설명을 피한다는 뜻을 전면 누락이나 영향 없음으로 바꾸지 않는다.",
+      "proposition": {"subjectKo": "보고서", "relationKo": "일정 지연은 인정하지만 영향을 충분히 다루지 않음", "objectKo": "두 차례 마감일 미준수의 결과", "qualifiersKo": ["두 차례 지연은 언급됨", "결과를 자세히 다루지 않음", "결과가 없었다고 증명한 것은 아님"]},
+      "passageEn": "Although the report mentions two missed deadlines, it glosses over their consequences. A faithful paraphrase is that the report ____.",
+      "promptKo": "어휘가 달라도 원래 주장과 일치하는 표현을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "omits every reference to both the delays and their consequences", "errorType": "degree", "explanationKo": "충분히 설명하지 않음을 모든 언급의 삭제로 강화했다. 특히 두 차례 마감일을 놓쳤다는 사실은 명시적으로 언급했다고 한다."},
+        {"id": "b", "text": "acknowledges the delays but avoids examining their effects in sufficient detail", "errorType": "supported", "explanationKo": "mentions는 일정 지연의 인정, glosses over는 그 결과를 충분히 자세히 다루지 않음으로 바꾸어 표현했다. 대상과 대조 관계, 설명의 정도가 유지된다."},
+        {"id": "c", "text": "explains the effects thoroughly while saying little about the missed dates", "errorType": "relation", "explanationKo": "지연 사실과 그 결과에 대한 설명 수준을 뒤집었다. 자세히 다루지 않는 대상은 dates가 아니라 consequences다."},
+        {"id": "d", "text": "demonstrates that the missed deadlines had no serious consequences", "errorType": "modality", "explanationKo": "결과를 자세히 설명하지 않음을 심각한 결과가 없다는 증명으로 바꾸었다. 설명의 부족은 영향의 부재를 입증하지 않는다."}
+      ],
+      "correctChoiceId": "b", "evidence": ["mentions two missed deadlines", "glosses over their consequences"],
+      "translationKo": "보고서는 두 차례 마감일을 지키지 못한 사실을 언급하지만 그 결과를 얼버무린다. 즉 일정 지연은 인정하되 그 영향을 충분히 자세히 살펴보지는 않는다.",
+      "relationKo": "mentions → acknowledges, consequences → effects, glosses over → avoids examining in sufficient detail로 표현이 달라져도 동일한 명제를 구성할 수 있다. 동어반복 회피는 낱말의 반복 여부만 보는 규칙이 아니며, 다른 표현으로 바꿨다는 이유만으로 새 근거나 새 사실이 생기지도 않는다.",
+      "requiredMeaningKo": "지연의 인정과 그 결과에 대한 불충분한 설명을 동시에 보존함.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-roles-jury-v1", "itemId": "JBKROW023301", "relatedSenseId": "jury-foreman:leader-of-jury", "logicType": "comparison", "difficulty": "high",
+      "logicSkill": "roles", "decisionRuleKo": "문법상 주어와 행위의 주체를 분리한다. 수동태의 by와 관계절의 whose가 각각 누구의 행위·소유 관계를 나타내는지 본문에서 확인한다.",
+      "proposition": {"subjectKo": "배심원 두 명 / 판사", "relationKo": "의문을 제기함 / 감사를 표함", "objectKo": "대표의 권고 / 배심원 대표", "qualifiersKo": ["권고의 주인은 대표", "권고에 의문을 제기한 사람은 배심원 두 명", "감사의 이유는 대표의 절차 설명"]},
+      "passageEn": "The jury foreman, whose recommendation was questioned by two jurors, was later thanked by the judge for clarifying the procedure. The passage identifies ____.",
+      "promptKo": "행위자와 대상을 정확히 연결한 표현을 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "the foreman as the questioner and the judge as the recipient of thanks", "errorType": "relation", "explanationKo": "문장 맨 앞의 foreman을 질문 행위자로 읽고 감사의 방향도 뒤집었다. by two jurors와 by the judge가 각각 행위자를 표시한다."},
+        {"id": "b", "text": "the judge as the questioner and the jurors as the recipients of thanks", "errorType": "relation", "explanationKo": "판사는 감사한 사람이며 의문을 제기한 사람은 배심원 두 명이다. 감사를 받은 대상은 주절 주어인 대표다."},
+        {"id": "c", "text": "the jurors as the questioners and the foreman as the recipient of thanks", "errorType": "supported", "explanationKo": "was questioned by two jurors의 행위자는 배심원 두 명이다. 주절의 대표는 was thanked의 대상이며 감사의 행위자는 판사다."},
+        {"id": "d", "text": "the jurors as the authors of the recommendation and the judge as its recipient", "errorType": "relation", "explanationKo": "whose는 선행사인 대표의 권고라는 뜻이다. 배심원들은 권고의 작성자로 제시되지 않았고 판사는 권고의 수신자로 제시되지 않았다."}
+      ],
+      "correctChoiceId": "c", "evidence": ["The jury foreman, whose recommendation was questioned by two jurors", "was later thanked by the judge for clarifying the procedure"],
+      "translationKo": "배심원 두 명은 대표의 권고에 의문을 제기했다. 그 대표는 절차를 명확히 설명한 데 대해 나중에 판사에게 감사를 받았다. 의문을 제기한 사람은 배심원들이고 감사를 받은 사람은 대표다.",
+      "relationKo": "배심원 두 명 → 의문 제기 → 대표의 권고, 판사 → 감사 → 대표라는 두 관계를 복원한다. 영어 문장의 앞자리에 나온 명사나 가까이 있는 명사를 기계적으로 모든 동사의 행위자로 연결하지 않는다.",
+      "requiredMeaningKo": "관계절과 주절의 두 수동 관계에서 각각의 행위자와 대상을 보존함.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다. 학습용 가상 상황입니다."
+    },
+    {
+      "id": "sc-roles-report-v1", "itemId": "JBKROW007057", "relatedSenseId": "gloss-over:avoid-unpleasant-detail", "logicType": "claim-evidence", "difficulty": "high",
+      "logicSkill": "roles", "decisionRuleKo": "수식받는 명사와 행위자를 혼동하지 않는다. faced by residents와 glossed over by the committee는 서로 다른 관계이며, 관계절의 목적어도 따로 연결한다.",
+      "proposition": {"subjectKo": "위원회 / 자문가", "relationKo": "위험을 피상적으로 다룸 / 보고서를 비판함", "objectKo": "주민이 직면한 위험 / 위원회 보고서", "qualifiersKo": ["주민은 위험을 겪는 사람", "피상적으로 다룬 행위자는 위원회", "보고서를 비판한 사람은 자문가"]},
+      "passageEn": "The risks faced by residents were glossed over by the committee in a report that the consultant later criticized. The agents responsible for the superficial treatment and the later criticism are, respectively, ____.",
+      "promptKo": "위험을 피상적으로 다룬 행위자와 보고서를 비판한 행위자를 순서대로 고르세요.", "blankMarker": "____",
+      "choices": [
+        {"id": "a", "text": "the residents and the committee", "errorType": "relation", "explanationKo": "risks에 가까운 residents를 glossed over의 행위자로 잘못 연결했다. residents는 위험에 직면한 사람이고 피상적으로 다룬 주체는 by the committee다."},
+        {"id": "b", "text": "the consultant and the residents", "errorType": "relation", "explanationKo": "자문가는 보고서를 비판한 사람이다. 위험을 얼버무린 행위자나 주민의 비판은 본문에 이렇게 연결되어 있지 않다."},
+        {"id": "c", "text": "the committee and the report", "errorType": "relation", "explanationKo": "첫 행위자는 맞지만 보고서를 비판 행위자로 바꾸었다. report는 that the consultant later criticized의 목적어이고 consultant가 비판 주체다."},
+        {"id": "d", "text": "the committee and the consultant", "errorType": "supported", "explanationKo": "위원회는 주민이 직면한 위험을 보고서에서 피상적으로 다뤘고 자문가는 나중에 그 보고서를 비판했다. 각 동사의 행위자를 별도로 연결했다."}
+      ],
+      "correctChoiceId": "d", "evidence": ["risks faced by residents", "were glossed over by the committee", "a report that the consultant later criticized"],
+      "translationKo": "위원회는 주민들이 직면한 위험을 보고서에서 얼버무렸고 자문가는 나중에 그 보고서를 비판했다. 피상적으로 다룬 행위는 위원회에, 비판 행위는 자문가에 연결된다.",
+      "relationKo": "주민 → 직면함 → 위험, 위원회 → 피상적으로 다룸 → 위험, 자문가 → 비판함 → 보고서를 분리한다. 같은 문장 안에서도 명사마다 맡는 역할이 다르며 수동태나 관계절은 그 역할을 뒤집지 않는다.",
+      "requiredMeaningKo": "주민·위원회·자문가를 서로 다른 관계의 참여자로 정확히 배치함.", "authorship": "generated", "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님 · 연결 어휘의 뜻은 기존 단어장 자료를 사용했습니다."
+    },
+    {
+      "id": "sc-rebuttal-shelter-v1",
+      "itemId": "JBKROW018320",
+      "relatedSenseId": "conducive-to:make-result-more-likely",
+      "logicType": "concession",
+      "difficulty": "medium",
+      "logicSkill": "opposition",
+      "decisionRuleKo": "통념에 붙은 always와 보고서에 붙은 often을 화자별로 나눈다.",
+      "passageEn": "Some planners assume that an extra shelter always raises bus use. The report does not share that assumption: shelter is often conducive to ridership in exposed areas, but fares and routes still matter. The report's own position is that ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "bus use always rises in exposed areas when shelters are added",
+          "errorType": "scope",
+          "explanationKo": "보고서의 often을 always로 바꿨다. 예외 가능성을 지웠다.",
+          "mutation": {
+            "kind": "frequency",
+            "from": "often",
+            "to": "always",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "b",
+          "text": "extra shelter can help ridership without guaranteeing an increase",
+          "errorType": "supported",
+          "explanationKo": "노출된 곳에서 도움이 되는 사례가 있지만 다른 요인도 남아 있어 증가를 보장하지 않는다."
+        },
+        {
+          "id": "c",
+          "text": "the report shares the planners' assumption of guaranteed gains",
+          "errorType": "relation",
+          "explanationKo": "보고서는 그 가정을 공유하지 않는다고 명시했다.",
+          "mutation": {
+            "kind": "attribution",
+            "from": "The report does not share that assumption",
+            "to": "the report shares",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "d",
+          "text": "higher fares are the only reason for low ridership",
+          "errorType": "causality",
+          "explanationKo": "요금은 여러 요인 중 하나일 뿐이며 유일한 원인이라고 하지 않았다."
+        }
+      ],
+      "correctChoiceId": "b",
+      "evidence": [
+        "Some planners assume that an extra shelter always raises bus use",
+        "The report does not share that assumption",
+        "often conducive to ridership in exposed areas"
+      ],
+      "translationKo": "일부 교통 계획 담당자는 승강장에 지붕을 더하면 언제나 버스 이용이 늘어난다고 생각한다. 보고서는 그 가정을 받아들이지 않는다. 바람이나 비에 노출된 곳에서 지붕은 버스 이용을 돕는 경우가 많지만 요금과 노선도 여전히 중요하다.",
+      "relationKo": "계획 담당자의 통념 → 보고서가 그 보장을 거부 → 특정 조건에서의 도움은 인정.",
+      "requiredMeaningKo": "노출된 곳에서는 지붕이 이용 증가에 도움이 될 수 있으나 보장하지 않는다.",
+      "analysis": {
+        "relation": "rebuttal",
+        "directionKo": "통념에 붙은 always와 보고서에 붙은 often을 화자별로 나눈다.",
+        "propositionKo": "노출된 곳에서는 지붕이 이용 증가에 도움이 될 수 있으나 보장하지 않는다.",
+        "qualifiersKo": [
+          "인용된 계획 담당자의 관점 ≠ 보고서의 결론",
+          "노출된 지역이라는 범위"
+        ],
+        "syntax": {
+          "kind": "punctuation",
+          "spans": [
+            "The report does not share that assumption:",
+            "but fares and routes still matter"
+          ],
+          "skeletonKo": "보고서는 그 가정을 공유하지 않는다: 그 이유와 단서를 뒤에서 설명한다.",
+          "connectionKo": "콜론 뒤는 통념의 반복이 아니라 보고서가 제시하는 제한이다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-cause-orchard-v1",
+      "itemId": "JBKROW021061",
+      "relatedSenseId": "conducive-to:make-result-more-likely",
+      "logicType": "cause-effect",
+      "difficulty": "medium",
+      "logicSkill": "precision",
+      "decisionRuleKo": "무엇을 바꾸고 무엇을 고정했는지 표시한 뒤 효과의 범위와 강도를 제한한다.",
+      "passageEn": "To test whether shade was conducive to seedling survival, staff assigned identical plots by lot to shade or full sun and watered them equally. Shaded seedlings survived more often, although some died in both groups. Under these conditions, ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "seedling survival caused staff to assign plots to shade",
+          "errorType": "causality",
+          "explanationKo": "직원이 무작위로 먼저 배정하고 이후 생존을 관찰했다. 방향이 반대다."
+        },
+        {
+          "id": "b",
+          "text": "shade always kept seedlings alive",
+          "errorType": "scope",
+          "explanationKo": "더 자주 생존했다는 관찰은 항상 살아남았다는 뜻이 아니다. 실제로 그늘에서도 일부 죽었다.",
+          "mutation": {
+            "kind": "frequency",
+            "from": "survived more often",
+            "to": "always",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "c",
+          "text": "the same survival advantage was shown for all plant species",
+          "errorType": "scope",
+          "explanationKo": "이 실험의 대상은 시험한 묘목이다. 전 식물 종이 되려면 그 범위를 시험해야 한다.",
+          "mutation": {
+            "kind": "category",
+            "from": "Shaded seedlings",
+            "to": "all plant species",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "d",
+          "text": "shade improved the chance of survival for the tested seedlings",
+          "errorType": "supported",
+          "explanationKo": "배정과 급수 통제 후 생존 비율의 방향이 양호했다. 시험 범위를 넘기거나 예외를 지우지 않는다."
+        }
+      ],
+      "correctChoiceId": "d",
+      "evidence": [
+        "assigned identical plots by lot",
+        "watered them equally",
+        "Shaded seedlings survived more often",
+        "some died in both groups"
+      ],
+      "translationKo": "그늘이 묘목 생존에 도움이 되는지 시험하려고 직원들은 동일한 구획을 제비뽑기로 그늘과 직사광선 조건에 배정하고 물은 동일하게 주었다. 그늘의 묘목이 살아남는 경우가 더 많았지만 두 집단 모두에서 죽은 묘목도 있었다.",
+      "relationKo": "통제된 실험에서 그늘 조건을 바꿈 → 생존 차이 관찰. 이 조건에서의 도움이지 예외 없는 보장은 아님.",
+      "requiredMeaningKo": "묘목을 그늘에 두면 이 시험에서는 생존 가능성이 높아졌다고 볼 수 있다.",
+      "analysis": {
+        "relation": "causality",
+        "directionKo": "무엇을 바꾸고 무엇을 고정했는지 표시한 뒤 효과의 범위와 강도를 제한한다.",
+        "propositionKo": "묘목을 그늘에 두면 이 시험에서는 생존 가능성이 높아졌다고 볼 수 있다.",
+        "qualifiersKo": [
+          "배정은 무작위",
+          "물은 동일",
+          "두 집단 모두 예외 있음"
+        ],
+        "syntax": {
+          "kind": "parallel",
+          "spans": [
+            "to shade or full sun",
+            "and watered them equally"
+          ],
+          "skeletonKo": "직원들이 구획을 배정했고 동일하게 물을 줬다.",
+          "connectionKo": "shade와 full sun은 실험 조건의 선택지다. 물 주기는 두 조건에 공통으로 적용된다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-listing-screening-v1",
+      "itemId": "JBKROW002047",
+      "relatedSenseId": "a-wide-range-of:many-different-kinds",
+      "logicType": "elaboration",
+      "difficulty": "medium",
+      "logicSkill": "roles",
+      "decisionRuleKo": "세미콜론 좌우의 주어와 대상을 각각 짝지은 다음, 빠진 동사만 옮긴다.",
+      "passageEn": "The network offers a wide range of screenings: district clinics screen adults on weekdays; mobile teams, children on weekends. The schedule assigns ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "the children the task of screening the mobile teams on weekends",
+          "errorType": "relation",
+          "explanationKo": "검진을 받는 아동을 행위자로, 이동팀을 대상으로 바꿨다.",
+          "mutation": {
+            "kind": "roles",
+            "from": "mobile teams, children on weekends",
+            "to": "the children the task of screening",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "b",
+          "text": "the mobile teams the task of screening children on weekends",
+          "errorType": "supported",
+          "explanationKo": "둘째 절의 주어는 이동팀, 목적어는 아동, 시점은 주말이다."
+        },
+        {
+          "id": "c",
+          "text": "the district clinics a second task of supervising the mobile teams",
+          "errorType": "relation",
+          "explanationKo": "둘째 절에 복원할 수 있는 말은 screen이다. 감독하는 관계는 어디에도 없다.",
+          "mutation": {
+            "kind": "ellipsis",
+            "from": "district clinics screen adults on weekdays",
+            "to": "supervising",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "d",
+          "text": "both providers the task of screening all ages on weekdays",
+          "errorType": "scope",
+          "explanationKo": "검진 대상과 시점은 두 제공자에게 같은 방식으로 배정되지 않았다. 대상 범위를 합쳤다.",
+          "mutation": {
+            "kind": "category",
+            "from": "adults on weekdays",
+            "to": "all ages",
+            "verdict": "contradiction"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "evidence": [
+        "district clinics screen adults on weekdays",
+        "mobile teams, children on weekends"
+      ],
+      "translationKo": "이 네트워크는 여러 종류의 검진을 제공한다. 지역 진료소는 평일에 성인을 검진하고, 이동 검진팀은 주말에 아동을 검진한다.",
+      "relationKo": "두 절은 검진 계획의 나열이다. 두 번째 절의 동사를 복원해 누가 언제 누구를 검진하는지 각각 연결한다.",
+      "requiredMeaningKo": "이동 검진팀이 주말 아동 검진을 담당한다.",
+      "analysis": {
+        "relation": "listing",
+        "directionKo": "세미콜론 좌우의 주어와 대상을 각각 짝지은 다음, 빠진 동사만 옮긴다.",
+        "propositionKo": "이동 검진팀이 주말 아동 검진을 담당한다.",
+        "qualifiersKo": [
+          "일정이므로 실제 완료 여부는 언급하지 않음"
+        ],
+        "syntax": {
+          "kind": "ellipsis",
+          "spans": [
+            "district clinics screen adults on weekdays",
+            "mobile teams, children on weekends"
+          ],
+          "skeletonKo": "지역 진료소가 성인을 검진한다 / 이동팀이 아동을 [검진한다].",
+          "connectionKo": "두 번째 절에는 screen만 보충한다. 첫 절의 주어·목적어·시점은 보충 대상이 아니다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-example-index-v1",
+      "itemId": "JBKROW004059",
+      "relatedSenseId": "zoom-in-on:give-close-attention",
+      "logicType": "general-specific",
+      "difficulty": "medium",
+      "logicSkill": "hierarchy",
+      "decisionRuleKo": "사례의 수와 일반 진술의 수량·빈도 표현을 별개로 표시한다.",
+      "passageEn": "Museum catalogs often omit mundane entries. To illustrate the point, the curator zooms in on a single catalog that omits repair receipts but lists postage expenses. That catalog is ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "a counterexample showing that no mundane entries were left out",
+          "errorType": "polarity",
+          "explanationKo": "수리 영수증이 실제로 누락되었다. 누락이 전혀 없다는 반례가 아니다."
+        },
+        {
+          "id": "b",
+          "text": "proof that all museum catalogs omit their repair receipts",
+          "errorType": "scope",
+          "explanationKo": "이 목록 하나의 수리 영수증 누락을 전체 목록으로 확대했다.",
+          "mutation": {
+            "kind": "category",
+            "from": "a single catalog",
+            "to": "all museum catalogs",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "c",
+          "text": "an example of a catalog omitting some ordinary material",
+          "errorType": "supported",
+          "explanationKo": "수리 영수증 누락은 일부 일상적 자료 누락을 보여주는 사례다. 우편 요금 기록과도 모순되지 않는다."
+        },
+        {
+          "id": "d",
+          "text": "proof that catalogs always omit mundane entries",
+          "errorType": "scope",
+          "explanationKo": "앞의 일반 진술은 often이다. 한 사례로 always를 입증하거나 빈도를 올릴 수 없다.",
+          "mutation": {
+            "kind": "frequency",
+            "from": "often omit mundane entries",
+            "to": "always",
+            "verdict": "unsupported"
+          }
+        }
+      ],
+      "correctChoiceId": "c",
+      "evidence": [
+        "often omit mundane entries",
+        "To illustrate the point",
+        "a single catalog",
+        "omits repair receipts but lists postage expenses"
+      ],
+      "translationKo": "박물관 목록은 일상적인 항목을 자주 빠뜨린다. 이 점을 보여주려고 학예사는 수리 영수증은 빠뜨리지만 우편 요금은 적은 목록 하나를 자세히 살핀다.",
+      "relationKo": "일반 경향 → 그 경향을 보여주는 단일 사례. 사례는 모든 목록이나 모든 항목에 대한 증명이 아니다.",
+      "requiredMeaningKo": "일상적인 항목이 일부 누락될 수 있다는 사례.",
+      "analysis": {
+        "relation": "example",
+        "directionKo": "사례의 수와 일반 진술의 수량·빈도 표현을 별개로 표시한다.",
+        "propositionKo": "일상적인 항목이 일부 누락될 수 있다는 사례.",
+        "qualifiersKo": [
+          "목록 하나에만 구체 사실이 주어짐",
+          "빠뜨리는 경우가 많다는 진술"
+        ]
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-rebuttal-auditors-v1",
+      "itemId": "APPROW02128",
+      "relatedSenseId": "take-for-granted:assume-without-checking",
+      "logicType": "concession",
+      "difficulty": "medium",
+      "logicSkill": "paraphrase",
+      "decisionRuleKo": "did not 뒤에서 회복할 앞말과, 실제로 확인하지 않은 대상을 구분한다.",
+      "passageEn": "Earlier consultants took it for granted that every local supplier could meet a ten-day deadline; the audit team did not. It verified capacity at three suppliers, and left the others unclassified. The audit team's ruling was that ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "capacity was verified for three suppliers but not established for the rest",
+          "errorType": "supported",
+          "explanationKo": "세 곳은 확인했지만 나머지는 미분류다. 불가능하다는 판단은 추가하지 않는다."
+        },
+        {
+          "id": "b",
+          "text": "the audit team took timely delivery by all suppliers for granted",
+          "errorType": "relation",
+          "explanationKo": "모든 공급처가 기한을 지킨다는 전제를 자문진에서 감사팀으로 옮겼다.",
+          "mutation": {
+            "kind": "attribution",
+            "from": "Earlier consultants",
+            "to": "the audit team",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "c",
+          "text": "the team did not verify capacity at any supplier",
+          "errorType": "relation",
+          "explanationKo": "did not은 당연시하지 않았다는 뜻이다. verify를 임의로 회복했으며 실제로 세 곳을 확인했다.",
+          "mutation": {
+            "kind": "ellipsis",
+            "from": "the audit team did not",
+            "to": "did not verify",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "d",
+          "text": "capacity at every supplier was verified once three passed the check",
+          "errorType": "scope",
+          "explanationKo": "확인된 세 곳의 결과를 점검하지 않은 공급처 전체로 확대했다.",
+          "mutation": {
+            "kind": "category",
+            "from": "verified capacity at three suppliers",
+            "to": "every supplier",
+            "verdict": "unsupported"
+          }
+        }
+      ],
+      "correctChoiceId": "a",
+      "evidence": [
+        "Earlier consultants took it for granted",
+        "the audit team did not",
+        "verified capacity at three suppliers",
+        "left the others unclassified"
+      ],
+      "translationKo": "이전 자문진은 모든 지역 공급처가 열흘 기한을 맞출 수 있다고 당연하게 여겼다. 감사팀은 그렇게 가정하지 않았다. 세 곳의 역량을 확인했고 나머지는 미분류 상태로 두었다.",
+      "relationKo": "자문진의 가정 → 감사팀의 비수용 → 확인한 세 곳에만 제한한 결론.",
+      "requiredMeaningKo": "세 공급처의 역량만 확인했고 나머지의 역량은 단정하지 않았다.",
+      "analysis": {
+        "relation": "rebuttal",
+        "directionKo": "did not 뒤에서 회복할 앞말과, 실제로 확인하지 않은 대상을 구분한다.",
+        "propositionKo": "세 공급처의 역량만 확인했고 나머지의 역량은 단정하지 않았다.",
+        "qualifiersKo": [
+          "세 곳 확인",
+          "유보는 불가능 판정이 아님"
+        ],
+        "syntax": {
+          "kind": "ellipsis",
+          "spans": [
+            "Earlier consultants took it for granted",
+            "the audit team did not"
+          ],
+          "skeletonKo": "자문진은 전 공급처의 역량을 당연시했다 / 감사팀은 [당연시하지] 않았다.",
+          "connectionKo": "did not은 앞 절의 동작 took it for granted를 받는다. 조사 자체를 하지 않았다는 뜻은 아니다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-concession-controls-v1",
+      "itemId": "JBKROW006121",
+      "relatedSenseId": "work-out:solve-problem",
+      "logicType": "concession",
+      "difficulty": "medium",
+      "logicSkill": "roles",
+      "decisionRuleKo": "although의 내용도 사실로 둔다. did not 뒤에는 같은 동작만 복원한다.",
+      "passageEn": "Although the controls often failed in the first trial, the engineers worked out how to stabilize them in the second; the observers did not. The report credits ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "the observers, rather than the engineers, with finding the solution",
+          "errorType": "relation",
+          "explanationKo": "안정화 방법을 알아낸 엔지니어와 관찰자의 역할을 바꿨다.",
+          "mutation": {
+            "kind": "roles",
+            "from": "the engineers worked out how to stabilize them",
+            "to": "the observers",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "b",
+          "text": "the engineers with finding a way to stabilize the controls",
+          "errorType": "supported",
+          "explanationKo": "해결 방식을 찾아낸 주체와 대상이 본문과 같다."
+        },
+        {
+          "id": "c",
+          "text": "the observers with refusing to attend the second trial",
+          "errorType": "relation",
+          "explanationKo": "did not 다음에 시험 참석을 임의로 넣었다. 둘째 시험 불참이나 거부는 언급되지 않았다.",
+          "mutation": {
+            "kind": "ellipsis",
+            "from": "the observers did not",
+            "to": "refusing to attend",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "d",
+          "text": "the engineers with preventing a failure that always occurred in the first trial",
+          "errorType": "scope",
+          "explanationKo": "often을 always로 바꿨다. 해결 주체가 같아도 실패 빈도에 근거 없는 내용을 더했다.",
+          "mutation": {
+            "kind": "frequency",
+            "from": "often failed",
+            "to": "always occurred",
+            "verdict": "unsupported"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "evidence": [
+        "Although the controls often failed in the first trial",
+        "the engineers worked out how to stabilize them",
+        "the observers did not"
+      ],
+      "translationKo": "첫 시험에서 제어 장치가 자주 고장 났지만 두 번째 시험에서 안정화 방법을 알아낸 쪽은 엔지니어였다. 관찰자들은 방법을 알아내지 못했다.",
+      "relationKo": "첫 시험의 잦은 실패를 인정한 뒤 둘째 시험의 해결과 해결 주체를 제시한다.",
+      "requiredMeaningKo": "엔지니어에게 둘째 시험의 해결 공을 돌린다.",
+      "analysis": {
+        "relation": "concession",
+        "directionKo": "although의 내용도 사실로 둔다. did not 뒤에는 같은 동작만 복원한다.",
+        "propositionKo": "엔지니어에게 둘째 시험의 해결 공을 돌린다.",
+        "qualifiersKo": [
+          "첫 시험과 둘째 시험의 사건을 구분",
+          "보고서가 공을 돌릴 사람을 묻는 질문"
+        ],
+        "syntax": {
+          "kind": "ellipsis",
+          "spans": [
+            "the engineers worked out how to stabilize them",
+            "the observers did not"
+          ],
+          "skeletonKo": "엔지니어는 해결했다 / 관찰자는 [해결하지] 않았다.",
+          "connectionKo": "did not의 생략 내용은 안정화 방법을 알아냈다는 동작이다. 관찰이나 둘째 시험 참여 여부는 판단할 수 없다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-contrast-savings-v1",
+      "itemId": "JBKROW008146",
+      "relatedSenseId": "work-out:calculate-value",
+      "logicType": "comparison",
+      "difficulty": "medium",
+      "logicSkill": "precision",
+      "decisionRuleKo": "연결어마다 양쪽 명제를 따로 긋고 집단·기준점·시점을 써 둔다.",
+      "passageEn": "The analyst worked out a saving for tenants in 2018, but landlords then paid more. By 2024 the landlords' costs had also fallen; nevertheless, the report did not compare either group's 2024 costs with zero. The report therefore establishes that ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "landlords saved money in 2018 while tenants paid more",
+          "errorType": "relation",
+          "explanationKo": "2018년 어느 집단의 비용이 늘고 줄었는지를 뒤바꿨다.",
+          "mutation": {
+            "kind": "roles",
+            "from": "landlords then paid more",
+            "to": "landlords saved money",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "b",
+          "text": "landlords and tenants reached zero cost by 2024",
+          "errorType": "degree",
+          "explanationKo": "낮아짐과 0 도달은 다르다. 보고서는 0 여부를 확인하지 않았다."
+        },
+        {
+          "id": "c",
+          "text": "landlords paid more in 2018 but their costs had fallen by 2024",
+          "errorType": "supported",
+          "explanationKo": "역접마다 대비하는 축을 구분하고 서로 다른 시점의 두 설명을 유지한 재진술이다."
+        },
+        {
+          "id": "d",
+          "text": "the results for the tenants in 2018 apply to every group in 2024",
+          "errorType": "scope",
+          "explanationKo": "2018년 특정 집단의 결과를 2024년 모든 집단으로 옮겼다.",
+          "mutation": {
+            "kind": "category",
+            "from": "a saving for tenants in 2018",
+            "to": "every group in 2024",
+            "verdict": "unsupported"
+          }
+        }
+      ],
+      "correctChoiceId": "c",
+      "evidence": [
+        "a saving for tenants in 2018",
+        "landlords then paid more",
+        "By 2024 the landlords' costs had also fallen",
+        "did not compare either group's 2024 costs with zero"
+      ],
+      "translationKo": "분석가는 2018년 임차인의 비용 절감을 계산했지만 당시 임대인 비용은 늘었다. 2024년까지 임대인 비용도 낮아졌으나 보고서는 두 집단의 2024년 비용이 0인지 비교하지 않았다.",
+      "relationKo": "첫 대조는 2018년 두 집단의 방향, 뒤의 nevertheless는 2024년 감소에서 0 여부를 알 수 없다는 제약이다.",
+      "requiredMeaningKo": "시점·집단이 다르며, 임대인의 비용 감소는 무비용을 뜻하지 않는다.",
+      "analysis": {
+        "relation": "contrast",
+        "directionKo": "연결어마다 양쪽 명제를 따로 긋고 집단·기준점·시점을 써 둔다.",
+        "propositionKo": "시점·집단이 다르며, 임대인의 비용 감소는 무비용을 뜻하지 않는다.",
+        "qualifiersKo": [
+          "2018년 임차인 / 임대인 차이",
+          "2024년 0 도달 여부 미확인"
+        ],
+        "syntax": {
+          "kind": "punctuation",
+          "spans": [
+            "but landlords then paid more",
+            "; nevertheless,"
+          ],
+          "skeletonKo": "2018년 집단 간 차이; 2024년 감소와 비교 기준의 제약.",
+          "connectionKo": "세미콜론이 두 독립절을 연결한다. 역접 두 번을 상쇄해 2018년 결론으로 돌리지 않는다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-elaboration-pilot-v1",
+      "itemId": "JBKROW004042",
+      "relatedSenseId": "wrap-up:finish-activity",
+      "logicType": "elaboration",
+      "difficulty": "medium",
+      "logicSkill": "paraphrase",
+      "decisionRuleKo": "구두점이 아니라 콜론 뒤 내용이 앞말을 어떻게 구체화하는지 확인한다.",
+      "passageEn": "The committee, which reviewed only the pilot, will wrap up that phase on Friday: it will publish the trial notes and close the pilot waiting list. Decisions on the full rollout remain pending. The colon introduces ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "the cause of the committee's decision to launch the full rollout",
+          "errorType": "causality",
+          "explanationKo": "콜론 뒤는 파일럿 종료의 조치이지 전체 시행 결정의 원인이 아니다."
+        },
+        {
+          "id": "b",
+          "text": "the tasks by which the pilot phase will be concluded",
+          "errorType": "supported",
+          "explanationKo": "시험 기록 공개와 대기자 명단 정리가 종료의 구체 작업이다. 범위도 시범 운영에 한정된다."
+        },
+        {
+          "id": "c",
+          "text": "the completion of every phase of the full rollout",
+          "errorType": "scope",
+          "explanationKo": "시범 단계만 마무리 대상이다. 전체 시행 절차는 아직 결정되지 않았다.",
+          "mutation": {
+            "kind": "category",
+            "from": "only the pilot",
+            "to": "every phase of the full rollout",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "d",
+          "text": "the notes as the body that reviewed the committee",
+          "errorType": "relation",
+          "explanationKo": "검토 주체는 위원회이며 검토 대상은 파일럿이다. 기록이 위원회를 검토한 것이 아니다.",
+          "mutation": {
+            "kind": "roles",
+            "from": "The committee, which reviewed only the pilot",
+            "to": "the notes as the body that reviewed",
+            "verdict": "contradiction"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "evidence": [
+        "which reviewed only the pilot",
+        "publish the trial notes and close the pilot waiting list",
+        "Decisions on the full rollout remain pending"
+      ],
+      "translationKo": "시범 운영만 검토한 위원회는 금요일에 그 단계를 마친다. 시험 기록을 공개하고 시범 운영 대기자 명단을 닫을 것이다. 전체 시행에 관한 결정은 아직 내려지지 않았다.",
+      "relationKo": "앞의 ‘마무리’를 뒤에서 조치 두 가지로 구체화한다. 그 자체로 전체 시행 결정을 추가하지 않는다.",
+      "requiredMeaningKo": "콜론은 파일럿 종료의 구체 작업을 소개한다.",
+      "analysis": {
+        "relation": "elaboration",
+        "directionKo": "구두점이 아니라 콜론 뒤 내용이 앞말을 어떻게 구체화하는지 확인한다.",
+        "propositionKo": "콜론은 파일럿 종료의 구체 작업을 소개한다.",
+        "qualifiersKo": [
+          "only는 검토 대상 제한",
+          "종료 예정이지 완료 사실 아님"
+        ],
+        "syntax": {
+          "kind": "relative-clause",
+          "spans": [
+            "The committee, which reviewed only the pilot,",
+            "will wrap up that phase"
+          ],
+          "skeletonKo": "위원회가 그 단계를 끝낼 예정이다.",
+          "connectionKo": "which가 받는 말은 위원회다. pilot은 검토 대상이고 which절 안에 있다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-rebuttal-editor-v1",
+      "itemId": "JBKROW009466",
+      "relatedSenseId": "gloss-over:avoid-unpleasant-detail",
+      "logicType": "claim-evidence",
+      "difficulty": "medium",
+      "logicSkill": "opposition",
+      "decisionRuleKo": "although 뒤 일정 생략과 실패 누락을 같은 대상으로 보지 않는다.",
+      "passageEn": "Critics often say that short reports inevitably gloss over failures. The editor rejects that conclusion: this report describes the two failed trials in detail, although it omits the team's calendar. The editor's response supports the narrower claim that ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "the editor believes short reports inevitably hide their failures",
+          "errorType": "relation",
+          "explanationKo": "비평가의 입장을 명시적으로 거부한 편집자에게 다시 돌렸다.",
+          "mutation": {
+            "kind": "attribution",
+            "from": "Critics often say",
+            "to": "the editor believes",
+            "verdict": "contradiction"
+          }
+        },
+        {
+          "id": "b",
+          "text": "critics always say that short reports are inadequate",
+          "errorType": "scope",
+          "explanationKo": "비평가가 그 말을 자주 한다는 서술을 항상 한다로 강화했다.",
+          "mutation": {
+            "kind": "frequency",
+            "from": "Critics often say",
+            "to": "always",
+            "verdict": "unsupported"
+          }
+        },
+        {
+          "id": "c",
+          "text": "short reports never omit any kind of information",
+          "errorType": "polarity",
+          "explanationKo": "일정표는 실제로 생략했다. 실패를 상세히 설명했다는 사실은 모든 정보가 포함되었다는 뜻이 아니다."
+        },
+        {
+          "id": "d",
+          "text": "brevity does not necessarily prevent a detailed account of failures",
+          "errorType": "supported",
+          "explanationKo": "짧은 보고서가 두 실패를 자세히 다뤘다. 불가능하다는 통념을 반박하는 데 필요한 만큼만 결론을 내린다."
+        }
+      ],
+      "correctChoiceId": "d",
+      "evidence": [
+        "Critics often say",
+        "short reports inevitably gloss over failures",
+        "The editor rejects that conclusion",
+        "describes the two failed trials in detail"
+      ],
+      "translationKo": "비평가들은 짧은 보고서가 실패를 어쩔 수 없이 대충 넘긴다고 자주 말한다. 편집자는 이 결론을 거부한다. 이 보고서는 팀의 일정표는 생략했지만 두 번의 실패를 상세히 설명한다.",
+      "relationKo": "비평가의 일반화 → 편집자의 반박 → 짧아도 실패를 상세히 쓴 반례. 일정 생략은 별개의 인정 사항이다.",
+      "requiredMeaningKo": "짧다는 이유만으로 실패를 충분히 설명할 수 없다고 단정할 수 없다.",
+      "analysis": {
+        "relation": "rebuttal",
+        "directionKo": "although 뒤 일정 생략과 실패 누락을 같은 대상으로 보지 않는다.",
+        "propositionKo": "짧다는 이유만으로 실패를 충분히 설명할 수 없다고 단정할 수 없다.",
+        "qualifiersKo": [
+          "often은 비평 발언의 빈도",
+          "반례는 모든 짧은 보고서가 좋다는 증거 아님"
+        ]
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
+    },
+    {
+      "id": "sc-contrast-review-period-v1",
+      "itemId": "JBKROW012192",
+      "relatedSenseId": "gloss-over:avoid-unpleasant-detail",
+      "logicType": "time-change",
+      "difficulty": "medium",
+      "logicSkill": "precision",
+      "decisionRuleKo": "같은 제목·같은 사건·같은 시점을 혼동하지 않는다. 삽입부는 후속 검토의 작성 시점을 한정한다.",
+      "passageEn": "The first bulletin glossed over testing errors. The later review — prepared after the archive was opened — documented those same errors. But the heading on both documents was unchanged. The two accounts ____.",
+      "promptKo": "본문에 근거해 문맥과 가장 잘 맞는 표현을 고르세요.",
+      "blankMarker": "____",
+      "choices": [
+        {
+          "id": "a",
+          "text": "used different headings to report the same level of detail",
+          "errorType": "polarity",
+          "explanationKo": "제목은 그대로이고 상세도는 달라졌다. 두 판단의 방향을 모두 바꿨다."
+        },
+        {
+          "id": "b",
+          "text": "were identical because they shared a heading",
+          "errorType": "unsupported",
+          "explanationKo": "제목이 같다고 내용까지 같지는 않으며 두 문서의 오류 관련 기록 방식이 다르다."
+        },
+        {
+          "id": "c",
+          "text": "shared a heading but differed in how fully they covered the errors",
+          "errorType": "supported",
+          "explanationKo": "공통 제목과 달라진 설명을 각각 보존한다."
+        },
+        {
+          "id": "d",
+          "text": "show that the archive itself documented the errors in the later review",
+          "errorType": "relation",
+          "explanationKo": "기록한 주체는 후속 검토 문서다. archive는 opened의 대상이며 삽입부 안에 있다.",
+          "mutation": {
+            "kind": "roles",
+            "from": "The later review",
+            "to": "the archive itself",
+            "verdict": "contradiction"
+          }
+        }
+      ],
+      "correctChoiceId": "c",
+      "evidence": [
+        "The first bulletin glossed over testing errors",
+        "prepared after the archive was opened",
+        "documented those same errors",
+        "the heading on both documents was unchanged"
+      ],
+      "translationKo": "첫 공지는 시험 오류를 대충 넘겼다. 자료 보관소가 열린 뒤 작성된 후속 검토는 같은 오류를 자세히 기록했다. 다만 두 문서의 제목은 바뀌지 않았다.",
+      "relationKo": "표제 동일과 내용 변화가 공존한다. 서로 다른 시점의 기록 방법이 달라진 것이지, 같은 문서 안 모순이 아니다.",
+      "requiredMeaningKo": "제목은 같지만 오류를 기록하는 방식은 달라졌다.",
+      "analysis": {
+        "relation": "contrast",
+        "directionKo": "같은 제목·같은 사건·같은 시점을 혼동하지 않는다. 삽입부는 후속 검토의 작성 시점을 한정한다.",
+        "propositionKo": "제목은 같지만 오류를 기록하는 방식은 달라졌다.",
+        "qualifiersKo": [
+          "첫 공지와 후속 검토 구별",
+          "오류 자체가 없어졌다는 주장 없음"
+        ],
+        "syntax": {
+          "kind": "parenthetical",
+          "spans": [
+            "The later review",
+            "prepared after the archive was opened",
+            "documented those same errors"
+          ],
+          "skeletonKo": "후속 검토가 같은 오류를 기록했다.",
+          "connectionKo": "대시 사이 내용은 후속 검토의 작성 시점을 보충한다. 자료 보관소가 오류를 기록한 주체는 아니다."
+        }
+      },
+      "authorship": "generated",
+      "sourceNote": "FINETUNE 자체 창작 · 실제 기출 아님"
     }
   ]
 }

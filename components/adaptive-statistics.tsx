@@ -6,7 +6,7 @@ import type { LearningStatistics, PerformanceRow, WordPerformance } from "@/lib/
 import { statisticsReviewCandidates } from "@/lib/learning-statistics";
 
 export const QUESTION_TYPE_LABELS: Record<string, string> = {
-  "sentence-completion": "Sentence Completion · 논리",
+  "sentence-completion": "논리·의미 훈련",
   "definition-choice": "영영 정의 → 단어", "syn-choice": "동의어 실전형",
   "syn-kor-choice": "동의어 기초형", "kor-choice": "영어 → 한글",
   "syn-context": "예문 동의어 실전형", "syn-context-basic": "예문 동의어 기초형",
@@ -15,14 +15,17 @@ export const QUESTION_TYPE_LABELS: Record<string, string> = {
 const statusLabels: Record<EvidenceStatus, string> = { NEW: "미학습", ACTIVE: "학습 중", MASTERED: "MASTER", WEAK: "WEAK", RELEARNING: "RELEARNING" };
 export const percentLabel = (value: number | null) => value === null ? "기록 없음" : `${value}%`;
 const timeLabel = (value: number | null) => value === null ? "기록 없음" : `${(value / 1000).toFixed(1)}초`;
+const patternStatusLabels = { observe: "관찰 중", candidate: "반복 오류 후보", recovering: "재풀이에서 변화 확인", clear: "이 함정 선택 없음" };
 
-export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod, groupId, mode, period, onReview, onStudyGroup, detailsInitiallyOpen = false }: {
+export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod, groupId, mode, period, onReview, onStudyGroup, onLogicPractice, onLogicQuestionReview, detailsInitiallyOpen = false }: {
   model: LearningStatistics; lifetime: { totalAnswered: number; totalCorrect: number };
   onGroup: (value: string) => void; onMode: (value: string) => void;
   onPeriod: (value: "lifetime" | "today" | "7days") => void;
   groupId: string; mode: string; period: "lifetime" | "today" | "7days";
   onReview?: (groupId?: string, word?: WordPerformance) => void;
   onStudyGroup?: (groupId: string) => void;
+  onLogicPractice?: () => void;
+  onLogicQuestionReview?: (key: string) => void;
   detailsInitiallyOpen?: boolean;
 }) {
   const colors = useColors();
@@ -41,6 +44,8 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
     </Pressable>);
   const controls = { flexDirection: "row" as const, flexWrap: "wrap" as const, gap: 6, marginBottom: 10 };
   const reviewWords = useMemo(() => statisticsReviewCandidates(model), [model]);
+  const patterns = model.logicFeedback.patterns.filter(pattern => pattern.selectionCount > 0);
+  const prioritized = model.logicPracticeTargets.filter(target => (target.recommendation?.multiplier ?? 1) > 1);
   const weakGroups = useMemo(() => model.groups.filter(row => row.attempts > 0).map(row => ({ row,
     need: Math.max(0, ...reviewWords.filter(word => word.groupId === row.id).map(word => word.need.score)),
   })).sort((a, b) => b.need - a.need).slice(0, 3), [model.groups, reviewWords]);
@@ -102,7 +107,48 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
         {expanded === word.key ? <View><Text style={text}>{QUESTION_TYPE_LABELS[word.reviewMode] ?? word.reviewMode} · {percentLabel(accuracyPercent(word.modes.find(row => row.mode === word.reviewMode) ?? word.stats))} ({(word.modes.find(row => row.mode === word.reviewMode) ?? word.stats).correct}/{(word.modes.find(row => row.mode === word.reviewMode) ?? word.stats).attempts})</Text><Text style={note}>표현 전체 최근 {percentLabel(word.recentAccuracy)} · 평균 {timeLabel(word.meanMs)}</Text>{reviewAction(`${word.word} 복습 시작`, word.groupId, word)}</View> : null}
       </View>)}</View> : null}
     </> : null}
+    {model.logicPracticeTargets.length || model.logicFeedback.validEventCount ? <View style={card}>
+      <Text style={heading}>오답 패턴과 다음 훈련</Text>
+      <Text style={note}>전체 논리·의미 훈련 · 최근 {model.logicFeedback.windowDays}일의 유효 응답 최대 {model.logicFeedback.eventLimit}개 · 현재 {model.logicFeedback.validEventCount}회 / 서로 다른 {model.logicFeedback.distinctQuestionCount}문제</Text>
+      {(showDetails ? patterns : patterns.slice(0, 3)).map(pattern => <View key={pattern.errorType} style={{ paddingVertical: 12, gap: 5, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+        <Text style={{ ...text, fontWeight: "700" }}>{pattern.label} · {patternStatusLabels[pattern.status]}</Text>
+        <Text style={note}>마지막 응답에서 이 함정 선택 {pattern.mistakes}/{pattern.opportunities}문제 ({pattern.rate}%) · 반복 포함 {pattern.selectionCount}회 / 서로 다른 {pattern.distinctErrorQuestions}문제</Text>
+        <Text style={text}>{pattern.correctionKo}</Text>
+        <Text style={{ ...text, color: colors.primary }}>다음 풀이: {pattern.actionKo}</Text>
+        {pattern.recoveredQuestions > 0 ? <Text style={note}>이전에 이 함정을 골랐던 {pattern.recoveredQuestions}문제를 무힌트로 다시 맞혔습니다. 다른 문맥에서 다시 확인합니다.</Text> : null}
+        <Text style={note}>다른 문맥 첫 응답 · {pattern.transferAttempts ? `${pattern.transferCorrect}/${pattern.transferAttempts} 정답` : "확인된 응답 없음"}</Text>
+        {showDetails ? pattern.latestChoices.map(choice => <View key={choice.key} style={{ gap: 4 }}>
+          <Text style={note}>{choice.word} · 마지막 무힌트 선택: {choice.outcome === "correct" ? "정답" : choice.outcome === "this-trap" ? "이 함정" : "다른 오답"}{choice.selected ? ` · ${choice.selected}` : ""}</Text>
+          {onLogicQuestionReview && pattern.questionKeys.includes(choice.key) && model.logicPracticeTargets.some(target => target.key === choice.key)
+            ? <Pressable accessibilityRole="button" accessibilityLabel={`${choice.word} 이 문항 복습`} onPress={() => onLogicQuestionReview(choice.key)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ ...note, color: colors.primary }}>이 문항 복습 →</Text></Pressable> : null}
+        </View>) : null}
+        {pattern.status === "observe" ? <Text style={note}>한 문제의 반복만으로 습관을 단정하지 않습니다. 서로 다른 문항의 선택을 더 확인합니다.</Text> : null}
+      </View>)}
+      {!patterns.length ? <Text style={{ ...text, marginTop: 10 }}>{model.logicFeedback.validEventCount ? "분석 기간에 분류된 오답 선택이 없습니다." : "논리·의미 훈련을 풀면 선택한 오답의 함정과 점검할 기준이 여기에 쌓입니다."}</Text> : null}
+      <Text style={{ ...note, marginTop: 10 }}>같은 함정이 있는 문항만 분모에 포함하고 문항마다 마지막 무힌트 선택을 한 번씩 셉니다. 과거 미분류 기록·모름·힌트 사용은 오류 원인으로 추정하지 않습니다. 패턴은 범위·기간 필터와 별도로 전체 훈련의 최근 30일을 분석하며, 다음 문제는 선택한 범위에서 출제합니다.</Text>
+      {showDetails && model.logicFeedback.validEventCount ? <Text style={note}>유효 응답 구분 · 혼합 {model.logicFeedback.practiceCounts.mixed}회 · 집중 {model.logicFeedback.practiceCounts.focused}회 · 같은 문항 복습 {model.logicFeedback.practiceCounts.review}회 · 구분 기록 없음 {model.logicFeedback.practiceCounts.unrecorded}회</Text> : null}
+      {prioritized.length ? <Text style={note}>선택 범위의 다음 훈련 후보 {prioritized.length}개에 우선순위를 반영합니다. 이 중 처음 보는 문맥은 {prioritized.filter(target => target.recommendation?.unseen).length}개입니다. 기존 복습 일정·범위 순환·최근 문항 보호도 함께 적용됩니다.</Text> : null}
+      {onLogicPractice && prioritized.length ? <Pressable accessibilityRole="button" accessibilityLabel="오답 패턴 반영 훈련 시작" onPress={onLogicPractice} style={{ minHeight: 48, justifyContent: "center", paddingTop: 10 }}><Text style={{ ...text, color: colors.primary, fontWeight: "700" }}>오답 패턴 반영 훈련 · 최대 5문제 →</Text></Pressable> : null}
+      {!prioritized.length && patterns.length ? <Text style={note}>선택 범위에 이 함정을 다시 확인할 다른 문항이 없습니다.</Text> : null}
+    </View> : null}
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: showDetails }} onPress={() => setShowDetails(value => !value)} style={{ minHeight: 44, justifyContent: "center", marginBottom: 12 }}><Text style={{ ...text, color: colors.primary }}>상세 통계·필터 {showDetails ? "접기 −" : "보기 +"}</Text></Pressable>
+    {showDetails && model.logicRelationPerformance.length ? <View style={card}>
+      <Text style={heading}>지문 관계별 기록</Text>
+      <Text style={note}>선택 범위·기간의 보존된 응답만 집계합니다. 문항은 대표 관계 한 곳에만 들어갑니다.</Text>
+      {model.logicRelationPerformance.map(row => <Text key={row.id} style={text}>{row.label} · {row.uniqueQuestions}/{row.available}문항 · {row.attempts ? `${row.correct}/${row.attempts} 정답` : "기록 없음"}</Text>)}
+    </View> : null}
+    {model.logicSkillPerformance.some(row => row.attempts > 0) ? <View style={card}>
+      <Text style={heading}>판단별 훈련 기록</Text>
+      {model.logicSkillPerformance.map(row => <View key={row.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderColor: colors.border, gap: 3 }}>
+        <Text style={{ ...text, fontWeight: "600" }}>{row.label} · {percentLabel(row.accuracy)}</Text>
+        <Text style={note}>서로 다른 문제 {row.uniqueQuestions}/{row.registeredQuestions}개 · 반복 포함 {row.correct}/{row.attempts} 정답 · 평균 {timeLabel(row.meanMs)}</Text>
+        <Text style={note}>확인된 첫 시도 {row.firstPerformance.correct}/{row.firstPerformance.attempts} 정답{row.uniqueQuestions < 5 ? " · 표본 부족" : ""}</Text>
+        {row.weakest && (row.weakest.status === "WEAK" || row.weakest.status === "RELEARNING" || row.weakest.need.level === "높음" || row.weakest.need.level === "매우 높음")
+          ? reviewAction(`${row.label} 약점 문항 복습`, row.weakest.groupId, row.weakest) : null}
+      </View>)}
+      <Text style={note}>첫 시도는 보존된 최근 최대 1,000개 기록에서 처음·힌트 없음이 확인된 응답만 셉니다. 미기록은 추정하지 않습니다. 같은 문제 재풀이는 새 문맥 평가가 아니며, 이 수치는 실전 점수나 합격 확률이 아닙니다.</Text>
+      {model.completionPeriodUsesRecentEvents ? <Text style={note}>선택 기간의 판단별 수치는 보존된 최근 원자료 범위입니다.</Text> : null}
+    </View> : null}
     {model.logicPerformance.length ? <View style={{ marginBottom: 18 }}>
       <Text style={heading}>Sentence Completion · 논리별 성과</Text>
       {model.logicPerformance.map(row => <View key={row.id} style={{ borderBottomWidth: 1, borderColor: colors.border, paddingVertical: 8 }}>

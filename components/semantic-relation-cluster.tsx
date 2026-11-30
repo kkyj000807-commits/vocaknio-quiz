@@ -24,6 +24,8 @@ type SemanticRelationClusterProps = {
   variants?: readonly string[];
   relatedWords?: readonly string[];
   choiceMeanings?: readonly RelationMeaningSource[];
+  /** Label-only distinction; callers must not infer new opposition relations. */
+  oppositionLabel?: string;
 };
 
 function RelationTerms({
@@ -51,6 +53,7 @@ export function SemanticRelationCluster({
   variants,
   relatedWords,
   choiceMeanings,
+  oppositionLabel = "대립·대조 · 이 뜻 기준",
 }: SemanticRelationClusterProps) {
   const colors = useColors();
   const contextFor = (word: string) => contexts && Object.prototype.hasOwnProperty.call(contexts, word) ? contexts[word] : undefined;
@@ -66,10 +69,10 @@ export function SemanticRelationCluster({
 
   return (
     <View
-      accessibilityLabel={`${headword} 의미 클러스터. 같은 의미축과 반대 의미축`}
+      accessibilityLabel={`${headword} 의미 관계. 이 뜻의 유사 표현과 대립·대조 표현`}
       style={[styles.cluster, { borderColor: colors.border, backgroundColor: colors.surface }]}
     >
-      <Text style={[styles.title, { color: colors.primary }]}>{dictionarySense ? '이 뜻에서 가까운 표현' : substitutionGuide ? '바꿔 쓰는 표현' : '의미 클러스터'}</Text>
+      <Text style={[styles.title, { color: colors.primary }]}>{dictionarySense ? '이 뜻에서 가까운 표현' : substitutionGuide ? '바꿔 쓰는 표현' : '뜻별 의미 관계'}</Text>
       {substitutionGuide && cluster.synonyms.length > 0 && <Text style={[styles.bridge, { color: colors.muted }]}>
         같은 뜻의 반복을 피할 때 참고하세요. ≈ 유사어는 초점이 다릅니다. 품사·목적어·전치사와 문맥이 맞는지 확인하세요.
       </Text>}
@@ -95,11 +98,12 @@ export function SemanticRelationCluster({
 
       {cluster.opposites.length > 0 ? (
         <View style={styles.axis}>
-          <Text style={[styles.axisLabel, { color: colors.error }]}>←→ 반의어</Text>
+          <Text style={[styles.axisLabel, { color: colors.error }]}>←→ {oppositionLabel}</Text>
           <RelationTerms terms={cluster.opposites} showNotes={showRelationNotes} />
+          <Text style={[styles.emptyOpposite, { color: colors.muted }]}>이 뜻·문맥의 대립입니다. A의 부정이 곧 B를 뜻하는지는 따로 확인하세요.</Text>
         </View>
       ) : dictionarySense ? null : (
-        <Text style={[styles.emptyOpposite, { color: colors.muted }]}>←→ 검증된 반의어 관계 없음</Text>
+        <Text style={[styles.emptyOpposite, { color: colors.muted }]}>아직 검증된 반의어 관계 없음 · 반대말이 없다는 뜻은 아닙니다.</Text>
       )}
 
       {cluster.auxiliaries.length > 0 ? (

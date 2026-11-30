@@ -3,8 +3,9 @@ import { ADAPTIVE_POLICY, accuracyPercent, buildReviewScheduleIndex, calculateLe
 import { getLearningTargetState, type SenseLearningState } from "./learning-state";
 import { getVocabItem, isContextSynonymMode, QUIZ_MODES } from "./vocab";
 import { getQuizLearningTargets } from "./canonical-learning";
-import { getSentenceCompletionByKey, LOGIC_TYPE_LABELS, DIFFICULTY_LABELS } from "./sentence-completion";
 import type { LearningCluster } from "./wordbook-concepts";
+import { getSentenceCompletionByKey, LOGIC_SKILLS, LOGIC_SKILL_IDS, LOGIC_TYPE_LABELS, DIFFICULTY_LABELS, PASSAGE_RELATIONS, PASSAGE_RELATION_IDS } from "./sentence-completion";
+import { buildLogicFeedback } from "./logic-feedback";
 
 export interface LearningItemMeta extends AdaptiveCandidate { word: string; groupId: string; sourceId: string; mode?: string; cluster?: LearningCluster }
 export interface StatisticsFilter { groupId?: string; mode?: string; period?: "lifetime" | "today" | "7days"; now?: number; legacyWrongNums?: number[] }
@@ -141,6 +142,41 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
   }
   const clusterPerformance = [...clusters.values()].sort((a,b) =>
     b.weak - a.weak || b.due - a.due || a.cluster.id.localeCompare(b.cluster.id));
+  const logicSkillPerformance = LOGIC_SKILL_IDS.map(id => {
+    const available = items.filter(item => item.mode === "sentence-completion" && item.learningKey &&
+      matches(item.groupId, item.mode) && getSentenceCompletionByKey(item.learningKey)?.logicSkill === id);
+    const availableKeys = new Set(available.map(item => item.learningKey!));
+    const members = completions.filter(word => availableKeys.has(word.key));
+    const rows = members.flatMap(word => word.modes.filter(row => row.mode === "sentence-completion"));
+    const observed = events.filter(event => event.mode === "sentence-completion" && availableKeys.has(event.targetKey));
+    const counts = cutoff ? mergePerformance(observed.map(event => eventPerformance(event))) : countsFor(rows);
+    // Only an observed NEW, unaided response can establish a first attempt.
+    // Missing/evicted history is never reconstructed from cumulative totals.
+    const first = [...new Map(observed.filter(event => event.statusBefore === "NEW" && !event.hintUsed)
+      .map(event => [event.targetKey, event])).values()];
+    const firstPerformance = mergePerformance(first.map(event => eventPerformance(event)));
+    return { id, label: LOGIC_SKILLS[id].label, ...counts, accuracy: accuracyPercent(counts),
+      meanMs: counts.responseCount ? counts.responseTotalMs / counts.responseCount : null,
+      uniqueQuestions: cutoff ? new Set(observed.map(event => event.targetKey)).size : members.length,
+      registeredQuestions: availableKeys.size, firstPerformance, firstAccuracy: accuracyPercent(firstPerformance),
+      weakest: [...members].sort((a, b) => b.need.score - a.need.score)[0] };
+  }).filter(row => row.registeredQuestions > 0);
+  const logicItems = [...new Map(items.filter(item => item.mode === "sentence-completion" && item.learningKey &&
+    matches(item.groupId, item.mode) && getSentenceCompletionByKey(item.learningKey)).map(item => [item.learningKey!, item])).values()];
+  // Match the quiz's global recent evidence exactly. Scope filters only the
+  // eligible practice targets: a weakness can transfer to another word range.
+  // An unrelated type filter hides this panel without changing its evidence.
+  const logicFeedback = buildLogicFeedback(history, filter.mode && filter.mode !== "sentence-completion" ? [] : undefined, now);
+  const relationByKey = new Map(logicItems.map(item => [item.learningKey!, getSentenceCompletionByKey(item.learningKey!)?.analysis?.relation]));
+  const relationAttempts = [...new Map(events.filter(event => event.mode === "sentence-completion" && relationByKey.get(event.targetKey)).map(event => [event.id, event])).values()];
+  const logicRelationPerformance = PASSAGE_RELATION_IDS.map(id => {
+    const observed = relationAttempts.filter(event => relationByKey.get(event.targetKey) === id);
+    return { id, label: PASSAGE_RELATIONS[id], available: [...relationByKey.values()].filter(relation => relation === id).length,
+      attempts: observed.length, uniqueQuestions: new Set(observed.map(event => event.targetKey)).size,
+      correct: observed.filter(event => event.outcome === "correct").length };
+  }).filter(row => row.available > 0);
+  const logicPracticeTargets = logicItems.filter(item => getLearningTargetState(learning, item.learningKey!).status !== "MASTERED")
+    .map(item => ({ num: item.num, key: item.learningKey!, recommendation: logicFeedback.recommendations[item.learningKey!] }));
   return { performance, accuracy: accuracyPercent(performance), recent, recentAccuracy: accuracyPercent(recent), today, todayPerformance,
     groups, modes, words, stateCounts, trend, stableMaster, dueMaster: stateCounts.MASTERED - stableMaster,
     clusterPerformance, delayedChecks, delayedCorrect, delayedAccuracy: accuracyPercent({ attempts: delayedChecks, correct: delayedCorrect }),
@@ -151,6 +187,7 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
     medianMs: median(times), recentMeanMs: recent.responseCount ? recent.responseTotalMs / recent.responseCount : null,
     uniqueWords: new Set(selected.filter(r => !cutoff || learningDay(r.lastAnsweredAt) >= cutoff).map(r => meta(r).word.toLowerCase())).size,
     recordedEvents: history.events?.length ?? 0, logicPerformance: completionRows("logicType"), difficultyPerformance: completionRows("difficulty"),
+    logicSkillPerformance, logicRelationPerformance, logicFeedback, logicPracticeTargets,
     completionPeriodUsesRecentEvents: Boolean(cutoff),
     dateCoverageStart: Object.values(history.daily ?? {}).map(d => d.day).sort()[0] ?? null,
   };
@@ -178,6 +215,24 @@ export function buildStatisticsReviewParams(model: LearningStatistics, groupId =
     if (!words.length) return null;
   }
   return { mode, rangeId: "statistics-review", count: String(Math.min(10, words.length)),
+    ...(mode === "sentence-completion" ? { logicPractice: "1" } : {}),
     bookmarkNums: [...new Set(words.map(row => row.num))].join(","),
     reviewKeys: JSON.stringify([...new Set(words.map(row => row.key))]), choiceLang: "korean" };
+}
+
+/** Only other contexts with an active recommendation; keep scope and never fall back. */
+export function buildLogicPatternPracticeParams(model: LearningStatistics) {
+  const targets = model.logicPracticeTargets.filter(target => (target.recommendation?.multiplier ?? 1) > 1);
+  if (!targets.length) return null;
+  return { mode: "sentence-completion", logicPractice: "1", rangeId: "logic-pattern-practice",
+    count: String(Math.min(5, targets.length)), choiceLang: "korean",
+    bookmarkNums: [...new Set(targets.map(target => target.num))].join(","),
+    reviewKeys: JSON.stringify(targets.map(target => target.key)) };
+}
+
+export function buildLogicPatternReviewParams(model: LearningStatistics, key: string) {
+  if (!model.logicFeedback.patterns.some(pattern => pattern.questionKeys.includes(key))) return null;
+  const target = model.logicPracticeTargets.find(candidate => candidate.key === key);
+  return target ? { mode: "sentence-completion", logicPractice: "1", rangeId: "statistics-review",
+    count: "1", choiceLang: "korean", bookmarkNums: String(target.num), reviewKeys: JSON.stringify([key]) } : null;
 }

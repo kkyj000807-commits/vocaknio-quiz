@@ -7,12 +7,15 @@ import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
+import { LOGIC_SKILLS, LOGIC_SKILL_IDS, PASSAGE_RELATIONS, PASSAGE_RELATION_IDS, type LogicSkill, type PassageRelation } from "@/lib/sentence-completion";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
+
+type LogicSetupItem = { id: string; logicSkill?: LogicSkill; logicRelation?: PassageRelation; rangeId: string };
 
 // Exercise the actual setup component without mounting native modules, loading
 // learner storage, or navigating a real session. The PNG is an inert fixture.
-function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeScope; label: string; availableCount: number; hasLocalContent: boolean; counts?: Record<string, number | undefined>; searchPending?: boolean }) {
-  const buttons: { label: string; selected?: boolean; press: () => void }[] = [];
+function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeScope; label: string; availableCount: number; hasLocalContent: boolean; counts?: Record<string, number | undefined>; searchPending?: boolean }, logicItems: LogicSetupItem[] = []) {
+  const buttons: { label: string; selected?: boolean; disabled?: boolean; press: () => void }[] = [];
   const push = vi.fn();
   const save = vi.fn();
   const load = vi.fn(async () => ({ choiceLang: "english" }));
@@ -31,11 +34,15 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     return typeof child === "string" || typeof child === "number" ? String(child) : "";
   }).join("");
   const element = (tag: string) => function Host(props: {
-    children?: React.ReactNode; onPress?: () => void; accessibilityState?: { selected?: boolean };
+    children?: React.ReactNode; onPress?: () => void; disabled?: boolean; accessibilityState?: { selected?: boolean; disabled?: boolean };
   }) {
-    if (props.onPress) buttons.push({ label: label(props.children), selected: props.accessibilityState?.selected, press: props.onPress });
+    if (props.onPress) buttons.push({ label: label(props.children), selected: props.accessibilityState?.selected,
+      disabled: props.disabled ?? props.accessibilityState?.disabled, press: props.onPress });
     return React.createElement(tag, {}, props.children);
   };
+  const getQuizCandidateItems = vi.fn(({ rangeId, logicSkill, logicRelation }: { rangeId: string; logicSkill?: LogicSkill; logicRelation?: PassageRelation }) =>
+    logicItems.filter(item => (rangeId === "all" || item.rangeId === rangeId) &&
+      (!logicSkill || item.logicSkill === logicSkill) && (!logicRelation || item.logicRelation === logicRelation)));
   const dependencies: Record<string, unknown> = {
     react: testReact, "react/jsx-runtime": jsx,
     "react-native": { View: element("div"), Text: element("span"), ScrollView: element("div"), Pressable: element("button"),
@@ -45,10 +52,11 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     "@/components/screen-container": { ScreenContainer: element("div") },
     "@/lib/layout": { SCROLL_END_PADDING: 16, STUDY_PAGE_GUTTER: 12, STUDY_CARD_PADDING: 12, MIN_TOUCH_TARGET: 44 },
     "@/lib/vocab": { DEFAULT_QUIZ_MODE, STUDY_QUIZ_MODES, RANGES, COUNTS: [5, 10, 20, 30] },
-    "@/hooks/use-colors": { useColors: () => ({ primary: "#456", foreground: "#222", muted: "#666", card: "#fff", border: "#ddd" }) },
+    "@/hooks/use-colors": { useColors: () => ({ primary: "#456", onPrimary: "#fff", foreground: "#222", muted: "#666", card: "#fff", border: "#ddd" }) },
     "@/hooks/use-study-vocab": { useStudyVocab: () => localContent ? [{ localBook: true }] : [] },
     "@/constants/brand": { PRODUCT_NAME: "FINETUNE", PRODUCT_PHILOSOPHY: "Study" },
-    "@/lib/quiz-engine": { getQuizCandidateItems: () => [] },
+    "@/lib/quiz-engine": { getQuizCandidateItems },
+    "@/lib/sentence-completion": { LOGIC_SKILLS, LOGIC_SKILL_IDS, PASSAGE_RELATIONS, PASSAGE_RELATION_IDS },
     "@/lib/store": { loadQuizSettings: load, saveQuizSettings: save },
     "@/lib/wordbook-practice": { buildWordbookPracticeHref },
     "@/hooks/use-wordbook-practice": { useWordbookPractice: () => ({ counts: wordbook?.counts ?? Object.fromEntries(QUIZ_MODES.map(mode => [mode.id, wordbook?.availableCount ?? 0])) }) },
@@ -66,7 +74,7 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
   const render = () => { cursor = 0; buttons.length = 0; return renderToStaticMarkup(wordbook
     ? React.createElement(exports.WordbookPractice!, wordbook) : React.createElement(exports.default!)); };
   const html = render();
-  return { html, buttons, push, save, load, effects, render };
+  return { html, buttons, push, save, load, effects, render, getQuizCandidateItems };
 }
 
 describe("study setup starts with Korean meaning and keeps other modes available", () => {
@@ -126,6 +134,88 @@ describe("study setup starts with Korean meaning and keeps other modes available
   });
 });
 
+describe("generated logic practice has an explicit scope separate from exam entries", () => {
+  const range = RANGES.find(option => option.group === "V301")!;
+  const logicItems: LogicSetupItem[] = LOGIC_SKILL_IDS.flatMap(skill => [
+    { id: `${skill}-first`, logicSkill: skill, logicRelation: "rebuttal", rangeId: range.id },
+    { id: `${skill}-second`, logicSkill: skill, rangeId: range.id },
+  ]);
+  // Earlier generated questions remain available in the mixed pool even when
+  // they have no new focused-skill annotation.
+  const items = [...logicItems, { id: "existing-unfocused", rangeId: range.id }];
+  const enterLogic = () => {
+    const view = renderSetup(false, undefined, items);
+    view.buttons.find(button => button.label.includes("논리·의미 훈련"))!.press();
+    view.render();
+    return view;
+  };
+
+  it("offers mixed practice and all six decisions with the generated-content boundary", () => {
+    const view = enterLogic();
+    expect(view.render()).toContain("자체 창작 · 실제 기출 아님 · 선택 범위 13문제");
+    expect(view.buttons.find(button => button.label === "전체 섞기")?.selected).toBe(true);
+    for (const skill of LOGIC_SKILL_IDS) expect(view.buttons.some(button => button.label === LOGIC_SKILLS[skill].label)).toBe(true);
+    expect(view.getQuizCandidateItems).toHaveBeenCalledWith({ mode: "sentence-completion", rangeId: "all", count: 200 });
+    view.buttons.find(button => button.label === "문제 풀기→")!.press();
+    expect(view.push.mock.calls[0][0].params).toMatchObject({ mode: "sentence-completion", logicPractice: "1", rangeId: "all", count: 10 });
+    expect(view.push.mock.calls[0][0].params).not.toHaveProperty("logicSkill");
+  });
+
+  it.each(LOGIC_SKILL_IDS)("preserves focused %s in the quiz request and shows the bounded pool", skill => {
+    const view = enterLogic();
+    view.buttons.find(button => button.label === LOGIC_SKILLS[skill].label)!.press();
+    const html = view.render();
+    expect(html).toContain("선택 범위 2문제");
+    expect(html).toContain("최대 2문제를 출제합니다");
+    expect(view.buttons.find(button => button.label === LOGIC_SKILLS[skill].label)?.selected).toBe(true);
+    view.buttons.find(button => button.label === "문제 풀기→")!.press();
+    expect(view.push.mock.calls[0][0].params).toMatchObject({ mode: "sentence-completion", logicPractice: "1", logicSkill: skill });
+  });
+
+  it.each([5, 10, 20, 30])("retains the existing %s-question setting for mixed logic practice", count => {
+    const view = enterLogic();
+    view.buttons.find(button => button.label === `${count}문제`)!.press();
+    expect(view.render()).toContain(`최대 ${Math.min(count, items.length)}문제를 출제합니다`);
+    view.buttons.find(button => button.label === "문제 풀기→")!.press();
+    expect(view.push.mock.calls[0][0].params.count).toBe(count);
+  });
+
+  it("passes both axes without adding a relation to mixed practice by default", () => {
+    const view = enterLogic();
+    view.buttons.find(button => button.label.startsWith("지문 관계"))!.press();
+    view.render();
+    view.buttons.find(button => button.label === "역접 · 통념 반박")!.press();
+    view.render();
+    view.buttons.find(button => button.label === LOGIC_SKILLS.opposition.label)!.press();
+    expect(view.render()).toContain("선택 범위 1문제");
+    view.buttons.find(button => button.label === "문제 풀기→")!.press();
+    expect(view.push.mock.calls[0][0].params).toMatchObject({ logicPractice: "1", logicRelation: "rebuttal", logicSkill: "opposition" });
+  });
+
+  it("blocks an empty range and keeps a later supported range and meaning study reachable", () => {
+    const view = enterLogic();
+    view.buttons.find(button => button.label === LOGIC_SKILLS.roles.label)!.press();
+    view.render();
+    const emptyRange = RANGES.find(option => option.id !== "all" && option.id !== "book-b" && option.id !== range.id)!;
+    view.buttons.find(button => button.label === emptyRange.label)!.press();
+    expect(view.render()).toContain("이 조합에는 등록된 문항이 없습니다");
+    const start = view.buttons.find(button => button.label === "문제 풀기→")!;
+    expect(start.disabled).toBe(true);
+    start.press();
+    expect(view.push).not.toHaveBeenCalled();
+
+    view.buttons.find(button => button.label === range.label)!.press();
+    expect(view.render()).toContain("선택 범위 2문제");
+    expect(view.buttons.find(button => button.label === "문제 풀기→")?.disabled).toBe(false);
+    view.buttons.find(button => button.label.includes("정확한 뜻 4택"))!.press();
+    view.render();
+    view.buttons.find(button => button.label === "문제 풀기→")!.press();
+    expect(view.push.mock.calls[0][0].params).toMatchObject({ mode: "kor-choice", rangeId: range.id });
+    expect(view.push.mock.calls[0][0].params).not.toHaveProperty("logicPractice");
+    expect(view.push.mock.calls[0][0].params).not.toHaveProperty("logicSkill");
+  });
+});
+
 describe("old exam entry points", () => {
   const opensExam = (params: Record<string, string>) => {
     const source = fs.readFileSync(new URL("../app/quiz.tsx", import.meta.url), "utf8");
@@ -153,6 +243,16 @@ describe("old exam entry points", () => {
     for (const mode of ["kor-choice", "syn-context", "syn-context-basic"]) {
       expect(opensExam({ mode })).toBe(false);
     }
+  });
+  it("routes explicit generated training separately for mixed, focused, and invalid requests", () => {
+    expect(opensExam({ mode: "sentence-completion", logicPractice: "1" })).toBe(false);
+    for (const logicSkill of LOGIC_SKILL_IDS) {
+      expect(opensExam({ mode: "sentence-completion", logicPractice: "1", logicSkill })).toBe(false);
+      expect(opensExam({ mode: "sentence-completion", logicSkill })).toBe(false);
+    }
+    expect(opensExam({ mode: "sentence-completion", logicSkill: "unknown" })).toBe(false);
+    expect(opensExam({ mode: "sentence-completion", logicPractice: "0" })).toBe(false);
+    expect(opensExam({ mode: "kor-choice", logicPractice: "1", logicSkill: "roles" })).toBe(false);
   });
 });
 

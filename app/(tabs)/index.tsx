@@ -1,5 +1,5 @@
 import { MIN_TOUCH_TARGET, SCROLL_END_PADDING, STUDY_CARD_PADDING, STUDY_PAGE_GUTTER } from "@/lib/layout";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import {
   View,
   Text,
@@ -22,6 +22,8 @@ import {
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
+import { getQuizCandidateItems } from "@/lib/quiz-engine";
+import { LOGIC_SKILLS, LOGIC_SKILL_IDS, PASSAGE_RELATIONS, PASSAGE_RELATION_IDS, type LogicSkill, type PassageRelation } from "@/lib/sentence-completion";
 
 const DEFAULT_RANGE_ID = "all";
 const SETUP_RANGES = [...RANGES.filter(range => range.id === DEFAULT_RANGE_ID), ...RANGES.filter(range => range.id !== DEFAULT_RANGE_ID && range.id !== 'book-b')];
@@ -32,7 +34,15 @@ export default function HomeScreen() {
   const [selectedMode, setSelectedMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
   const [selectedCount, setSelectedCount] = useState(10);
-
+  const [selectedLogicSkill, setSelectedLogicSkill] = useState<LogicSkill | "">("");
+  const [selectedLogicRelation, setSelectedLogicRelation] = useState<PassageRelation | "">("");
+  const [showRelations, setShowRelations] = useState(false);
+  const completionPool = useMemo(() => selectedMode === "sentence-completion"
+    ? getQuizCandidateItems({ mode: selectedMode, rangeId: selectedRange, count: 200,
+      logicSkill: selectedLogicSkill || undefined, logicRelation: selectedLogicRelation || undefined }) : [],
+    [selectedMode, selectedRange, selectedLogicSkill, selectedLogicRelation]);
+  const completionCount = completionPool.length;
+  const noCompletion = selectedMode === "sentence-completion" && completionCount === 0;
 
   const haptic = useCallback(() => {
     if (Platform.OS !== "web") {
@@ -41,6 +51,7 @@ export default function HomeScreen() {
   }, []);
 
   const handleStart = useCallback(() => {
+    if (noCompletion) return;
     if (Platform.OS !== "web") {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
@@ -55,9 +66,12 @@ export default function HomeScreen() {
         count: selectedCount,
         rangeId: selectedRange,
         choiceLang: "korean",
+        ...(selectedMode === "sentence-completion" ? { logicPractice: "1",
+          ...(selectedLogicSkill ? { logicSkill: selectedLogicSkill } : {}),
+          ...(selectedLogicRelation ? { logicRelation: selectedLogicRelation } : {}) } : {}),
       },
     });
-  }, [selectedMode, selectedRange, selectedCount, router]);
+  }, [selectedMode, selectedRange, selectedCount, selectedLogicSkill, selectedLogicRelation, noCompletion, router]);
 
   const s = styles(colors);
 
@@ -113,7 +127,54 @@ export default function HomeScreen() {
               );
             })}
           </View>
-
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ selected: selectedMode === "sentence-completion" }}
+            onPress={() => { haptic(); setSelectedMode("sentence-completion"); }}
+            style={({ pressed }) => [s.modeCard, { marginTop: 8, flexBasis: "auto" },
+              selectedMode === "sentence-completion" && s.modeCardActive, pressed && { opacity: 0.8 }]}
+          >
+            <View style={s.modeIconWrap}><Text style={s.modeIcon}>∴</Text></View>
+            <View style={s.modeCopy}>
+              <Text style={[s.modeTitle, selectedMode === "sentence-completion" && s.modeTitleActive]}>논리·의미 훈련</Text>
+              <Text style={s.modeDesc}>개념 관계 · 반대 개념 · 정확한 재진술</Text>
+            </View>
+          </Pressable>
+          {selectedMode === "sentence-completion" ? <View style={{ gap: 8, marginTop: 12 }}>
+            <Text style={{ color: colors.foreground, fontSize: 14, fontWeight: "600" }}>집중할 판단</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {(["", ...LOGIC_SKILL_IDS] as const).map(skill => <Pressable key={skill || "mixed"}
+                accessibilityRole="button" accessibilityState={{ selected: selectedLogicSkill === skill }}
+                onPress={() => { haptic(); setSelectedLogicSkill(skill); }}
+                style={{ minHeight: MIN_TOUCH_TARGET, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10,
+                  borderWidth: 1, borderColor: colors.border, backgroundColor: selectedLogicSkill === skill ? colors.primary : colors.card }}>
+                <Text style={{ color: selectedLogicSkill === skill ? colors.onPrimary : colors.foreground, fontSize: 13 }}>
+                  {skill ? LOGIC_SKILLS[skill].label : "전체 섞기"}
+                </Text>
+              </Pressable>)}
+            </View>
+            {selectedLogicSkill ? <Text style={{ color: colors.foreground, fontSize: 13, lineHeight: 21 }}>{LOGIC_SKILLS[selectedLogicSkill].description}</Text> : null}
+            <Pressable accessibilityRole="button" accessibilityState={{ expanded: showRelations }} onPress={() => setShowRelations(value => !value)}
+              style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center" }}>
+              <Text style={{ color: colors.primary }}>지문 관계 {selectedLogicRelation ? `· ${PASSAGE_RELATIONS[selectedLogicRelation]}` : ""} {showRelations ? "−" : "+"}</Text>
+            </Pressable>
+            {showRelations ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {(["", ...PASSAGE_RELATION_IDS] as const).map(relation => <Pressable key={relation || "any-relation"}
+                accessibilityRole="button" accessibilityState={{ selected: selectedLogicRelation === relation }}
+                onPress={() => { haptic(); setSelectedLogicRelation(relation); }}
+                style={{ minHeight: MIN_TOUCH_TARGET, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10,
+                  borderWidth: 1, borderColor: colors.border, backgroundColor: selectedLogicRelation === relation ? colors.primary : colors.card }}>
+                <Text style={{ color: selectedLogicRelation === relation ? colors.onPrimary : colors.foreground, fontSize: 13 }}>
+                  {!relation ? "관계 전체" : `${["contrast", "concession", "rebuttal"].includes(relation) ? "역접 · " : relation === "listing" ? "" : "상술 · "}${PASSAGE_RELATIONS[relation]}`}
+                </Text>
+              </Pressable>)}
+            </View> : null}
+            <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 21 }}>
+              자체 창작 · 실제 기출 아님 · 선택 범위 {completionCount}문제. {noCompletion
+                ? "이 조합에는 등록된 문항이 없습니다. 판단·지문 관계·단어 범위를 바꿔 보세요."
+                : `최대 ${Math.min(selectedCount, completionCount)}문제를 출제합니다. 같은 문제 반복과 새로운 문맥의 성과는 구분해서 확인하세요.`}
+            </Text>
+          </View> : null}
         </View>
 
         {/* ── 단어·숙어 범위 ────────────────────── */}
@@ -178,8 +239,12 @@ export default function HomeScreen() {
         {/* ── 시작 버튼 ─────────────────────────── */}
         <View style={s.startWrap}>
           <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ disabled: noCompletion }}
+            disabled={noCompletion}
             style={({ pressed }) => [
               s.startBtn,
+              noCompletion && { opacity: 0.45 },
               pressed && { opacity: 0.9, transform: [{ scale: 0.98 }] },
             ]}
             onPress={handleStart}
@@ -189,7 +254,9 @@ export default function HomeScreen() {
             <Text style={s.startBtnArrow}>→</Text>
           </Pressable>
           <Text style={s.startNote}>
-            {selectedMode === "syn-context-basic"
+            {selectedMode === "sentence-completion"
+              ? "문제 → 근거·판별 기준 확인 → 통계에서 약점 복습"
+              : selectedMode === "syn-context-basic"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지와 한글 뜻을 함께 봅니다."
               : selectedMode === "syn-context"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지의 뜻과 해설은 채점 후에 나옵니다."

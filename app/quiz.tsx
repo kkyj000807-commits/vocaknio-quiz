@@ -56,6 +56,8 @@ import { WordPronunciation } from "@/components/word-pronunciation";
 import { SynonymDetails } from "@/components/synonym-details";
 import { QuizEmptyState, QuizSessionHold, type QuizPreparationFailure } from "@/components/quiz-empty-state";
 import { SentenceCompletionAnswer, SentenceCompletionPrompt } from "@/components/sentence-completion-card";
+import { isLogicSkill, isPassageRelation } from "@/lib/sentence-completion";
+import { buildLogicFeedback } from "@/lib/logic-feedback";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, type QuizMode, type VocabItem } from "@/lib/vocab";
 import {
@@ -134,13 +136,16 @@ function getTouchPoint(event: GestureResponderEvent, useChangedTouch = false) {
 }
 
 export default function QuizScreen() {
-  const params = useLocalSearchParams<{mode?: string; '#'?: string}>();
+  const params = useLocalSearchParams<{mode?: string; logicPractice?: string; logicSkill?: string; logicRelation?: string; '#'?: string}>();
   const scope = params['#'];
   let mode = params.mode;
   if (scope?.startsWith('wordbook:')) {
     try { mode = parseWordbookPracticeRequest(scope.slice('wordbook:'.length)).mode; } catch { /* normal validation below */ }
   }
-  return mode === 'sentence-completion' ? <OfficialLogicPractice /> : <VocabularyQuizScreen />;
+  // Existing exam URLs keep their own original-source flow and records. A
+  // deliberate training discriminator selects the generated logic questions.
+  const logicPracticeRequested = params.logicPractice !== undefined || params.logicSkill !== undefined || params.logicRelation !== undefined;
+  return mode === 'sentence-completion' && !logicPracticeRequested ? <OfficialLogicPractice /> : <VocabularyQuizScreen />;
 }
 
 function VocabularyQuizScreen() {
@@ -178,6 +183,9 @@ function VocabularyQuizScreen() {
     choiceLang?: string;
     bookmarkNums?: string;
     reviewKeys?: string;
+    logicPractice?: string;
+    logicSkill?: string;
+    logicRelation?: string;
     '#'?: string;
   }>();
 
@@ -187,6 +195,11 @@ function VocabularyQuizScreen() {
     try { return parseWordbookPracticeRequest(wordbookScope); } catch { return undefined; }
   }, [wordbookScope]);
   const mode = wordbookRequest?.mode ?? params.mode ?? DEFAULT_QUIZ_MODE;
+  const logicSkill = isLogicSkill(params.logicSkill) ? params.logicSkill : undefined;
+  const logicRelation = isPassageRelation(params.logicRelation) ? params.logicRelation : undefined;
+  const invalidLogicSelection = (params.logicSkill !== undefined && (!logicSkill || mode !== "sentence-completion"))
+    || (params.logicRelation !== undefined && (!logicRelation || mode !== "sentence-completion"))
+    || (params.logicPractice !== undefined && (params.logicPractice !== "1" || mode !== "sentence-completion"));
   const rangeStart = parseInt(params.rangeStart ?? "0");
   const rangeEnd = parseInt(params.rangeEnd ?? "999");
   const count = wordbookRequest?.count ?? parseInt(params.count ?? "20");
@@ -228,8 +241,8 @@ function VocabularyQuizScreen() {
   const [hintLevel, setHintLevel] = useState(0);
   const [imageRevealed, setImageRevealed] = useState(false);
   const [masteredOnCard, setMasteredOnCard] = useState(false);
-  const requestKey = useMemo(() => JSON.stringify({ mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, ...(reviewKeys.length ? { reviewKeys } : {}), ...(wordbookScope !== undefined ? { wordbookScope } : {}) }),
-    [mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, reviewKeys, wordbookScope]);
+  const requestKey = useMemo(() => JSON.stringify({ mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, ...(reviewKeys.length ? { reviewKeys } : {}), ...(wordbookScope !== undefined ? { wordbookScope } : {}), ...(mode === "sentence-completion" ? { logicPractice: "1" } : {}), ...(logicSkill ? { logicSkill } : {}), ...(logicRelation ? { logicRelation } : {}) }),
+    [mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, reviewKeys, wordbookScope, logicSkill, logicRelation]);
 
   const restoreQuestionViewState = useCallback((index: number) => {
     const snapshot = questionViewStatesRef.current.get(index) ?? createEmptyQuestionViewState();
@@ -269,6 +282,14 @@ function VocabularyQuizScreen() {
       setSessionNotice(practiceOnly ? "저장이 제한되어 이번 풀이는 이 탭에서만 유지됩니다. 기존 기록은 그대로입니다." : "");
       setSessionRecoveryFailed(false);
       failureStage = "CONTENT_PREPARE";
+      // Invalid filters cannot resume an unrelated session or widen the pool,
+      // including the same request's read-only storage-recovery attempt.
+      if (invalidLogicSelection) throw new Error("Invalid logic training selection");
+      if (mode === "sentence-completion" && ((params.reviewKeys !== undefined && !reviewKeys.length) ||
+          (params.bookmarkNums !== undefined && !itemNums.length) ||
+          (rangeId === "logic-pattern-practice" && (!itemNums.length || !reviewKeys.length))))
+        throw new Error("No valid exact logic review scope");
+      if (practiceOnly && rangeId === "logic-pattern-practice") throw new Error("Pattern practice needs readable learning records");
       const selectedScope = wordbookScope !== undefined ? parseWordbookPracticeRequest(wordbookScope) : undefined;
       failureStage = "SESSION_READ";
       const { session: saved, archived } = practiceOnly ? { session: null, archived: false } : await loadQuizSessionForStudy(requestKey);
@@ -317,6 +338,8 @@ function VocabularyQuizScreen() {
         masteredTargetKeys: masteredKeys,
         itemNums: scopedNums ?? (itemNums.length > 0 ? itemNums : undefined),
         learningTargetKeys: reviewKeys.length ? reviewKeys : undefined,
+        logicSkill,
+        logicRelation,
         allowMeaningFallback: false,
       } as const;
       failureStage = "CONTENT_PREPARE";
@@ -385,7 +408,7 @@ function VocabularyQuizScreen() {
     return () => {
       cancelled = true;
     };
-  }, [choiceLang, count, itemNums, mode, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, requestKey, restartToken, restoreQuestionViewState]);
+  }, [choiceLang, count, itemNums, mode, params.bookmarkNums, params.reviewKeys, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, logicSkill, logicRelation, invalidLogicSelection, requestKey, restartToken, restoreQuestionViewState]);
 
   const retryPreparation = async () => {
     if (recoveryBusyRef.current) return;
@@ -540,8 +563,11 @@ function VocabularyQuizScreen() {
     (
       outcome: AdaptiveAnswerContext["outcome"],
       responseKey?: string,
+      selectedId?: string,
     ): AdaptiveAnswerContext | undefined => {
       if (!q || !sessionIdRef.current) return undefined;
+      const completion = q.sentenceCompletion;
+      const selected = completion?.choices.find(choice => `${completion.id}:${choice.id}` === selectedId && choice.text === responseKey);
       return {
         sessionId: sessionIdRef.current,
         itemNum: q.item.num,
@@ -554,9 +580,16 @@ function VocabularyQuizScreen() {
         learningTargetKey: getQuestionLearningTargetKey(q),
         learningEvent: outcome === "skip" ? "unknown" : undefined,
         hintUsed: hintLevel > 0 || imageRevealed,
+        // Record the selected option's observable error label, not a guessed
+        // mental cause, and leave skips/unmatched responses unclassified.
+        logicErrorType: selected?.errorType,
+        logicChoiceId: selected?.id,
+        logicMutation: selected?.mutation?.kind,
+        logicPracticeKind: completion ? logicSkill || logicRelation || rangeId === "logic-pattern-practice" ? "focused"
+          : reviewKeys.length ? "review" : "mixed" : undefined,
       };
     },
-    [hintLevel, imageRevealed, q, questionTimer],
+    [hintLevel, imageRevealed, logicSkill, logicRelation, q, questionTimer, rangeId, reviewKeys.length],
   );
 
   useEffect(() => {
@@ -609,6 +642,7 @@ function VocabularyQuizScreen() {
         makeAdaptiveAnswerContext(
           isCorrect ? "correct" : "wrong",
           choice?.value,
+          choice?.id,
         ),
         makeSessionSnapshot(),
       );
@@ -789,6 +823,7 @@ function VocabularyQuizScreen() {
       // only unanswered positions; back navigation and saved grades stay intact.
       try {
         const snapshot = await loadLearningSnapshot();
+        const logicFeedback = mode === "sentence-completion" ? buildLogicFeedback(snapshot.history) : undefined;
         const remaining = questions.map((question, index) => ({ question, index }))
           .filter(row => row.index >= targetIndex && canReorderQuizQuestion(questionViewStatesRef.current.get(row.index)));
         const [selectedNum] = selectAdaptiveItemNums({
@@ -796,7 +831,8 @@ function VocabularyQuizScreen() {
             const key = getQuestionLearningTargetKey(question);
             const target = getLearningTargetState(snapshot.learning, key);
             return { num: question.item.num, word: question.item.w, learningKey: key,
-              conceptId: question.item.conceptId, learningStatus: target.status, lastStudiedAt: target.lastStudiedAt };
+              conceptId: question.item.conceptId, learningStatus: target.status, lastStudiedAt: target.lastStudiedAt,
+              priorityMultiplier: logicFeedback?.multipliers[key] ?? 1 };
           }), count: 1, mode, history: snapshot.history, legacyWrongNums: snapshot.legacyWrongNums, strategy: "weighted",
         });
         const selectedIndex = remaining.find(row => row.question.item.num === selectedNum)?.index;
@@ -940,7 +976,7 @@ function VocabularyQuizScreen() {
 
   const getModeLabel = () => {
     if (contextSynonym) return questionMode === "syn-context-basic" ? "예문 동의어 기초형" : "예문 동의어 실전형";
-    if (q.sentenceCompletion) return "Sentence Completion · 논리";
+    if (q.sentenceCompletion) return "논리·의미 훈련";
     if (q.definitionRecall) return "영영 정의 → 정확한 단어";
     if (q.recall) {
       return "영영 정의 → 정확한 단어";

@@ -1,6 +1,8 @@
 // The common key/value boundary uses atomic IndexedDB on web and preserves
 // AsyncStorage on native; callers and existing learner key names do not change.
 import AsyncStorage from "@/lib/learning-storage";
+import { buildLogicFeedback } from "@/lib/logic-feedback";
+import { getSentenceCompletionByKey } from "@/lib/sentence-completion";
 import { LEARNING_WRITE_JOURNAL_KEY, recoverLearningJournal, writeLearningJournal, withLearningStorageLock, type JournalStatus } from "@/lib/learning-write-journal";
 import { LEARNING_BACKUP_FORMAT, parseLearningBackup, previewLearningBackup, type LearningBackup, type LearningBackupPreview } from "@/lib/learning-backup";
 import { DEFAULT_PRONUNCIATION, normalizePronunciationPreference, type PronunciationPreference } from "@/lib/pronunciation-preference";
@@ -833,14 +835,22 @@ export async function prepareAdaptiveQuizSession({
       readAdaptiveHistoryUnsafe(),
       readWrongWordsUnsafe(),
     ]);
+    const feedback = mode === "sentence-completion" ? buildLogicFeedback(history) : undefined;
+    const ranked = feedback ? candidates.map(candidate => ({
+      ...candidate, priorityMultiplier: candidate.learningKey ? feedback.multipliers[candidate.learningKey] ?? 1 : 1,
+    })) : candidates;
+    // Recalculate from the same queued snapshot used by the selector. When
+    // evidence changed, a stats-to-practice request must not become a mixed quiz.
+    const scoped = feedback && rangeId === "logic-pattern-practice"
+      ? ranked.filter(candidate => (candidate.priorityMultiplier ?? 1) > 1) : ranked;
     const itemNums = selectAdaptiveItemNums({
-      candidates,
+      candidates: scoped,
       count,
       mode,
       rangeId,
       history,
       legacyWrongNums,
-      strategy: candidates.some(candidate => candidate.learningStatus) ? "weighted" : "coverage",
+      strategy: scoped.some(candidate => candidate.learningStatus) ? "weighted" : "coverage",
     });
     const nextHistory = recordAdaptiveSession(history, {
       sessionId,
@@ -987,8 +997,15 @@ export async function recordOneAnswer(
         }
       }
       const item = context ? getVocabItem(context.itemNum) : undefined;
+      const logicQuestion = context?.logicChoiceId ? getSentenceCompletionByKey(context.targetKey ?? context.learningTargetKey ?? "") : undefined;
+      const recordedChoice = logicQuestion?.itemId === item?.id && context && logicQuestion
+        ? logicQuestion.choices.find(choice => choice.id === context.logicChoiceId && choice.text === context.responseKey &&
+          ((context.outcome === "correct" && choice.id === logicQuestion.correctChoiceId) ||
+            (context.outcome === "wrong" && choice.id !== logicQuestion.correctChoiceId))) : undefined;
       const nextHistory = history && context ? recordAdaptiveAnswer(history, {
         ...context,
+        ...(context.logicChoiceId ? { logicChoiceId: recordedChoice?.id, logicErrorType: recordedChoice?.errorType,
+          logicMutation: recordedChoice?.mutation?.kind } : {}),
         answeredAt: context.answeredAt ?? Date.now(),
         targetKey: context.targetKey ?? context.learningTargetKey,
         sourceId: item?.id,
