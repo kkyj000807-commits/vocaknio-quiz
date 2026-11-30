@@ -9,6 +9,7 @@ import { VOCAB_BY_ID } from "@/lib/vocab";
 import { getPersonalVocabReference } from "@/lib/personal-vocab";
 import { ReasoningPractice, LazyReasoningPractice } from "@/components/reasoning-practice";
 import { SemanticRelationCluster } from "@/components/semantic-relation-cluster";
+import { TextbookConceptPosition } from "@/components/semantic-relations";
 import { formatExampleRelation } from "@/lib/semantic-cluster";
 import { LearningEvidence } from "@/components/learning-evidence";
 import { PronunciationButton } from "@/components/pronunciation-button";
@@ -91,16 +92,17 @@ function LearningDetailsPanel({ itemId, bookEntry, reviewPreview }: LearningDeta
       </View>}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`영영 정의·뜻·예문 ${expanded ? "접기" : "펼치기"}`}
+        accessibilityLabel={`영영 정의·예문·개념 관계 ${expanded ? "접기" : "펼치기"}`}
         accessibilityState={{ expanded }}
         onPress={() => setExpanded((value) => !value)}
         style={({ pressed }) => [s.toggle, pressed && s.pressed]}
       >
-        <Text style={s.toggleText}>영영 정의·뜻·예문</Text>
+        <Text style={s.toggleText}>영영 정의·예문·개념 관계</Text>
         <Text style={s.toggleIcon}>{expanded ? "−" : "+"}</Text>
       </Pressable>
       {expanded && (
         <View style={s.body}>
+          {!bookEntry?.historical && (!bookEntry || bookEntry.word === item?.w) && <TextbookConceptPosition itemId={itemId} />}
           {(example?.source === 'OEWN 2025' || usage) && <Text style={s.note}>Open English WordNet 2025 · Princeton WordNet / Open English WordNet Team · <Text accessibilityRole="link" onPress={() => Linking.openURL('https://creativecommons.org/licenses/by/4.0/')}>CC BY 4.0</Text></Text>}
           {personal && <View style={s.memoryBox}>
             <Text style={s.senseTitle}>개인 통합 단어장 · {personal.sources.length ? "보카바이블 B" : personal.sourceSection}</Text>
@@ -318,14 +320,16 @@ export function DictionaryDefinition({ entry, itemId }: { entry: VocabDefinition
         {visibleSenses.map((sense, index) => {
           const editorialMeanings = Object.assign({}, ...getEditorialExamples(sense, itemId)
             .map(example => example.relationMeaningsKo ?? {})) as Record<string, string>;
-          const sameReference = reference?.senseId === sense.senseId ? reference : null;
+          const sameReference = reference?.headword === entry.headword && reference.senseId === sense.senseId &&
+            reference.definition === sense.definition ? reference : null;
           const sourceSynonyms = (sense.synsetMembers ?? []).filter(word => word.toLowerCase() !== entry.headword.toLowerCase());
           return (
           <View key={`${sense.senseId}-${index}`} style={s.definitionCandidate}>
             <Text style={s.note}>{sense.partOfSpeech}</Text>
             <Text style={s.english}>{sense.definition}</Text>
-            {(sameReference || sourceSynonyms.length > 0 || Object.keys(editorialMeanings).length > 0) && <>
+            {(sameReference || sourceSynonyms.length > 0 || !!sense.antonyms?.length || Object.keys(editorialMeanings).length > 0) && <>
               <SemanticRelationCluster headword={entry.headword} coreMeaningKo="" showDefinitionBridge={false} dictionarySense showRelationNotes
+                oppositionLabel="사전 반의어 · 이 뜻 기준"
                 contexts={relationContexts[sense.senseId]}
                 exactSynonyms={sameReference ? getDefinitionAnswerRelations(sameReference).synonyms : sourceSynonyms.length ? sourceSynonyms : Object.keys(editorialMeanings)}
                 antonyms={sameReference ? getDefinitionAnswerRelations(sameReference).antonyms : sense.antonyms ?? []}
@@ -427,7 +431,9 @@ export function SenseDetails({ entry, index, count }: { entry: LearningEntry; in
         <PronunciationButton text={entry.example.en} compact />
         <KoreanReveal key={`${entry.id}:${entry.example.en}`}>
           <Text style={s.text}>{entry.example.ko}</Text>
-          <Text style={s.note}>문맥 단서: {entry.example.cueKo ?? entry.examTrapKo}</Text>
+          {entry.example.cueKo && entry.example.cueKo !== entry.examTrapKo &&
+            <Text style={s.note}>문맥 단서: {entry.example.cueKo}</Text>}
+          <Text style={s.note}>정확성 점검: {entry.examTrapKo}</Text>
         </KoreanReveal>
       </View>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: detailsOpen }} onPress={() => setDetailsOpen(value => !value)} style={s.sourceToggle}>
@@ -481,7 +487,7 @@ export function SenseDetails({ entry, index, count }: { entry: LearningEntry; in
 
       {entry.contrasts.length > 0 && (
         <View style={s.section}>
-          <Text style={s.label}>4. 유사어·혼동어 구별</Text>
+          <Text style={s.label}>4. 뜻의 경계 · 유사·대립·혼동 구별</Text>
           {entry.contrasts.map((contrast: LearningEntry["contrasts"][number], contrastIndex: number) => (
             <Text key={`${contrast.word}-${contrastIndex}`} style={s.text}>
               <Text style={s.contrastWord}>{contrast.word}</Text> — {contrast.noteKo}

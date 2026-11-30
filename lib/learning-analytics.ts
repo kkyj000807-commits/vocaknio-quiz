@@ -18,6 +18,23 @@ export const ADAPTIVE_POLICY = Object.freeze({
 });
 
 export type EvidenceStatus = "NEW" | "ACTIVE" | "WEAK" | "MASTERED" | "RELEARNING";
+export const LOGIC_ERROR_TYPES = [
+  "supported", "sequence", "scope", "degree", "polarity", "modality",
+  "causality", "relation", "unsupported", "sense",
+] as const;
+export type LogicErrorType = (typeof LOGIC_ERROR_TYPES)[number];
+
+/** The selected option's authored classification, not a diagnosis of why the
+ * learner chose it. Missing or contradictory annotations never change a grade.
+ */
+export function validLogicErrorType(value: unknown, mode: string, outcome: string): LogicErrorType | undefined {
+  if (mode !== "sentence-completion" || typeof value !== "string" ||
+      !LOGIC_ERROR_TYPES.some(type => type === value)) return undefined;
+  if (outcome === "correct" && value === "supported") return value;
+  if (outcome === "wrong" && value !== "supported") return value as LogicErrorType;
+  return undefined;
+}
+
 export interface ItemEvidence {
   targetKey: string; groupId: string; sourceId: string;
   correctStreak: number; spacedSuccesses: number; lastSuccessAt: number;
@@ -33,6 +50,8 @@ export interface LearningAnswerEvent {
   presentedAt: number | null; answeredAt: number; responseMs: number | null;
   statusBefore: EvidenceStatus | null; statusAfter: EvidenceStatus | null;
   hintUsed: boolean;
+  /** Only recorded from the actual selected logic option; absent in older data. */
+  logicErrorType?: LogicErrorType;
 }
 export interface PerformanceCounts {
   attempts: number; correct: number; wrong: number; unknown: number;

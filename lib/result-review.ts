@@ -9,5 +9,6 @@ export function resultReviewParams(session: Pick<QuizSession, 'questions' | 'sta
     return state?.answered && summarizeQuizSession({ questions: [question], states: [state] }).wrongCount
       ? [getQuestionLearningTargetKey(question)] : [];
   });
-  return { reviewMode: mode, choiceLang, reviewKeys: JSON.stringify([...new Set(keys)]) };
+  return { reviewMode: mode, choiceLang, reviewKeys: JSON.stringify([...new Set(keys)]),
+    ...(mode === 'sentence-completion' ? { logicPractice: '1' } : {}) };
 }

@@ -35,7 +35,7 @@ import {
   itemIsFullyMastered,
   getQuestionLearningTargetKey,
 } from "@/lib/canonical-learning";
-import { getSentenceCompletion, isCurrentSentenceCompletion, sentenceCompletionKey, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
+import { getSentenceCompletion, isCurrentSentenceCompletion, isLogicSkill, sentenceCompletionKey, type LogicSkill, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 
 export type ChoiceLang = "korean" | "english";
@@ -91,6 +91,8 @@ export interface BuildQuizOptions {
   itemNums?: number[];
   /** Explicit statistics review keeps the selected sense, not only its spelling. */
   learningTargetKeys?: string[];
+  /** Focused logic practice uses the existing question/storage path. */
+  logicSkill?: LogicSkill;
   /**
    * 동의어 데이터가 없는 항목을 검증된 한국어 뜻 4지선다로 전환합니다.
    * 기본값은 false라서 기존 직접 호출의 동작은 그대로 유지됩니다.
@@ -556,6 +558,7 @@ function canFallBackToMeaning(mode: QuizMode, choiceLang: ChoiceLang): boolean {
 export function getQuizCandidateItems(options: BuildQuizOptions): VocabItem[] {
   if (!Number.isInteger(options.count) || options.count <= 0 || options.count > 200 ||
       !["sentence-completion", "definition-choice", "syn-choice", "syn-kor-choice", "syn-context", "syn-context-basic", "syn-type", "kor-choice", "flashcard"].includes(options.mode)) return [];
+  if (options.logicSkill !== undefined && (options.mode !== "sentence-completion" || !isLogicSkill(options.logicSkill))) return [];
   const choiceLang = options.choiceLang ?? "korean";
   const mastered = new Set(options.masteredNums ?? []);
   const masteredTargets = new Set(options.masteredTargetKeys ?? []);
@@ -575,7 +578,7 @@ export function getQuizCandidateItems(options: BuildQuizOptions): VocabItem[] {
   }
   if (options.mode === "sentence-completion") return pool.filter(item => {
     const question = getSentenceCompletion(item.id);
-    return question && !masteredTargets.has(sentenceCompletionKey(question)) &&
+    return question && (!options.logicSkill || question.logicSkill === options.logicSkill) && !masteredTargets.has(sentenceCompletionKey(question)) &&
       (!options.learningTargetKeys?.length || options.learningTargetKeys.includes(sentenceCompletionKey(question)));
   });
   if (masteredTargets.size > 0)

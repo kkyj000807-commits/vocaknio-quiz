@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { sentenceCompletionCatalogSchema, validateSentenceCompletionCatalog, SENTENCE_COMPLETION_QUESTIONS, blankPosition, sentenceCompletionKey, isSentenceCompletionEligible } from "@/lib/sentence-completion";
+import { sentenceCompletionCatalogSchema, validateSentenceCompletionCatalog, SENTENCE_COMPLETION_QUESTIONS, blankPosition, sentenceCompletionKey, isSentenceCompletionEligible, LOGIC_SKILL_IDS } from "@/lib/sentence-completion";
 import { buildQuizQuestions, isChoiceCorrect, validateQuestion } from "@/lib/quiz-engine";
 import { getItemLearningTargets, getQuestionLearningTargetKey, parseLearningReviewKeys } from "@/lib/canonical-learning";
-import { VOCAB_BY_ID } from "@/lib/vocab";
+import { VOCAB_BY_ID, type QuizMode } from "@/lib/vocab";
+import { resultReviewParams } from "@/lib/result-review";
 import { createEmptyQuestionViewState, parseQuizSession } from "@/lib/quiz-session";
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 const first = SENTENCE_COMPLETION_QUESTIONS[0];
 describe("Sentence Completion uses the existing question contract", () => {
   it("supports 12 logic relationships, three difficulties and one/short-context blanks", () => {
-    expect(SENTENCE_COMPLETION_QUESTIONS).toHaveLength(12);
+    expect(SENTENCE_COMPLETION_QUESTIONS).toHaveLength(24);
     expect(new Set(SENTENCE_COMPLETION_QUESTIONS.map(q => q.logicType)).size).toBe(12);
     expect(new Set(SENTENCE_COMPLETION_QUESTIONS.map(q => q.difficulty)).size).toBe(3);
     expect(SENTENCE_COMPLETION_QUESTIONS.every(q => q.authorship === "generated")).toBe(true);
@@ -58,7 +59,35 @@ describe("Sentence Completion uses the existing question contract", () => {
     expect(held.correctChoiceId).toBe("a");
     const item = VOCAB_BY_ID.get(held.itemId)!;
     expect(buildQuizQuestions({ mode: "sentence-completion", itemNums: [item.num], count: 30 })).toEqual([]);
-    expect(SENTENCE_COMPLETION_QUESTIONS.filter(isSentenceCompletionEligible)).toHaveLength(11);
+    expect(SENTENCE_COMPLETION_QUESTIONS.filter(isSentenceCompletionEligible)).toHaveLength(23);
+  });
+  it("trains each decision with two distinct anchors and never expands an invalid or empty scope", () => {
+    for (const logicSkill of LOGIC_SKILL_IDS) {
+      const sources = SENTENCE_COMPLETION_QUESTIONS.filter(q => q.logicSkill === logicSkill);
+      expect(sources).toHaveLength(2);
+      expect(new Set(sources.map(q => q.itemId)).size).toBe(2);
+      expect(sources.every(q => q.decisionRuleKo && q.proposition)).toBe(true);
+      const questions = buildQuizQuestions({ mode: "sentence-completion", rangeId: "all", count: 5, logicSkill });
+      expect(questions).toHaveLength(2);
+      expect(questions.every(q => q.sentenceCompletion?.logicSkill === logicSkill)).toBe(true);
+      const other = SENTENCE_COMPLETION_QUESTIONS.find(q => q.logicSkill && q.logicSkill !== logicSkill)!;
+      expect(buildQuizQuestions({ mode: "sentence-completion", itemNums: [VOCAB_BY_ID.get(other.itemId)!.num], count: 5, logicSkill })).toEqual([]);
+    }
+    expect(buildQuizQuestions({ mode: "sentence-completion", count: 5, logicSkill: "unknown" as never })).toEqual([]);
+    expect(buildQuizQuestions({ mode: "kor-choice", count: 5, logicSkill: "precision" })).toEqual([]);
+    for (const mode of ["syn-context", "syn-context-basic"] as QuizMode[]) {
+      expect(buildQuizQuestions({ mode, count: 5 }).every(q => q.mode === mode)).toBe(true);
+    }
+  });
+  it("rejects an incomplete decision rule and keeps synthetic result review out of official exams", () => {
+    const source = SENTENCE_COMPLETION_QUESTIONS.find(q => q.logicSkill)!;
+    const incomplete = clone(source); delete incomplete.decisionRuleKo;
+    expect(sentenceCompletionCatalogSchema.safeParse({ schema: 1, questions: [incomplete] }).success).toBe(false);
+    const orphan = clone(source); delete orphan.logicSkill;
+    expect(sentenceCompletionCatalogSchema.safeParse({ schema: 1, questions: [orphan] }).success).toBe(false);
+    const q = buildQuizQuestions({ mode: "sentence-completion", itemNums: [VOCAB_BY_ID.get(source.itemId)!.num], count: 1 })[0];
+    const states = [{ ...createEmptyQuestionViewState(), answered: true, selectedChoice: q.choices.findIndex(choice => !choice.isCorrect) }];
+    expect(resultReviewParams({ questions: [q], states }, "sentence-completion", "korean")).toMatchObject({ logicPractice: "1", reviewMode: "sentence-completion", reviewKeys: JSON.stringify([sentenceCompletionKey(source)]) });
   });
   it("keeps logic targets separate from vocabulary mastery and exact review links", () => {
     const item = VOCAB_BY_ID.get(first.itemId)!;

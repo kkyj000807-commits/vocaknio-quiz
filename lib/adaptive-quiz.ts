@@ -1,5 +1,5 @@
-import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, reviewScheduleKey, validResponseMs,
-  type ItemEvidence, type LearningAnswerEvent, type DailyPerformance, type EvidenceStatus } from "./learning-analytics";
+import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, reviewScheduleKey, validLogicErrorType, validResponseMs,
+  type ItemEvidence, type LearningAnswerEvent, type DailyPerformance, type EvidenceStatus, type LogicErrorType } from "./learning-analytics";
 
 export const ADAPTIVE_HISTORY_SCHEMA_VERSION = 1 as const;
 
@@ -22,6 +22,10 @@ export interface AdaptiveCandidate {
   lastStudiedAt?: number;
   /** A generic multi-sense prompt is not pinned to a scheduled sense. */
   scheduleEligible?: boolean;
+  /** Optional feedback heuristic inside the existing selection rules, not a
+   * mastery score. Only finite values from 1 through 3 are accepted.
+   */
+  priorityMultiplier?: number;
 }
 
 export interface AdaptiveConfusion {
@@ -101,6 +105,8 @@ export interface AdaptiveAnswerInput {
   statusBefore?: EvidenceStatus;
   statusAfter?: EvidenceStatus;
   hintUsed?: boolean;
+  /** Classification of the option actually selected, never inferred from a miss. */
+  logicErrorType?: LogicErrorType;
 }
 
 type CompactItemStats = [
@@ -149,6 +155,11 @@ function positiveInteger(value: unknown): number | null {
   return typeof value === "number" && Number.isInteger(value) && value > 0
     ? value
     : null;
+}
+
+function safePriorityMultiplier(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 1 && value <= 3
+    ? value : 1;
 }
 
 function cleanString(value: unknown): string {
@@ -243,7 +254,11 @@ function sanitizeEvidence(value: ItemEvidence): ItemEvidence {
 function sanitizeEvents(value: LearningAnswerEvent[]): LearningAnswerEvent[] {
   const seen = new Set<string>();
   return Array.isArray(value) ? value.filter(e => e && typeof e.id === "string" && typeof e.mode === "string" && positiveInteger(e.itemNum) && isAdaptiveOutcome(e.outcome) && Number.isFinite(e.answeredAt) && !seen.has(e.id) && !!seen.add(e.id))
-    .slice(-ADAPTIVE_POLICY.recentEventLimit).map(e => ({ ...e, responseMs: validResponseMs(e.responseMs) })) : [];
+    .slice(-ADAPTIVE_POLICY.recentEventLimit).map(e => {
+      const { logicErrorType: storedType, ...event } = e;
+      const logicErrorType = validLogicErrorType(storedType, e.mode, e.outcome);
+      return { ...event, responseMs: validResponseMs(e.responseMs), ...(logicErrorType ? { logicErrorType } : {}) };
+    }) : [];
 }
 function sanitizeDaily(value: Record<string, DailyPerformance>): Record<string, DailyPerformance> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
@@ -719,12 +734,14 @@ export function recordAdaptiveAnswer(
     recent: [...previous.recent, { at: answeredAt, outcome: input.outcome, responseMs: time }]
       .sort((a, b) => a.at - b.at).slice(-ADAPTIVE_POLICY.itemRecentLimit),
   };
+  const logicErrorType = validLogicErrorType(input.logicErrorType, mode, input.outcome);
   const event: LearningAnswerEvent = {
     id: processedKey, sessionId, itemNum, mode, outcome: input.outcome,
     sourceId: input.sourceId ?? "", targetKey: input.targetKey ?? "", groupId: input.groupId ?? "unrecorded",
     presentedAt: typeof input.presentedAt === "number" && input.presentedAt <= answeredAt ? input.presentedAt : null,
     answeredAt, responseMs: time,
     statusBefore: input.statusBefore ?? null, statusAfter: input.statusAfter ?? null, hintUsed: input.hintUsed === true,
+    ...(logicErrorType ? { logicErrorType } : {}),
   };
   next.events = [...(next.events ?? []), event].sort((a, b) => a.answeredAt - b.answeredAt).slice(-ADAPTIVE_POLICY.recentEventLimit);
   const day = learningDay(event.answeredAt);
@@ -969,12 +986,14 @@ export function selectAdaptiveItemNums(
     const learningPriority = typeof raw.learningPriority === "number" && Number.isFinite(raw.learningPriority)
       ? raw.learningPriority
       : 0;
+    const priorityMultiplier = safePriorityMultiplier(raw.priorityMultiplier);
     candidateMap.set(num, {
       num,
       ...(conceptId ? { conceptId } : {}),
       ...(word ? { word } : {}),
       ...(learningKey ? { learningKey } : {}),
       ...(learningPriority ? { learningPriority } : {}),
+      ...(priorityMultiplier > 1 ? { priorityMultiplier } : {}),
     });
   }
   const allCandidates = [...candidateMap.values()].sort(
@@ -1045,7 +1064,7 @@ export function selectAdaptiveItemNums(
         legacyWrong,
         conceptScores,
         confusionScores,
-      ),
+      ) * safePriorityMultiplier(candidate.priorityMultiplier),
     };
   });
 
@@ -1076,7 +1095,10 @@ export function selectAdaptiveItemNums(
       Number(left.stats.lastOutcome === "correct" || left.stats.lastOutcome === "mastered") -
         Number(right.stats.lastOutcome === "correct" || right.stats.lastOutcome === "mastered") ||
       left.stats.lastSeenSequence - right.stats.lastSeenSequence ||
-      left.tie - right.tie ||
+      // Feedback only breaks ties within the same protection/exposure tier.
+      // It cannot promote a recently seen or already covered item past a fresh one.
+      left.tie / safePriorityMultiplier(left.priorityMultiplier) -
+        right.tie / safePriorityMultiplier(right.priorityMultiplier) ||
       left.num - right.num,
   );
 
@@ -1172,7 +1194,8 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
       now, lastStudiedAt: candidate.lastStudiedAt, baselineMs: baseline, recentlySeen: recent.has(candidate.num), legacyWrong: legacy.has(candidate.num),
       schedule: candidate.learningKey && candidate.scheduleEligible !== false ? schedules.get(reviewScheduleKey(options.mode, candidate.learningKey)) : undefined });
     const draw = Math.max(Number.EPSILON, Math.min(1 - Number.EPSILON, random()));
-    return { candidate, key, rank: -Math.log(draw) / need.score, isNew: !stats?.attempts && (!candidate.learningStatus || candidate.learningStatus === "NEW") };
+    const weight = need.score * safePriorityMultiplier(candidate.priorityMultiplier);
+    return { candidate, key, rank: -Math.log(draw) / weight, isNew: !stats?.attempts && (!candidate.learningStatus || candidate.learningStatus === "NEW") };
   }).sort((a, b) => a.rank - b.rank || a.candidate.num - b.candidate.num);
   const count = Math.min(Math.max(0, Math.floor(options.count)), ranked.length);
   const chosen: number[] = []; const keys = new Set<string>(); const words = new Set<string>(); const concepts = new Set<string>();

@@ -1,7 +1,7 @@
 import React from "react";
 import { Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
-import { DIFFICULTY_LABELS, LOGIC_TYPE_LABELS, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
+import { DIFFICULTY_LABELS, LOGIC_SKILLS, LOGIC_TYPE_LABELS, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
 import { VOCAB_BY_ID } from "@/lib/vocab";
 import { WordSectionLabel } from "@/components/word-section-label";
 
@@ -23,6 +23,16 @@ export function SentenceCompletionAnswer({ question, selectedId }: { question: S
     <Text style={text}>결정적 단서 · {question.evidence.map(cue => `“${cue}”`).join(" / ")}</Text>
     <Text style={text}>빈칸에 필요한 의미 · {question.requiredMeaningKo}</Text>
     <Text style={text}>정답 연결 · {answer.explanationKo}</Text>
+    {question.logicSkill ? <View style={{ gap: 6, backgroundColor: colors.surface, borderRadius: 10, padding: 12 }}>
+      <Text style={{ ...text, fontWeight: "600" }}>{LOGIC_SKILLS[question.logicSkill].label} · 판별 기준</Text>
+      <Text style={text}>{question.decisionRuleKo}</Text>
+      {question.proposition ? <>
+        <Text style={text}>주체 · {question.proposition.subjectKo}</Text>
+        <Text style={text}>관계 · {question.proposition.relationKo}</Text>
+        <Text style={text}>대상 · {question.proposition.objectKo}</Text>
+        {question.proposition.qualifiersKo.length ? <Text style={text}>범위·조건 · {question.proposition.qualifiersKo.join(" · ")}</Text> : null}
+      </> : null}
+    </View> : null}
     <Text style={{ ...text, fontWeight: "600" }}>오답 배제</Text>
     {question.choices.filter(c => c.id !== question.correctChoiceId).map(c => <View key={c.id} style={{ gap: 3 }}>
       <Text style={{ ...text, fontWeight: "500", color: selectedId === `${question.id}:${c.id}` ? colors.error : colors.foreground }}>{selectedId === `${question.id}:${c.id}` ? "선택한 오답 · " : ""}{c.text}</Text>

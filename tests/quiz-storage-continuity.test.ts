@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { expect, it, vi } from 'vitest';
+import { isLogicSkill } from '@/lib/sentence-completion';
 
 it('passes the actual book entry to the same expanded dictionary after quiz and review answers', () => {
   for (const name of ['quiz', 'wrong-quiz']) {
@@ -54,13 +55,25 @@ it('keeps scoped practice reachable during storage protection while record editi
 function preparation() {
   const file = ts.createSourceFile('quiz.tsx', fs.readFileSync('app/quiz.tsx', 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   let initializer = '';
+  const requestDeclarations = new Map<string, string>();
   const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(file) === 'prepareQuestions') initializer = node.initializer!.getText(file);
+    if (ts.isVariableDeclaration(node)) {
+      const name = node.name.getText(file);
+      if (name === 'prepareQuestions') initializer = node.initializer!.getText(file);
+      if (['logicSkill', 'invalidLogicSelection', 'requestKey'].includes(name)) requestDeclarations.set(name, node.getText(file));
+    }
     ts.forEachChild(node, visit);
   };
   visit(file);
   if (!initializer) throw new Error('Actual quiz preparation missing');
-  return ts.transpileModule(`(${initializer})`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const declarations = ['logicSkill', 'invalidLogicSelection', 'requestKey'].map(name => {
+    const declaration = requestDeclarations.get(name);
+    if (!declaration) throw new Error(`Actual quiz request missing ${name}`);
+    return `const ${declaration};`;
+  }).join('\n');
+  return ts.transpileModule(`(() => { ${declarations} return (${initializer}); })()`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 },
+  }).outputText;
 }
 
 it('continues the exact scope after unreadable records without saving, migrating, or regrading them', async () => {
@@ -74,6 +87,7 @@ it('continues the exact scope after unreadable records without saving, migrating
     ...setters, practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
     questionViewStatesRef: { current: new Map() }, sessionIdRef: { current: '' }, failureStage: '', cancelled: false,
     wordbookScope: JSON.stringify(selectedScope), requestKey: 'same-request', mode: 'flashcard', count: 2,
+    params: {}, isLogicSkill, useMemo: (factory: () => unknown) => factory(),
     rangeStart: 1, rangeEnd: 2, rangeId: 'book-idioms', choiceLang: 'korean', itemNums: [], reviewKeys: ['book-target:exact'],
     parseWordbookPracticeRequest: JSON.parse,
     loadQuizSessionForStudy: vi.fn().mockRejectedValue(new Error('unreadable original')),
@@ -102,4 +116,93 @@ it('continues the exact scope after unreadable records without saving, migrating
   expect(setters.setQuestions).toHaveBeenLastCalledWith([...questions.values()]);
   expect(setters.setQuestionsReady).toHaveBeenLastCalledWith(true);
   expect(setters.setSessionNotice).toHaveBeenLastCalledWith(expect.stringContaining('이 탭에서만 유지'));
+});
+
+function logicPreparation(params: Record<string, string | undefined>) {
+  const source = preparation();
+  const setters = Object.fromEntries([...source.matchAll(/\b(set[A-Z]\w+)\(/g)].map(match => [match[1], vi.fn()]));
+  const items = [{ num: 101, id: 'logic-roles-first' }, { num: 102, id: 'logic-roles-second' }];
+  const learning = { targets: {} };
+  const history = { sessions: [] };
+  const ctx = {
+    ...setters, params, isLogicSkill, useMemo: (factory: () => unknown) => factory(),
+    mode: params.mode ?? 'sentence-completion', rangeStart: 100, rangeEnd: 110, count: 2, rangeId: 'exact-range',
+    choiceLang: 'korean', itemNums: [101, 102], reviewKeys: ['sentence:logic-roles-first'], wordbookScope: undefined,
+    practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
+    questionViewStatesRef: { current: new Map() }, sessionIdRef: { current: '' }, failureStage: '', cancelled: false,
+    loadQuizSessionForStudy: vi.fn().mockResolvedValue({ session: null, archived: false }),
+    loadMastered: vi.fn().mockResolvedValue([]), loadSenseLearningState: vi.fn().mockResolvedValue(learning),
+    loadLearningSnapshot: vi.fn().mockResolvedValue({ learning, history }),
+    createEmptySenseLearningState: () => ({ targets: {} }), practiceMasteredKeys: () => [],
+    buildLogicFeedback: vi.fn(() => ({ multipliers: { 'sentence:logic-roles-first': 3 } })),
+    getQuizCandidateItems: vi.fn(() => items),
+    practiceCandidate: (item: typeof items[number]) => ({ num: item.num, learningKey: `sentence:${item.id}`,
+      learningPriority: 4, scheduleEligible: true }),
+    createEmptyAdaptiveHistory: () => ({ recentSessions: [] }),
+    selectAdaptiveItemNums: vi.fn(() => items.map(item => item.num)),
+    prepareAdaptiveQuizSession: vi.fn().mockResolvedValue(items.map(item => item.num)),
+    buildQuizQuestions: vi.fn(() => items.map(item => ({ item, mode: 'sentence-completion' }))),
+    createEmptyQuestionViewState: () => ({}), saveQuizSession: vi.fn().mockResolvedValue(undefined),
+    getQuizStorageIssue: () => null,
+  };
+  return { ctx, setters, history, run: vm.runInNewContext(source, ctx) as (practiceOnly?: boolean) => Promise<void> };
+}
+
+it.each([
+  { logicSkill: 'unknown' },
+  { logicSkill: '' },
+  { logicSkill: '__proto__' },
+  { logicSkill: 'roles', mode: 'kor-choice' },
+  { logicPractice: '0' },
+  { logicPractice: '1', mode: 'syn-context' },
+])('rejects invalid generated practice before restoring, widening, or writing: %j', async params => {
+  const { ctx, run } = logicPreparation(params);
+  await expect(run()).rejects.toThrow('Invalid logic training selection');
+  await expect(run(true)).rejects.toThrow('Invalid logic training selection');
+  expect(ctx.failureStage).toBe('CONTENT_PREPARE');
+  expect(ctx.loadQuizSessionForStudy).not.toHaveBeenCalled();
+  expect(ctx.loadLearningSnapshot).not.toHaveBeenCalled();
+  expect(ctx.loadSenseLearningState).not.toHaveBeenCalled();
+  expect(ctx.getQuizCandidateItems).not.toHaveBeenCalled();
+  expect(ctx.buildQuizQuestions).not.toHaveBeenCalled();
+  expect(ctx.prepareAdaptiveQuizSession).not.toHaveBeenCalled();
+  expect(ctx.saveQuizSession).not.toHaveBeenCalled();
+});
+
+it('keeps the focused request identity and schedule attributes while using the shared feedback snapshot', async () => {
+  const { ctx, history, run } = logicPreparation({ logicPractice: '1', logicSkill: 'roles' });
+  await run();
+  expect(JSON.parse(ctx.loadQuizSessionForStudy.mock.calls[0][0])).toMatchObject({
+    mode: 'sentence-completion', logicPractice: '1', logicSkill: 'roles', rangeId: 'exact-range',
+    itemNums: [101, 102], reviewKeys: ['sentence:logic-roles-first'],
+  });
+  expect(ctx.loadLearningSnapshot).toHaveBeenCalledOnce();
+  expect(ctx.loadSenseLearningState).not.toHaveBeenCalled();
+  expect(ctx.buildLogicFeedback).toHaveBeenCalledWith(history);
+  expect(ctx.getQuizCandidateItems).toHaveBeenCalledWith(expect.objectContaining({ logicSkill: 'roles', allowMeaningFallback: false }));
+  expect(ctx.prepareAdaptiveQuizSession).toHaveBeenCalledWith(expect.objectContaining({ candidates: [
+    { num: 101, learningKey: 'sentence:logic-roles-first', learningPriority: 4, scheduleEligible: true, priorityMultiplier: 3 },
+    { num: 102, learningKey: 'sentence:logic-roles-second', learningPriority: 4, scheduleEligible: true, priorityMultiplier: 1 },
+  ] }));
+  expect(ctx.buildQuizQuestions).toHaveBeenCalledWith(expect.objectContaining({ logicSkill: 'roles',
+    itemNums: [101, 102], learningTargetKeys: ['sentence:logic-roles-first'], preserveItemOrder: true, allowMeaningFallback: false }));
+});
+
+it('keeps the same focused scope during storage recovery without interpreting an absent history as evidence', async () => {
+  const { ctx, run } = logicPreparation({ logicPractice: '1', logicSkill: 'roles' });
+  ctx.loadQuizSessionForStudy.mockRejectedValue(new Error('unreadable original'));
+  await expect(run()).rejects.toThrow('unreadable original');
+  await run(true);
+  expect(ctx.practiceOnlyRef.current).toBe(true);
+  expect(ctx.loadLearningSnapshot).not.toHaveBeenCalled();
+  expect(ctx.buildLogicFeedback).not.toHaveBeenCalled();
+  expect(ctx.prepareAdaptiveQuizSession).not.toHaveBeenCalled();
+  expect(ctx.saveQuizSession).not.toHaveBeenCalled();
+  expect(ctx.getQuizCandidateItems).toHaveBeenCalledWith(expect.objectContaining({ mode: 'sentence-completion', logicSkill: 'roles',
+    rangeId: 'exact-range', itemNums: [101, 102], learningTargetKeys: ['sentence:logic-roles-first'], allowMeaningFallback: false }));
+  expect(ctx.buildQuizQuestions).toHaveBeenCalledWith(expect.objectContaining({ mode: 'sentence-completion', logicSkill: 'roles',
+    rangeId: 'exact-range', itemNums: [101, 102], learningTargetKeys: ['sentence:logic-roles-first'], allowMeaningFallback: false }));
+  expect(ctx.selectAdaptiveItemNums).toHaveBeenCalledWith(expect.objectContaining({ candidates: [
+    expect.objectContaining({ priorityMultiplier: 1 }), expect.objectContaining({ priorityMultiplier: 1 }),
+  ] }));
 });

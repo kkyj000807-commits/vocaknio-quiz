@@ -27,6 +27,7 @@ export default function ResultScreen() {
     reviewKeys?: string;
     choiceLang?: string;
     practiceOnly?: string;
+    logicPractice?: string;
   }>();
 
   const correct = parseInt(params.correct ?? "0");
@@ -133,11 +134,12 @@ export default function ResultScreen() {
                 haptic();
                 if (params.reviewMode && QUIZ_MODES.some(option => option.id === params.reviewMode) && params.reviewKeys) {
                   router.replace({ pathname: '/quiz', params: { mode: params.reviewMode, choiceLang: params.choiceLang === 'english' ? 'english' : 'korean',
+                    ...(params.reviewMode === 'sentence-completion' ? { logicPractice: '1' } : {}),
                     rangeId: 'exact-result-review', bookmarkNums: wrongNums.join(','), reviewKeys: params.reviewKeys, count: Math.min(wrongNums.length, 20) } });
                   return;
                 }
                 if (params.reviewMode === "sentence-completion") {
-                  router.replace({ pathname: "/quiz", params: { mode: "sentence-completion", rangeId: "sentence-review", bookmarkNums: wrongNums.join(","), count: Math.min(wrongNums.length, 20) } });
+                  router.replace({ pathname: "/quiz", params: { mode: "sentence-completion", logicPractice: "1", rangeId: "sentence-review", bookmarkNums: wrongNums.join(","), count: Math.min(wrongNums.length, 20) } });
                   return;
                 }
                 if (wrongItems.some(item => item?.localBook)) {
