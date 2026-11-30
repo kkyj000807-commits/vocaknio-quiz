@@ -50,7 +50,12 @@ vi.mock("react-native", () => {
   return { Platform: { OS: "web" }, View: element("div"), Text: element("span"), Pressable: element("button"), ActivityIndicator: element("span"), Linking: { openURL: vi.fn() }, StyleSheet: { create: <T,>(value: T) => value } };
 });
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ foreground: "#222", muted: "#666", primary: "#536", card: "#fff", surface: "#eee", border: "#ccc", error: "#c00" }) }));
-vi.mock("@/lib/vocab", () => ({ getSynonymDetails: () => [] }));
+vi.mock("@/lib/vocab", () => ({
+  // These example-only fixtures have no book classification or canonical row.
+  VOCAB_META: { concepts: [] },
+  VOCAB_BY_ID: new Map(),
+  getSynonymDetails: () => [],
+}));
 vi.mock("@/lib/definition-quiz", () => ({ getDefinitionAnswerRelations: () => ({ synonyms: [], antonyms: [] }), getDefinitionRelationMeanings: () => [] }));
 vi.mock("@/lib/vocab-definitions", async importOriginal => {
   const actual = await importOriginal<typeof import("@/lib/vocab-definitions")>();

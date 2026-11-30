@@ -12,9 +12,9 @@ vi.mock("@/lib/active-recall", async () => {
   return { ACTIVE_RECALL_SENSES: data.questions.map(q => ({ senseId: q.relatedSenseId, status: "production" })), activeRecallMatchesItem: () => true };
 });
 
-it("retains all source records while exposing only 11 eligible questions", () => {
-  expect(SENTENCE_COMPLETION_QUESTIONS).toHaveLength(12);
-  expect(SENTENCE_COMPLETION_QUESTIONS.filter(isSentenceCompletionEligible)).toHaveLength(11);
+it("retains all source records while exposing only 23 eligible questions", () => {
+  expect(SENTENCE_COMPLETION_QUESTIONS).toHaveLength(24);
+  expect(SENTENCE_COMPLETION_QUESTIONS.filter(isSentenceCompletionEligible)).toHaveLength(23);
   const held = SENTENCE_COMPLETION_QUESTIONS.find(q => q.reviewHold)!;
   expect(held.id).toBe("sc-condition-grant-v1");
   expect(getSentenceCompletion(held.itemId)).toBeUndefined();

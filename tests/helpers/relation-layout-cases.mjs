@@ -18,7 +18,8 @@ const native = { View: host('div'), Text: host('span'), Pressable: host('button'
   StyleSheet: { create: value => value }, Linking: { openURL: async () => {} } };
 const colors = { foreground: '#222', muted: '#666', primary: '#456', success: '#187', error: '#c33', border: '#ccc', surface: '#fff', card: '#eee', background: '#fff' };
 const motionBuilder = { duration() { return this; }, easing() { return this; }, reduceMotion() { return this; } };
-const fixtureReference = { senseId: 'fixture:one', headword: 'fixture', examples: ['A fixture example.'], synsetMembers: ['fixture', 'equivalent'], antonyms: [] };
+const fixtureReference = { senseId: 'fixture:one', headword: 'fixture', partOfSpeech: 'noun', definition: 'A fixture definition.',
+  examples: ['A fixture example.'], synsetMembers: ['fixture', 'equivalent'], antonyms: [] };
 function load(relative) {
   if (cache.has(relative)) return cache.get(relative);
   const exports = {};
@@ -38,6 +39,8 @@ function load(relative) {
       brag: { headword: 'brag', senseId: 'brag%lexical', partOfSpeech: 'verb', definition: 'talk with excessive pride', synsetMembers: ['brag', 'boast'], antonyms: [], lexicographerFile: 'verb.communication', examples: [] },
     }, items: { boastRow: 'boast', bragRow: 'brag' } },
     '@/lib/vocab': { VOCAB_BY_ID: new Map([['boastRow', { k_short: '자랑하다' }], ['bragRow', { k_short: '자랑하다' }]]),
+      // Supplied book chunks remain on each card; these lexical fixtures have no canonical concept mapping.
+      VOCAB_META: { concepts: [] },
       getSynonymDetails: () => [], getSynonymSourceGroups: () => [], getAdditionalHeadwordMeanings: () => ['obsolete alternate meaning'], normalizeWord: word => word.trim().toLowerCase(),
       WORDBOOK_RANGES: [], VOCAB: [], VOCAB_HEADWORD_COUNT: 1, getRangeItems: () => [] },
     'react-native-reanimated': { __esModule: true, default: { View: host('div') }, FadeIn: motionBuilder,
@@ -88,7 +91,7 @@ export const relationLayoutCases = [
       onToggleBookmark: () => {}, onPlayHide: () => {}, onPlayReveal: () => {}, onLearningStatusPress: () => {} }));
     assert.match(html, /current book meaning/);
     assert.doesNotMatch(html, /Detailed usage|example.com|문형:|fixture plus object/);
-    assert.match(html, /영영 정의·뜻·예문/);
+    assert.match(html, /영영 정의·예문·개념 관계/);
     assert.doesNotMatch(html, /old shortened meaning|obsolete alternate meaning|기존 자료의 다른 뜻|원래 뜻/);
   }],
   ['a valid dictionary relation enables the wordbook button and chips even with no original synonyms', () => {

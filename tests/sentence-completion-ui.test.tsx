@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SentenceCompletionPrompt, SentenceCompletionAnswer } from "@/components/sentence-completion-card";
 import { AdaptiveStatistics } from "@/components/adaptive-statistics";
 import { SENTENCE_COMPLETION_QUESTIONS, sentenceCompletionKey, sentenceCompletionMetadata } from "@/lib/sentence-completion";
-import { buildLearningStatistics } from "@/lib/learning-statistics";
-import { createEmptyAdaptiveHistory, recordAdaptiveAnswer } from "@/lib/adaptive-quiz";
+import { buildLearningStatistics, buildLogicPatternPracticeParams, buildStatisticsReviewParams } from "@/lib/learning-statistics";
+import { createEmptyAdaptiveHistory, recordAdaptiveAnswer, deserializeAdaptiveHistory, serializeAdaptiveHistory } from "@/lib/adaptive-quiz";
 import { createEmptySenseLearningState, applyLearningEvent } from "@/lib/learning-state";
 import { VOCAB_BY_ID } from "@/lib/vocab";
 import { getItemLearningTargets } from "@/lib/canonical-learning";
+import { buildLogicFeedback } from "@/lib/logic-feedback";
 const controls = vi.hoisted(() => ({ buttons: [] as { label: string; press: () => void }[] }));
 vi.mock("react-native", () => {
   const component = (tag: string) => function Mock({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) {
@@ -29,7 +30,49 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
       for (const step of ["문맥 방향", "결정적 단서", "빈칸에 필요한 의미", "정답 연결", "오답 배제", "선택한 오답", "문장 해석", "연결 어휘", "실제 기출 아님"]) expect(answer).toContain(step);
       for (const c of q.choices) expect(answer).toContain(c.explanationKo);
       expect(answer).toContain(VOCAB_BY_ID.get(q.itemId)!.w);
+      if (q.logicSkill) {
+        expect(prompt).not.toContain(q.decisionRuleKo);
+        expect(prompt).not.toContain(q.proposition!.subjectKo);
+        expect(answer).toContain(q.decisionRuleKo);
+        for (const value of [q.proposition!.subjectKo, q.proposition!.relationKo, q.proposition!.objectKo]) expect(answer).toContain(value);
+      }
     }
+  });
+  it("connects persisted distractor evidence to scope-aware feedback and a different-context practice pool", () => {
+    const now = Date.parse("2026-11-30T01:00:00Z");
+    const sources = SENTENCE_COMPLETION_QUESTIONS.filter(q => q.logicSkill && q.choices.some(choice => choice.errorType === "relation")).slice(0, 2);
+    let history = createEmptyAdaptiveHistory();
+    for (const [index, q] of sources.entries()) {
+      const item = VOCAB_BY_ID.get(q.itemId)!;
+      history = recordAdaptiveAnswer(history, { sessionId: `pattern-${index}`, mode: "sentence-completion", itemNum: item.num,
+        targetKey: sentenceCompletionKey(q), sourceId: item.id, groupId: item.group, outcome: "wrong", logicErrorType: "relation", answeredAt: now - 86400000, statusBefore: "NEW" });
+    }
+    history = deserializeAdaptiveHistory(serializeAdaptiveHistory(history));
+    const model = buildLearningStatistics(history, createEmptySenseLearningState(), sentenceCompletionMetadata(), { now, period: "today" });
+    const pattern = model.logicFeedback.patterns.find(row => row.errorType === "relation")!;
+    expect(pattern).toMatchObject({ status: "candidate", mistakes: 2, opportunities: 2 });
+    expect(model.performance.attempts).toBe(0); // KPI period does not silently change the 30-day pattern window.
+    const unseen = model.logicPracticeTargets.filter(target => target.recommendation?.unseen && target.recommendation.multiplier > 1);
+    expect(unseen.length).toBeGreaterThan(0);
+    expect(unseen.every(target => !sources.some(q => sentenceCompletionKey(q) === target.key))).toBe(true);
+    const start = vi.fn();
+    const html = renderToStaticMarkup(<AdaptiveStatistics model={model} lifetime={{ totalAnswered: 2, totalCorrect: 0 }} groupId="" mode="" period="today" onGroup={() => {}} onMode={() => {}} onPeriod={() => {}} onLogicPractice={start} />);
+    expect(html).toContain("반복 오류 후보"); expect(html).toContain("2/2문제");
+    expect(html).toContain(pattern.actionKo); expect(html).toContain("서로 다른 2문제");
+    controls.buttons.find(button => button.label === "오답 패턴 반영 훈련 시작")!.press();
+    expect(start).toHaveBeenCalledOnce();
+    const params = buildLogicPatternPracticeParams(model)!;
+    expect(params.logicPractice).toBe("1"); expect(params.count).toBe("5");
+    expect(JSON.parse(params.reviewKeys)).toContain(unseen[0].key);
+    expect(JSON.parse(params.reviewKeys)).not.toContain("sentence:sc-condition-grant-v1");
+    expect(buildStatisticsReviewParams(model, "", model.words[0])).toMatchObject({ logicPractice: "1", mode: "sentence-completion" });
+    const otherMode = buildLearningStatistics(history, createEmptySenseLearningState(), sentenceCompletionMetadata(), { now, mode: "kor-choice" });
+    expect(otherMode.logicFeedback.patterns).toEqual([]); expect(buildLogicPatternPracticeParams(otherMode)).toBeNull();
+    const group = VOCAB_BY_ID.get(sources[0].itemId)!.group;
+    const scoped = buildLearningStatistics(history, createEmptySenseLearningState(), sentenceCompletionMetadata(), { now, groupId: group });
+    expect(scoped.logicFeedback).toEqual(buildLogicFeedback(history, undefined, now));
+    const allowed = new Set(sentenceCompletionMetadata().filter(item => item.groupId === group).map(item => item.num));
+    expect(buildLogicPatternPracticeParams(scoped)!.bookmarkNums.split(",").map(Number).every(num => allowed.has(num))).toBe(true);
   });
   it("renders 70%/20% logic scores with samples and one-action exact review", () => {
     let history = createEmptyAdaptiveHistory(); let learning = createEmptySenseLearningState();
