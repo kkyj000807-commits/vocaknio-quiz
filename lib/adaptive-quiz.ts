@@ -56,6 +56,7 @@ export interface AdaptiveSession {
   mode: string;
   sequence: number;
   itemNums: number[];
+  logicAllocatedAt?: number;
 }
 
 export interface AdaptiveHistory {
@@ -87,6 +88,7 @@ export interface AdaptiveSessionInput {
   rangeId: string;
   mode: string;
   itemNums: number[];
+  logicAllocatedAt?: number;
 }
 
 export interface AdaptiveAnswerInput {
@@ -135,6 +137,7 @@ type CompactSession = [
   mode: string,
   sequence: number,
   itemNums: number[],
+  logicAllocatedAt?: number,
 ];
 
 type CompactHistory = [
@@ -259,14 +262,16 @@ function sanitizeEvents(value: LearningAnswerEvent[]): LearningAnswerEvent[] {
   return Array.isArray(value) ? value.filter(e => e && typeof e.id === "string" && typeof e.mode === "string" && positiveInteger(e.itemNum) && isAdaptiveOutcome(e.outcome) && Number.isFinite(e.answeredAt) && !seen.has(e.id) && !!seen.add(e.id))
     .slice(-ADAPTIVE_POLICY.recentEventLimit).map(e => {
       const { logicErrorType: storedType, logicChoiceId: storedChoice, logicMutation: storedMutation,
-        logicPracticeKind: storedKind, logicFreshContext: storedFresh, ...event } = e;
+        logicPracticeKind: storedKind, logicFreshContext: storedFresh, logicContextAllocatedAt: storedAllocated, ...event } = e;
       const logicErrorType = validLogicErrorType(storedType, e.mode, e.outcome);
       const logicChoiceId = logicErrorType ? validLogicChoiceId(storedChoice) : undefined;
       const logicMutation = logicChoiceId ? validLogicMutation(storedMutation, logicErrorType) : undefined;
       const logicPracticeKind = e.mode === "sentence-completion" ? validLogicPracticeKind(storedKind) : undefined;
+      const allocated = positiveInteger(storedAllocated);
       return { ...event, responseMs: validResponseMs(e.responseMs), ...(logicErrorType ? { logicErrorType } : {}),
         ...(logicChoiceId ? { logicChoiceId } : {}), ...(logicMutation ? { logicMutation } : {}),
-        ...(logicPracticeKind ? { logicPracticeKind } : {}), ...(logicChoiceId && storedFresh === true ? { logicFreshContext: true as const } : {}) };
+        ...(logicPracticeKind ? { logicPracticeKind } : {}), ...(logicChoiceId && storedFresh === true ? { logicFreshContext: true as const } : {}),
+        ...(logicChoiceId && storedFresh === true && allocated && allocated <= e.answeredAt ? { logicContextAllocatedAt: allocated } : {}) };
     }) : [];
 }
 function sanitizeDaily(value: Record<string, DailyPerformance>): Record<string, DailyPerformance> {
@@ -340,12 +345,14 @@ function sanitizeSession(value: unknown): AdaptiveSession | null {
   const sessionId = cleanString(candidate.sessionId);
   const mode = cleanString(candidate.mode);
   if (!sessionId || !mode) return null;
+  const allocated = mode === "sentence-completion" ? positiveInteger(candidate.logicAllocatedAt) : null;
   return {
     sessionId,
     rangeId: cleanString(candidate.rangeId),
     mode,
     sequence: nonNegativeInteger(candidate.sequence),
     itemNums: uniqueNums(candidate.itemNums),
+    ...(allocated ? { logicAllocatedAt: allocated } : {}),
   };
 }
 
@@ -409,6 +416,7 @@ function compactToObject(value: unknown): unknown {
         mode: raw[2],
         sequence: raw[3],
         itemNums: raw[4],
+        logicAllocatedAt: raw[5],
       });
       if (session) recentSessions.push(session);
     }
@@ -571,6 +579,7 @@ export function serializeAdaptiveHistory(history: AdaptiveHistory): string {
       session.mode,
       session.sequence,
       session.itemNums,
+      ...(session.logicAllocatedAt ? [session.logicAllocatedAt] as [number] : [] as []),
     ],
   );
   const compact: CompactHistory = [
@@ -627,6 +636,7 @@ export function recordAdaptiveSession(
   if (next.seenSessionIds.includes(sessionId)) return next;
 
   const sequence = next.nextSessionSequence;
+  const allocated = mode === "sentence-completion" ? positiveInteger(input.logicAllocatedAt) : null;
   next.nextSessionSequence += 1;
   for (const num of itemNums) {
     const stats = getOrCreateStats(next, mode, num);
@@ -635,7 +645,7 @@ export function recordAdaptiveSession(
   }
   next.recentSessions = [
     ...next.recentSessions,
-    { sessionId, rangeId, mode, sequence, itemNums },
+    { sessionId, rangeId, mode, sequence, itemNums, ...(allocated ? { logicAllocatedAt: allocated } : {}) },
   ].slice(-MAX_RECENT_SESSIONS);
   next.seenSessionIds = [...next.seenSessionIds, sessionId].slice(
     -MAX_SEEN_SESSION_IDS,
@@ -693,8 +703,8 @@ export function recordAdaptiveAnswer(
   const answeredAt = nonNegativeInteger(input.answeredAt ?? Date.now());
   const delayed = answeredAt < stats.lastAnsweredAt;
   const previousWrongStreak = stats.wrongStreak;
-  const firstContext = stats.attempts === 0 && stats.exposures === 1 &&
-    next.recentSessions.some(session => session.sessionId === sessionId && session.mode === mode && session.itemNums.includes(itemNum));
+  const firstAllocation = stats.attempts === 0 && stats.exposures === 1 ? next.recentSessions.find(session =>
+    session.sessionId === sessionId && session.mode === mode && session.itemNums.includes(itemNum)) : undefined;
   stats.attempts += 1;
   if (!delayed) {
     stats.lastOutcome = input.outcome;
@@ -758,7 +768,9 @@ export function recordAdaptiveAnswer(
     ...(logicErrorType ? { logicErrorType } : {}),
     ...(logicChoiceId ? { logicChoiceId } : {}), ...(logicMutation ? { logicMutation } : {}),
     ...(logicPracticeKind ? { logicPracticeKind } : {}),
-    ...(logicChoiceId && firstContext ? { logicFreshContext: true as const } : {}),
+    ...(logicChoiceId && firstAllocation ? { logicFreshContext: true as const } : {}),
+    ...(logicChoiceId && firstAllocation?.logicAllocatedAt && firstAllocation.logicAllocatedAt <= answeredAt
+      ? { logicContextAllocatedAt: firstAllocation.logicAllocatedAt } : {}),
   };
   next.events = [...(next.events ?? []), event].sort((a, b) => a.answeredAt - b.answeredAt).slice(-ADAPTIVE_POLICY.recentEventLimit);
   const day = learningDay(event.answeredAt);

@@ -835,7 +835,8 @@ export async function prepareAdaptiveQuizSession({
       readAdaptiveHistoryUnsafe(),
       readWrongWordsUnsafe(),
     ]);
-    const feedback = mode === "sentence-completion" ? buildLogicFeedback(history) : undefined;
+    const logicAllocatedAt = mode === "sentence-completion" ? Date.now() : undefined;
+    const feedback = logicAllocatedAt !== undefined ? buildLogicFeedback(history, undefined, logicAllocatedAt) : undefined;
     const ranked = feedback ? candidates.map(candidate => ({
       ...candidate, priorityMultiplier: candidate.learningKey ? feedback.multipliers[candidate.learningKey] ?? 1 : 1,
     })) : candidates;
@@ -857,6 +858,7 @@ export async function prepareAdaptiveQuizSession({
       rangeId,
       mode,
       itemNums,
+      logicAllocatedAt,
     });
     await persistLearningEntries([
       [ADAPTIVE_QUIZ_HISTORY_KEY, serializeAdaptiveHistory(nextHistory)],

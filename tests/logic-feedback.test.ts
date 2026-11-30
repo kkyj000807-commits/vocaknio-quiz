@@ -155,11 +155,13 @@ describe("recorded logic traps guide feedback without inventing learner habits",
       logicChoiceId: question.choices.find(c => c.mutation?.kind === "frequency")!.id,
       logicMutation: "frequency" as const, logicPracticeKind: "mixed" as const,
     });
-    const picked = [trap(first, "1", NOW - 9000), trap(first, "2", NOW - 8000), trap(second, "3", NOW - 7000)];
+    const picked = [trap(first, "1", NOW - 9000), trap(first, "2", NOW - 8000),
+      { ...trap(second, "3", NOW - 7000), sessionId: "2", logicFreshContext: true as const, logicContextAllocatedAt: NOW - 10000 }];
     const before = buildLogicFeedback(history(picked), undefined, NOW);
     expect(before.patterns.find(p => p.errorType === "frequency")).toMatchObject({ selectionCount: 3, distinctErrorQuestions: 2, mistakes: 2, opportunities: 2, status: "candidate", transferAttempts: 0 });
     expect(before.patterns.find(p => p.errorType === "scope")?.selectionCount ?? 0).toBe(0);
-    const fresh = { ...event(next, "new", "supported", NOW - 6000), logicChoiceId: next.correctChoiceId, logicFreshContext: true as const, logicPracticeKind: "focused" as const };
+    const fresh = { ...event(next, "new", "supported", NOW - 6000), logicChoiceId: next.correctChoiceId,
+      logicFreshContext: true as const, logicContextAllocatedAt: NOW - 6500, logicPracticeKind: "focused" as const };
     const replay = { ...event(first, "same", "supported", NOW - 5000), logicChoiceId: first.correctChoiceId, logicPracticeKind: "review" as const };
     const after = buildLogicFeedback(history([...picked, fresh, replay]), undefined, NOW);
     const feedback = after.patterns.find(p => p.errorType === "frequency")!;
@@ -169,6 +171,8 @@ describe("recorded logic traps guide feedback without inventing learner habits",
     expect(after.practiceCounts).toEqual({ mixed: 3, focused: 1, review: 1, unrecorded: 0 });
     const contextual = buildLogicFeedback(history([{ ...picked[0], logicChoiceId: first.correctChoiceId }]), undefined, NOW);
     expect(contextual.validEventCount).toBe(0);
+    const allocatedBeforeErrors = buildLogicFeedback(history([...picked, { ...fresh, logicContextAllocatedAt: NOW - 10000 }]), undefined, NOW);
+    expect(allocatedBeforeErrors.patterns.find(p => p.errorType === "frequency")?.transferAttempts).toBe(0);
   });
 
   it("switches to the actual newer wrong choice without relabeling hints or passes", () => {

@@ -124,11 +124,20 @@ export function buildLogicFeedback(
   const preceding = new Map<string, ValidObservation>();
   for (const observation of recent) {
     const { event, question, type } = observation;
-    if (event.logicFreshContext && observation.selected !== null && !preceding.has(event.targetKey)) {
+    const allocatedAt = event.logicContextAllocatedAt;
+    if (event.logicFreshContext && observation.selected !== null && !preceding.has(event.targetKey) &&
+        typeof allocatedAt === "number" && Number.isSafeInteger(allocatedAt) && allocatedAt > 0 && allocatedAt <= event.answeredAt) {
       const available = new Set(question.choices.filter(choice => choice.errorType !== "supported").map(choicePattern));
-      const priorActive = new Set([...preceding.values()].filter(prior => prior.event.answeredAt < event.answeredAt).map(prior => prior.type));
+      // A later answer in an already allocated batch is not a reassessment
+      // prompted by the first answer. Also reject earlier allocation in another tab.
+      const priorActive = new Map<string, ValidObservation>();
+      for (const prior of recent) {
+        if (prior.event.answeredAt >= allocatedAt) break;
+        if (prior.event.sessionId !== event.sessionId) priorActive.set(prior.event.targetKey, prior);
+      }
+      const priorTypes = new Set([...priorActive.values()].map(prior => prior.type));
       for (const trap of available) {
-        if (trap === "supported" || !priorActive.has(trap)) continue;
+        if (trap === "supported" || !priorTypes.has(trap)) continue;
         const result = transfer.get(trap) ?? { attempts: 0, correct: 0 };
         result.attempts++;
         result.correct += Number(type === "supported");

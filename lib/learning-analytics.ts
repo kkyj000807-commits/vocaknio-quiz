@@ -75,6 +75,7 @@ export interface LearningAnswerEvent {
   logicPracticeKind?: LogicPracticeKind;
   /** Lifetime first allocation and first response both verified at write time. */
   logicFreshContext?: true;
+  logicContextAllocatedAt?: number;
 }
 export interface PerformanceCounts {
   attempts: number; correct: number; wrong: number; unknown: number;

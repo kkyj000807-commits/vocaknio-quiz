@@ -150,10 +150,13 @@ describe("actual selected logic option classifications", () => {
     };
     await store.prepareAdaptiveQuizSession({ sessionId: context.sessionId, rangeId: "all", mode: MODE,
       count: 1, candidates: [{ num: item.num, word: item.w, learningKey: sentenceCompletionKey(source) }] });
+    context.answeredAt = Date.now();
     await store.recordOneAnswer(false, item.num, context);
     const first = await store.loadAdaptiveQuizHistory();
     expect(first.events?.[0]).toMatchObject({ logicErrorType: "scope", logicChoiceId: selected.id, logicMutation: "frequency",
       logicFreshContext: true, logicPracticeKind: "focused", targetKey: sentenceCompletionKey(source), responseMs: 4200 });
+    expect(first.events?.[0].logicContextAllocatedAt).toEqual(first.recentSessions[0].logicAllocatedAt);
+    expect(first.events?.[0].logicContextAllocatedAt).toBeGreaterThan(0);
     vi.resetModules();
     const reopenedStore = await import("@/lib/store");
     expect(await reopenedStore.loadAdaptiveQuizHistory()).toEqual(first);
