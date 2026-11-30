@@ -62,17 +62,16 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
     const unseen = model.logicPracticeTargets.filter(target => target.recommendation?.unseen && target.recommendation.multiplier > 1);
     expect(unseen.length).toBeGreaterThan(0);
     expect(unseen.every(target => !sources.some(q => sentenceCompletionKey(q) === target.key))).toBe(true);
-    const start = vi.fn();
-    const html = renderToStaticMarkup(<AdaptiveStatistics model={model} lifetime={{ totalAnswered: 2, totalCorrect: 0 }} groupId="" mode="" period="today" onGroup={() => {}} onMode={() => {}} onPeriod={() => {}} onLogicPractice={start} />);
+    const html = renderToStaticMarkup(<AdaptiveStatistics model={model} lifetime={{ totalAnswered: 2, totalCorrect: 0 }} groupId="" mode="" period="today" onGroup={() => {}} onMode={() => {}} onPeriod={() => {}} />);
     expect(html).toContain("반복 오류 후보"); expect(html).toContain("2/2문제");
     expect(html).toContain(pattern.actionKo); expect(html).toContain("서로 다른 2문제");
-    controls.buttons.find(button => button.label === "오답 패턴 반영 훈련 시작")!.press();
-    expect(start).toHaveBeenCalledOnce();
+    expect(controls.buttons.some(button => button.label === "오답 패턴 반영 훈련 시작")).toBe(false);
     const params = buildLogicPatternPracticeParams(model)!;
     expect(params.logicPractice).toBe("1"); expect(params.count).toBe("5");
     expect(JSON.parse(params.reviewKeys)).toContain(unseen[0].key);
     expect(JSON.parse(params.reviewKeys)).not.toContain("sentence:sc-condition-grant-v1");
     expect(buildStatisticsReviewParams(model, "", model.words[0])).toMatchObject({ logicPractice: "1", mode: "sentence-completion" });
+    expect(buildStatisticsReviewParams(model, "", model.words[0], false)).toBeNull();
     const otherMode = buildLearningStatistics(history, createEmptySenseLearningState(), sentenceCompletionMetadata(), { now, mode: "kor-choice" });
     expect(otherMode.logicFeedback.patterns).toEqual([]); expect(buildLogicPatternPracticeParams(otherMode)).toBeNull();
     const group = VOCAB_BY_ID.get(sources[0].itemId)!.group;
@@ -81,7 +80,7 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
     const allowed = new Set(sentenceCompletionMetadata().filter(item => item.groupId === group).map(item => item.num));
     expect(buildLogicPatternPracticeParams(scoped)!.bookmarkNums.split(",").map(Number).every(num => allowed.has(num))).toBe(true);
   });
-  it("renders 70%/20% logic scores with samples and one-action exact review", () => {
+  it("renders 70%/20% logic scores as history without a new practice action", () => {
     let history = createEmptyAdaptiveHistory(); let learning = createEmptySenseLearningState();
     const sources = SENTENCE_COMPLETION_QUESTIONS.slice(0, 2);
     for (const [index, correct] of [[0, 7], [1, 2]]) for (let i = 0; i < 10; i++) {
@@ -94,8 +93,8 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
     const html = renderToStaticMarkup(<AdaptiveStatistics detailsInitiallyOpen model={model} lifetime={{ totalAnswered: 20, totalCorrect: 9 }} groupId="" mode="" period="lifetime" onGroup={() => {}} onMode={() => {}} onPeriod={() => {}} onReview={review} />);
     expect(html).toContain("순접·부연 · 70%"); expect(html).toContain("역접·양보 · 20%");
     expect(html).toContain("7/10 정답"); expect(html).toContain("2/10 정답"); expect(html).toContain("4.2초");
-    controls.buttons.find(b => b.label === "역접·양보 복습")!.press();
-    expect(review.mock.calls[0][1].key).toBe(sentenceCompletionKey(sources[1]));
+    expect(controls.buttons.some(b => b.label === "역접·양보 복습")).toBe(false);
+    expect(review).not.toHaveBeenCalled();
   });
   it("counts the linked word once while keeping logic and word performance separate", () => {
     const q = SENTENCE_COMPLETION_QUESTIONS[0]; const item = VOCAB_BY_ID.get(q.itemId)!;

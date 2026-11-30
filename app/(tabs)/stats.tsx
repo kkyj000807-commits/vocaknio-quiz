@@ -8,7 +8,7 @@ import { loadLearningSnapshot, loadStudyTime, formatStudyTime, type StudyTimeDat
 import { getStudyVocab, getStudyRevision, RANGES } from "@/lib/vocab";
 import { useStudyVocab } from "@/hooks/use-study-vocab";
 import { getItemLearningTargets } from "@/lib/canonical-learning";
-import { buildLearningStatistics, buildStatisticsReviewParams, buildLogicPatternPracticeParams, buildLogicPatternReviewParams, type LearningItemMeta, type WordPerformance } from "@/lib/learning-statistics";
+import { buildLearningStatistics, buildStatisticsReviewParams, type LearningItemMeta, type WordPerformance } from "@/lib/learning-statistics";
 import { useColors } from "@/hooks/use-colors";
 import { sentenceCompletionMetadata } from "@/lib/sentence-completion";
 import { getLearningCluster } from "@/lib/wordbook-concepts";
@@ -48,27 +48,18 @@ export default function StatsScreen() {
   const model = useMemo(() => snapshot ? buildLearningStatistics(snapshot.history, snapshot.learning, statisticsItems(), { groupId, mode, period, legacyWrongNums: snapshot.legacyWrongNums }) : null, [snapshot, groupId, mode, period, studyVocab]);
   const review = (group = "", word?: WordPerformance) => {
     if (!model) return;
-    const params = buildStatisticsReviewParams(model, group, word);
+    const params = buildStatisticsReviewParams(model, group, word, false);
     if (params) router.push({ pathname: "/quiz", params });
   };
   const studyGroup = (group: string) => {
     const range = RANGES.find(row => row.kind === "section" && row.group === group);
     if (range) router.push({ pathname: "/quiz", params: { mode: "definition-choice", rangeId: range.id, rangeStart: range.start, rangeEnd: range.end, count: 10 } });
   };
-  const practicePatterns = () => {
-    if (!model) return;
-    const params = buildLogicPatternPracticeParams(model);
-    if (params) router.push({ pathname: "/quiz", params });
-  };
-  const reviewPatternQuestion = (key: string) => {
-    const params = model ? buildLogicPatternReviewParams(model, key) : null;
-    if (params) router.push({ pathname: "/quiz", params });
-  };
   return <ScreenContainer containerClassName="bg-background">
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: SCROLL_END_PADDING }} showsVerticalScrollIndicator={false}>
       <View style={{ padding: 16, paddingTop: 28 }}><Text style={{ color: colors.foreground, fontSize: 26, fontWeight: "800" }}>학습 통계</Text><Text style={{ color: colors.muted, marginTop: 6 }}>실제 풀이 기록 · 성과와 복습 우선순위</Text></View>
       {error ? <Text accessibilityRole="alert" style={{ color: colors.error, padding: 16, lineHeight: 22 }}>{error}</Text> : null}
-      {model && snapshot && !error ? <AdaptiveStatistics model={model} lifetime={snapshot.stats} groupId={groupId} mode={mode} period={period} onGroup={setGroupId} onMode={setMode} onPeriod={setPeriod} onReview={review} onStudyGroup={studyGroup} onLogicPractice={practicePatterns} onLogicQuestionReview={reviewPatternQuestion} /> : !error ? <Text style={{ padding: 16, color: colors.muted }}>학습 기록을 불러오는 중…</Text> : null}
+      {model && snapshot && !error ? <AdaptiveStatistics model={model} lifetime={snapshot.stats} groupId={groupId} mode={mode} period={period} onGroup={setGroupId} onMode={setMode} onPeriod={setPeriod} onReview={review} onStudyGroup={studyGroup} /> : !error ? <Text style={{ padding: 16, color: colors.muted }}>학습 기록을 불러오는 중…</Text> : null}
       <View style={{ marginHorizontal: 16, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 14, padding: 14, gap: 6 }}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: showStudyTime }} onPress={() => setShowStudyTime(value => !value)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ fontSize: 15, fontWeight: "600", color: colors.foreground }}>학습 시간·연속 학습일 {showStudyTime ? "−" : "+"}</Text></Pressable>
         {showStudyTime ? <>

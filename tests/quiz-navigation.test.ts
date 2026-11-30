@@ -11,26 +11,31 @@ describe("touch navigation without grading", () => {
     const calls: { duration: number; reduceMotion: string }[] = [];
     const progress = { value: 1 };
     const previous = { current: null };
-    const exports: { useQuizAnswerReveal?: (id: string, index: number, answered: boolean, callback?: () => void) => { opacity: number };
-      quizAnswerScrollTarget?: (top: number, card: number | null) => number | null } = {};
+    const exports: { useQuizAnswerReveal?: (id: string, index: number, answered: boolean) => { opacity: number } } = {};
     vm.runInNewContext(compiled, { exports, require: (name: string) => name === "react"
       ? { useRef: () => previous, useLayoutEffect: (apply: () => void) => apply() }
       : { useSharedValue: () => progress, useAnimatedStyle: (style: () => unknown) => style(),
         withTiming: (value: number, options: typeof calls[number]) => { calls.push(options); return value; },
         Easing: { out: () => null }, ReduceMotion: { System: "system" } } });
     const update = exports.useQuizAnswerReveal!;
-    let returns = 0;
-    const go = () => { returns++; };
-    expect(update("a", 0, true, go)).toEqual({ opacity: 1 });
-    update("b", 1, false, go); update("b", 1, true, go); update("b", 1, true, go); update("a", 0, true, go);
+    expect(update("a", 0, true)).toEqual({ opacity: 1 });
+    update("b", 1, false); update("b", 1, true); update("b", 1, true); update("a", 0, true);
     expect(calls).toHaveLength(1);
-    expect(returns).toBe(1);
     expect(calls[0]).toMatchObject({ duration: 210, reduceMotion: "system" });
-    const anchor = exports.quizAnswerScrollTarget!;
-    expect(anchor(0, 96)).toBeNull();
-    expect(anchor(106, 96)).toBeNull();
-    expect(anchor(330, 96)).toBe(96);
-    expect(anchor(330, null)).toBeNull();
+  });
+  it.each(["app/quiz.tsx", "app/wrong-quiz.tsx"])("keeps contextual choices ahead of answer-only content in %s", path => {
+    const source = readFileSync(path, "utf8");
+    const prompt = source.match(/<ProblemSenseContext[^>]+placement="prompt"[^>]*\/>/)?.[0];
+    const choices = source.indexOf("style={s.choicesContainer}");
+    const feedback = source.indexOf('placement={contextSynonym ? "details" : undefined}');
+    expect(prompt).toBeTruthy();
+    expect(prompt).not.toMatch(/answered|skipped|selectedOptionId/);
+    expect(source.indexOf(prompt!)).toBeLessThan(choices);
+    expect(choices).toBeLessThan(feedback);
+    expect(source).toContain('const stableChoiceLayout = contextSynonym || q.answerKind === "meaning"');
+    expect(source).toContain("const revealChoiceMeta = answered && !stableChoiceLayout");
+    expect(source.indexOf("<MeaningChoiceLocations ")).toBeGreaterThan(choices);
+    expect(source).not.toContain("returnToPassage");
   });
   it("starts the visual transition after the new question commits and never runs a second scroll animation", () => {
     const source = readFileSync("app/quiz.tsx", "utf8");

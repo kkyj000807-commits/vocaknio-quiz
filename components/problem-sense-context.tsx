@@ -1,7 +1,7 @@
 import React from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { KoreanReveal } from "@/components/korean-reveal";
-import { useQuizBookReference } from "@/components/quiz-choice-meta";
+import { QuizChoiceMeta, useQuizBookReference } from "@/components/quiz-choice-meta";
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
@@ -34,7 +34,8 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
   placement?: "prompt" | "details"; itemId?: string; itemMeaning?: string; skipped?: boolean; item?: VocabItem;
 }) {
   const colors = useColors();
-  const reference = useQuizBookReference(sense?.headword ?? "", itemMeaning || sense?.definitionKo || "", answered && placement !== "details", itemId);
+  const showFeedback = answered && placement !== "prompt";
+  const reference = useQuizBookReference(sense?.headword ?? "", itemMeaning || sense?.definitionKo || "", showFeedback, itemId);
   if (!sense) return null;
   const span = contextSynonym ? contextTargetSpan(sense) : null;
   const sentence = sense.contextEn;
@@ -42,7 +43,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
   const distractors = sense.choices.filter(choice => choice.id !== sense.correctId);
   const selected = distractors.find(choice => selectedOptionId === `${sense.id}:${choice.id}` || selectedOptionId === choice.id);
   const orderedDistractors = selected ? [selected, ...distractors.filter(choice => choice !== selected)] : distractors;
-  const showPrompt = !answered || placement === "prompt";
+  const showPrompt = placement === "prompt" || (!answered && placement !== "details");
   const explanation = editorial[sense.id];
   if (contextSynonym) {
     const text = { color: colors.foreground, fontSize: 14, lineHeight: 21 };
@@ -55,6 +56,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
           </Text>
           <AnswerPronunciation text={c.en} />
         </View>
+        <QuizChoiceMeta word={c.en} meaning={c.ko} gloss="" answered scopeOnly />
         <Text style={text}>{c.reasonKo}</Text>
       </View>)}
       {sense.relation && <Text style={text}>{sense.relation.constraintKo}</Text>}
@@ -71,10 +73,11 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
           {span ? <>{sentence.slice(0, span.start)}<Text style={{ textDecorationLine: "underline", fontWeight: "700" }}>{sentence.slice(span.start, span.end)}</Text>{sentence.slice(span.end)}</> : sentence}
         </Text>
       </>}
-      {answered && placement !== "details" && <View accessibilityLabel="본문 해설" style={{ gap: 4, marginTop: 4 }}>
+      {showFeedback && <View accessibilityLabel="본문 해설" style={{ gap: 4, marginTop: 4 }}>
         {correct && <Text style={[text, { color: colors.success, fontWeight: "700" }]}>
           {skipped ? "패스 · " : selected ? "오답 · " : ""}정답 표현 · {correct.en} — {correct.ko}
         </Text>}
+        {correct && <QuizChoiceMeta word={correct.en} meaning={correct.ko} gloss="" answered scopeOnly />}
         {correct && correct.en !== sense.headword && <AnswerPronunciation text={correct.en} />}
         <Text style={text}><Text style={{ color: colors.primary, fontWeight: "700" }}>본문 표현 · {sense.headword}</Text>
           {" — "}{reference?.gloss || sense.definitionKo}
@@ -84,7 +87,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
         <Text style={text}><Text style={{ fontWeight: "700" }}>출제 포인트 · </Text>{explanation?.focus || sense.bridgeKo}</Text>
         <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
       </View>}
-      {answered && placement !== "prompt" && <KoreanReveal key={sense.id} label="본문 해석·오답 해설">{detail}</KoreanReveal>}
+      {showFeedback && <KoreanReveal key={sense.id} label="본문 해석·오답 해설">{detail}</KoreanReveal>}
     </View>;
   }
   return (

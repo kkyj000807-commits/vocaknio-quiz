@@ -1,8 +1,8 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
-import { useQuizAnswerPosition, useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
+import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -142,10 +142,25 @@ export default function QuizScreen() {
   if (scope?.startsWith('wordbook:')) {
     try { mode = parseWordbookPracticeRequest(scope.slice('wordbook:'.length)).mode; } catch { /* normal validation below */ }
   }
-  // Existing exam URLs keep their own original-source flow and records. A
-  // deliberate training discriminator selects the generated logic questions.
+  // Keep original-source exam links separate from old authored-logic URLs.
+  // The latter no longer allocate questions or modify an existing session.
   const logicPracticeRequested = params.logicPractice !== undefined || params.logicSkill !== undefined || params.logicRelation !== undefined;
-  return mode === 'sentence-completion' && !logicPracticeRequested ? <OfficialLogicPractice /> : <VocabularyQuizScreen />;
+  if (mode === "sentence-completion") return logicPracticeRequested ? <ArchivedLogicPractice /> : <OfficialLogicPractice />;
+  return <VocabularyQuizScreen />;
+}
+
+function ArchivedLogicPractice() {
+  const router = useRouter();
+  const colors = useColors();
+  return <ScreenContainer containerClassName="bg-background">
+    <View style={{ padding: 24, gap: 12 }}>
+      <Text style={{ color: colors.foreground, fontSize: 20, fontWeight: "700" }}>단어·숙어 학습으로 돌아가기</Text>
+      <Text style={{ color: colors.muted, lineHeight: 22 }}>창작 논리문제는 출제하지 않습니다. 기존 기록은 통계와 오답 화면에 남아 있습니다.</Text>
+      <Pressable accessibilityRole="button" onPress={() => router.replace("/")} style={{ minHeight: 44, justifyContent: "center" }}>
+        <Text style={{ color: colors.primary, fontWeight: "700" }}>문풀 홈으로 →</Text>
+      </Pressable>
+    </View>
+  </ScreenContainer>;
 }
 
 function VocabularyQuizScreen() {
@@ -531,9 +546,7 @@ function VocabularyQuizScreen() {
       duration: 175, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System,
     });
   }, [presentedQuestionId, currentIdx, cardDirection, cardProgress]);
-  const { trackScroll, trackCard, returnToPassage } = useQuizAnswerPosition(scrollRef);
-  const answerRevealStyle = useQuizAnswerReveal(presentedQuestionId, currentIdx, answered,
-    q && isContextSynonymMode(q.mode) ? returnToPassage : undefined);
+  const answerRevealStyle = useQuizAnswerReveal(presentedQuestionId, currentIdx, answered);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
   const mnemonicVisual = getMnemonicVisual(
     q?.recall?.senseId ?? q?.sense?.senseId ?? q?.definitionRecall?.senseId,
@@ -1026,8 +1039,6 @@ function VocabularyQuizScreen() {
               Platform.OS === "web" && ({ touchAction: "pan-y" } as any),
             ]}
             onLayout={(event) => setScrollViewportHeight(event.nativeEvent.layout.height)}
-            onScroll={trackScroll}
-            scrollEventThrottle={32}
             contentContainerStyle={{ paddingBottom: 24, minHeight: scrollViewportHeight ? scrollViewportHeight + 44 : undefined }}
             alwaysBounceVertical
             overScrollMode="always"
@@ -1088,7 +1099,7 @@ function VocabularyQuizScreen() {
             </View>
 
             {/* Question Card */}
-            <Animated.View onLayout={trackCard} style={[s.questionCard, cardAnimStyle]}>
+            <Animated.View style={[s.questionCard, cardAnimStyle]}>
               <View style={s.questionHeader}>
                 <Text style={s.questionNum}>
                   문제 {currentIdx + 1} · {getModeLabel()}
@@ -1107,17 +1118,12 @@ function VocabularyQuizScreen() {
                 </View>
                 {(questionMode !== "flashcard" || revealed) && <PronunciationButton itemId={q.item.id} text={q.item.w} />}
               </View> : null}
-              {!contextSynonym && !q.sentenceCompletion && answered && (categoryFeedback
-                ? <Text style={{ color: colors.primary, fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
-                : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
 
               {/* 4지선다 모드 */}
               {q.sentenceCompletion ? <SentenceCompletionPrompt question={q.sentenceCompletion} /> : null}
               {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
               {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
-              <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
-                skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
-                answered={contextSynonym && answered} itemId={q.item.id} item={q.item} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
+              <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt" />
               {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && !answered ? (
                 <View style={s.mnemonicHintArea}>
                   {!imageRevealed ? (
@@ -1140,9 +1146,12 @@ function VocabularyQuizScreen() {
                   <View style={s.choicesContainer}>
                     {q.choices.map((choice, idx) => {
                       const choiceIsCorrect = isChoiceCorrect(q, choice);
-                      const gloss = choiceGloss(q, choice, answered);
+                      // Context and Korean meaning choices keep the text and size from before grading.
+                      const stableChoiceLayout = contextSynonym || q.answerKind === "meaning";
+                      const revealChoiceMeta = answered && !stableChoiceLayout;
+                      const gloss = choiceGloss(q, choice, revealChoiceMeta);
                       const preAnswerGloss = choiceGloss(q, choice, false);
-                      const reservesGloss = !contextSynonym && !preAnswerGloss && !!choiceGloss(q, choice, true);
+                      const reservesGloss = !stableChoiceLayout && !preAnswerGloss && !!choiceGloss(q, choice, true);
                       let choiceStyle = s.choiceBtn;
                       let textStyle = s.choiceText;
                       if (answered) {
@@ -1196,9 +1205,9 @@ function VocabularyQuizScreen() {
                             <Text style={textStyle}>
                               {choice.label}
                             </Text>
-                            {gloss || reservesGloss || (answered && !q.sentenceCompletion) ? (
+                            {gloss || reservesGloss || (revealChoiceMeta && !q.sentenceCompletion) ? (
                               <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
-                                <QuizChoiceMeta word={q.sentenceCompletion ? "" : choice.word} meaning={choice.meaning} gloss={gloss} answered={answered} />
+                                <QuizChoiceMeta word={q.sentenceCompletion ? "" : choice.word} meaning={choice.meaning} gloss={gloss} answered={revealChoiceMeta} />
                               </Animated.View>
                             ) : null}
                           </View>
@@ -1343,6 +1352,9 @@ function VocabularyQuizScreen() {
 
               {/* 해설 패널 */}
               {answered && <Animated.View style={answerRevealStyle}>
+              {!contextSynonym && !q.sentenceCompletion && (categoryFeedback
+                ? <Text style={{ color: colors.primary, fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
+                : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
               {answered && q.sentenceCompletion ? <SentenceCompletionAnswer question={q.sentenceCompletion} selectedId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} /> : null}
               {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
               {answered && q.definitionRecall ? (
@@ -1352,7 +1364,8 @@ function VocabularyQuizScreen() {
                 <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
               ) : null}
               {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
-                item={q.item} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
+                skipped={skipped} item={q.item} itemId={q.item.id} itemMeaning={q.sense.contextBinding?.meaning || q.sense.definitionKo}
+                selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
               {answered && !q.sentenceCompletion && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && questionMode !== "flashcard" && (
                 <View style={s.explPanel}>
                   <Text style={s.explHeader}>해설</Text>
@@ -1369,6 +1382,7 @@ function VocabularyQuizScreen() {
                 </View>
               )}
 
+              {q.answerKind === "meaning" && isChoiceMode && <MeaningChoiceLocations key={q.id} choices={q.choices} />}
               {answered && !q.sentenceCompletion && !q.recall && !q.definitionRecall && <LearningDetails itemId={q.item.id} bookEntry={q.item.book} />}
               </Animated.View>}
 

@@ -79,26 +79,26 @@ describe("reviewed learning evidence and explanation boundaries", () => {
     const previousOpen = disclosure.forceOpen;
     disclosure.forceOpen = false;
     const prompt = render(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" />);
-    const feedback = render(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" answered />);
+    const answeredPrompt = render(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" answered />);
     const details = render(<ProblemSenseContext sense={sense} contextSynonym placement="details" answered />);
     disclosure.forceOpen = previousOpen;
     expect(prompt).toContain("The regulator will");
     expect(prompt).not.toContain("출제 포인트");
     expect(prompt).not.toContain("penalize");
-    expect(feedback).toContain("The regulator will");
+    expect(answeredPrompt).toBe(prompt);
     for (const part of ["출제 포인트", "승인하다", "정답 근거", "제재 이유", "제재 수단", "penalize"])
-      expect(feedback).toContain(part);
+      expect(details).toContain(part);
     expect(details).toContain("본문 해석·오답 해설 보기");
     expect(details).not.toContain(sense.contextKo);
-    expect(details).not.toContain("출제 포인트");
+    expect(details).not.toContain("The regulator will");
   });
-  it("puts the answer and conflate reasoning directly under the source sentence", () => {
+  it("keeps the conflate prompt still and puts the reasoning in the answer section", () => {
     const sense = CONTEXT_DRILLS.find(entry => entry.id === "ctx-exam-style-conflate-v1")!;
-    const html = render(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" selectedOptionId="other-2" />);
-    expect(html.indexOf("The study risks")).toBeLessThan(html.indexOf("오답 · 정답 표현"));
+    const html = render(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" selectedOptionId="other-2" />);
+    expect(html).toContain("오답 · 정답 표현");
     expect(html).toContain("interchangeably");
     expect(html).toContain("equate");
-    expect(html).not.toContain("본문 해석·오답 해설");
+    expect(html).toContain("본문 해석·오답 해설");
   });
   it("labels an exact section, ignores historical locations, and does not borrow another gloss", () => {
     const row = (num: number, section: string, meaning: string, historical = false): { book: BookEntry } => ({

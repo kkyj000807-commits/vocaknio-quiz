@@ -200,9 +200,10 @@ export function statisticsReviewCandidates(model: LearningStatistics, groupId = 
     .sort((a, b) => b.need.score - a.need.score);
 }
 
-export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance) {
+export function buildStatisticsReviewParams(model: LearningStatistics, groupId = "", word?: WordPerformance, allowLogic = true) {
   let words = (word ? [word] : statisticsReviewCandidates(model, groupId))
     .filter(row => row.status !== "MASTERED" && !row.key.startsWith('book:v1.5:') && !getVocabItem(row.num)?.localBook &&
+      (allowLogic || row.reviewMode !== "sentence-completion") &&
       QUIZ_MODES.some(option => option.id === row.reviewMode)).slice(0, 20);
   if (!words.length) return null;
   const mode = QUIZ_MODES.find(option => option.id === words[0].reviewMode)!.id;

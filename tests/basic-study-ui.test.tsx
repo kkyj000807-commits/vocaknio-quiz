@@ -38,7 +38,9 @@ it("underlines only the tested expression; translation, evidence and per-choice 
   expect(prompt).not.toContain("문장 단서 · ");
   expect(prompt).not.toContain("data-speech");
   for (const choice of sense.choices) expect(prompt).not.toContain(choice.reasonKo);
-  const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" />);
+  const answeredPrompt = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" />);
+  expect(answeredPrompt).toBe(prompt);
+  const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
   expect(feedback).not.toContain(sense.contextKo);
   expect(feedback).toContain(sense.evidence);
   expect(feedback).toContain('data-speech="capricious"');

@@ -126,7 +126,7 @@ export default function ResultScreen() {
           </Pressable>
         </View>
         {/* 오답 문제 풀이 바로 시작 */}
-        {wrongNums.length > 0 && (
+        {wrongNums.length > 0 && params.reviewMode !== "sentence-completion" && params.logicPractice !== "1" && (
           <View style={{ paddingHorizontal: 16, marginBottom: 16 }}>
             <Pressable
               style={({ pressed }) => [s.btn, s.btnWrong, { width: "100%" }, pressed && { opacity: 0.85 }]}
@@ -134,12 +134,7 @@ export default function ResultScreen() {
                 haptic();
                 if (params.reviewMode && QUIZ_MODES.some(option => option.id === params.reviewMode) && params.reviewKeys) {
                   router.replace({ pathname: '/quiz', params: { mode: params.reviewMode, choiceLang: params.choiceLang === 'english' ? 'english' : 'korean',
-                    ...(params.reviewMode === 'sentence-completion' ? { logicPractice: '1' } : {}),
                     rangeId: 'exact-result-review', bookmarkNums: wrongNums.join(','), reviewKeys: params.reviewKeys, count: Math.min(wrongNums.length, 20) } });
-                  return;
-                }
-                if (params.reviewMode === "sentence-completion") {
-                  router.replace({ pathname: "/quiz", params: { mode: "sentence-completion", logicPractice: "1", rangeId: "sentence-review", bookmarkNums: wrongNums.join(","), count: Math.min(wrongNums.length, 20) } });
                   return;
                 }
                 if (wrongItems.some(item => item?.localBook)) {

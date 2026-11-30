@@ -1,7 +1,7 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
-import { useQuizAnswerPosition, useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
+import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -147,9 +147,7 @@ export default function WrongQuizScreen() {
   );
 
   const q = questions[currentIdx];
-  const { trackScroll, trackCard, returnToPassage } = useQuizAnswerPosition(scrollRef);
-  const answerRevealStyle = useQuizAnswerReveal(q?.id, currentIdx, answered,
-    q && isContextSynonymMode(q.mode) ? returnToPassage : undefined);
+  const answerRevealStyle = useQuizAnswerReveal(q?.id, currentIdx, answered);
   const isBookmarked = q ? bookmarks.includes(q.item.num) : false;
 
   const captureQuestionViewState = useCallback(() => {
@@ -387,8 +385,6 @@ export default function WrongQuizScreen() {
             Platform.OS === "web" && ({ touchAction: "pan-y" } as any),
           ]}
           contentContainerStyle={{ paddingBottom: 32 }}
-          onScroll={trackScroll}
-          scrollEventThrottle={32}
           showsVerticalScrollIndicator={false}
           onTouchStart={handleWebTouchStart}
           onTouchMove={handleWebTouchMove}
@@ -455,7 +451,7 @@ export default function WrongQuizScreen() {
           </View>
 
           {/* Question Card */}
-          <View onLayout={trackCard} style={s.questionCard}>
+          <View style={s.questionCard}>
             <View style={s.questionHeader}>
               <Text style={s.questionNum}>
                 문제 {currentIdx + 1} ·{" "}
@@ -488,10 +484,7 @@ export default function WrongQuizScreen() {
 
             {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
             {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
-            {!contextSynonym && answered && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
-            <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
-              skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
-              answered={contextSynonym && answered} itemId={q.item.id} item={q.item} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
+            <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt" />
 
             <Text style={s.hintText}>
               {contextSynonym ? "밑줄 친 표현과 문맥상 뜻이 가장 가까운 것은?" : q.recall || q.definitionRecall ? "영영 정의에 정확히 맞는 표현은?" : q.sense ? "이 문맥에서 뜻이 같은 것은?" : q.answerKind === "synonym"
@@ -501,8 +494,10 @@ export default function WrongQuizScreen() {
             <View style={s.choicesContainer}>
               {q.choices.map((choice, idx) => {
                 const choiceIsCorrect = isChoiceCorrect(q, choice);
-                const gloss = choiceGloss(q, choice, answered);
-                const reservesGloss = !contextSynonym && !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
+                const stableChoiceLayout = contextSynonym || q.answerKind === "meaning";
+                const revealChoiceMeta = answered && !stableChoiceLayout;
+                const gloss = choiceGloss(q, choice, revealChoiceMeta);
+                const reservesGloss = !stableChoiceLayout && !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
                 let choiceStyle = s.choiceBtn;
                 let textStyle = s.choiceText;
                 if (answered) {
@@ -550,9 +545,9 @@ export default function WrongQuizScreen() {
                       <Text style={textStyle}>
                         {choice.label}
                       </Text>
-                      {gloss || reservesGloss || answered ? (
+                      {gloss || reservesGloss || revealChoiceMeta ? (
                         <Animated.View style={[reservesGloss && { minHeight: 18 }, answered && reservesGloss && answerRevealStyle]}>
-                          <QuizChoiceMeta word={choice.word} meaning={choice.meaning} gloss={gloss} answered={answered} />
+                          <QuizChoiceMeta word={choice.word} meaning={choice.meaning} gloss={gloss} answered={revealChoiceMeta} />
                         </Animated.View>
                       ) : null}
                     </View>
@@ -570,6 +565,7 @@ export default function WrongQuizScreen() {
 
             {answered && <Animated.View style={answerRevealStyle}>
             {!contextSynonym && <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />}
+            {!contextSynonym && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
 
             {/* Explanation Panel */}
             {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
@@ -580,7 +576,8 @@ export default function WrongQuizScreen() {
               <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
             ) : null}
             {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
-              item={q.item} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
+              skipped={skipped} item={q.item} itemId={q.item.id} itemMeaning={q.sense.contextBinding?.meaning || q.sense.definitionKo}
+              selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
             {answered && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && (
               <View style={s.explPanel}>
                 <Text style={s.explHeader}>해설</Text>
@@ -603,6 +600,7 @@ export default function WrongQuizScreen() {
               </View>
             )}
 
+            {q.answerKind === "meaning" && <MeaningChoiceLocations key={q.id} choices={q.choices} />}
             {answered && !q.recall && !q.definitionRecall && <LearningDetails itemId={q.item.id} bookEntry={q.item.book} reviewPreview />}
             </Animated.View>}
 
