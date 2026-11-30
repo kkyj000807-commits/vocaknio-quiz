@@ -58,6 +58,7 @@ export function createPronunciationPlayer(env: Environment) {
         source = "synthesis";
         if (!canSynthesize) { finish(true, false); return; }
         try {
+          let synthesisStarted = false;
           utterance = new env.SpeechSynthesisUtterance(request.text.trim());
           utterance.lang = "en-US";
           utterance.rate = PRONUNCIATION_RATE;
@@ -66,9 +67,15 @@ export function createPronunciationPlayer(env: Environment) {
           // Query on every click: delayed voice lists and removed/manual voices
           // must not leave a stale object. If empty, retain the user gesture and
           // use the OS en-US fallback; never replay automatically on voiceschanged.
-          utterance.voice = request.useDefaultVoice ? null : selectAmericanVoice(env.speechSynthesis.getVoices(), request.preference.voiceURI);
-          utterance.onstart = started;
-          utterance.onend = () => finish(false, false);
+          utterance.voice = null;
+          if (!request.useDefaultVoice) {
+            try { utterance.voice = selectAmericanVoice(env.speechSynthesis.getVoices(), request.preference.voiceURI); }
+            catch { /* Voice enumeration failure does not rule out the default en-US voice. */ }
+          }
+          utterance.onstart = () => { synthesisStarted = true; started(); };
+          // A terminal event without playback silently hid some failures and
+          // prevented the button from retrying with the OS default.
+          utterance.onend = () => finish(!synthesisStarted, false);
           utterance.onerror = () => finish(true, false);
           if (env.speechSynthesis.paused) env.speechSynthesis.resume();
           waitForStart();

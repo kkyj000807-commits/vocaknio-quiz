@@ -37,6 +37,29 @@ describe("shared pronunciation playback", () => {
     f.setVoices([{ lang: "en-US", name: "Samantha", voiceURI: "new" }] as SpeechSynthesisVoice[]);
     f.start(); expect(f.synthesis.speak.mock.calls[1][0].voice.voiceURI).toBe("new");
   });
+  it("uses the default English voice in the original click if voice enumeration fails", () => {
+    const f = fixture();
+    f.synthesis.getVoices = () => { throw new Error("Voice list unavailable"); };
+    const request = f.start();
+    expect(f.synthesis.speak).toHaveBeenCalledOnce();
+    const utterance = f.synthesis.speak.mock.calls[0][0];
+    expect(utterance).toMatchObject({ lang: "en-US", voice: null });
+    utterance.onstart();
+    expect(request.onStatus).toHaveBeenLastCalledWith({ speaking: true, starting: false, source: "synthesis", failed: false });
+    utterance.onend();
+    expect(request.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: false, source: "synthesis", failed: false });
+  });
+  it("reports a synthesized end before start as retryable without canceling or claiming playback", () => {
+    const f = fixture();
+    const request = f.start();
+    const utterance = f.synthesis.speak.mock.calls[0][0];
+    utterance.onend();
+    expect(request.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: false, source: "synthesis", failed: true });
+    expect(request.onStatus.mock.calls.every(([status]) => !status.speaking)).toBe(true);
+    expect(f.synthesis.cancel).not.toHaveBeenCalled();
+    f.start({ useDefaultVoice: true });
+    expect(f.synthesis.speak.mock.calls[1][0]).toMatchObject({ lang: "en-US", voice: null });
+  });
   it("changing owner stops the old voice and ignores late callbacks and old cleanup", () => {
     const f = fixture(); const first = f.start();
     const lateStart = f.synthesis.speak.mock.calls[0][0].onstart;
