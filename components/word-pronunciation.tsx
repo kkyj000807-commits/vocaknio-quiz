@@ -36,8 +36,8 @@ export function AnswerPronunciation({ text, item, ipaStyle }: {
   ipaStyle?: StyleProp<TextStyle>;
 }) {
   const phrase = text.trim();
-  if (!/[a-z]/i.test(phrase) || /[가-힣]/u.test(phrase)) return null;
-  const exact = item?.w.trim().toLowerCase() === phrase.toLowerCase() ? item : undefined;
+  if (!/\p{Script=Latin}/u.test(phrase) || /\p{Script=Hangul}/u.test(phrase)) return null;
+  const exact = item?.w.trim().normalize("NFC").toLowerCase() === phrase.normalize("NFC").toLowerCase() ? item : undefined;
   return <View style={s.answerRow}>
     {exact && <WordPronunciation item={exact} context="answer" ipaStyle={ipaStyle} />}
     <PronunciationButton text={phrase} itemId={exact?.id} compact />

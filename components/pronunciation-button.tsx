@@ -14,9 +14,11 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { loadLearningAudio, type LearningAudio } from "@/lib/vocab-learning";
 import { playPronunciation, type PronunciationStatus } from "@/lib/pronunciation-playback";
 import { usePronunciationPreference } from "@/hooks/use-pronunciation";
+import { findReferencePronunciation } from "@/lib/reference-pronunciation";
 
 type PronunciationButtonProps = {
   text: string;
+  label?: string;
   itemId?: string;
   style?: StyleProp<ViewStyle>;
   compact?: boolean;
@@ -26,6 +28,7 @@ const idleStatus: PronunciationStatus = { speaking: false, source: "synthesis", 
 
 export function PronunciationButton({
   text,
+  label,
   itemId,
   style,
   compact = false,
@@ -36,6 +39,7 @@ export function PronunciationButton({
   const { voiceURI, preferRecording } = preference;
   const [loadedRecording, setLoadedRecording] = useState<{ itemId: string; audio: LearningAudio } | null>(null);
   const licensedAudio = loadedRecording && loadedRecording.itemId === itemId ? loadedRecording.audio : null;
+  const recordingUrl = licensedAudio?.url ?? findReferencePronunciation(text)?.url;
   const [status, setStatus] = useState<PronunciationStatus>(idleStatus);
   const { speaking, starting, failed } = status;
 
@@ -70,25 +74,25 @@ export function PronunciationButton({
         stopRef.current?.();
         return;
       }
-      stopRef.current = playPronunciation({ text, preference, recordingUrl: licensedAudio?.url,
+      stopRef.current = playPronunciation({ text, preference, recordingUrl,
         useDefaultVoice: Boolean(starting || failed), onStatus: value => {
         setStatus(value);
         if (value.failed) AccessibilityInfo.announceForAccessibility("음성을 시작하지 못했습니다. 다시 누르면 기기 기본 영어 음성으로 재시도합니다.");
       } });
     },
-    [text, preference, licensedAudio, speaking, starting, failed],
+    [text, preference, recordingUrl, speaking, starting, failed],
   );
 
   if (Platform.OS !== "web") return null;
 
-  const sourceLabel = (speaking || starting ? status.source === "recording" : !failed && preference.preferRecording && licensedAudio)
+  const sourceLabel = (speaking || starting ? status.source === "recording" : !failed && preference.preferRecording && recordingUrl)
     ? "라이선스가 확인된 미국식 실제 녹음"
     : "미국 영어 합성음";
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${text} 미국식 발음 ${speaking ? "멈추기" : "듣기"} · ${sourceLabel}${failed ? " · 재생 실패, 다시 시도" : starting ? " · 시작 중" : ""}`}
+      accessibilityLabel={`${label ?? `${text} 미국식 발음`} ${speaking ? "멈추기" : "듣기"} · ${sourceLabel}${failed ? " · 재생 실패, 다시 시도" : starting ? " · 시작 중" : ""}`}
       accessibilityHint="설정에서 미국 영어 음성을 고를 수 있습니다. 재생 중 다시 누르면 멈춥니다."
       hitSlop={compact ? 5 : 4}
       onPress={handlePress}

@@ -5,6 +5,7 @@ import { QuizChoiceMeta, useQuizBookReference } from "@/components/quiz-choice-m
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
+import { PronunciationButton } from "@/components/pronunciation-button";
 import type { VocabItem } from "@/lib/vocab";
 
 // The edited explanations are presentation-only: saved questions and keys stay unchanged.
@@ -45,10 +46,14 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
   const orderedDistractors = selected ? [selected, ...distractors.filter(choice => choice !== selected)] : distractors;
   const showPrompt = placement === "prompt" || (!answered && placement !== "details");
   const explanation = editorial[sense.id];
+  const sentenceAudio = <PronunciationButton text={sentence} label="본문 예문" compact />;
   if (contextSynonym) {
     const text = { color: colors.foreground, fontSize: 14, lineHeight: 21 };
     const detail = <View style={{ gap: 8 }}>
-      <Text style={text}><Text style={{ fontWeight: "700" }}>본문 해석 · </Text>{sense.contextKo}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <Text style={[text, { flex: 1 }]}><Text style={{ fontWeight: "700" }}>본문 해석 · </Text>{sense.contextKo}</Text>
+        {sentenceAudio}
+      </View>
       {orderedDistractors.map(c => <View key={c.id}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <Text style={[text, { color: c === selected ? colors.error : colors.foreground, fontWeight: "700", flex: 1 }]}>
@@ -99,7 +104,10 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
         <AnswerPronunciation item={item} text={sense.headword} />
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>이 문장에서 · {sense.definitionKo}</Text>
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>{sense.bridgeKo}</Text>
-        <Text style={{ color: colors.foreground, fontSize: 15, lineHeight: 24 }}>문장 해석 · {sense.contextKo}</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Text style={{ color: colors.foreground, fontSize: 15, lineHeight: 24, flex: 1 }}>문장 해석 · {sense.contextKo}</Text>
+          {sentenceAudio}
+        </View>
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>문장 단서 · {sense.evidence}</Text>
         {correct && <View style={{ gap: 3 }}>
           <Text style={{ color: colors.success, fontWeight: "700", lineHeight: 23 }}>정답 표현 · {correct.en} — {correct.ko}</Text>

@@ -6,6 +6,7 @@ import { ActiveRecallAnswer, ActiveRecallPrompt, DefinitionRecallAnswer, Definit
 import type { ActiveRecallSense } from "@/lib/active-recall";
 import type { VocabItem } from "@/lib/vocab";
 import type { DefinitionQuizEntry } from "@/lib/definition-quiz";
+import { findReferencePronunciation, referenceRecordings } from "@/lib/reference-pronunciation";
 
 const pronunciation = vi.hoisted(() => ({ get: vi.fn((): string | null => "커프리셔스") }));
 vi.mock("@/lib/korean-pronunciation-data", () => ({ getKoreanPronunciation: pronunciation.get }));
@@ -107,5 +108,17 @@ describe("pronunciation study aid stays out of unanswered recall prompts", () =>
     expect(unrelated).not.toContain("data-row");
     expect(unrelated).not.toContain(item.p);
     expect(renderToStaticMarkup(<AnswerPronunciation text="변덕스러운" />)).toBe("");
+    expect(renderToStaticMarkup(<AnswerPronunciation text="à" />)).toContain('data-speak="à"');
+    expect(renderToStaticMarkup(<AnswerPronunciation text="é · 뜻" />)).toBe("");
   });
+});
+
+it("keeps licensed loanword audio phrase-exact without changing quiz or IPA data", () => {
+  expect(findReferencePronunciation("  DEJA   VU  ")).toBe(findReferencePronunciation("de\u0301ja\u0300 vu"));
+  expect(findReferencePronunciation("ad hominem")?.author).toBe("Paul2520");
+  expect(findReferencePronunciation("rendezvous")?.license).toBe("CC BY-SA 3.0");
+  expect(findReferencePronunciation("This is an ad hominem argument.")).toBeUndefined();
+  expect(findReferencePronunciation("entrepreneurs")).toBeUndefined();
+  expect(new Set(referenceRecordings.map(entry => entry.url)).size).toBe(7);
+  expect(referenceRecordings.every(entry => new URL(entry.url).hostname === "upload.wikimedia.org" && new URL(entry.source).hostname === "commons.wikimedia.org")).toBe(true);
 });

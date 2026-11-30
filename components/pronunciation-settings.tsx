@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { useAmericanVoices, usePronunciationPreference, updatePronunciationPreference } from "@/hooks/use-pronunciation";
 import type { PronunciationPreference } from "@/lib/pronunciation-preference";
 import { selectAmericanVoice } from "@/lib/us-pronunciation";
+import { referenceRecordings } from "@/lib/reference-pronunciation";
 import { PronunciationButton } from "./pronunciation-button";
 
 export function PronunciationSettings() {
@@ -11,6 +12,7 @@ export function PronunciationSettings() {
   const preference = usePronunciationPreference();
   const voices = useAmericanVoices();
   const [expanded, setExpanded] = useState(false);
+  const [showCredits, setShowCredits] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   if (Platform.OS !== "web") return null;
@@ -46,6 +48,15 @@ export function PronunciationSettings() {
       </View>}
       {option("recording", "단어는 이용 허가된 실제 녹음 우선", preference.preferRecording, () => { void choose({ ...preference, preferRecording: !preference.preferRecording }); })}
       <Text style={[s.note, { color: colors.muted }]}>실제 녹음이 없는 단어와 예문은 선택한 합성음으로 읽습니다. 녹음에는 성별 보장이 없습니다.</Text>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: showCredits }} style={s.option} onPress={() => setShowCredits(value => !value)}>
+        <Text style={{ color: colors.primary }}>실제 발음 녹음 출처 {showCredits ? "−" : "+"}</Text>
+      </Pressable>
+      {showCredits && <View>
+        <Text style={[s.note, { color: colors.muted }]}>Wikimedia Commons의 MP3 변환본 · 앱에서 편집하지 않음</Text>
+        {referenceRecordings.map(entry => <Pressable key={entry.word} accessibilityRole="link" style={s.option} onPress={() => { void Linking.openURL(entry.source); }}>
+          <Text style={{ color: colors.primary }}>{entry.word} · {entry.author} · {entry.license} ↗</Text>
+        </Pressable>)}
+      </View>}
       {error && <Text accessibilityRole="alert" style={{ color: colors.error }}>설정을 저장하지 못했습니다. 기존 설정은 유지됩니다. 다시 선택해 주세요.</Text>}
     </View>
   </View>;

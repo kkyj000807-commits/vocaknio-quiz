@@ -18,8 +18,8 @@ vi.mock("react-native", () => {
   };
   return { View: component("div"), ScrollView: component("div"), Text: component("span"), Pressable: component("button"), Platform: { OS: "web" }, StyleSheet: { create: <T,>(value: T) => value } };
 });
-vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ text }: { text: string }) =>
-  React.createElement("button", { "data-speech": text }) }));
+vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ text, label }: { text: string; label?: string }) =>
+  React.createElement("button", { "data-speech": text, "aria-label": label }) }));
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ foreground: "#222", dim: "#666", primary: "#536" }) }));
 vi.mock("@/components/korean-reveal", async importOriginal => {
   const { KoreanReveal } = await importOriginal<typeof import("@/components/korean-reveal")>();
@@ -48,10 +48,12 @@ it("underlines only the tested expression; translation, evidence and per-choice 
   const folded = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
   expect(folded).toContain("본문 해석·오답 해설 보기");
   expect(folded).not.toContain(sense.contextKo);
+  expect(folded).not.toContain('aria-label="본문 예문"');
   native.openDetails = true;
   try {
     const detail = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
     expect(detail).toContain(sense.contextKo);
+    expect(detail).toContain(`data-speech="${sense.contextEn}" aria-label="본문 예문"`);
     for (const choice of sense.choices.filter(choice => choice.id !== sense.correctId)) expect(detail).toContain(choice.reasonKo);
   } finally {
     native.openDetails = false;
