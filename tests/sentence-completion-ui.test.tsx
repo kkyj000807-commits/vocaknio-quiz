@@ -16,8 +16,10 @@ vi.mock("react-native", () => {
     if (tag === "button") controls.buttons.push({ label: String(props.accessibilityLabel), press: props.onPress as () => void });
     return React.createElement(tag, { "aria-label": props.accessibilityLabel }, children);
   };
-  return { View: component("div"), Text: component("span"), Pressable: component("button"), TextInput: component("input"), StyleSheet: { create: <T,>(style: T) => style } };
+  return { View: component("div"), Text: component("span"), Pressable: component("button"), TextInput: component("input"), Platform: { OS: "web" }, StyleSheet: { create: <T,>(style: T) => style } };
 });
+vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ itemId }: { itemId?: string }) =>
+  React.createElement("button", { "data-pronunciation-item": itemId }) }));
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ foreground: "text", muted: "muted", metadata: "metadata", primary: "brand", border: "border", error: "error" }) }));
 describe("Sentence Completion answer-only explanation and real statistics", () => {
   beforeEach(() => { controls.buttons.length = 0; });
@@ -26,6 +28,7 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
       const prompt = renderToStaticMarkup(<SentenceCompletionPrompt question={q} />);
       expect(prompt).toContain("____"); expect(prompt).not.toMatch(/[가-힣]/u);
       expect(prompt).not.toContain(q.requiredMeaningKo); expect(prompt).not.toContain(q.choices.find(c => c.id === q.correctChoiceId)!.text);
+      expect(prompt).not.toContain("data-pronunciation-item");
       const selectedId = `${q.id}:${q.choices.find(c => c.errorType !== "supported")!.id}`;
       const compact = renderToStaticMarkup(<SentenceCompletionAnswer question={q} selectedId={selectedId} />);
       expect(compact).toContain("선택한 오답"); expect(compact).not.toContain("다른 선지 배제");
@@ -33,6 +36,7 @@ describe("Sentence Completion answer-only explanation and real statistics", () =
       for (const step of ["문맥 방향", "결정적 단서", "빈칸에 필요한 의미", "정답 연결", "다른 선지 배제", "선택한 오답", "문장 해석", "연결 어휘", "실제 기출 아님"]) expect(answer).toContain(step);
       for (const c of q.choices) expect(answer).toContain(c.explanationKo);
       expect(answer).toContain(VOCAB_BY_ID.get(q.itemId)!.w);
+      expect(answer).toContain(`data-pronunciation-item="${q.itemId}"`);
       if (q.logicSkill) {
         expect(prompt).not.toContain(q.decisionRuleKo);
         expect(answer).toContain(q.decisionRuleKo);

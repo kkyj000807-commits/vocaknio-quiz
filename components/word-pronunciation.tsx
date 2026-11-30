@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, View, type StyleProp, type TextStyle } from
 import { useColors } from "@/hooks/use-colors";
 import { getKoreanPronunciation } from "@/lib/korean-pronunciation-data";
 import type { BookEntry } from "@/lib/book-edition";
+import { PronunciationButton } from "@/components/pronunciation-button";
 
 /** Study/answer only. The required context prevents a pronunciation hint in a prompt. */
 export function WordPronunciation({ item, context, ipaStyle }: {
@@ -27,8 +28,25 @@ export function WordPronunciation({ item, context, ipaStyle }: {
   </View>;
 }
 
+/** Only the precisely linked row supplies written pronunciation. A bare answer
+ * is still playable, without borrowing IPA from another sense/spelling match. */
+export function AnswerPronunciation({ text, item, ipaStyle }: {
+  text: string;
+  item?: Parameters<typeof WordPronunciation>[0]["item"];
+  ipaStyle?: StyleProp<TextStyle>;
+}) {
+  const phrase = text.trim();
+  if (!/[a-z]/i.test(phrase) || /[가-힣]/u.test(phrase)) return null;
+  const exact = item?.w.trim().toLowerCase() === phrase.toLowerCase() ? item : undefined;
+  return <View style={s.answerRow}>
+    {exact && <WordPronunciation item={exact} context="answer" ipaStyle={ipaStyle} />}
+    <PronunciationButton text={phrase} itemId={exact?.id} compact />
+  </View>;
+}
+
 const s = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: 6, rowGap: 1, minWidth: 0, maxWidth: "100%" },
+  answerRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, minWidth: 0, maxWidth: "100%" },
   ipa: { fontSize: 11, fontFamily: Platform.OS === "ios" ? "Courier" : "monospace", flexShrink: 1 },
   korean: { fontSize: 11, lineHeight: 16, flexShrink: 1, maxWidth: "100%" },
 });

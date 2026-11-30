@@ -4,6 +4,8 @@ import { KoreanReveal } from "@/components/korean-reveal";
 import { useQuizBookReference } from "@/components/quiz-choice-meta";
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
+import type { VocabItem } from "@/lib/vocab";
 
 // The edited explanations are presentation-only: saved questions and keys stay unchanged.
 const editorial: Record<string, { focus: string; reason: string }> = {
@@ -27,9 +29,9 @@ const editorial: Record<string, { focus: string; reason: string }> = {
 
 /** Same prompt/feedback in main and review; unrelated senses stay in the wordbook. */
 export function ProblemSenseContext({ sense, answered = false, contextSynonym = false, selectedOptionId, skipped,
-  placement, itemId, itemMeaning }: {
+  placement, itemId, itemMeaning, item }: {
   sense?: SenseQuestion; answered?: boolean; contextSynonym?: boolean; selectedOptionId?: string;
-  placement?: "prompt" | "details"; itemId?: string; itemMeaning?: string; skipped?: boolean;
+  placement?: "prompt" | "details"; itemId?: string; itemMeaning?: string; skipped?: boolean; item?: VocabItem;
 }) {
   const colors = useColors();
   const reference = useQuizBookReference(sense?.headword ?? "", itemMeaning || sense?.definitionKo || "", answered && placement !== "details", itemId);
@@ -47,9 +49,12 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
     const detail = <View style={{ gap: 8 }}>
       <Text style={text}><Text style={{ fontWeight: "700" }}>본문 해석 · </Text>{sense.contextKo}</Text>
       {orderedDistractors.map(c => <View key={c.id}>
-        <Text style={[text, { color: c === selected ? colors.error : colors.foreground, fontWeight: "700" }]}>
-          {c === selected ? "내가 고른 오답 · " : "오답 · "}{c.en} — {c.ko}
-        </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Text style={[text, { color: c === selected ? colors.error : colors.foreground, fontWeight: "700", flex: 1 }]}>
+            {c === selected ? "내가 고른 오답 · " : "오답 · "}{c.en} — {c.ko}
+          </Text>
+          <AnswerPronunciation text={c.en} />
+        </View>
         <Text style={text}>{c.reasonKo}</Text>
       </View>)}
       {sense.relation && <Text style={text}>{sense.relation.constraintKo}</Text>}
@@ -70,10 +75,12 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
         {correct && <Text style={[text, { color: colors.success, fontWeight: "700" }]}>
           {skipped ? "패스 · " : selected ? "오답 · " : ""}정답 표현 · {correct.en} — {correct.ko}
         </Text>}
+        {correct && correct.en !== sense.headword && <AnswerPronunciation text={correct.en} />}
         <Text style={text}><Text style={{ color: colors.primary, fontWeight: "700" }}>본문 표현 · {sense.headword}</Text>
           {" — "}{reference?.gloss || sense.definitionKo}
           {reference?.scope ? <Text style={{ color: colors.primary, fontSize: 12 }}> · 단어장 {reference.scope}</Text> : null}
         </Text>
+        <AnswerPronunciation item={item} text={sense.headword} />
         <Text style={text}><Text style={{ fontWeight: "700" }}>출제 포인트 · </Text>{explanation?.focus || sense.bridgeKo}</Text>
         <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
       </View>}
@@ -86,19 +93,24 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
       {!answered && <Text style={{ color: colors.foreground, fontSize: 17, lineHeight: 27 }}>{sentence}</Text>}
       {answered && <>
         <Text style={{ color: colors.primary, fontWeight: "700", lineHeight: 22 }}>본문 표현 · {sense.headword}</Text>
+        <AnswerPronunciation item={item} text={sense.headword} />
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>이 문장에서 · {sense.definitionKo}</Text>
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>{sense.bridgeKo}</Text>
         <Text style={{ color: colors.foreground, fontSize: 15, lineHeight: 24 }}>문장 해석 · {sense.contextKo}</Text>
         <Text style={{ color: colors.foreground, lineHeight: 23 }}>문장 단서 · {sense.evidence}</Text>
         {correct && <View style={{ gap: 3 }}>
           <Text style={{ color: colors.success, fontWeight: "700", lineHeight: 23 }}>정답 표현 · {correct.en} — {correct.ko}</Text>
+          {correct.en !== sense.headword && <AnswerPronunciation text={correct.en} />}
           <Text style={{ color: colors.foreground, lineHeight: 23 }}>{correct.reasonKo}</Text>
         </View>}
         {sense.relation && <Text style={{ color: colors.muted, lineHeight: 23 }}>{sense.relation.constraintKo}</Text>}
         {orderedDistractors.map(c => <View key={c.id} style={{ gap: 3 }}>
-          <Text style={{ color: c === selected ? colors.error : colors.foreground, fontWeight: "700", lineHeight: 23 }}>
-            {c === selected ? "내가 고른 오답 · " : "오답 · "}{c.en} — {c.ko}
-          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <Text style={{ color: c === selected ? colors.error : colors.foreground, fontWeight: "700", lineHeight: 23, flex: 1 }}>
+              {c === selected ? "내가 고른 오답 · " : "오답 · "}{c.en} — {c.ko}
+            </Text>
+            <AnswerPronunciation text={c.en} />
+          </View>
           <Text style={{ color: colors.foreground, lineHeight: 23 }}>{c.reasonKo}</Text>
         </View>)}
         <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 18 }}>사전 뜻 교차 대조 · 자체 작성 문항/AI 편집 검수 · 시험 효과 미검증</Text>

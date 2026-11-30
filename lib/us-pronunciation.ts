@@ -19,9 +19,9 @@ export function isAmericanVoice(voice: VoiceLike): boolean {
 export function scoreAmericanVoice(voice: VoiceLike): number {
   if (!isAmericanVoice(voice)) return 0;
   let score = 100;
-  if (FEMALE_NAMES.test(voice.name)) score += 40;
-  if (QUALITY_NAMES.test(voice.name)) score += 20;
-  if (voice.localService) score += 2;
+  if (QUALITY_NAMES.test(voice.name)) score += 40;
+  if (voice.localService) score += 8;
+  if (FEMALE_NAMES.test(voice.name)) score += 4;
   if (voice.default) score += 1;
   return score;
 }

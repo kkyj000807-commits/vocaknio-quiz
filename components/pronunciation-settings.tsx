@@ -30,7 +30,7 @@ export function PronunciationSettings() {
     <Text style={[s.heading, { color: colors.foreground }]}>영어 음성</Text>
     <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <Text style={{ color: colors.foreground }}>미국 영어 · 자연스러운 속도 0.95</Text>
-      <Text style={[s.note, { color: colors.muted }]}>자동 선택은 지원되는 여성 음성을 우선합니다. 실제 음색과 품질은 기기마다 달라요.</Text>
+      <Text style={[s.note, { color: colors.muted }]}>자동 선택은 기기에서 제공하는 Natural·Enhanced·Premium 미국 영어 음성을 우선합니다. 음색과 품질은 기기마다 달라요.</Text>
       <View style={s.preview}>
         <Text style={[s.previewText, { color: colors.foreground }]}>Take your time. A clear example makes the meaning easier to understand.</Text>
         <PronunciationButton text="Take your time. A clear example makes the meaning easier to understand." />
@@ -39,7 +39,7 @@ export function PronunciationSettings() {
         <Text style={{ color: colors.primary }}>음성 선택 · {selected?.name ?? "기기 기본 미국 영어"} {expanded ? "−" : "+"}</Text>
       </Pressable>
       {expanded && <View style={s.options}>
-        {option("auto", "자동 · 여성 음성 우선", !preference.voiceURI, () => { void choose({ ...preference, voiceURI: null }); })}
+        {option("auto", "자동 · 자연스러운 음성 우선", !preference.voiceURI, () => { void choose({ ...preference, voiceURI: null }); })}
         {voices.map(voice => option(voice.voiceURI, voice.name, voice.voiceURI === preference.voiceURI, () => { void choose({ ...preference, voiceURI: voice.voiceURI }); }))}
         {!voices.length && <Text style={[s.note, { color: colors.muted }]}>아직 미국 영어 음성 목록이 없습니다. 목록이 제공되면 여기에 표시됩니다.</Text>}
         {preference.voiceURI && !voices.some(voice => voice.voiceURI === preference.voiceURI) && <Text style={[s.note, { color: colors.muted }]}>저장한 음성이 이 기기에 없어 자동 선택을 사용합니다.</Text>}

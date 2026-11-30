@@ -6,6 +6,7 @@ import { VOCAB_BY_ID } from "@/lib/vocab";
 import { getActiveRecallSenses } from "@/lib/active-recall";
 import { getTextbookConceptPosition } from "@/lib/semantic-relations";
 import { WordSectionLabel } from "@/components/word-section-label";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 
 export function SentenceCompletionPrompt({ question }: { question: SentenceCompletionQuestion }) {
   const colors = useColors();
@@ -74,6 +75,7 @@ function SentenceCompletionFeedback({ question, selectedId, detailsInitiallyOpen
       <Text style={text}>문장 해석 · {question.translationKo}</Text>
     </> : null}
     <Text style={text}>연결 어휘 · {related.w}{sense ? ` — ${sense.koreanMeaning}` : ""}</Text>
+    <AnswerPronunciation item={related} text={related.w} />
     <WordSectionLabel groups={[related.group]} />
     {expanded && position?.labels.length ? <Text style={note}>교재 분류 · {position.labels.join(" → ")}</Text> : null}
     <Text style={note}>{question.sourceNote}</Text>

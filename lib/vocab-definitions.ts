@@ -51,6 +51,7 @@ interface DefinitionMetadata {
   coverage: {
     totalRows: number;
     matchedRows: number;
+    matchedUniqueHeadwords: number;
     matchedRowPercent: number;
     singleSenseRows: number;
     ambiguousRows: number;

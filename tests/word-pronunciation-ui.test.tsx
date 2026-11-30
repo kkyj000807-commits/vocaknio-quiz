@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { WordPronunciation } from "@/components/word-pronunciation";
+import { AnswerPronunciation, WordPronunciation } from "@/components/word-pronunciation";
 import { ActiveRecallAnswer, ActiveRecallPrompt, DefinitionRecallAnswer, DefinitionRecallPrompt, SynonymRecallAnswer } from "@/components/active-recall-card";
 import type { ActiveRecallSense } from "@/lib/active-recall";
 import type { VocabItem } from "@/lib/vocab";
@@ -18,7 +18,8 @@ vi.mock("react-native", () => {
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ primary: "#456", muted: "#666", foreground: "#222", card: "#fff", border: "#ddd" }) }));
 vi.mock("@/components/semantic-relation-cluster", () => ({ SemanticRelationCluster: () => null }));
 vi.mock("@/components/learning-evidence", () => ({ LearningEvidence: () => null }));
-vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: () => null }));
+vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ text, itemId }: { text: string; itemId?: string }) =>
+  React.createElement("button", { "data-speak": text, "data-row": itemId }) }));
 vi.mock("@/components/reasoning-practice", () => ({ LazyReasoningPractice: () => null }));
 vi.mock("@/lib/definition-quiz", () => ({
   getDefinitionAnswerRelations: () => ({ synonyms: ["impulsive"], antonyms: [] }),
@@ -88,11 +89,23 @@ describe("pronunciation study aid stays out of unanswered recall prompts", () =>
       const html = renderToStaticMarkup(component);
       expect(html).toContain("커프리셔스");
       expect(html).toContain(item.p);
+      expect(html).toContain('data-speak="capricious"');
+      expect(html).toContain('data-row="test-row"');
     }
     pronunciation.get.mockClear();
     expect(renderToStaticMarkup(<ActiveRecallPrompt recall={recall} />)).not.toContain("커프리셔스");
     expect(renderToStaticMarkup(<DefinitionRecallPrompt definition={definition.definition} />)).not.toContain("커프리셔스");
     expect(pronunciation.get).not.toHaveBeenCalled();
     expect(renderToStaticMarkup(<DefinitionRecallAnswer recall={definition} koreanMeaning="변덕스러운" />)).not.toContain("커프리셔스");
+  });
+  it("keeps a playable answer without IPA and never borrows another term's IPA or recording", () => {
+    const withoutIpa = renderToStaticMarkup(<AnswerPronunciation item={{ ...item, p: "" }} text={item.w} />);
+    expect(withoutIpa).toContain('data-speak="capricious"');
+    expect(withoutIpa).not.toContain("커프리셔스");
+    const unrelated = renderToStaticMarkup(<AnswerPronunciation item={item} text="impulsive" />);
+    expect(unrelated).toContain('data-speak="impulsive"');
+    expect(unrelated).not.toContain("data-row");
+    expect(unrelated).not.toContain(item.p);
+    expect(renderToStaticMarkup(<AnswerPronunciation text="변덕스러운" />)).toBe("");
   });
 });

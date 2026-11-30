@@ -66,6 +66,22 @@ describe("shared pronunciation playback", () => {
     expect(f.audios).toHaveLength(1);
     expect(f.synthesis.speak).not.toHaveBeenCalled();
   });
+  it("a stalled recording falls back once to speech and cannot report a late recording start", () => {
+    vi.useFakeTimers();
+    try {
+      const f = fixture();
+      const request = f.start({ recordingUrl: "https://example.test/licensed.ogg" });
+      const staleStart = (f.audios[0] as unknown as { onplaying: () => void }).onplaying;
+      vi.advanceTimersByTime(2200);
+      expect(f.audios[0].pause).toHaveBeenCalledOnce();
+      expect(f.synthesis.speak).toHaveBeenCalledOnce();
+      staleStart();
+      expect(request.onStatus.mock.lastCall?.[0]).toMatchObject({ source: "synthesis", speaking: false });
+      f.synthesis.speak.mock.calls[0][0].onstart();
+      expect(request.onStatus.mock.lastCall?.[0]).toMatchObject({ source: "synthesis", speaking: true });
+      request.stop();
+    } finally { vi.useRealTimers(); }
+  });
   it("explicit synthesized speech preference does not fetch a licensed recording", () => {
     const f = fixture(); f.start({ recordingUrl: "https://example.test/licensed.ogg", preference: { ...DEFAULT_PRONUNCIATION, preferRecording: false } });
     expect(f.audios).toHaveLength(0);

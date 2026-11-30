@@ -45,9 +45,9 @@ export function createPronunciationPlayer(env: Environment) {
         request.onStatus({ speaking: false, starting: false, source, failed });
       };
       const stop = () => finish(false, true);
-      const waitForStart = () => {
+      const waitForStart = (onTimeout = () => finish(true, true)) => {
         clearStart();
-        startTimer = setTimeout(() => finish(true, true), START_TIMEOUT_MS);
+        startTimer = setTimeout(onTimeout, START_TIMEOUT_MS);
         report(false, true);
       };
       const started = () => { clearStart(); report(true); };
@@ -92,7 +92,7 @@ export function createPronunciationPlayer(env: Environment) {
           recording.onplaying = () => { if (audio === recording) started(); };
           recording.onended = () => { if (audio === recording) finish(false, false); };
           recording.onerror = fallback;
-          waitForStart();
+          waitForStart(fallback);
           void audio.play().catch(fallback);
         } catch { fallback(); }
       } else speak();

@@ -33,7 +33,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { ScreenContainer } from "@/components/screen-container";
 import { PronunciationButton } from "@/components/pronunciation-button";
 import { LearningDetails } from "@/components/learning-details";
-import { WordPronunciation } from "@/components/word-pronunciation";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { isContextSynonymMode, type VocabItem } from "@/lib/vocab";
 import {
   buildReviewQuestions,
@@ -491,7 +491,7 @@ export default function WrongQuizScreen() {
             {!contextSynonym && answered && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
             <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
               skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
-              answered={contextSynonym && answered} itemId={q.item.id} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
+              answered={contextSynonym && answered} itemId={q.item.id} item={q.item} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
 
             <Text style={s.hintText}>
               {contextSynonym ? "밑줄 친 표현과 문맥상 뜻이 가장 가까운 것은?" : q.recall || q.definitionRecall ? "영영 정의에 정확히 맞는 표현은?" : q.sense ? "이 문맥에서 뜻이 같은 것은?" : q.answerKind === "synonym"
@@ -580,13 +580,13 @@ export default function WrongQuizScreen() {
               <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
             ) : null}
             {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
-              selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
+              item={q.item} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
             {answered && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && (
               <View style={s.explPanel}>
                 <Text style={s.explHeader}>해설</Text>
                 <View style={s.explWordRow}>
                   <Text style={s.explWord}>{q.item.w}</Text>
-                  <WordPronunciation item={q.item} context="answer" ipaStyle={s.explIpa} />
+                  <AnswerPronunciation item={q.item} text={q.item.w} ipaStyle={s.explIpa} />
                 </View>
                 <Text style={s.explKor}>
                   {q.item.k_short}

@@ -34,7 +34,8 @@ export function PronunciationButton({
   const stopRef = useRef<(() => void) | null>(null);
   const preference = usePronunciationPreference();
   const { voiceURI, preferRecording } = preference;
-  const [licensedAudio, setLicensedAudio] = useState<LearningAudio | null>(null);
+  const [loadedRecording, setLoadedRecording] = useState<{ itemId: string; audio: LearningAudio } | null>(null);
+  const licensedAudio = loadedRecording && loadedRecording.itemId === itemId ? loadedRecording.audio : null;
   const [status, setStatus] = useState<PronunciationStatus>(idleStatus);
   const { speaking, starting, failed } = status;
 
@@ -48,11 +49,11 @@ export function PronunciationButton({
 
   useEffect(() => {
     let cancelled = false;
-    setLicensedAudio(null);
+    setLoadedRecording(null);
     if (!itemId || Platform.OS !== "web") return;
     loadLearningAudio(itemId)
       .then((audio) => {
-        if (!cancelled) setLicensedAudio(audio);
+        if (!cancelled && audio) setLoadedRecording({ itemId, audio });
       })
       .catch(() => undefined);
     return () => {

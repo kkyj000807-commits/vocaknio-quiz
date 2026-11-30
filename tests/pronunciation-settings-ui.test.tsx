@@ -19,7 +19,7 @@ vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ te
 
 it("uses the existing settings screen with an honest device-dependent voice label and sentence preview", () => {
   const html = renderToStaticMarkup(<PronunciationSettings />);
-  expect(html).toContain("여성 음성을 우선");
+  expect(html).toContain("Natural·Enhanced·Premium 미국 영어 음성을 우선");
   expect(html).toContain("품질은 기기마다");
   expect(html).toContain("Microsoft Aria Natural");
   expect(html).toContain("자연스러운 속도 0.95");

@@ -16,8 +16,10 @@ vi.mock("react-native", () => {
     const underlined = tag === "span" && (props.style as { textDecorationLine?: string } | undefined)?.textDecorationLine === "underline";
     return React.createElement(underlined ? "u" : tag, { "aria-label": props.accessibilityLabel }, children);
   };
-  return { View: component("div"), ScrollView: component("div"), Text: component("span"), Pressable: component("button"), StyleSheet: { create: <T,>(value: T) => value } };
+  return { View: component("div"), ScrollView: component("div"), Text: component("span"), Pressable: component("button"), Platform: { OS: "web" }, StyleSheet: { create: <T,>(value: T) => value } };
 });
+vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ text }: { text: string }) =>
+  React.createElement("button", { "data-speech": text }) }));
 vi.mock("@/hooks/use-colors", () => ({ useColors: () => ({ foreground: "#222", dim: "#666", primary: "#536" }) }));
 vi.mock("@/components/korean-reveal", async importOriginal => {
   const { KoreanReveal } = await importOriginal<typeof import("@/components/korean-reveal")>();
@@ -34,10 +36,12 @@ it("underlines only the tested expression; translation, evidence and per-choice 
   expect(prompt).toContain("<u>capricious</u>");
   expect(prompt).not.toContain(sense.contextKo);
   expect(prompt).not.toContain("문장 단서 · ");
+  expect(prompt).not.toContain("data-speech");
   for (const choice of sense.choices) expect(prompt).not.toContain(choice.reasonKo);
   const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="prompt" />);
   expect(feedback).not.toContain(sense.contextKo);
   expect(feedback).toContain(sense.evidence);
+  expect(feedback).toContain('data-speech="capricious"');
   expect(feedback).toContain(sense.choices.find(choice => choice.id === sense.correctId)!.reasonKo);
   const folded = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
   expect(folded).toContain("본문 해석·오답 해설 보기");

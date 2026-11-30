@@ -6,7 +6,7 @@ import type { ActiveRecallSense } from "@/lib/active-recall";
 import { SemanticRelationCluster } from "@/components/semantic-relation-cluster";
 import { LearningEvidence } from "@/components/learning-evidence";
 import { PronunciationButton } from "@/components/pronunciation-button";
-import { WordPronunciation } from "@/components/word-pronunciation";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { KoreanReveal } from "@/components/korean-reveal";
 import { LazyReasoningPractice } from "@/components/reasoning-practice";
 import { type VocabItem } from "@/lib/vocab";
@@ -137,7 +137,7 @@ export function DefinitionRecallAnswer({
   return (
     <View style={[styles.answer, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <Text style={[styles.answerWord, { color: colors.foreground }]}>{recall.headword}</Text>
-      {item && <WordPronunciation item={item} context="answer" />}
+      <AnswerPronunciation item={item} text={recall.headword} />
       <DefinitionMeaning recall={recall} koreanMeaning={koreanMeaning} />
       <DefinitionFurtherStudy recall={recall} koreanMeaning={koreanMeaning} />
       <Text style={[styles.note, { color: colors.muted }]}>정의 출처 · Open English WordNet 2025</Text>
@@ -166,7 +166,7 @@ export function SynonymRecallAnswer({
       <Text style={[styles.answerWord, { color: colors.foreground }]}>
         {recall.headword}{correct ? ` ≒ ${correct.word}` : ""}
       </Text>
-      {item && <WordPronunciation item={item} context="answer" />}
+      <AnswerPronunciation item={item} text={recall.headword} />
       <DefinitionMeaning recall={recall} koreanMeaning={koreanMeaning} />
       {relation && <View style={styles.details}>
         <Text style={[styles.label, { color: colors.primary }]}>왜 정답과 뜻이 가까운가?</Text>
@@ -176,9 +176,12 @@ export function SynonymRecallAnswer({
       <View style={styles.details}>
         <Text style={[styles.label, { color: colors.primary }]}>선지 뜻 확인</Text>
         {choices.map(choice => (
-          <Text key={choice.id} style={[styles.detailText, { color: colors.foreground }]}>
-            {choice.word} · {choice.meaning?.trim() || "뜻 확인 필요"}{choice.isCorrect ? " · 정답" : ""}
-          </Text>
+          <View key={choice.id} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <Text style={[styles.detailText, { color: colors.foreground, flex: 1 }]}>
+              {choice.word} · {choice.meaning?.trim() || "뜻 확인 필요"}{choice.isCorrect ? " · 정답" : ""}
+            </Text>
+            {choice.word !== recall.headword && <AnswerPronunciation text={choice.word} />}
+          </View>
         ))}
         <Text style={[styles.note, { color: colors.muted }]}>표시된 뜻은 현재 연결된 뜻이며, 다른 뜻이 더 있을 수 있습니다.</Text>
       </View>
@@ -210,7 +213,7 @@ export function ActiveRecallAnswer({ recall, choices, item, showRelationNotes = 
   return (
     <View style={[styles.answer, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <Text style={[styles.answerWord, { color: colors.foreground }]}>{recall.headword}</Text>
-      {item && <WordPronunciation item={item} context="answer" />}
+      <AnswerPronunciation item={item} text={recall.headword} />
       <Text style={[styles.detailText, { color: colors.foreground }]}>{recall.koreanMeaning}</Text>
       <SemanticRelationCluster
         headword={recall.headword}

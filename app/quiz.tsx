@@ -52,7 +52,7 @@ import { PronunciationButton } from "@/components/pronunciation-button";
 import { LearningDetails } from "@/components/learning-details";
 import { BookLearningDetails } from "@/components/book-learning-details";
 import { quizBookCategory } from "@/lib/wordbook-concepts";
-import { WordPronunciation } from "@/components/word-pronunciation";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { SynonymDetails } from "@/components/synonym-details";
 import { QuizEmptyState, QuizSessionHold, type QuizPreparationFailure } from "@/components/quiz-empty-state";
 import { SentenceCompletionAnswer, SentenceCompletionPrompt } from "@/components/sentence-completion-card";
@@ -1117,7 +1117,7 @@ function VocabularyQuizScreen() {
               {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
               <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt"
                 skipped={skipped} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined}
-                answered={contextSynonym && answered} itemId={q.item.id} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
+                answered={contextSynonym && answered} itemId={q.item.id} item={q.item} itemMeaning={q.sense?.contextBinding?.meaning || q.sense?.definitionKo} />
               {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && !answered ? (
                 <View style={s.mnemonicHintArea}>
                   {!imageRevealed ? (
@@ -1352,13 +1352,13 @@ function VocabularyQuizScreen() {
                 <SynonymRecallAnswer recall={q.synonymRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />
               ) : null}
               {answered && q.sense && <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} answered placement={contextSynonym ? "details" : undefined}
-                selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
+                item={q.item} selectedOptionId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} />}
               {answered && !q.sentenceCompletion && !q.sense && !q.recall && !q.definitionRecall && !q.synonymRecall && questionMode !== "flashcard" && (
                 <View style={s.explPanel}>
                   <Text style={s.explHeader}>해설</Text>
                   <View style={s.explWordRow}>
                     <Text style={s.explWord}>{q.item.w}</Text>
-                    <WordPronunciation item={q.item} context="answer" ipaStyle={s.explIpa} />
+                    <AnswerPronunciation item={q.item} text={q.item.w} ipaStyle={s.explIpa} />
                   </View>
                   <Text style={s.explKor}>
                     {q.item.k_short}

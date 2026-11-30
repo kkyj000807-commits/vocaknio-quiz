@@ -1,5 +1,5 @@
 import { SCROLL_END_PADDING } from "@/lib/layout";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -27,6 +27,10 @@ import { callEmailAuth as callAuthApi } from "@/lib/_core/api";
 import { trpc } from "@/lib/trpc";
 import { RELEASE_LABEL } from "@/lib/release-info";
 import { LEARNING_COVERAGE } from "@/lib/vocab-learning";
+import { VOCAB_DEFINITION_COVERAGE } from "@/lib/vocab-definitions";
+import { KOREAN_PRONUNCIATION_COVERAGE } from "@/lib/korean-pronunciation-data";
+import { useStudyVocab } from "@/hooks/use-study-vocab";
+import { selectBookOrderedItems } from "@/lib/integrated-wordbook";
 import {
   loadStats,
   loadBookmarks,
@@ -57,6 +61,8 @@ const LANG_OPTIONS: LangOption[] = [
 
 export default function SettingsScreen() {
   const colors = useColors();
+  const studyItems = useStudyVocab();
+  const installedBookCount = useMemo(() => studyItems.some(item => item.book) ? selectBookOrderedItems(studyItems).length : null, [studyItems]);
   const { user, isAuthenticated, loading: authLoading, logout, refresh: refreshAuth } = useAuth();
   const { themeMode, themeStorageIssue, setThemeMode } = useThemeContext();
   const [syncing, setSyncing] = useState(false);
@@ -511,27 +517,39 @@ export default function SettingsScreen() {
                 <Text style={s.infoValue}>FINETUNE · 파인튠</Text>
               </View>
               <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
-                <Text style={s.infoLabel}>고유 표제어</Text>
+                <Text style={s.infoLabel}>기본 단어장 · 단어·표현</Text>
                 <Text style={s.infoValue}>{VOCAB_HEADWORD_COUNT.toLocaleString()}개</Text>
               </View>
               <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
-                <Text style={s.infoLabel}>수록 행 · 섹션 반복 포함</Text>
+                <Text style={s.infoLabel}>원본 수록 행</Text>
                 <Text style={s.infoValue}>{VOCAB.length.toLocaleString()}개</Text>
               </View>
+              <Text style={s.learningNote}>기본 단어장은 표기를 기준으로 중복을 빼서 셉니다. 원본 수록 행에는 여러 뜻과 섹션의 반복이 포함됩니다.</Text>
+              {installedBookCount !== null && <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
+                <Text style={s.infoLabel}>이 기기의 교재 항목</Text>
+                <Text style={s.infoValue}>{installedBookCount.toLocaleString()}개</Text>
+              </View>}
               <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
                 <Text style={s.infoLabel}>배포 정보</Text>
                 <Text style={[s.infoValue, s.releaseValue]}>{RELEASE_LABEL}</Text>
               </View>
               <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
-                <Text style={s.infoLabel}>깊이 학습 해설</Text>
+                <Text style={s.infoLabel}>심화 단어 해설 · 별도 자료</Text>
                 <Text style={[s.infoValue, s.releaseValue]}>
-                  {LEARNING_COVERAGE.senses.toLocaleString()}개 뜻 · {LEARNING_COVERAGE.rows.toLocaleString()}개 목록 항목에 연결
+                  {LEARNING_COVERAGE.senses.toLocaleString()}개 뜻
                 </Text>
               </View>
-              <Text style={s.learningNote}>해설 검수 기준: {LEARNING_COVERAGE.checkedAtKst}</Text>
-              <Text style={s.learningNote}>
-                확인된 일부 뜻부터 제공합니다. 학습 해설·예문은 AI 편집 검수 자료이며, 사전의 공식 번역이나 인증이 아닙니다.
-              </Text>
+              <Text style={s.learningNote}>심화 자료만 센 수입니다. 일반 뜻·사전 참고·문제 해설은 포함하지 않습니다.</Text>
+              <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
+                <Text style={s.infoLabel}>영영사전 참고 연결</Text>
+                <Text style={s.infoValue}>{VOCAB_DEFINITION_COVERAGE.matchedUniqueHeadwords.toLocaleString()}개 표현</Text>
+              </View>
+              <Text style={s.learningNote}>사전에서 찾을 수 있는 표현 수입니다. 모든 뜻의 일치를 검수했다는 뜻은 아닙니다.</Text>
+              <View style={[s.infoRow, { borderTopWidth: 0.5, borderTopColor: colors.border }]}>
+                <Text style={s.infoLabel}>한글 근사 발음</Text>
+                <Text style={s.infoValue}>{KOREAN_PRONUNCIATION_COVERAGE.headwords.toLocaleString()}개 표현</Text>
+              </View>
+              <Text style={s.learningNote}>한글 표기가 없는 경우에도 발음 기호(있는 경우)와 듣기를 이용할 수 있습니다.</Text>
               <TouchableOpacity
                 accessibilityRole="link"
                 accessibilityLabel="Open English WordNet 출처 열기"

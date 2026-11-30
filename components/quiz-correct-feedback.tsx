@@ -4,6 +4,7 @@ import { useColors } from "@/hooks/use-colors";
 import type { QuizQuestion } from "@/lib/quiz-engine";
 import { quizReadingContrast } from "@/lib/book-reading-contrast";
 import { getDefinitionWalkthrough } from "@/lib/definition-walkthrough";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 
 /** Read only the current question. Never look up a different sense by spelling. */
 export function QuizCorrectFeedback({ question: q, answered, skipped, selectedChoice }: {
@@ -29,6 +30,7 @@ export function QuizCorrectFeedback({ question: q, answered, skipped, selectedCh
   return <View accessibilityLabel="정답 해설" style={{ marginTop: 12, borderRadius: 10, borderWidth: 1, borderColor: "rgba(248,113,113,0.25)", backgroundColor: "rgba(248,113,113,0.08)", padding: 14, gap: 5 }}>
     <Text style={{ color: colors.error, fontSize: 12, fontWeight: "700" }}>정답</Text>
     <Text style={{ color: colors.foreground, fontSize: 17, fontWeight: "700" }}>{correct.label}</Text>
+    {q.answerKind === "synonym" && !q.sense && !q.synonymRecall && <AnswerPronunciation text={correct.word} />}
     {!!gloss && gloss !== correct.label && <Text style={{ color: colors.foreground }}>{gloss}</Text>}
     {!q.sense && q.answerKind === "synonym" && <Text style={{ color: colors.foreground, lineHeight: 22 }}>본문 · {q.item.w}: {q.item.k_short}</Text>}
     {!!reason && reason !== gloss && <Text style={{ color: colors.foreground, lineHeight: 22 }}>{reason}</Text>}

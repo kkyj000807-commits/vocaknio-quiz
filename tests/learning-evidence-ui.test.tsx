@@ -69,6 +69,8 @@ describe("reviewed learning evidence and explanation boundaries", () => {
     const feedback = render(<ProblemSenseContext sense={sense} contextSynonym answered selectedOptionId={`${sense.id}:${wrong.id}`} />);
     expect(prompt).not.toContain(wrong.reasonKo);
     expect(prompt).not.toContain(correct.ko);
+    expect(prompt).not.toContain("data-speech=");
+    for (const word of [sense.headword, correct.en, wrong.en]) expect(feedback).toContain(`data-speech="${word}"`);
     for (const part of ["본문 표현 · ratify", sense.evidence, "정답 표현", correct.en, correct.ko, "내가 고른 오답", wrong.ko, wrong.reasonKo])
       expect(feedback).toContain(part);
   });

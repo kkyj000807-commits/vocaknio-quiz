@@ -10,11 +10,15 @@ describe("미국 영어 음성 선택", () => {
     expect(normalizePronunciationPreference({ voiceURI: "samantha", preferRecording: false }))
       .toEqual({ voiceURI: "samantha", preferRecording: false });
   });
-  it("자동 선택은 남성 Natural보다 알려진 여성 미국 영어 음성을 우선한다", () => {
+  it("자동 선택은 여성 이름 힌트보다 자연음 품질 힌트를 우선한다", () => {
     expect(selectAmericanVoice([
       { lang: "en-US", name: "Microsoft Guy Natural" },
       { lang: "en-US", name: "Samantha" },
-    ])?.name).toBe("Samantha");
+    ])?.name).toBe("Microsoft Guy Natural");
+    expect(selectAmericanVoice([
+      { lang: "en-US", name: "Ava Premium", localService: false },
+      { lang: "en-US", name: "Samantha (Enhanced)", localService: true },
+    ])?.name).toBe("Samantha (Enhanced)");
   });
 
   it("수동 선택은 실제로 제공되는 미국 영어 URI만 허용한다", () => {
