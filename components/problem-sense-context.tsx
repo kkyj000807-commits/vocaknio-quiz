@@ -28,6 +28,18 @@ const editorial: Record<string, { focus: string; reason: string }> = {
   },
 };
 
+// Narrow editorial whitelist: a cue is useful after the relevant confusion,
+// not on every correct answer, word list, or long-form explanation.
+const recallCues = new Map<string, { line: string; confusedWith: readonly string[] }>([
+  ["ctx-v501-fall-short-of-v1", { line: "기준에 못 미침. 딱 맞거나 넘긴 게 아니다.", confusedWith: ["exceed", "are equal to"] }],
+  ["ctx-appendix-take-into-account-v1", { line: "재는 데서 끝내지 말고 판단에 넣는다.", confusedWith: ["estimate", "disregard"] }],
+  ["ctx-exam-style-abide-by-v1", { line: "따르는 것과 찬성하는 것은 다르다.", confusedWith: ["endorse"] }],
+  ["ctx-nov30-reading-at-best-v1", { line: "아무리 잘돼도 → 상한, ‘적어도’가 아니다.", confusedWith: ["at least", "without fail"] }],
+  ["ctx-dec01-expansion-in-theory-v1", { line: "이론상 가능 ≠ 실제로 됨", confusedWith: ["in practice", "with certainty"] }],
+  ["ctx-dec01-short-fat-chance-v1", { line: "큰 기회? 반대로 ‘거의 없음’.", confusedWith: ["a good chance", "a sure thing"] }],
+  ["ctx-dec01-short-have-to-do-with-v1", { line: "관련성을 묻는 말. 원인까지 단정하지 않는다.", confusedWith: ["precede", "rule out"] }],
+]);
+
 /** Same prompt/feedback in main and review; unrelated senses stay in the wordbook. */
 export function ProblemSenseContext({ sense, answered = false, contextSynonym = false, selectedOptionId, skipped,
   placement, itemId, itemMeaning, item }: {
@@ -46,6 +58,8 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
   const orderedDistractors = selected ? [selected, ...distractors.filter(choice => choice !== selected)] : distractors;
   const showPrompt = placement === "prompt" || (!answered && placement !== "details");
   const explanation = editorial[sense.id];
+  const cue = showFeedback && contextSynonym ? recallCues.get(sense.id) : undefined;
+  const recallLine = cue && (skipped || (selected && cue.confusedWith.includes(selected.en))) ? cue.line : undefined;
   const sentenceAudio = <PronunciationButton text={sentence} label="본문 예문" compact />;
   if (contextSynonym) {
     const text = { color: colors.foreground, fontSize: 14, lineHeight: 21 };
@@ -89,7 +103,8 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
           {reference?.scope ? <Text style={{ color: colors.primary, fontSize: 12 }}> · 단어장 {reference.scope}</Text> : null}
         </Text>
         <AnswerPronunciation item={item} text={sense.headword} />
-        <Text style={text}><Text style={{ fontWeight: "700" }}>출제 포인트 · </Text>{explanation?.focus || sense.bridgeKo}</Text>
+        <Text style={text}><Text style={{ fontWeight: "700" }}>{recallLine ? "기억 한 줄 · " : "출제 포인트 · "}</Text>
+          {recallLine ?? (explanation?.focus || sense.bridgeKo)}</Text>
         <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
       </View>}
       {showFeedback && <KoreanReveal key={sense.id} label="본문 해석·오답 해설">{detail}</KoreanReveal>}

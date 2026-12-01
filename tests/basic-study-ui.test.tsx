@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { buildExplicitMeaningStudyRoute, QuizEmptyState, QuizSessionHold } from "@/components/quiz-empty-state";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { SENSE_QUESTIONS } from "@/lib/sense-questions";
+import { CONTEXT_DRILLS, SENSE_QUESTIONS } from "@/lib/sense-questions";
 
 // Isolated presentation and route contracts: no corpus, learner disk or browser.
 const native = vi.hoisted(() => ({ buttons: [] as { label: string; press: () => void }[], openDetails: false }));
@@ -17,6 +17,43 @@ vi.mock("react-native", () => {
     return React.createElement(underlined ? "u" : tag, { "aria-label": props.accessibilityLabel }, children);
   };
   return { View: component("div"), ScrollView: component("div"), Text: component("span"), Pressable: component("button"), Platform: { OS: "web" }, StyleSheet: { create: <T,>(value: T) => value } };
+});
+
+it.each([
+  ["ctx-v501-fall-short-of-v1", "are equal to", "are exempt from", "기준에 못 미침"],
+  ["ctx-appendix-take-into-account-v1", "estimate", "publish", "재는 데서 끝내지 말고 판단에 넣는다"],
+  ["ctx-exam-style-abide-by-v1", "endorse", "nullify", "따르는 것과 찬성하는 것은 다르다"],
+  ["ctx-nov30-reading-at-best-v1", "at least", "on average", "아무리 잘돼도 → 상한"],
+  ["ctx-dec01-expansion-in-theory-v1", "in practice", "by chance", "이론상 가능 ≠ 실제로 됨"],
+  ["ctx-dec01-short-fat-chance-v1", "a good chance", "a tempting offer", "큰 기회? 반대로"],
+  ["ctx-dec01-short-have-to-do-with-v1", "precede", "make up for", "원인까지 단정하지 않는다"],
+])("shows one cue only for a useful mistake or pass on %s", (id, relevantWrong, unrelatedWrong, cue) => {
+  const sense = CONTEXT_DRILLS.find(entry => entry.id === id)!;
+  const target = sense.choices.find(choice => choice.en === relevantWrong)!;
+  const unrelated = sense.choices.find(choice => choice.en === unrelatedWrong)!;
+  const renderCue = (props: Partial<React.ComponentProps<typeof ProblemSenseContext>>) =>
+    renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" {...props} />);
+  for (const props of [
+    { answered: false, selectedOptionId: target.id },
+    { placement: "prompt" as const, selectedOptionId: target.id },
+    { selectedOptionId: sense.correctId },
+    { selectedOptionId: unrelated.id },
+    {},
+  ]) expect(renderCue(props)).not.toContain("기억 한 줄");
+  for (const props of [{ selectedOptionId: `${id}:${target.id}` }, { skipped: true }]) {
+    const html = renderCue(props);
+    expect(html.match(/기억 한 줄/g)).toHaveLength(1);
+    expect(html).toContain(cue);
+    expect(html).toContain("정답 근거");
+    expect(html).not.toContain("출제 포인트");
+  }
+});
+
+it("does not manufacture an unreviewed cue for an unrelated word", () => {
+  const sense = CONTEXT_DRILLS.find(entry => entry.headword === "reportedly")!;
+  const html = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered skipped placement="details" />);
+  expect(html).not.toContain("기억 한 줄");
+  expect(html).toContain(sense.bridgeKo);
 });
 vi.mock("@/components/pronunciation-button", () => ({ PronunciationButton: ({ text, label }: { text: string; label?: string }) =>
   React.createElement("button", { "data-speech": text, "aria-label": label }) }));
