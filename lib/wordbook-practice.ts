@@ -1,9 +1,10 @@
 import { bookStudyDetails } from '@/lib/book-edition';
 import { selectBookOrderedItems } from '@/lib/integrated-wordbook';
+import { getIdiomBookRevisionCount } from '@/lib/idiom-book-order';
 import { excludeFullyMasteredItems, getQuizLearningTargets } from '@/lib/canonical-learning';
 import { getLearningTargetState, learningPriority, masteredTargetKeys, type SenseLearningState } from '@/lib/learning-state';
 import { inspectQuizQuestions, type BuildQuizOptions, type QuizQuestion } from '@/lib/quiz-engine';
-import { getRangeItems, getStudyVocab, QUIZ_MODES, WORDBOOK_RANGES, type QuizMode, type VocabItem } from '@/lib/vocab';
+import { getRangeItems, getStudyRevision, getStudyVocab, QUIZ_MODES, WORDBOOK_RANGES, type QuizMode, type VocabItem, type VocabRange } from '@/lib/vocab';
 
 export function practiceMasteredKeys(state: SenseLearningState, includeMastered = false) {
   // Viewing the mastered list is not permission to resume its quiz targets.
@@ -106,24 +107,58 @@ export function parseWordbookPracticeScope(encoded: string): WordbookPracticeSco
     ...(scope.includeLegacy !== undefined ? { includeLegacy: scope.includeLegacy } : {}) };
 }
 
+// Only cache static layout, not the search text, bookmarks or progress. Registration
+// also bumps the revision when a caller re-registers the same array.
+let layoutRevision = -1;
+let layoutHasBook = false;
+const orderedRanges = new Map<string, VocabItem[]>();
+function getOrderedRange(range: VocabRange, includeLegacy: boolean, bookmarksOnly: boolean) {
+  const revision = getStudyRevision();
+  if (revision !== layoutRevision) {
+    orderedRanges.clear();
+    layoutHasBook = getStudyVocab().some(item => item.book);
+    layoutRevision = revision;
+  }
+  const historical = includeLegacy || bookmarksOnly;
+  const idiomsOnly = layoutHasBook && !includeLegacy && range.kind === 'idioms';
+  const key = range.id + ':' + Number(historical) + ':' + Number(idiomsOnly);
+  // A separately installed idiom placement table can change without a registry
+  // update. Never reuse a projection across such changes in the private flow.
+  const cacheable = getIdiomBookRevisionCount() === undefined;
+  const prior = cacheable ? orderedRanges.get(key) : undefined;
+  if (prior) return prior;
+  const book = selectBookOrderedItems(getRangeItems(range), historical, layoutHasBook);
+  const rows = idiomsOnly ? book.filter(item => item.book?.section === '숙어') : book;
+  if (cacheable) {
+    if (orderedRanges.size >= 4) orderedRanges.delete(orderedRanges.keys().next().value!);
+    orderedRanges.set(key, rows);
+  }
+  return rows;
+}
+
+function matchesPracticeQuery(item: VocabItem, query: string) {
+  const matches = (text: string) => text.toLowerCase().includes(query);
+  if (matches(item.w) || matches(item.k) || matches(item.conceptLabel) || matches(item.majorConceptLabel)
+    || (item.book?.chunk && matches(item.book.chunk)) || item.s.some(matches)) return true;
+  const entry = item.book;
+  return !!(entry?.display && (entry.display.annotations.length || entry.display.examples.length) &&
+    bookStudyDetails(entry).some(note => matches(note.text)));
+}
+
 /** Shared by the list and quiz. Empty/invalid selections must never become all. */
 export function getWordbookPracticeItems(scope: WordbookPracticeScope, bookmarks: ReadonlySet<number>, learningState: SenseLearningState | null) {
   const range = WORDBOOK_RANGES.find(range => range.id === scope.rangeId);
   if (!range) throw new Error('Unknown wordbook section');
-  let items = getRangeItems(range);
-  const hasBook = getStudyVocab().some(item => item.book);
-  // Historical IDs remain reachable in bookmark-only views, without combining records.
-  items = selectBookOrderedItems(items, scope.includeLegacy || scope.bookmarksOnly, hasBook);
-  if (hasBook && !scope.includeLegacy && range.kind === 'idioms') items = items.filter(item => item.book?.section === '숙어');
+  const ordered = getOrderedRange(range, !!scope.includeLegacy, scope.bookmarksOnly);
+  let items = ordered;
+  if (scope.bookmarksOnly) items = items.filter(item => bookmarks.has(item.num));
   if (scope.concept) items = items.filter(item => (item.book?.concept ?? item.conceptLabel) === scope.concept);
   const query = scope.query.trim().toLowerCase();
-  if (query) items = items.filter(item => [item.w, item.k, item.conceptLabel, item.majorConceptLabel, item.book?.chunk ?? '',
-    ...item.s, ...(item.book ? bookStudyDetails(item.book).map(note => note.text) : [])]
-    .some(text => text.toLowerCase().includes(query)));
+  if (query) items = items.filter(item => matchesPracticeQuery(item, query));
   if (!scope.includeMastered && learningState) {
-    const masteredKeys = new Set(Object.values(learningState.targets).filter(target => target.status === 'MASTERED').map(target => target.key));
-    items = excludeFullyMasteredItems(items, masteredKeys);
+    const keys = masteredTargetKeys(learningState);
+    if (keys.size) items = excludeFullyMasteredItems(items, keys);
   }
-  if (scope.bookmarksOnly) items = items.filter(item => bookmarks.has(item.num));
-  return items;
+  // Keep the caller's array mutable without giving it ownership of cached order.
+  return items === ordered ? items.slice() : items;
 }

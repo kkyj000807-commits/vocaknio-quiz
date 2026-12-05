@@ -628,9 +628,9 @@ function makeQuestionWithFallback(
   item: VocabItem,
   options: BuildQuizOptions,
   choiceLang: ChoiceLang,
+  masteredTargets: ReadonlySet<string>,
+  requestedKeys: ReadonlySet<string>,
 ): QuizQuestion | null {
-  const masteredTargets = new Set(options.masteredTargetKeys ?? []);
-  const requestedKeys = new Set(options.learningTargetKeys ?? []);
   const primary = makeQuestion(item, options.mode, choiceLang, masteredTargets, requestedKeys);
   if (primary && (primary.mode === "syn-kor-choice" || primary.mode === "syn-context-basic") &&
     primary.choices.some(choice => !choiceGloss(primary, choice, false))) return null;
@@ -640,14 +640,40 @@ function makeQuestionWithFallback(
   return makeQuestion(item, "kor-choice", "korean", masteredTargets);
 }
 
+function questionBuilder(options: BuildQuizOptions) {
+  const mastered = new Set(options.masteredTargetKeys), requested = new Set(options.learningTargetKeys);
+  const language = options.choiceLang ?? 'korean';
+  return (item: VocabItem) => makeQuestionWithFallback(item, options, language, mastered, requested);
+}
+
+/** Rank the entire eligible scope, but allocate choices only when the selector
+ * would actually take a row. A rejected row cannot be drawn again this session. */
+export function createScopedQuizPreparation(options: BuildQuizOptions) {
+  const candidates = getQuizCandidateItems(options).filter(item => !item.referenceOnly);
+  const pending = new Map(candidates.map(item => [item.num, item]));
+  const questions = new Map<number, QuizQuestion>();
+  const build = questionBuilder(options);
+  function acceptItem(num: number) {
+    if (questions.has(num)) return true;
+    const item = pending.get(num);
+    if (!item) return false;
+    pending.delete(num);
+    const question = build(item);
+    if (!question) return false;
+    questions.set(num, question);
+    return true;
+  }
+  return { candidates, acceptItem, questions };
+}
+
 export function buildQuizQuestions(options: BuildQuizOptions): QuizQuestion[] {
-  const choiceLang = options.choiceLang ?? "korean";
   const pool = getQuizCandidateItems(options);
   const orderedPool = options.preserveItemOrder ? pool : shuffle(pool);
+  const build = questionBuilder(options);
 
   const questions: QuizQuestion[] = [];
   for (const item of orderedPool) {
-    const question = makeQuestionWithFallback(item, options, choiceLang);
+    const question = build(item);
     if (question) questions.push(question);
     if (questions.length >= options.count) break;
   }
@@ -656,8 +682,9 @@ export function buildQuizQuestions(options: BuildQuizOptions): QuizQuestion[] {
 
 /** The same answer/choice checks as a live session, with a yield for rejected rows too. */
 export function* inspectQuizQuestions(options: BuildQuizOptions): Generator<QuizQuestion | null> {
+  const build = questionBuilder(options);
   for (const item of getQuizCandidateItems(options)) {
-    yield makeQuestionWithFallback(item, options, options.choiceLang ?? 'korean');
+    yield build(item);
   }
 }
 

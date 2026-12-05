@@ -94,10 +94,13 @@ it('continues the exact scope after unreadable records without saving, migrating
     loadMastered: vi.fn(), loadSenseLearningState: vi.fn(), loadBookmarks: vi.fn(),
     createEmptySenseLearningState: () => ({ targets: {} }), practiceMasteredKeys: () => [],
     getWordbookPracticeItems: vi.fn((_scope: unknown) => items),
-    inspectWordbookPractice: vi.fn(async (options: unknown) => { scopeOptions.push(options); return { questions }; }),
+    createScopedQuizPreparation: vi.fn((options: unknown) => {
+      scopeOptions.push(options);
+      return { candidates: items, questions, acceptItem: (num: number) => questions.has(num) };
+    }),
     practiceCandidate: (item: unknown) => item,
     createEmptyAdaptiveHistory: () => ({ recentSessions: [] }),
-    selectAdaptiveItemNums: vi.fn(() => items.map(item => item.num)),
+    selectAdaptiveItemNums: vi.fn(({ acceptItem }: { acceptItem: (num: number) => boolean }) => items.map(item => item.num).filter(acceptItem)),
     prepareAdaptiveQuizSession: vi.fn(), saveQuizSession: vi.fn(),
     getQuizStorageIssue: () => 'original record unreadable', createEmptyQuestionViewState: () => ({}),
   };

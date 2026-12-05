@@ -735,6 +735,7 @@ export interface PrepareAdaptiveQuizSessionInput {
   mode: QuizMode;
   candidates: AdaptiveCandidate[];
   count: number;
+  acceptItem?: (num: number) => boolean;
 }
 
 export type AdaptiveAnswerContext = AdaptiveAnswerInput & {
@@ -829,6 +830,7 @@ export async function prepareAdaptiveQuizSession({
   mode,
   candidates,
   count,
+  acceptItem,
 }: PrepareAdaptiveQuizSessionInput): Promise<number[]> {
   return enqueueLearningStorageTask(async () => {
     const [history, legacyWrongNums] = await Promise.all([
@@ -846,6 +848,7 @@ export async function prepareAdaptiveQuizSession({
       ? ranked.filter(candidate => (candidate.priorityMultiplier ?? 1) > 1) : ranked;
     const itemNums = selectAdaptiveItemNums({
       candidates: scoped,
+      acceptItem,
       count,
       mode,
       rangeId,

@@ -20,15 +20,38 @@ describe('approved public book without owner import or password', () => {
     const changed = new Uint8Array(bytes()); changed[500] ^= 1;
     await expect(inspectPublicBook(changed.buffer)).rejects.toThrow('checksum');
   });
-  it('loads with disabled caches/IndexedDB and performs no learner writes', async () => {
+  it('shares overlapping loads without cloning the body when caches/IndexedDB are disabled', async () => {
     vi.stubGlobal('indexedDB', undefined);
     vi.stubGlobal('caches', { open: vi.fn().mockRejectedValue(new Error('blocked')) });
-    const fetcher = vi.fn().mockResolvedValue(new Response(bytes()));
+    const response = new Response(bytes());
+    const clone = vi.spyOn(response, 'clone');
+    const read = vi.spyOn(response, 'arrayBuffer');
+    const fetcher = vi.fn().mockResolvedValue(response);
     vi.stubGlobal('fetch', fetcher);
-    await loadPublicBook();
+    await Promise.all([loadPublicBook(), loadPublicBook()]);
     expect(activateRevisedBook).toHaveBeenCalledOnce();
     expect(fetcher).toHaveBeenCalledOnce();
+    expect(clone).not.toHaveBeenCalled();
+    expect(read).toHaveBeenCalledOnce();
     expect(String(fetcher.mock.calls[0][0])).toContain(manifest.file);
+  });
+  it('retries a failed load and caches only the verified bytes without cloning the download', async () => {
+    const put = vi.fn<(url: string, response: Response) => Promise<void>>().mockResolvedValue(undefined);
+    vi.stubGlobal('caches', { open: async () => ({ match: async () => undefined, put }) });
+    const response = new Response(bytes());
+    const clone = vi.spyOn(response, 'clone');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response('incomplete')).mockResolvedValueOnce(response));
+    await expect(loadPublicBook()).rejects.toThrow('Incomplete');
+    expect(put).not.toHaveBeenCalled();
+    await loadPublicBook();
+    expect(clone).not.toHaveBeenCalled();
+    expect(activateRevisedBook).toHaveBeenCalledOnce();
+    expect(put).toHaveBeenCalledOnce();
+    const [url, stored] = put.mock.calls[0];
+    expect(url).toContain(manifest.file);
+    expect(stored.headers.get('content-type')).toBe('application/json');
+    const digest = await crypto.subtle.digest('SHA-256', await stored.arrayBuffer());
+    expect(Buffer.from(digest).toString('hex')).toBe(manifest.sha256);
   });
   it('uses verified cached content offline without an import; rejects corrupt downloads', async () => {
     vi.stubGlobal('caches', { open: async () => ({ match: async () => new Response(bytes()) }) });

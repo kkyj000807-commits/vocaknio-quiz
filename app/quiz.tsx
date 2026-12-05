@@ -62,6 +62,7 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, type QuizMode, type VocabItem } from "@/lib/vocab";
 import {
   buildQuizQuestions,
+  createScopedQuizPreparation,
   getQuizCandidateItems,
   isChoiceCorrect,
   choiceGloss,
@@ -99,7 +100,7 @@ import { getMnemonicVisual } from "@/lib/mnemonic-visual";
 import { useColors } from "@/hooks/use-colors";
 import { useQuestionTimer } from "@/hooks/use-question-timer";
 import { selectAdaptiveItemNums, createEmptyAdaptiveHistory } from "@/lib/adaptive-quiz";
-import { getWordbookPracticeItems, parseWordbookPracticeRequest, inspectWordbookPractice, practiceCandidate, practiceMasteredKeys } from "@/lib/wordbook-practice";
+import { getWordbookPracticeItems, parseWordbookPracticeRequest, practiceCandidate, practiceMasteredKeys } from "@/lib/wordbook-practice";
 import { classifyQuizSwipe, getNextQuizIndex, canReorderQuizQuestion } from "@/lib/quiz-navigation";
 import {
   createEmptyQuestionViewState,
@@ -358,9 +359,9 @@ function VocabularyQuizScreen() {
         allowMeaningFallback: false,
       } as const;
       failureStage = "CONTENT_PREPARE";
-      const prepared = selectedScope ? await inspectWordbookPractice(baseOptions, learningState, Infinity, () => cancelled) : undefined;
+      const prepared = selectedScope ? createScopedQuizPreparation(baseOptions) : undefined;
       if (cancelled) return;
-      const candidates = prepared ? [...prepared.questions.values()].map(question => question.item) : getQuizCandidateItems(baseOptions);
+      const candidates = prepared?.candidates ?? getQuizCandidateItems(baseOptions);
       const sessionId = `problem-${Date.now().toString(36)}-${Math.random()
         .toString(36)
         .slice(2, 10)}`;
@@ -372,6 +373,10 @@ function VocabularyQuizScreen() {
         mode,
         candidates: candidates.map(item => practiceCandidate(item, mode, learningState, reviewKeys)),
         count,
+        ...(prepared ? { acceptItem: (num: number) => {
+          if (cancelled) throw new Error('Practice request cancelled');
+          return prepared.acceptItem(num);
+        } } : {}),
       };
       const selectedNums = practiceOnly
         ? selectAdaptiveItemNums({ ...selection, history: createEmptyAdaptiveHistory() })

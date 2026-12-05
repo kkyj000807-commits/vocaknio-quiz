@@ -546,8 +546,10 @@ export default function WordbookScreen() {
   }, [learningState, VOCAB, storageIssue]);
   const sectionProgress = useMemo(() => {
     if (!learningState || !VOCAB.length || storageIssue) return null;
-    return getWordbookScopeMasteryProgress({ rangeId: rangeOptions[selectedRange]?.id ?? 'all', concept }, learningState);
-  }, [learningState, VOCAB, storageIssue, rangeOptions, selectedRange, concept]);
+    const rangeId = rangeOptions[selectedRange]?.id ?? 'all';
+    if (rangeId === 'all' && !concept) return masteryProgress;
+    return getWordbookScopeMasteryProgress({ rangeId, concept }, learningState);
+  }, [learningState, VOCAB, storageIssue, rangeOptions, selectedRange, concept, masteryProgress]);
   const practiceItems = useMemo(() => {
     const items = VOCAB.length ? getWordbookPracticeItems(practiceScope, bookmarks, learningState) : [];
     if (!showMastered) return items;
@@ -556,13 +558,14 @@ export default function WordbookScreen() {
   }, [practiceScope, bookmarks, learningState, VOCAB, showMastered]);
   const firstLegacySection = useMemo(() => {
     const first = new Map<string, string>();
+    if (edition.privateContent) return first;
     for (const item of VOCAB) {
       if (!isVolumeOneWord(item)) continue;
       const key = item.w.trim().toLowerCase().replace(/\s+/g, ' ');
       if (key && !first.has(key)) first.set(key, item.group);
     }
     return first;
-  }, [VOCAB]);
+  }, [VOCAB, edition.privateContent]);
   const filteredVocab = useMemo(() => {
     if (edition.privateContent && !includeLegacy) return isShuffled ? shuffle(practiceItems) : practiceItems;
     const active = rangeOptions[selectedRange];

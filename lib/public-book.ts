@@ -20,9 +20,25 @@ function bookUrl() {
   return prefix + manifest.file;
 }
 
-/** Public content is independent of learner storage. A disabled/full cache must
- * never prevent study, clear a record, or ask the owner to import a private file. */
-export async function loadPublicBook(): Promise<void> {
+// Cache only validated bytes. A stream over this view doesn't tee the download or
+// copy the entire book into a second Response body while reading the first.
+async function cacheVerifiedBook(cache: Cache, url: string, bytes: ArrayBuffer) {
+  const body = typeof ReadableStream === 'undefined' ? bytes : new ReadableStream<Uint8Array>({
+    start(controller) { controller.enqueue(new Uint8Array(bytes)); controller.close(); },
+  });
+  await cache.put(url, new Response(body, { headers: { 'Content-Type': 'application/json' } }));
+}
+
+let pendingLoad: Promise<void> | undefined;
+/** Concurrent callers share verification and activation. A failure is retryable;
+ * this is not a second registry of active editions or learner data. */
+export function loadPublicBook(): Promise<void> {
+  return pendingLoad ??= readAndActivatePublicBook().finally(() => { pendingLoad = undefined; });
+}
+
+/** A disabled/full cache must never prevent study, clear a learner record,
+ * or ask the owner to import a private file. */
+async function readAndActivatePublicBook(): Promise<void> {
   const url = bookUrl();
   let cache: Cache | undefined;
   const deadline = <T>(promise: Promise<T>, ms: number) => new Promise<T>((resolve, reject) => {
@@ -43,11 +59,11 @@ export async function loadPublicBook(): Promise<void> {
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error('Public book unavailable');
-    const copy = response.clone();
-    const data = await inspectPublicBook(await response.arrayBuffer());
+    const bytes = await response.arrayBuffer();
+    const data = await inspectPublicBook(bytes);
     activateRevisedBook(data.historical, data.current);
     // Activation does not wait for a cache write. The content remains available
     // for this visit even if the browser denies persistent storage.
-    if (cache) void cache.put(url, copy).catch(() => undefined);
+    if (cache) void cacheVerifiedBook(cache, url, bytes).catch(() => undefined);
   } finally { clearTimeout(timer); }
 }

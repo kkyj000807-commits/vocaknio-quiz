@@ -19,7 +19,7 @@ import { createIntegratedWordbook } from "@/lib/integrated-wordbook";
 import { BOOK_EDITION } from "@/lib/book-edition";
 import { getItemLearningTargets, getQuestionLearningTargetKey, parseLearningReviewKeys } from "@/lib/canonical-learning";
 import { buildLearningStatistics, buildStatisticsReviewParams } from "@/lib/learning-statistics";
-import { buildQuizQuestions } from "@/lib/quiz-engine";
+import { buildQuizQuestions, createScopedQuizPreparation, validateQuestion } from "@/lib/quiz-engine";
 import { SENTENCE_COMPLETION_QUESTIONS, sentenceCompletionKey, sentenceCompletionMetadata } from "@/lib/sentence-completion";
 
 const storageMock = vi.hoisted(() => {
@@ -72,6 +72,30 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
 describe("adaptive quiz storage", () => {
   beforeEach(() => {
     storageMock.reset();
+  });
+  it('materializes only reserved wordbook questions and journals precisely those exposures', async () => {
+    const itemNums = VOCAB.slice(0, 500).map(item => item.num);
+    const options = { mode: 'kor-choice' as const, count: 10, itemNums };
+    const prep = createScopedQuizPreparation(options);
+    expect(prep.candidates.length).toBeGreaterThan(100);
+    expect(prep.questions.size).toBe(0);
+    expect(prep.acceptItem(-1)).toBe(false);
+    const selected = await prepareAdaptiveQuizSession({
+      sessionId: 'lazy-scoped-session', rangeId: 'book-selection', ...options,
+      candidates: prep.candidates.map(item => ({ num: item.num, word: item.w, learningStatus: 'NEW' as const })),
+      acceptItem: prep.acceptItem,
+    });
+    expect(selected).toHaveLength(10);
+    expect(prep.questions.size).toBe(10);
+    const questions = selected.map(num => prep.questions.get(num)!);
+    expect(questions.every(q => itemNums.includes(q.item.num) && validateQuestion(q))).toBe(true);
+    const first = questions[0];
+    expect(prep.acceptItem(first.item.num)).toBe(true);
+    expect(prep.questions.get(first.item.num)).toBe(first);
+    const history = await loadAdaptiveQuizHistory();
+    expect(history.recentSessions.find(s => s.sessionId === 'lazy-scoped-session')?.itemNums).toEqual(selected);
+    expect(Object.values(history.stats).filter(s => s.exposures > 0).map(s => s.num).sort((a,b) => a-b))
+      .toEqual([...selected].sort((a,b) => a-b));
   });
   it('restores only on explicit request and resets MASTER without clearing answers or bookmarks', async () => {
     await loadLearningSnapshot();

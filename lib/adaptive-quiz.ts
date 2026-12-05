@@ -73,6 +73,8 @@ export interface AdaptiveHistory {
 
 export interface SelectAdaptiveItemNumsOptions {
   candidates: AdaptiveCandidate[];
+  /** Optional final grading/choice check. Called only after priority and diversity checks. */
+  acceptItem?: (num: number) => boolean;
   count: number;
   mode: string;
   rangeId?: string;
@@ -969,6 +971,7 @@ function selectWithConceptDiversity(
   usedConcepts: Set<string>,
   usedWords: Set<string>,
   allowRepeatedWords = true,
+  acceptItem?: (num: number) => boolean,
 ): RankedCandidate[] {
   const selected: RankedCandidate[] = [];
   const trySelect = (candidate: RankedCandidate, enforceConcept: boolean) => {
@@ -982,6 +985,7 @@ function selectWithConceptDiversity(
         (word && usedWords.has(word)))
     )
       return;
+    if (acceptItem && !acceptItem(candidate.num)) return;
     selected.push(candidate);
     selectedNums.add(candidate.num);
     if (conceptId) usedConcepts.add(conceptId);
@@ -1141,6 +1145,7 @@ export function selectAdaptiveItemNums(
     usedConcepts,
     usedWords,
     false,
+    options.acceptItem,
   );
   const review = selectWithConceptDiversity(
     reviewRanked.filter(candidate => !selectedNums.has(candidate.num)),
@@ -1149,6 +1154,7 @@ export function selectAdaptiveItemNums(
     usedConcepts,
     usedWords,
     false,
+    options.acceptItem,
   );
   // Do not let concept diversity jump over unseen words to a recently correct prompt.
   const coverage: RankedCandidate[] = [];
@@ -1157,13 +1163,13 @@ export function selectAdaptiveItemNums(
     for (const seen of [false, true]) {
       coverage.push(...selectWithConceptDiversity(
         pool.filter((candidate) => (candidate.stats.exposures > 0) === seen),
-        count - urgent.length - review.length - coverage.length, selectedNums, usedConcepts, usedWords, false,
+        count - urgent.length - review.length - coverage.length, selectedNums, usedConcepts, usedWords, false, options.acceptItem,
       ));
     }
   }
   if (urgent.length + review.length + coverage.length < count) {
     coverage.push(...selectWithConceptDiversity(
-      coverageRanked, count - urgent.length - review.length - coverage.length, selectedNums, usedConcepts, usedWords,
+      coverageRanked, count - urgent.length - review.length - coverage.length, selectedNums, usedConcepts, usedWords, true, options.acceptItem,
     ));
   }
   const selected = [...urgent, ...review, ...coverage];
@@ -1231,6 +1237,7 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
   const take = (row: typeof ranked[number], diverse = true) => {
     const word = normalizePromptWord(row.candidate.word);
     if (chosen.length >= count || keys.has(row.key) || (word && words.has(word)) || (diverse && row.candidate.conceptId && concepts.has(row.candidate.conceptId))) return;
+    if (options.acceptItem && !options.acceptItem(row.candidate.num)) return;
     chosen.push(row.candidate.num); keys.add(row.key); if (word) words.add(word); if (row.candidate.conceptId) concepts.add(row.candidate.conceptId);
   };
   const exploration = Math.min(Math.floor(count * ADAPTIVE_POLICY.newWordShare), ranked.filter(r => r.isNew).length);

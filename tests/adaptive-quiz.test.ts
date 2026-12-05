@@ -28,6 +28,20 @@ function constantRandom(value = 0.5): () => number {
   return () => value;
 }
 
+it.each(['weighted', 'coverage'] as const)('admits only usable scoped questions before reserving their slot (%s)', strategy => {
+  const pool = candidates(120);
+  const options = { candidates: pool, count: 10, mode: MODE, history: createEmptyAdaptiveHistory(), strategy, random: constantRandom() };
+  const baseline = selectAdaptiveItemNums(options);
+  const visited: number[] = [];
+  expect(selectAdaptiveItemNums({ ...options, acceptItem: num => { visited.push(num); return true; } })).toEqual(baseline);
+  expect(visited).toHaveLength(10);
+  const rejected = new Set(baseline.slice(0, 8));
+  const replacement = selectAdaptiveItemNums({ ...options, acceptItem: num => !rejected.has(num) });
+  expect(new Set(replacement).size).toBe(10);
+  expect(replacement.every(num => !rejected.has(num) && pool.some(row => row.num === num))).toBe(true);
+  expect(selectAdaptiveItemNums({ ...options, acceptItem: num => num === 113 })).toEqual([113]);
+});
+
 function deterministicRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
