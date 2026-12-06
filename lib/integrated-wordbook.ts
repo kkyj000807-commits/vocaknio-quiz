@@ -18,7 +18,11 @@ const sectionGroup = (section: string): VocabItem['group'] =>
 
 /** Exact display duplicates only. Spelling links/aliases NEVER authorize a sense or history merge. */
 export function createIntegratedWordbook(original: readonly VocabItem[], edition: BookEdition): VocabItem[] {
-  if (!edition.privateContent) return [...original];
+  return projectEdition(original, edition, false);
+}
+
+function projectEdition(original: readonly VocabItem[], edition: BookEdition, bookRowsOnly: boolean): VocabItem[] {
+  if (!edition.privateContent) return bookRowsOnly ? [] : [...original];
   const byWord = new Map<string, VocabItem[]>();
   for (const item of original) { const rows = byWord.get(item.w) ?? []; rows.push(item); byWord.set(item.w, rows); }
   const consumed = new Set<string>();
@@ -28,7 +32,7 @@ export function createIntegratedWordbook(original: readonly VocabItem[], edition
   const anchors = new Map<string, number>();
   for (const entry of edition.entries) {
     if (!entry.display?.meaning_display.trim()) throw new Error('Missing study meaning');
-    if (!anchors.has(entry.word)) anchors.set(entry.word, entry.order);
+    if (!bookRowsOnly && !anchors.has(entry.word)) anchors.set(entry.word, entry.order);
     // Literal word/gloss/IPA match only, no editorial conflict or alias inference.
     const exact = entry.gradingReview?.status !== 'requires_editorial_policy_review'
       ? (byWord.get(entry.word) ?? []).find(item => !consumed.has(item.id) && item.k === entry.display!.meaning_display &&
@@ -45,6 +49,13 @@ export function createIntegratedWordbook(original: readonly VocabItem[], edition
       majorConceptLabel: entry.chunk || entry.concept, category: entry.section,
       type: entry.section === '숙어' ? 'idiom' : /\s/.test(entry.word) ? 'phrase' : 'word',
       localBook: true, book: entry });
+  }
+  if (bookRowsOnly) {
+    // Same stable order as the full merge restricted to book rows. Historical
+    // restoration never consumes the remaining legacy rows or their ranks.
+    const section = new Map(edition.sections.map((name, index) => [name, index]));
+    return rows.sort((a, b) => (section.get(a.book!.section) ?? 99) - (section.get(b.book!.section) ?? 99)
+      || a.book!.order - b.book!.order);
   }
   // Different original meanings remain ordinary cards, not nested cards or links.
   const remaining = original.filter(item => !consumed.has(item.id));
@@ -93,11 +104,11 @@ export function activateLocalBook(edition: BookEdition) {
 /** Publish a verified revised edition, retaining old identities for bookmarks and
  * archived sessions. Historical content is not a source of current displayed meanings. */
 export function activateRevisedBook(base: BookEdition, edition: BookEdition) {
-  const previous = createIntegratedWordbook(WORDBOOK_VOCAB, base);
   const current = createIntegratedWordbook(WORDBOOK_VOCAB, edition);
   const currentIds = new Set(current.map(item => item.id));
-  const historical = previous.filter(item => item.book && !currentIds.has(item.id))
-    .map(item => ({ ...item, book: { ...item.book!, historical: true } }));
-  registerStudyItems([...current, ...historical]);
+  for (const item of projectEdition(WORDBOOK_VOCAB, base, true)) {
+    if (!currentIds.has(item.id)) current.push({ ...item, book: { ...item.book!, historical: true } });
+  }
+  registerStudyItems(current);
   activeEdition = edition;
 }

@@ -6,6 +6,7 @@ import { inspectEncryptedBookPackage, revisedBookEdition, REVISED_BOOK_PDF_HASH 
 import { activateRevisedBook, createIntegratedWordbook, selectBookOrderedItems } from '../lib/integrated-wordbook';
 import { WORDBOOK_VOCAB, getStudyVocab, getVocabItem } from '../lib/vocab';
 import type { BookEdition, BookEntry } from '../lib/book-edition';
+import { publicBookLayout } from './lib/public-book-layout';
 
 async function main() {
   const base = fs.readFileSync('analysis/book-edition-v1.5/current.json', 'utf8');
@@ -39,7 +40,8 @@ async function main() {
   fs.writeFileSync('assets/public-book-manifest.json', JSON.stringify({ schema: 1, edition: '1.7.4',
     distribution: 'public-study', file: `data/book/${file}`, sha256, bytes: bytes.length,
     entries: current.entries.length, sourceCounts: current.sourceCounts,
-    historicalEntries: payload.historical.entries.length, pdfSha256: REVISED_BOOK_PDF_HASH }) + '\n');
+    historicalEntries: payload.historical.entries.length, pdfSha256: REVISED_BOOK_PDF_HASH,
+    layout: publicBookLayout(bytes, payload) }) + '\n');
   console.log(JSON.stringify({ status: 'PASS', sha256, bytes: bytes.length, entries: 17906,
     historicalEntries: payload.historical.entries.length, retainedIds: original.length, learnerWrites: 0 }));
 }

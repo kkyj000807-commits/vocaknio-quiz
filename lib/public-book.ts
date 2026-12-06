@@ -3,12 +3,35 @@ import type { BookEdition } from '@/lib/book-edition';
 import { activateRevisedBook } from '@/lib/integrated-wordbook';
 
 type PublicBook = { schema: number; distribution: string; current: BookEdition; historical: BookEdition };
+
+// The manifest's byte ranges refer to this exact checksum-verified file. Keep
+// the native JSON parser, but don't materialize a second, book-sized UTF-16 string.
+async function decodeVerifiedBook(bytes: Uint8Array): Promise<PublicBook> {
+  const decode = new TextDecoder('utf-8', { fatal: true });
+  const { current, historical } = manifest.layout;
+  const text = (a: number, b: number) => decode.decode(bytes.subarray(a, b));
+  const end = (edges: number[]) => edges[edges.length - 1] - 1;
+  const data: PublicBook = JSON.parse(text(0, current[0]) +
+    text(end(current), historical[0]) + text(end(historical), bytes.length));
+  let lastYield = Date.now();
+  for (const [edition, edges] of [[data.current, current], [data.historical, historical]] as const) {
+    for (let i = 1; i < edges.length; i++) {
+      const batch = JSON.parse('[' + text(edges[i - 1], edges[i] - 1) + ']') as BookEdition['entries'];
+      edition.entries.push(...batch);
+      if (Date.now() - lastYield >= 18) {
+        await new Promise<void>(resolve => setTimeout(resolve, 0));
+        lastYield = Date.now();
+      }
+    }
+  }
+  return data;
+}
 export async function inspectPublicBook(bytes: ArrayBuffer): Promise<PublicBook> {
   if (bytes.byteLength !== manifest.bytes) throw new Error('Incomplete public book');
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   if (Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('') !== manifest.sha256)
     throw new Error('Public book checksum mismatch');
-  const data: PublicBook = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  const data = await decodeVerifiedBook(new Uint8Array(bytes));
   if (data.schema !== 1 || data.distribution !== 'public-study' || data.current.edition !== manifest.edition
     || data.current.entries.length !== manifest.entries || data.historical.entries.length !== manifest.historicalEntries
     || JSON.stringify(data.current.sourceCounts) !== JSON.stringify(manifest.sourceCounts)) throw new Error('Public book coverage mismatch');

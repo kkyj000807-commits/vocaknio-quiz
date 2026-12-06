@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { publicBookLayout } from '../scripts/lib/public-book-layout';
 import manifest from '../assets/public-book-manifest.json';
 import { inspectPublicBook, loadPublicBook } from '../lib/public-book';
 import { activateRevisedBook } from '../lib/integrated-wordbook';
@@ -10,7 +12,16 @@ const bytes = () => fs.readFileSync(`public/${manifest.file}`);
 describe('approved public book without owner import or password', () => {
   it('verifies exact publication hash, current counts and historical identities', async () => {
     const raw = bytes();
-    const data = await inspectPublicBook(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer);
+    const decode = vi.spyOn(TextDecoder.prototype, 'decode');
+    const data = await inspectPublicBook(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer)
+      .finally(() => {
+        const max = Math.max(...decode.mock.calls.map(([input]) => input?.byteLength ?? 0));
+        decode.mockRestore();
+        expect(max).toBeGreaterThan(0);
+        expect(max).toBeLessThan(512 * 1024);
+      });
+    expect(publicBookLayout(raw, data)).toEqual(manifest.layout);
+    expect(createHash('sha256').update(JSON.stringify(data)).digest('hex')).toBe(manifest.sha256);
     expect(data.current.entries).toHaveLength(17906);
     expect(data.current.sourceCounts.V301).toBe(2501);
     expect(data.current.sourceCounts['숙어']).toBe(5789);
