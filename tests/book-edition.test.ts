@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BOOK_EDITION, bookMeanings, bookStudyDetails, bookStudyPatterns, bookNeedsEditorialReview, bookPronunciation, selectBookEntries, type BookEntry } from '../lib/book-edition';
+import { getLegacyBookEdition, bookMeanings, bookStudyDetails, bookStudyPatterns, bookNeedsEditorialReview, bookPronunciation, selectBookEntries, type BookEntry } from '../lib/book-edition';
 import { VOCAB_BY_ID } from '../lib/vocab';
+
+const BOOK_EDITION = getLegacyBookEdition();
 
 describe('v1.5 edition display adapter: never learner migration', () => {
   it('connects the verified PDF publication and exact dataset', () => {

@@ -2,7 +2,7 @@ import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -59,7 +59,9 @@ import { SentenceCompletionAnswer, SentenceCompletionPrompt } from "@/components
 import { isLogicSkill, isPassageRelation } from "@/lib/sentence-completion";
 import { buildLogicFeedback } from "@/lib/logic-feedback";
 import { IconSymbol } from "@/components/ui/icon-symbol";
-import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, type QuizMode, type VocabItem } from "@/lib/vocab";
+import { DEFAULT_QUIZ_MODE, getVocabItem, isContextSynonymMode, SECTION_RANGES, type QuizMode, type VocabItem } from "@/lib/vocab";
+import { getActiveBookEdition } from "@/lib/integrated-wordbook";
+import { getQuizBookReference } from "@/lib/quiz-book-reference";
 import {
   buildQuizQuestions,
   createScopedQuizPreparation,
@@ -235,7 +237,10 @@ function VocabularyQuizScreen() {
   );
   const reviewKeys = useMemo(() => parseLearningReviewKeys(params.reviewKeys ?? "", itemNums.map(getVocabItem).filter((item): item is VocabItem => Boolean(item))), [params.reviewKeys, itemNums]);
 
+  const printedSection = wordbookScope === undefined && !itemNums.length && mode !== "sentence-completion" && Platform.OS === "web"
+    ? SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
   const [questionsReady, setQuestionsReady] = useState(false);
+  const [waitingForBook, setWaitingForBook] = useState(false);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answered, setAnswered] = useState(false);
@@ -292,6 +297,7 @@ function VocabularyQuizScreen() {
     const prepareQuestions = async (practiceOnly = false) => {
       practiceOnlyRef.current = practiceOnly;
       setQuestionsReady(false);
+      setWaitingForBook(false);
       setQuestions([]);
       isMovingRef.current = false;
       sessionCompletedRef.current = false;
@@ -321,8 +327,18 @@ function VocabularyQuizScreen() {
         restoreQuestionViewState(saved.currentIndex);
         setCurrentIdx(saved.currentIndex);
         setQuestions(saved.questions);
-        setSessionNotice(`이전에 풀던 ${saved.currentIndex + 1}번 문제부터 이어갑니다. 이미 낸 답은 다시 채점하지 않습니다.`);
+        const expected = printedSection === "APPENDIX" ? "부록" : printedSection?.slice(1);
+        const previousRange = expected && getActiveBookEdition() && saved.questions.some(({ item }) =>
+          getQuizBookReference(item.w, item.k, item.id).scope !== expected);
+        setSessionNotice(previousRange
+          ? "이전 범위로 이어 푸는 중입니다. 현재 단원으로 바꾸려면 ‘새 문제’를 누르세요."
+          : `이전에 풀던 ${saved.currentIndex + 1}번 문제부터 이어갑니다. 이미 낸 답은 다시 채점하지 않습니다.`);
         setQuestionsReady(true);
+        return;
+      }
+      // Keep a saved session playable. Never replace missing printed sections with legacy slices.
+      if (printedSection && !getActiveBookEdition()) {
+        setWaitingForBook(true);
         return;
       }
       failureStage = "LEARNING_READ";
@@ -428,7 +444,7 @@ function VocabularyQuizScreen() {
     return () => {
       cancelled = true;
     };
-  }, [choiceLang, count, itemNums, mode, params.bookmarkNums, params.reviewKeys, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, logicSkill, logicRelation, invalidLogicSelection, requestKey, restartToken, restoreQuestionViewState]);
+  }, [choiceLang, count, itemNums, mode, params.bookmarkNums, params.reviewKeys, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, logicSkill, logicRelation, invalidLogicSelection, printedSection, requestKey, restartToken, restoreQuestionViewState]);
 
   const retryPreparation = async () => {
     if (recoveryBusyRef.current) return;
@@ -967,6 +983,15 @@ function VocabularyQuizScreen() {
 
   const s = styles(colors);
 
+  if (!q && waitingForBook) return (
+    <ScreenContainer containerClassName="bg-background">
+      <Text style={{ color: colors.foreground, padding: 16 }}>이 단원은 교재가 필요해요. 위의 ‘교재·기록 다시 확인’을 눌러 주세요.</Text>
+      <Pressable accessibilityRole="button" style={{ padding: 16 }} onPress={() => router.replace("/")}>
+        <Text style={{ color: colors.primary }}>풀이 설정으로 돌아가기</Text>
+      </Pressable>
+    </ScreenContainer>
+  );
+
   if (!q) {
     return (
       <ScreenContainer containerClassName="bg-background">
@@ -1080,6 +1105,10 @@ function VocabularyQuizScreen() {
               </Pressable>
               <Pressable accessibilityRole="button" accessibilityLabel="같은 범위에서 새 문제 시작" style={{ minHeight: 44, justifyContent: "center", marginLeft: "auto", paddingHorizontal: 8 }} onPress={async () => {
                 if (isMovingRef.current) return;
+                if (printedSection && !getActiveBookEdition()) {
+                  setSessionNotice("교재를 다시 연결한 뒤 새 문제를 시작할 수 있어요. 지금 풀이는 그대로입니다.");
+                  return;
+                }
                 isMovingRef.current = true;
                 await finishSession();
                 setRestartToken((value) => value + 1);
@@ -1109,14 +1138,14 @@ function VocabularyQuizScreen() {
                 <Text style={s.questionNum}>
                   문제 {currentIdx + 1} · {getModeLabel()}
                 </Text>
-                <Pressable accessibilityRole="button" accessibilityLabel={`${q.item.w} ${isBookmarked ? "북마크 해제" : "북마크 추가"}`} onPress={handleBookmark} style={s.bookmarkBtn}>
+                <Pressable accessibilityRole="button" accessibilityLabel={isBookmarked ? "북마크 해제" : "북마크 추가"} onPress={handleBookmark} style={s.bookmarkBtn}>
                   <Text style={{ fontSize: 20 }}>
                     {isBookmarked ? "🔖" : "🏷️"}
                   </Text>
                 </Pressable>
               </View>
 
-              {!contextSynonym && !q.sentenceCompletion && ((!q.recall && !q.definitionRecall) || answered) ? <View style={s.wordPronunciationRow}>
+              {!contextSynonym && !q.sentenceCompletion && !q.recall && !q.definitionRecall ? <View style={s.wordPronunciationRow}>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={s.wordText}>{q.item.w}</Text>
                   {q.item.p && (questionMode !== "flashcard" || revealed) ? <Text style={s.ipaText}>{q.item.p}</Text> : null}
@@ -1126,16 +1155,17 @@ function VocabularyQuizScreen() {
 
               {/* 4지선다 모드 */}
               {q.sentenceCompletion ? <SentenceCompletionPrompt question={q.sentenceCompletion} /> : null}
-              {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
-              {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
+              {q.recall ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
+              {q.definitionRecall ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
               <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt" />
-              {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && !answered ? (
+              {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && (!answered || q.answerKind === "target") ? (
                 <View style={s.mnemonicHintArea}>
                   {!imageRevealed ? (
                     <Pressable
                       accessibilityRole="button"
                       accessibilityLabel="의미 선화 힌트 보기"
                       style={s.mnemonicHintBtn}
+                      disabled={answered}
                       onPress={handleImageHint}
                     >
                       <Text style={s.mnemonicHintBtnText}>선화 힌트 보기</Text>
@@ -1152,7 +1182,7 @@ function VocabularyQuizScreen() {
                     {q.choices.map((choice, idx) => {
                       const choiceIsCorrect = isChoiceCorrect(q, choice);
                       // Context and Korean meaning choices keep the text and size from before grading.
-                      const stableChoiceLayout = contextSynonym || q.answerKind === "meaning";
+                      const stableChoiceLayout = contextSynonym || q.answerKind === "meaning" || q.answerKind === "target";
                       const revealChoiceMeta = answered && !stableChoiceLayout;
                       const gloss = choiceGloss(q, choice, revealChoiceMeta);
                       const preAnswerGloss = choiceGloss(q, choice, false);
@@ -1361,6 +1391,7 @@ function VocabularyQuizScreen() {
                 ? <Text style={{ color: colors.primary, fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
                 : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
               {answered && q.sentenceCompletion ? <SentenceCompletionAnswer question={q.sentenceCompletion} selectedId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} /> : null}
+              {q.answerKind === "target" && <DefinitionChoiceMeanings choices={q.choices} />}
               {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
               {answered && q.definitionRecall ? (
                 <DefinitionRecallAnswer recall={q.definitionRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />

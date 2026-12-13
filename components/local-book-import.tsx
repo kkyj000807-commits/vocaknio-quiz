@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/use-colors';
-import { BOOK_EDITION, type BookEdition } from '@/lib/book-edition';
+import { getLegacyBookEdition, type BookEdition } from '@/lib/book-edition';
 import { inspectLocalBook, loadLocalBook, saveLocalBook, LOCAL_BOOK_MAX_BYTES, localBookFailureMessage } from '@/lib/local-book-file';
 import { activateLocalBook, getActiveBookEdition } from '@/lib/integrated-wordbook';
 
@@ -17,7 +17,7 @@ export function LocalBookImport({ onLoaded, collapsible = false }: { onLoaded: (
   const [readFailed, setReadFailed] = useState(false);
   const [readAttempt, setReadAttempt] = useState(0);
   useEffect(() => {
-    if (Platform.OS !== 'web' || BOOK_EDITION.privateContent) { setBusy(false); return; }
+    if (Platform.OS !== 'web' || getLegacyBookEdition().privateContent) { setBusy(false); return; }
     let active = true;
     setBusy(true); setReadFailed(false);
     void (getActiveBookEdition()?.edition === '1.7.4' || (!readAttempt && getActiveBookEdition()) ? Promise.resolve(getActiveBookEdition()) : loadLocalBook()).then(data => {
@@ -28,7 +28,7 @@ export function LocalBookImport({ onLoaded, collapsible = false }: { onLoaded: (
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
   }, [onLoaded, readAttempt]);
-  if (Platform.OS !== 'web' || BOOK_EDITION.privateContent) return null;
+  if (Platform.OS !== 'web' || getLegacyBookEdition().privateContent) return null;
   const select = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]; event.target.value = '';
     setCandidate(null); setSaveFailed(false);

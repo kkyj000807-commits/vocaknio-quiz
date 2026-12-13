@@ -381,17 +381,18 @@ export function getSynonymSourceGroups(item: VocabItem, synonym: string): VocabG
   return [...new Set(getSynonymCandidates(item, synonym).map((candidate) => candidate.group))];
 }
 
+export function getSynonymDetail(item: VocabItem, synonym: string): SynonymDetail | undefined {
+  const candidates = getSynonymCandidates(item, synonym);
+  const meanings = [...new Set(candidates.map((candidate) => candidate.k).filter(Boolean))];
+  if (!meanings.length) return undefined;
+  return { word: candidates[0].w, meaning: meanings.join(" / "), conceptId: item.conceptId };
+}
+
 export function getSynonymDetails(item: VocabItem): SynonymDetail[] {
   const details: SynonymDetail[] = [];
   for (const synonym of item.s) {
-    const candidates = getSynonymCandidates(item, synonym);
-    const meanings = [...new Set(candidates.map((candidate) => candidate.k).filter(Boolean))];
-    if (meanings.length === 0) continue;
-    details.push({
-      word: candidates[0]?.w ?? synonym,
-      meaning: meanings.join(" / "),
-      conceptId: item.conceptId,
-    });
+    const detail = getSynonymDetail(item, synonym);
+    if (detail) details.push(detail);
   }
   return details;
 }

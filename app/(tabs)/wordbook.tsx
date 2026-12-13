@@ -33,7 +33,7 @@ import { WordSectionLabel } from "@/components/word-section-label";
 import { formatWordbookConcept, getPrintedConceptOverview } from "@/lib/wordbook-concepts";
 import { WordbookPractice } from "@/components/wordbook-practice";
 import { getWordbookPracticeItems, getWordbookMasteryProgress, getWordbookScopeMasteryProgress } from "@/lib/wordbook-practice";
-import { BOOK_EDITION } from "@/lib/book-edition";
+import { getLegacyBookEdition } from "@/lib/book-edition";
 import { getActiveBookEdition } from "@/lib/integrated-wordbook";
 import { useStudyVocab } from "@/hooks/use-study-vocab";
 import { arrangeWordbook, groupWordbookHeadwords, includeLegacySearch, isVolumeOneWord, type DisplayWord } from "@/lib/wordbook-display";
@@ -427,7 +427,7 @@ export default function WordbookScreen() {
   const colors = useColors();
   const storageIssue = useSyncExternalStore(subscribeLearningStorage, getLearningStorageIssue, () => null);
 
-  const [edition, setEdition] = useState(getActiveBookEdition() ?? BOOK_EDITION);
+  const [edition, setEdition] = useState(() => getActiveBookEdition() ?? getLegacyBookEdition());
   const revisedIdiomCount = edition.sourceCounts['숙어'];
   const rangeOptions = useMemo(() => edition.privateContent ? [RANGE_OPTIONS.find(range => range.id === 'all')!,
     ...edition.sections.filter(section => section !== '보카바이블 B').map(section => RANGE_OPTIONS.find(range => section === '숙어' ? range.kind === 'idioms'
@@ -499,7 +499,7 @@ export default function WordbookScreen() {
   }, [revealPlayer]);
 
   useFocusEffect(useCallback(() => {
-    setEdition(getActiveBookEdition() ?? BOOK_EDITION);
+    setEdition(getActiveBookEdition() ?? getLegacyBookEdition());
     loadBookmarks().then((arr) => setBookmarks(new Set(arr))).catch(() => undefined);
     loadSenseLearningState().then(setLearningState).catch(() => undefined);
   }, []));

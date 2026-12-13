@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import manifest from '../assets/public-book-manifest.json';
 import { inspectPublicBook } from '../lib/public-book';
 import { createIntegratedWordbook, activateRevisedBook } from '../lib/integrated-wordbook';
-import { getStudyVocab, WORDBOOK_VOCAB } from '../lib/vocab';
+import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB } from '../lib/vocab';
 import { practiceCandidate } from '../lib/wordbook-practice';
 import { createEmptySenseLearningState } from '../lib/learning-state';
 import { selectAdaptiveItemNums, createEmptyAdaptiveHistory } from '../lib/adaptive-quiz';
@@ -20,6 +20,28 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     .filter(item => item.book && !ids.has(item.id)).map(item => ({ ...item, book: { ...item.book!, historical: true } }));
   activateRevisedBook(data.historical, data.current);
   assert.deepStrictEqual(getStudyVocab(), [...current, ...historical]);
+
+  // The old slices have 14,455 source rows assigned to a different printed section.
+  const placements = new Map<string, string>();
+  for (const entry of data.current.entries) {
+    const scope = entry.section === '숙어' ? entry.concept : entry.section;
+    for (const id of entry.appIds) placements.set(id, scope === '부록' ? 'APPENDIX' : scope);
+  }
+  const placed = new Map<string, string>();
+  for (const range of SECTION_RANGES) {
+    const pool = getQuizCandidateItems({ mode: 'kor-choice', rangeId: range.id, count: 20 });
+    for (const row of pool) {
+      assert.equal(placed.has(row.id), false, 'duplicate section: ' + row.id);
+      placed.set(row.id, range.group!);
+    }
+  }
+  for (const [id, group] of placements) assert.equal(placed.get(id), group, id);
+  expect(placed.get('JBKROW000978')).toBe('V301'); // espouse: previously drawn from V101
+  const all = getQuizCandidateItems({ mode: 'kor-choice', rangeId: 'all', count: 20 });
+  expect(all).toHaveLength(VOCAB.length);
+  const excluded = all.find(row => !placed.has(row.id))!;
+  expect(excluded).toBeDefined();
+  expect(getQuizCandidateItems({ mode: 'kor-choice', count: 1, itemNums: [excluded.num] })).toEqual([excluded]);
 
   const options = { mode: 'syn-choice', rangeId: 'v301', rangeStart: 8044, rangeEnd: 12897, count: 20, choiceLang: 'korean' } as const;
   const state = createEmptySenseLearningState();

@@ -1202,9 +1202,13 @@ export function mergeAdaptiveStats(rows: AdaptiveItemStats[]): AdaptiveItemStats
 
 /** Build once per selection/dashboard, never scan all history for every candidate. */
 export function buildAdaptiveEvidenceIndex(history: AdaptiveHistory, candidates: AdaptiveCandidate[]) {
-  const candidateKeys = new Map(candidates.map(c => [c.num, c.learningKey || normalizePromptWord(c.word) || `num:${c.num}`]));
+  const evidence = Object.values(history.stats);
+  const candidateKeys = new Map<number, string>();
+  if (evidence.some(stats => !stats.evidence?.targetKey)) {
+    for (const c of candidates) candidateKeys.set(c.num, c.learningKey || normalizePromptWord(c.word) || `num:${c.num}`);
+  }
   const rows = new Map<string, AdaptiveItemStats[]>();
-  for (const stats of Object.values(history.stats)) {
+  for (const stats of evidence) {
     const target = stats.evidence?.targetKey || candidateKeys.get(stats.num) || `num:${stats.num}`;
     const key = `${stats.mode}\u0000${target}`;
     const entries = rows.get(key) ?? []; entries.push(stats); rows.set(key, entries);
@@ -1240,9 +1244,9 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
     if (options.acceptItem && !options.acceptItem(row.candidate.num)) return;
     chosen.push(row.candidate.num); keys.add(row.key); if (word) words.add(word); if (row.candidate.conceptId) concepts.add(row.candidate.conceptId);
   };
-  const exploration = Math.min(Math.floor(count * ADAPTIVE_POLICY.newWordShare), ranked.filter(r => r.isNew).length);
-  for (const row of ranked.filter(r => r.isNew)) { if (chosen.length >= exploration) break; take(row); }
-  for (const row of ranked) take(row);
-  for (const row of ranked) take(row, false);
+  const exploration = Math.floor(count * ADAPTIVE_POLICY.newWordShare);
+  for (const row of ranked) { if (chosen.length >= exploration) break; if (row.isNew) take(row); }
+  for (const row of ranked) { if (chosen.length >= count) break; take(row); }
+  for (const row of ranked) { if (chosen.length >= count) break; take(row, false); }
   return chosen;
 }

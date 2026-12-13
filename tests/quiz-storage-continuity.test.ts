@@ -84,7 +84,7 @@ it('continues the exact scope after unreadable records without saving, migrating
   const setters = Object.fromEntries([...source.matchAll(/\b(set[A-Z]\w+)\(/g)].map(match => [match[1], vi.fn()]));
   const scopeOptions: unknown[] = [];
   const ctx = {
-    ...setters, practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
+    ...setters, printedSection: undefined, practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
     questionViewStatesRef: { current: new Map() }, sessionIdRef: { current: '' }, failureStage: '', cancelled: false,
     wordbookScope: JSON.stringify(selectedScope), requestKey: 'same-request', mode: 'flashcard', count: 2,
     params: {}, isLogicSkill, isPassageRelation, useMemo: (factory: () => unknown) => factory(),
@@ -128,7 +128,7 @@ function logicPreparation(params: Record<string, string | undefined>) {
   const learning = { targets: {} };
   const history = { sessions: [] };
   const ctx = {
-    ...setters, params, isLogicSkill, isPassageRelation, useMemo: (factory: () => unknown) => factory(),
+    ...setters, params, printedSection: undefined, isLogicSkill, isPassageRelation, useMemo: (factory: () => unknown) => factory(),
     mode: params.mode ?? 'sentence-completion', rangeStart: 100, rangeEnd: 110, count: 2, rangeId: 'exact-range',
     choiceLang: 'korean', itemNums: [101, 102], reviewKeys: ['sentence:logic-roles-first'], wordbookScope: undefined,
     practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
@@ -172,6 +172,20 @@ it.each([
   expect(ctx.buildQuizQuestions).not.toHaveBeenCalled();
   expect(ctx.prepareAdaptiveQuizSession).not.toHaveBeenCalled();
   expect(ctx.saveQuizSession).not.toHaveBeenCalled();
+});
+
+it('waits for a missing web edition without drawing from the old section or overwriting the session', async () => {
+  const { ctx, setters, run } = logicPreparation({ mode: 'syn-choice' });
+  Object.assign(ctx, { itemNums: [], reviewKeys: [], rangeId: 'v301', printedSection: 'V301', getActiveBookEdition: () => null });
+  await run();
+  await run(true);
+  expect(setters.setWaitingForBook).toHaveBeenLastCalledWith(true);
+  expect(ctx.getQuizCandidateItems).not.toHaveBeenCalled();
+  expect(ctx.prepareAdaptiveQuizSession).not.toHaveBeenCalled();
+  expect(ctx.saveQuizSession).not.toHaveBeenCalled();
+  Object.assign(ctx, { rangeId: 'all', printedSection: undefined });
+  await run();
+  expect(ctx.getQuizCandidateItems).toHaveBeenCalledOnce();
 });
 
 it('keeps the focused request identity and hands unmodified schedules to the queued selector', async () => {

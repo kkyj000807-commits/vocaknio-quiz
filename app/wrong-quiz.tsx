@@ -1,7 +1,7 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -476,14 +476,14 @@ export default function WrongQuizScreen() {
               </Pressable>
             </View>
 
-            {!contextSynonym && ((!q.recall && !q.definitionRecall) || answered) ? <View style={s.wordPronunciationRow}>
+            {!contextSynonym && !q.recall && !q.definitionRecall ? <View style={s.wordPronunciationRow}>
               <Text style={s.wordText}>{q.item.w}</Text>
               <PronunciationButton itemId={q.item.id} text={q.item.w} />
             </View> : null}
-            {!contextSynonym && ((!q.recall && !q.definitionRecall) || answered) && q.item.p ? <Text style={s.ipaText}>{q.item.p}</Text> : null}
+            {!contextSynonym && !q.recall && !q.definitionRecall && q.item.p ? <Text style={s.ipaText}>{q.item.p}</Text> : null}
 
-            {q.recall && !answered ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
-            {q.definitionRecall && !answered ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
+            {q.recall ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
+            {q.definitionRecall ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
             <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt" />
 
             <Text style={s.hintText}>
@@ -494,7 +494,7 @@ export default function WrongQuizScreen() {
             <View style={s.choicesContainer}>
               {q.choices.map((choice, idx) => {
                 const choiceIsCorrect = isChoiceCorrect(q, choice);
-                const stableChoiceLayout = contextSynonym || q.answerKind === "meaning";
+                const stableChoiceLayout = contextSynonym || q.answerKind === "meaning" || q.answerKind === "target";
                 const revealChoiceMeta = answered && !stableChoiceLayout;
                 const gloss = choiceGloss(q, choice, revealChoiceMeta);
                 const reservesGloss = !stableChoiceLayout && !choiceGloss(q, choice, false) && !!choiceGloss(q, choice, true);
@@ -568,6 +568,7 @@ export default function WrongQuizScreen() {
             {!contextSynonym && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
 
             {/* Explanation Panel */}
+            {q.answerKind === "target" && <DefinitionChoiceMeanings choices={q.choices} />}
             {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}
             {answered && q.definitionRecall ? (
               <DefinitionRecallAnswer recall={q.definitionRecall} koreanMeaning={q.item.k_short} choices={q.choices} item={q.item} />

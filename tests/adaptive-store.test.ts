@@ -16,7 +16,7 @@ import {
 } from "@/lib/store";
 import { VOCAB, WORDBOOK_VOCAB, registerStudyItems } from "@/lib/vocab";
 import { createIntegratedWordbook } from "@/lib/integrated-wordbook";
-import { BOOK_EDITION } from "@/lib/book-edition";
+import { getLegacyBookEdition } from "@/lib/book-edition";
 import { getItemLearningTargets, getQuestionLearningTargetKey, parseLearningReviewKeys } from "@/lib/canonical-learning";
 import { buildLearningStatistics, buildStatisticsReviewParams } from "@/lib/learning-statistics";
 import { buildQuizQuestions, createScopedQuizPreparation, validateQuestion } from "@/lib/quiz-engine";
@@ -122,7 +122,7 @@ describe("adaptive quiz storage", () => {
     await markLearningTargetMastered(oldKey, VOCAB[0].num);
     storageMock.values.set('vocaknio_bookmarks', JSON.stringify([VOCAB[0].num]));
     const originalBookmarks = storageMock.values.get('vocaknio_bookmarks');
-    const item = createIntegratedWordbook([], { ...BOOK_EDITION, privateContent: true, entries: [{
+    const item = createIntegratedWordbook([], { ...getLegacyBookEdition(), privateContent: true, entries: [{
       id: 'study-912346', order: 1, section: '보카바이블 B', word: 'device-book-store-fixture', appIds: [],
       concept: '', chunk: '', chapter: null, automaticGrading: false,
       display: { meaning_display: '시험용 원뜻', annotations: [], examples: [], patterns: [] },

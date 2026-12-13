@@ -54,8 +54,13 @@ export const activeRecallSenseSchema = z.object({
 export type ActiveRecallSense = z.infer<typeof activeRecallSenseSchema>;
 export const ACTIVE_RECALL_SENSES = z.object({ schema: z.literal(1), entries: z.array(activeRecallSenseSchema) }).parse(catalog).entries;
 
+const recallByItem = new Map<string, ActiveRecallSense[]>();
+for (const entry of ACTIVE_RECALL_SENSES) {
+  for (const id of new Set(entry.itemIds)) recallByItem.set(id, [...(recallByItem.get(id) ?? []), entry]);
+}
+
 export function getActiveRecallSenses(itemId: string): ActiveRecallSense[] {
-  return ACTIVE_RECALL_SENSES.filter(entry => entry.status === "production" && entry.quality !== "C" && entry.itemIds.includes(itemId));
+  return recallByItem.get(itemId)?.filter(entry => entry.status === "production" && entry.quality !== "C") ?? [];
 }
 
 export function activeRecallMatchesItem(entry: ActiveRecallSense, item: Pick<VocabItem, "id" | "w">): boolean {

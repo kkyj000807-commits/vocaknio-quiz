@@ -51,7 +51,6 @@ export function DefinitionRecallPrompt({ definition }: { definition: string }) {
     <View style={[styles.prompt, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <Text style={[styles.eyebrow, { color: colors.primary }]}>EN · 영영 정의 → 단어</Text>
       <Text style={[styles.promptText, { color: colors.foreground }]}>{definition}</Text>
-      <Text style={[styles.note, { color: colors.muted }]}>이 정의에 정확히 맞는 영어 표현을 고르세요. 한국어 뜻은 정답 확인 뒤에 표시됩니다.</Text>
     </View>
   );
 }
@@ -200,7 +199,6 @@ export function ActiveRecallPrompt({ recall, promptId }: { recall: ActiveRecallS
         {prompt.kind === "definition-recall" ? "EN · 정의에서 단어 인출" : "EN · 문맥에서 단어 인출"}
       </Text>
       <Text style={[styles.promptText, { color: colors.foreground }]}>{prompt.text}</Text>
-      <Text style={[styles.note, { color: colors.muted }]}>한국어 뜻은 정답 확인 뒤에 표시됩니다.</Text>
     </View>
   );
 }

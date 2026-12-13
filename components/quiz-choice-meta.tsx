@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { getQuizBookReference } from "@/lib/quiz-book-reference";
 import { getStudyRevision, subscribeStudyVocab } from "@/lib/vocab";
+import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { KoreanReveal } from "@/components/korean-reveal";
 import type { QuizChoice } from "@/lib/quiz-engine";
 
@@ -24,6 +25,22 @@ export function QuizChoiceMeta({ word, meaning, gloss, answered, scopeOnly, item
       {text ? " · " : ""}단어장 {reference.scope}
     </Text> : null}
   </Text>;
+}
+
+/** Post-grade only, so long glosses never move the four tappable answers. */
+export function DefinitionChoiceMeanings({ choices }: { choices: readonly QuizChoice[] }) {
+  const colors = useColors();
+  return <View style={{ gap: 5, marginVertical: 8 }}>
+    {choices.map((choice, index) => <View key={choice.id} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Text style={{ fontSize: 13, lineHeight: 19, color: choice.isCorrect ? colors.success : colors.foreground }}>
+          {index + 1}. {choice.word} · {choice.meaning}
+        </Text>
+        <QuizChoiceMeta word={choice.word} meaning={choice.meaning} gloss="" answered scopeOnly />
+      </View>
+      {!choice.isCorrect && <AnswerPronunciation text={choice.word} />}
+    </View>)}
+  </View>;
 }
 
 /** Keep the original Korean answers fixed. The entries here name the

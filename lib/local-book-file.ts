@@ -1,4 +1,4 @@
-import { BOOK_EDITION, type BookEdition } from '@/lib/book-edition';
+import { getLegacyBookEdition, type BookEdition } from '@/lib/book-edition';
 import { VOCAB_BY_ID } from '@/lib/vocab';
 
 export const LOCAL_BOOK_MAX_BYTES = 96 * 1024 * 1024;
@@ -26,7 +26,7 @@ export function localBookFailureMessage(error: unknown): string {
 }
 
 // This database stores book CONTENT only. Never touch learner keys, journal or MASTER.
-export function validateLocalBook(value: unknown, expected = BOOK_EDITION): BookEdition {
+export function validateLocalBook(value: unknown, expected = getLegacyBookEdition()): BookEdition {
   if (!value || typeof value !== 'object') throw new Error('Invalid book');
   const data = value as BookEdition;
   if (data.schema !== 1 || data.edition !== expected.edition || !data.privateContent
@@ -60,7 +60,7 @@ export function validateLocalBook(value: unknown, expected = BOOK_EDITION): Book
   return data;
 }
 
-export async function inspectLocalBook(raw: string, expected = BOOK_EDITION): Promise<BookEdition> {
+export async function inspectLocalBook(raw: string, expected = getLegacyBookEdition()): Promise<BookEdition> {
   const bytes = new TextEncoder().encode(raw);
   if (bytes.byteLength > LOCAL_BOOK_MAX_BYTES || !expected.localFileSha256 || !globalThis.crypto?.subtle) {
     throw new Error('Book verification unavailable');
@@ -73,7 +73,7 @@ export async function inspectLocalBook(raw: string, expected = BOOK_EDITION): Pr
   return validateLocalBook(JSON.parse(envelope.payload), expected);
 }
 
-async function contentTransaction(mode: IDBTransactionMode, raw?: string, expected = BOOK_EDITION, contentKey?: string): Promise<string | undefined> {
+async function contentTransaction(mode: IDBTransactionMode, raw?: string, expected = getLegacyBookEdition(), contentKey?: string): Promise<string | undefined> {
   if (typeof indexedDB === 'undefined') throw new LocalBookStorageError('unavailable');
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
     let finished = false;
@@ -124,11 +124,11 @@ async function contentTransaction(mode: IDBTransactionMode, raw?: string, expect
     } catch (error) { finish(storageFailure(error)); }
   });
 }
-export async function loadLocalBook(expected = BOOK_EDITION): Promise<BookEdition | undefined> {
+export async function loadLocalBook(expected = getLegacyBookEdition()): Promise<BookEdition | undefined> {
   const raw = await contentTransaction('readonly', undefined, expected);
   return raw === undefined ? undefined : inspectLocalBook(raw, expected);
 }
-export async function saveLocalBook(raw: string, expected = BOOK_EDITION): Promise<BookEdition> {
+export async function saveLocalBook(raw: string, expected = getLegacyBookEdition()): Promise<BookEdition> {
   const data = await inspectLocalBook(raw, expected);
   await contentTransaction('readwrite', raw, expected);
   return data;
@@ -138,16 +138,16 @@ export async function saveLocalBook(raw: string, expected = BOOK_EDITION): Promi
 // edition or write learner keys. Callers must validate before write and after read.
 const REVISED_BOOK_KEY = 'verified-encrypted-package:1.7.4';
 export function readRevisedBookContent() {
-  return contentTransaction('readonly', undefined, BOOK_EDITION, REVISED_BOOK_KEY);
+  return contentTransaction('readonly', undefined, getLegacyBookEdition(), REVISED_BOOK_KEY);
 }
 export async function writeRevisedBookContent(raw: string) {
-  await contentTransaction('readwrite', raw, BOOK_EDITION, REVISED_BOOK_KEY);
+  await contentTransaction('readwrite', raw, getLegacyBookEdition(), REVISED_BOOK_KEY);
 }
 
 const PRIVATE_EXAM_KEY = 'verified-private-exam-images:2024-2026:v1';
 export function readPrivateExamContent() {
-  return contentTransaction('readonly', undefined, BOOK_EDITION, PRIVATE_EXAM_KEY);
+  return contentTransaction('readonly', undefined, getLegacyBookEdition(), PRIVATE_EXAM_KEY);
 }
 export async function writePrivateExamContent(raw: string) {
-  await contentTransaction('readwrite', raw, BOOK_EDITION, PRIVATE_EXAM_KEY);
+  await contentTransaction('readwrite', raw, getLegacyBookEdition(), PRIVATE_EXAM_KEY);
 }

@@ -1,3 +1,4 @@
+import { getQuizBookReference } from "@/lib/quiz-book-reference";
 import source from "@/assets/wordbook-concepts.json";
 import type { BookEntry } from "./book-edition";
 
@@ -56,6 +57,8 @@ export function quizBookCategory(item: ConceptItem & { book?: BookEntry }, answe
   const prefix = section + ' 암기 범주 · ';
   if (b?.concept?.trim()) return prefix + format(b.concept,b.chunk || '');
   if (!b) {
+    const location = getQuizBookReference(item.w, item.k, item.id).scope;
+    if (location && location !== section.slice(1)) return null;
     const heading = getWordbookConcept(item);
     return heading?.major ? prefix + format(heading.major,heading.detail) : prefix + '미확인';
   }

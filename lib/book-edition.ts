@@ -17,12 +17,16 @@ export interface BookEdition {
   privateContent: boolean; sections: string[]; sourceCounts: Record<string, number>; entries: BookEntry[];
   canonicalSha256: string; localFileSha256?: string; marker?: string;
 }
-export const BOOK_EDITION = JSON.parse(edition.payload) as BookEdition;
-export function bookMeanings(entry: BookEntry, source = BOOK_EDITION): string {
+// Legacy imports and offline fallback only; the current public book is already verified.
+let legacyEdition: BookEdition | undefined;
+export function getLegacyBookEdition(): BookEdition {
+  return legacyEdition ??= JSON.parse(edition.payload) as BookEdition;
+}
+export function bookMeanings(entry: BookEntry, source = getLegacyBookEdition()): string {
   if (source.privateContent && entry.display) return entry.display.meaning_display;
   return [...new Set(entry.appIds.map(id => VOCAB_BY_ID.get(id)?.k).filter(Boolean))].join(' / ');
 }
-export function bookNotes(entry: BookEntry, source = BOOK_EDITION): string[] {
+export function bookNotes(entry: BookEntry, source = getLegacyBookEdition()): string[] {
   if (!source.privateContent || !entry.display) return [];
   return bookStudyDetails(entry).map(note => `${note.label}: ${note.text}${note.source ? ` · 출처: ${note.source}` : ''}`);
 }
@@ -67,7 +71,7 @@ export function bookPronunciation(entry: BookEntry): string {
   const korean = entry.pronunciation.korean_pronunciation.trim();
   return korean ? `${ipa} · ${korean.startsWith('≈') ? korean : `≈ ${korean}`}` : ipa;
 }
-export function selectBookEntries(section: string, concept: string, search: string, source = BOOK_EDITION): BookEntry[] {
+export function selectBookEntries(section: string, concept: string, search: string, source = getLegacyBookEdition()): BookEntry[] {
   const query = search.trim().toLowerCase();
   return source.entries.filter(entry => (!section || entry.section === section) &&
     (!concept || entry.concept === concept) && (!query ||

@@ -34,6 +34,11 @@ describe("touch navigation without grading", () => {
     expect(choices).toBeLessThan(feedback);
     expect(source).toContain('const stableChoiceLayout = contextSynonym || q.answerKind === "meaning"');
     expect(source).toContain("const revealChoiceMeta = answered && !stableChoiceLayout");
+    expect(source).not.toContain('accessibilityLabel={`${q.item.w}');
+    expect(source).toContain('{q.recall ? <ActiveRecallPrompt');
+    expect(source).toContain('{q.definitionRecall ? <DefinitionRecallPrompt');
+    expect(source).toContain('q.answerKind === "meaning" || q.answerKind === "target"');
+    expect(source.indexOf('<DefinitionChoiceMeanings ')).toBeGreaterThan(choices);
     expect(source.indexOf("<MeaningChoiceLocations ")).toBeGreaterThan(choices);
     expect(source).not.toContain("returnToPassage");
   });

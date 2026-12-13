@@ -107,12 +107,18 @@ export function getContextSynonymSenses(item: SourceItem) {
   return contextByItem.get(item.id)?.filter(sense => sense.status === "production" && sense.quality !== "C" && senseMatchesItem(sense, item)) ?? [];
 }
 
+// Keep withheld mappings in this index: they must still prevent legacy fallback.
+const questionsByItem = new Map<string, SenseQuestion[]>();
+for (const question of SENSE_QUESTIONS) {
+  for (const id of new Set(question.itemIds)) questionsByItem.set(id, [...(questionsByItem.get(id) ?? []), question]);
+}
+
 export function getProductionSenseQuestions(itemId: string): SenseQuestion[] {
-  return SENSE_QUESTIONS.filter(q => q.status === "production" && q.quality !== "C" && q.itemIds.includes(itemId));
+  return questionsByItem.get(itemId)?.filter(q => q.status === "production" && q.quality !== "C") ?? [];
 }
 
 export function hasSenseQuestionMapping(itemId: string): boolean {
-  return SENSE_QUESTIONS.some(q => q.itemIds.includes(itemId));
+  return questionsByItem.has(itemId);
 }
 
 /** Exact source bindings prevent a reviewed relation leaking into another sense. */

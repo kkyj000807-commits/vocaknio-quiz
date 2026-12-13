@@ -1,9 +1,11 @@
 import type { BookEntry } from "@/lib/book-edition";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
-import { getStudyVocab, normalizeWord, type VocabItem } from "@/lib/vocab";
+import { getStudyRevision, getStudyVocab, getVocabHeadwordRows, normalizeWord, type VocabItem } from "@/lib/vocab";
 
 type BookRow = Pick<VocabItem, "book">;
 let indexedRows: readonly BookRow[] | undefined;
+let revision = -1;
+let hasVolumeOne = false;
 let byWord = new Map<string, BookEntry[]>();
 
 const glossUnits = (value: string) => value.split(/[;,/·]/u)
@@ -20,19 +22,46 @@ function printedScope(entry: BookEntry): string | undefined {
   if (section === "추가 숙어") return section;
 }
 
-/** Display location only. Spelling alone never chooses a translation or a grading sense. */
-export function getQuizBookReference(word: string, meaning = "", itemId?: string, rows: readonly BookRow[] = getStudyVocab()) {
-  if (rows !== indexedRows) {
+function indexBook(rows: readonly BookRow[]) {
+  if (rows !== indexedRows || revision !== getStudyRevision()) {
+    revision = getStudyRevision();
+    hasVolumeOne = false;
     indexedRows = rows;
     byWord = new Map();
     for (const { book } of rows) {
       if (!book || book.historical) continue;
+      if (book.section !== "숙어" && printedScope(book)) hasVolumeOne = true;
       const key = normalizeWord(book.word);
       const entries = byWord.get(key);
       if (entries) entries.push(book);
       else byWord.set(key, [book]);
     }
   }
+}
+
+/** Only assign a location, never substitute a new answer or a learning ID.
+ * Source IDs decide volume one. Idioms lack appIds, so only a unique printed
+ * location can place an already gradable occurrence of that expression. */
+export function printedQuizPool(group: string): VocabItem[] | undefined {
+  indexBook(getStudyVocab());
+  if (!hasVolumeOne) return undefined;
+  const scope = group === "APPENDIX" ? "부록" : group.slice(1);
+  const result: VocabItem[] = [];
+  for (const [word, entries] of byWord) {
+    if (!entries.some(entry => printedScope(entry) === scope)) continue;
+    for (const item of getVocabHeadwordRows(word)) {
+      const linked = entries.filter(entry => entry.appIds.includes(item.id));
+      const locations = linked.length ? linked : entries;
+      if (locations.every(entry => printedScope(entry) === scope) &&
+          (linked.length || locations.every(entry => entry.section === "숙어"))) result.push(item);
+    }
+  }
+  return result;
+}
+
+/** Display location only. Spelling alone never chooses a translation or a grading sense. */
+export function getQuizBookReference(word: string, meaning = "", itemId?: string, rows: readonly BookRow[] = getStudyVocab()) {
+  indexBook(rows);
   const entries = byWord.get(normalizeWord(word)) ?? [];
   const paired = itemId ? entries.filter(entry => entry.appIds.includes(itemId)) : [];
   const candidates = paired.length ? paired : entries;

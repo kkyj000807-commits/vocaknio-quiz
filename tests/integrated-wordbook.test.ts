@@ -370,7 +370,7 @@ describe('v1.5 uses existing vocabulary cards and learning contracts', () => {
     expect(screen).not.toContain('<EncryptedBookUnlock');
     expect(fs.readFileSync('app/_layout.tsx', 'utf8')).toContain('loadPublicBook()');
     expect(screen).not.toContain('setIncludeLegacy');
-    expect(screen).toContain('setEdition(getActiveBookEdition() ?? BOOK_EDITION)');
+    expect(screen).toContain('setEdition(getActiveBookEdition() ?? getLegacyBookEdition())');
     expect(fs.readFileSync('app/(tabs)/settings.tsx', 'utf8')).not.toContain('<LocalBookImport');
     expect(screen).toContain('!(item.book?.concept || item.book?.chunk)');
     expect(fs.readFileSync('app/_layout.tsx', 'utf8').indexOf('loadPublicBook()')).toBeGreaterThan(0);

@@ -6,6 +6,7 @@ import {
   VOCAB_WITH_SYNONYMS,
   getRelatedWords,
   getSynonymDetails,
+  getSynonymDetail,
   getVocabHeadwordRows,
   getVocabItem,
   isAcceptedSynonym,
@@ -36,6 +37,7 @@ import {
   getQuestionLearningTargetKey,
 } from "@/lib/canonical-learning";
 import { getSentenceCompletion, isCurrentSentenceCompletion, isLogicSkill, isPassageRelation, sentenceCompletionKey, type LogicSkill, type PassageRelation, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
+import { printedQuizPool } from "@/lib/quiz-book-reference";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 
 export type ChoiceLang = "korean" | "english";
@@ -126,8 +128,14 @@ function getSynonymOptions(): SynonymOption[] {
   if (synonymOptions) return synonymOptions;
   // Restoring or grading an existing question does not need the distractor pool.
   const options = new Map<string, SynonymOption>();
+  const seen = new Set<string>();
   for (const item of VOCAB_WITH_SYNONYMS) {
-    for (const detail of getSynonymDetails(item)) {
+    for (const synonym of item.s) {
+      const pair = item.conceptId + "\u0000" + normalizeWord(synonym);
+      if (seen.has(pair)) continue;
+      seen.add(pair);
+      const detail = getSynonymDetail(item, synonym);
+      if (!detail) continue;
       const key = `${normalizeWord(detail.word)}\u0000${normalizeMeaning(detail.meaning)}`;
       if (!options.has(key)) options.set(key, { ...detail, key });
     }
@@ -524,6 +532,10 @@ function resolvePool(options: BuildQuizOptions): VocabItem[] {
     );
   }
   if (range?.kind === "all") return VOCAB;
+  if (options.mode !== "sentence-completion" && range?.group) {
+    const placed = printedQuizPool(range.group);
+    if (placed) return placed;
+  }
   const start = range?.start ?? options.rangeStart ?? 0;
   const end = range?.end ?? options.rangeEnd ?? VOCAB.length - 1;
   const canonical = VOCAB.slice(start, end + 1);

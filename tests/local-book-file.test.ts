@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHash, webcrypto } from 'node:crypto';
 import fs from 'node:fs';
-import { BOOK_EDITION, bookMeanings, selectBookEntries, type BookEdition } from '../lib/book-edition';
+import { getLegacyBookEdition, bookMeanings, selectBookEntries, type BookEdition } from '../lib/book-edition';
 import { inspectLocalBook, validateLocalBook, loadLocalBook, saveLocalBook, localBookFailureMessage, readRevisedBookContent, writeRevisedBookContent } from '../lib/local-book-file';
+
+const BOOK_EDITION = getLegacyBookEdition();
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 function fixture() {
