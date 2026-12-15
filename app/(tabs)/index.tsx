@@ -1,5 +1,5 @@
 import { MIN_TOUCH_TARGET, SCROLL_END_PADDING, STUDY_CARD_PADDING, STUDY_PAGE_GUTTER } from "@/lib/layout";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   View,
   Text,
@@ -14,13 +14,14 @@ import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
 import {
-  COUNTS,
+  COUNTS, getRangeItems, getVocabItem, VOCAB_IDIOMS, getStudyRevision, subscribeStudyVocab,
   DEFAULT_QUIZ_MODE,
   STUDY_QUIZ_MODES,
   RANGES,
   type QuizMode,
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
+import { idiomScopes } from "@/lib/quiz-book-reference";
 import { chapterTone } from "@/lib/chapter-colors";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
 
@@ -33,6 +34,18 @@ export default function HomeScreen() {
   const [selectedMode, setSelectedMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
   const [selectedCount, setSelectedCount] = useState(10);
+
+  const [idiomScope, setIdiomScope] = useState("");
+  const revision = useSyncExternalStore(subscribeStudyVocab, getStudyRevision, getStudyRevision);
+  const scopes = useMemo(() => {
+    if (selectedRange !== "idioms") return [];
+    const range = RANGES.find(r => r.id === "idioms");
+    if (!range) return [];
+    const pool = selectedMode === "flashcard"
+      ? getRangeItems(range).map(item => getVocabItem(item.num) ?? item) : VOCAB_IDIOMS;
+    return idiomScopes(pool);
+  }, [selectedRange, selectedMode, revision]);
+  const activeScope = scopes.includes(idiomScope) ? idiomScope : "";
 
   const haptic = useCallback(() => {
     if (Platform.OS !== "web") {
@@ -53,11 +66,11 @@ export default function HomeScreen() {
         rangeStart: range.start,
         rangeEnd: range.end,
         count: selectedCount,
-        rangeId: selectedRange,
+        rangeId: activeScope ? "idioms:" + activeScope : selectedRange,
         choiceLang: "korean",
       },
     });
-  }, [selectedMode, selectedRange, selectedCount, router]);
+  }, [selectedMode, selectedRange, selectedCount, router, activeScope]);
 
   const s = styles(colors);
 
@@ -135,6 +148,7 @@ export default function HomeScreen() {
                   }]}
                   onPress={() => {
                     haptic();
+                    if (!active) setIdiomScope("");
                     setSelectedRange(r.id);
                   }}
                 >
@@ -148,6 +162,28 @@ export default function HomeScreen() {
             })}
           </View>
         </View>
+
+        {selectedRange === "idioms" && (
+          <View style={s.section}>
+            <Text style={s.sectionTitle}>숙어·관용어구 범주</Text>
+            <View style={s.rangeGrid}>
+              {["", ...scopes].map(scope => {
+                const active = activeScope === scope;
+                const tone = chapterTone(scope, colors.background);
+                return <Pressable key={scope || "all"} accessibilityRole="radio"
+                  accessibilityState={{ checked: active }}
+                  onPress={() => { haptic(); setIdiomScope(scope); }}
+                  style={[s.rangeCard, active && s.rangeCardActive,
+                    active && tone && { borderColor: tone.ink, backgroundColor: tone.tint }]}>
+                  {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
+                  <Text style={[s.rangeLabel, active && s.rangeLabelActive, tone && { color: tone.ink }]}>
+                    {active ? "✓ " : ""}{scope || "전체"}
+                  </Text>
+                </Pressable>;
+              })}
+            </View>
+          </View>
+        )}
 
         {/* ── 문제 수 ───────────────────────────── */}
         <View style={s.section}>

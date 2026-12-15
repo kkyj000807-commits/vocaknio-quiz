@@ -1,7 +1,7 @@
 import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta, QuizScopeBadge } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -565,7 +565,7 @@ export default function WrongQuizScreen() {
 
             {answered && <Animated.View style={answerRevealStyle}>
             {!contextSynonym && <QuizCorrectFeedback question={q} answered skipped={skipped} selectedChoice={selectedChoice} />}
-            {!contextSynonym && <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />}
+            {!q.sentenceCompletion && <QuizScopeBadge item={q.item} />}
 
             {/* Explanation Panel */}
             {q.answerKind === "target" && <DefinitionChoiceMeanings choices={q.choices} />}

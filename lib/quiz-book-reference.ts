@@ -75,3 +75,19 @@ export function getQuizBookReference(word: string, meaning = "", itemId?: string
     .map(part => part.trim()).find(part => glossUnits(part).some(unit => sought.has(unit))) : undefined;
   return { scope, gloss };
 }
+
+/** Shared by the setup picker, candidate selection and post-answer feedback. */
+export function quizItemScope(item: VocabItem) {
+  if (item.book && !item.book.historical) return printedScope(item.book);
+  if (item.book?.historical) return;
+  const ref = getQuizBookReference(item.w, item.k, item.id);
+  if (ref.scope || byWord.has(normalizeWord(item.w))) return ref.scope;
+  return item.group === "APPENDIX" ? "부록"
+    : /^V?(101|201|301|401|501|502|601)$/.test(item.group) ? item.group.replace(/^V/, "") : undefined;
+}
+
+export function idiomScopes(pool: readonly VocabItem[]) {
+  const present = new Set(pool.map(quizItemScope));
+  return ["101", "201", "301", "401", "501", "502", "601", "부록", "추가 숙어"]
+    .filter(scope => present.has(scope));
+}

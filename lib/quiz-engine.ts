@@ -38,7 +38,7 @@ import {
   getQuestionLearningTargetKey,
 } from "@/lib/canonical-learning";
 import { getSentenceCompletion, isCurrentSentenceCompletion, isLogicSkill, isPassageRelation, sentenceCompletionKey, type LogicSkill, type PassageRelation, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
-import { printedQuizPool } from "@/lib/quiz-book-reference";
+import { printedQuizPool, quizItemScope } from "@/lib/quiz-book-reference";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 
 export type ChoiceLang = "korean" | "english";
@@ -524,6 +524,11 @@ function resolvePool(options: BuildQuizOptions): VocabItem[] {
       .filter((item): item is VocabItem => Boolean(item));
   }
 
+  if (options.rangeId?.startsWith("idioms:")) {
+    const scope = options.rangeId.slice("idioms:".length);
+    if (!scope) return [];
+    return resolvePool({ ...options, rangeId: "idioms" }).filter(item => quizItemScope(item) === scope);
+  }
   const range = RANGES.find((candidate) => candidate.id === options.rangeId);
   if (range && options.mode === 'flashcard') return getRangeItems(range).map(item => getVocabItem(item.num) ?? item);
   if (range?.kind === "idioms") {

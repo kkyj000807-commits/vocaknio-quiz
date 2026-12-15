@@ -2,7 +2,7 @@ import { QuizCorrectFeedback } from "@/components/quiz-correct-feedback";
 import { useQuizAnswerReveal } from "@/hooks/use-quiz-answer-reveal";
 import { OfficialLogicPractice } from "@/components/official-logic-practice";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
-import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta } from "@/components/quiz-choice-meta";
+import { DefinitionChoiceMeanings, MeaningChoiceLocations, QuizChoiceMeta, QuizScopeBadge } from "@/components/quiz-choice-meta";
 import {
   ActiveRecallAnswer,
   ActiveRecallPrompt,
@@ -52,7 +52,6 @@ import { PronunciationButton } from "@/components/pronunciation-button";
 import { LearningDetails } from "@/components/learning-details";
 import { BookLearningDetails } from "@/components/book-learning-details";
 import { quizBookCategory } from "@/lib/wordbook-concepts";
-import { chapterTone } from "@/lib/chapter-colors";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { SynonymDetails } from "@/components/synonym-details";
 import { QuizEmptyState, QuizSessionHold, type QuizPreparationFailure } from "@/components/quiz-empty-state";
@@ -1015,7 +1014,7 @@ function VocabularyQuizScreen() {
 
   const questionMode = q.mode;
   const contextSynonym = isContextSynonymMode(questionMode);
-  const categoryFeedback = !q.sentenceCompletion && quizBookCategory(q.item, answered);
+  const categoryFeedback = !q.sentenceCompletion && quizBookCategory(q.item, answered || (questionMode === "flashcard" && revealed));
   const isChoiceMode = q.choices.length > 0;
 
   const getModeLabel = () => {
@@ -1303,6 +1302,7 @@ function VocabularyQuizScreen() {
                       뜻 확인까지 {(recallElapsed.milliseconds / 1000).toFixed(1)}초 · 목표 3초
                     </Text>
                   )}
+                  {revealed && <QuizScopeBadge item={q.item} />}
                   {revealed && <BookLearningDetails entry={q.item.book} hideCategory={!!categoryFeedback} />}
                   {revealed && !answered && (
                     <View style={{ marginTop: 14, gap: 8 }}>
@@ -1388,10 +1388,7 @@ function VocabularyQuizScreen() {
 
               {/* 해설 패널 */}
               {answered && <Animated.View style={answerRevealStyle}>
-              {!contextSynonym && !q.sentenceCompletion && (categoryFeedback
-                ? <Text style={{ color: chapterTone(q.item.book?.section ?? q.item.group, colors.background)?.ink ?? colors.primary,
-                    fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
-                : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
+              {!q.sentenceCompletion && !(questionMode === "flashcard" && revealed) && <QuizScopeBadge item={q.item} />}
               {answered && q.sentenceCompletion ? <SentenceCompletionAnswer question={q.sentenceCompletion} selectedId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} /> : null}
               {q.answerKind === "target" && <DefinitionChoiceMeanings choices={q.choices} />}
               {answered && q.recall ? <ActiveRecallAnswer recall={q.recall} choices={q.choices} item={q.item} /> : null}

@@ -2,7 +2,9 @@ import React, { useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { chapterTone } from "@/lib/chapter-colors";
-import { getQuizBookReference } from "@/lib/quiz-book-reference";
+import { quizBookCategory } from "@/lib/wordbook-concepts";
+import type { VocabItem } from "@/lib/vocab";
+import { getQuizBookReference, quizItemScope } from "@/lib/quiz-book-reference";
 import { getStudyRevision, subscribeStudyVocab } from "@/lib/vocab";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { KoreanReveal } from "@/components/korean-reveal";
@@ -61,4 +63,21 @@ export function MeaningChoiceLocations({ choices }: { choices: readonly QuizChoi
       </Text>)}
     </View>
   </KoreanReveal>;
+}
+
+/** Mounted only after the answer or the card back becomes visible. */
+export function QuizScopeBadge({ item }: { item: VocabItem }) {
+  const colors = useColors();
+  useSyncExternalStore(subscribeStudyVocab, getStudyRevision, getStudyRevision);
+  const scope = quizItemScope(item);
+  const tone = chapterTone(scope, colors.background);
+  const section = item.book?.section ?? item.group;
+  const detail = scope && section === "V" + scope ? quizBookCategory(item, true) : null;
+  return <View style={{ alignSelf: "flex-start", maxWidth: "100%", marginVertical: 6,
+    borderLeftWidth: 4, borderLeftColor: tone?.accent ?? colors.muted,
+    backgroundColor: tone?.tint ?? colors.card, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 6 }}>
+    <Text style={{ color: tone?.ink ?? colors.muted, fontSize: 13, fontWeight: "700", lineHeight: 19 }}>
+      {detail || ("단어장 · " + (scope || "범주 미확인"))}
+    </Text>
+  </View>;
 }
