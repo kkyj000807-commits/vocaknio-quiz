@@ -130,6 +130,7 @@ export default function HomeScreen() {
                   key={r.id}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
+                  aria-pressed={active}
                   style={[s.rangeCard, active && s.rangeCardActive, active && tone && {
                     borderColor: tone.ink, backgroundColor: tone.tint,
                   }]}

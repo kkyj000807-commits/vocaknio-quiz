@@ -1,11 +1,14 @@
 import { expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import manifest from '../assets/public-book-manifest.json';
 import { inspectPublicBook } from '../lib/public-book';
 import { createIntegratedWordbook, activateRevisedBook } from '../lib/integrated-wordbook';
 import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB } from '../lib/vocab';
 import { practiceCandidate } from '../lib/wordbook-practice';
+import { getWordbookContextDrill } from '../lib/wordbook-context-drill';
+import { getContextSynonymSenses } from '../lib/sense-questions';
 import { createEmptySenseLearningState } from '../lib/learning-state';
 import { selectAdaptiveItemNums, createEmptyAdaptiveHistory } from '../lib/adaptive-quiz';
 import { getQuizCandidateItems, buildQuizQuestions } from '../lib/quiz-engine';
@@ -20,6 +23,41 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     .filter(item => item.book && !ids.has(item.id)).map(item => ({ ...item, book: { ...item.book!, historical: true } }));
   activateRevisedBook(data.historical, data.current);
   assert.deepStrictEqual(getStudyVocab(), [...current, ...historical]);
+
+  // Reuse the verified registry. The card must use the original, current
+  // question and answer, not a second synonym/answer ledger.
+  const card = (id: string) => getStudyVocab().find(row => row.book?.id === id && !row.book.historical)!;
+  const word = card('study-00099');
+  const idiom = card('study-16747');
+  for (const [row, id, answer] of [[word, 'JBKROW000115', 'propose'], [idiom, 'JBKROW000641', 'with all their might']] as const) {
+    expect(row.id).toBe(id);
+    const [original] = getContextSynonymSenses(row);
+    const drill = getWordbookContextDrill({ ...row });
+    expect(drill?.sense).toBe(original);
+    expect(drill?.correct.en).toBe(answer);
+    expect(drill?.correct.id).toBe(original.correctId);
+    expect(original.contextEn).toContain(original.evidence);
+  }
+  expect(getWordbookContextDrill(card('study-02363'))).toBeUndefined(); // conflate: broad vs mistaken identification
+  expect(getWordbookContextDrill({ ...word, id: 'JBKROW002957' })).toBeUndefined(); // same book appIds
+  expect(getWordbookContextDrill({ ...word, k: '입증하다' })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...word, conceptId: 'other-sense' })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...word, p: '' })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...word, localBook: true })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...word, book: { ...word.book! } })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...word, book: { ...word.book!, historical: true } })).toBeUndefined();
+  expect(getWordbookContextDrill({ ...idiom, book: undefined })).toBeUndefined();
+  // Recheck the Korean clue if an editor changes the quoted words in a drill.
+  const clues = getStudyVocab().flatMap(row => {
+    const drill = getWordbookContextDrill(row);
+    if (!drill) return [];
+    expect(drill.clueKo).toMatch(/[가-힣]/);
+    expect(drill.sense.contextEn).toContain(drill.sense.evidence);
+    return [[row.book!.id, drill.sense.id, drill.sense.evidence]];
+  });
+  expect(clues).toHaveLength(62);
+  expect(createHash('sha256').update(JSON.stringify(clues.sort())).digest('hex'))
+    .toBe('d09c63d50731bd9e64e88f9da1ffe86232a0c480ace9732248553dd854e89bce');
 
   // The old slices have 14,455 source rows assigned to a different printed section.
   const placements = new Map<string, string>();

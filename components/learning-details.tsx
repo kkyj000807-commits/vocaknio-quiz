@@ -5,7 +5,8 @@ import { useColors } from "@/hooks/use-colors";
 import { BookLearningDetails } from "@/components/book-learning-details";
 import { wrongReviewExample, dictionaryUsage } from "@/lib/wrong-review-example";
 import type { BookEntry } from "@/lib/book-edition";
-import { VOCAB_BY_ID } from "@/lib/vocab";
+import { VOCAB_BY_ID, type VocabItem } from "@/lib/vocab";
+import { getWordbookContextDrill } from "@/lib/wordbook-context-drill";
 import { getPersonalVocabReference } from "@/lib/personal-vocab";
 import { ReasoningPractice, LazyReasoningPractice } from "@/components/reasoning-practice";
 import { SemanticRelationCluster } from "@/components/semantic-relation-cluster";
@@ -32,21 +33,25 @@ import {
   type VocabDictionarySense,
 } from "@/lib/vocab-definitions";
 
-type LearningDetailsProps = { itemId: string; bookEntry?: BookEntry; reviewPreview?: boolean };
+type LearningDetailsProps = { itemId: string; bookEntry?: BookEntry; reviewPreview?: boolean; wordbookItem?: VocabItem };
 
 /** Mount only after an answer is revealed/graded by the parent screen. */
-export function LearningDetails({ itemId, bookEntry, reviewPreview }: LearningDetailsProps) {
+export function LearningDetails({ itemId, ...props }: LearningDetailsProps) {
   // Keyed state prevents an expanded previous sense from flashing on a new card.
-  return <LearningDetailsPanel key={itemId} itemId={itemId} bookEntry={bookEntry} reviewPreview={reviewPreview} />;
+  return <LearningDetailsPanel key={itemId} itemId={itemId} {...props} />;
 }
 
-function LearningDetailsPanel({ itemId, bookEntry, reviewPreview }: LearningDetailsProps) {
+function LearningDetailsPanel({ itemId, bookEntry, reviewPreview, wordbookItem }: LearningDetailsProps) {
   const colors = useColors();
   const s = styles(colors);
   const item = VOCAB_BY_ID.get(itemId);
   const personal = item ? getPersonalVocabReference(item.w) : undefined;
   const [expanded, setExpanded] = useState(false);
   const example = (reviewPreview || expanded) ? wrongReviewExample(item, bookEntry) : undefined;
+  const drill = React.useMemo(() => {
+    if (!expanded || reviewPreview || example || !wordbookItem || wordbookItem.id !== itemId || wordbookItem.book !== bookEntry) return;
+    return getWordbookContextDrill(wordbookItem);
+  }, [expanded, reviewPreview, example, wordbookItem, itemId, bookEntry]);
   const [entries, setEntries] = useState<LearningEntry[] | null>(null);
   const [dictionary, setDictionary] = useState<VocabDefinitionEntry | null | undefined>(undefined);
   const previewDictionary = !!reviewPreview && !example && !bookEntry?.historical;
@@ -102,6 +107,18 @@ function LearningDetailsPanel({ itemId, bookEntry, reviewPreview }: LearningDeta
       </Pressable>
       {expanded && (
         <View style={s.body}>
+          {drill && <View style={s.exampleBox}>
+            <Text style={s.label}>문맥 예문 · 자체 제작</Text>
+            <Text style={s.english}>{drill.sense.contextEn}</Text>
+            <PronunciationButton text={drill.sense.contextEn} compact />
+            <KoreanReveal key={drill.sense.id} label="해석·표현 비교">
+              <Text style={s.text}>단서 · “{drill.sense.evidence}” → {drill.clueKo}</Text>
+              <Text style={s.text}>{drill.sense.contextKo}</Text>
+              <Text style={s.text}>이 문장에서 · {drill.sense.headword} ≈ {drill.correct.en} ({drill.correct.ko})</Text>
+              <Text style={s.text}>{drill.sense.bridgeKo}</Text>
+              <Text style={s.note}>{drill.correct.reasonKo}</Text>
+            </KoreanReveal>
+          </View>}
           {!bookEntry?.historical && (!bookEntry || bookEntry.word === item?.w) && <TextbookConceptPosition itemId={itemId} />}
           {(example?.source === 'OEWN 2025' || usage) && <Text style={s.note}>Open English WordNet 2025 · Princeton WordNet / Open English WordNet Team · <Text accessibilityRole="link" onPress={() => Linking.openURL('https://creativecommons.org/licenses/by/4.0/')}>CC BY 4.0</Text></Text>}
           {personal && <View style={s.memoryBox}>

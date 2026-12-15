@@ -288,7 +288,8 @@ function WordCard({
           {relationDetailsOpen && <><Text style={s.korText}>{sense.contextEn}</Text><ProblemSenseContext sense={sense} answered /></>}
         </View>)}
       </View>}
-      {!meaningHidden && <LearningDetails itemId={item.id} bookEntry={item.book} />}
+      {!meaningHidden && <LearningDetails itemId={item.id} bookEntry={item.book}
+        wordbookItem={nested || item.displayDuplicates?.length ? undefined : item} />}
       {!!item.displayDuplicates?.length && <>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: duplicatesOpen }} onPress={() => setDuplicatesOpen(value => !value)} style={s.expandButton}>
           <Text style={s.expandHint}>다른 항목 · {duplicatesOpen ? '접기' : '기록과 용법 보기'}</Text>
@@ -647,6 +648,7 @@ export default function WordbookScreen() {
         const tone = chapterTone(section, colors.background);
         const active = value === concept;
         return <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: active }}
+          aria-pressed={active}
           onPress={() => { setMasteryMotionItem(null); setConcept(value); }}
           style={[styles.rangeChip, { backgroundColor: active ? tone?.tint ?? colors.card : colors.surface,
             borderColor: active ? tone?.ink ?? colors.primary : colors.border }]}>
@@ -846,6 +848,7 @@ export default function WordbookScreen() {
               key={item.id}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
+              aria-pressed={active}
               activeOpacity={0.7}
               style={[
                 styles.rangeChip,

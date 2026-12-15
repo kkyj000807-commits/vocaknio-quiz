@@ -124,7 +124,8 @@ export const relationLayoutCases = [
     assert.ok(shown.indexOf('낮아지다') < shown.indexOf('원본 뜻'));
     assert.doesNotMatch(shown, /원래 뜻|기존 자료의 다른 뜻/);
     const masked = render(React.createElement(WordCardForTest, { ...props, maskMode: true }));
-    assert.doesNotMatch(masked, /낮아지다|원본 뜻/);
+    assert.doesNotMatch(shown, /문맥 예문|해석·표현 비교/);
+    assert.doesNotMatch(masked, /낮아지다|원본 뜻|영영 정의·예문·개념 관계|문맥 예문|해석·표현 비교/);
     assert.equal(item.k, '원본 뜻'); assert.equal(item.num, 98765);
   }],
   ['answer-side basic order is Korean core, synonyms, definition, English example, translation', () => {
