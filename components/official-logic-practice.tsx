@@ -2,10 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/use-colors';
+import { useQuestionTimer } from '@/hooks/use-question-timer';
+import { useExamReviewTarget } from '@/components/exam-feedback';
+import { ExamSenseReview } from '@/components/exam-sense-review';
 import { ScreenContainer } from '@/components/screen-container';
 import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
-  writeExamPick, writeExamRevisit } from '@/lib/official-exam-images';
+  newExamAttemptId, writeExamPick, writeExamRevisit } from '@/lib/official-exam-images';
 
 const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
@@ -24,10 +27,11 @@ function ExamButton({ label, action, selected = false, disabled = false, childre
 
 export function OfficialLogicPractice() {
   const c = useColors(), router = useRouter();
-  const [school, setSchool] = useState(preferredSchools[0]);
-  const [year, setYear] = useState(2026);
-  const [kind, setKind] = useState<ExamKind>('vocabulary');
-  const [form, setForm] = useState('');
+  const [target, setTarget] = useExamReviewTarget();
+  const [school, setSchool] = useState(target?.school ?? preferredSchools[0]);
+  const [year, setYear] = useState(target?.year ?? 2026);
+  const [kind, setKind] = useState<ExamKind>(target?.kind ?? 'vocabulary');
+  const [form, setForm] = useState(target?.form ?? '');
   const [sets, setSets] = useState<ScannedExamSet[]>([]);
   const [busy, setBusy] = useState(Platform.OS === 'web');
   const [notice, setNotice] = useState('');
@@ -64,7 +68,10 @@ export function OfficialLogicPractice() {
   const kinds = (['vocabulary', 'logic'] as const).filter(value => yearSets.some(set => set.kind === value));
   const selectedKind = kinds.includes(kind) ? kind : kinds[0];
   const forms = yearSets.filter(set => set.kind === selectedKind);
-  const selected = forms.find(set => set.form === form) ?? forms[0];
+  const matches = target ? sets.filter(set => set.school === target.school && set.year === target.year &&
+    set.kind === target.kind && set.form === target.form && set.sourceSha256 === target.sourceSha256 &&
+    set.questions.filter(q => q.number === target.number).length === 1) : [];
+  const selected = target ? matches.length === 1 ? matches[0] : undefined : forms.find(set => set.form === form) ?? forms[0];
   return <ScreenContainer containerClassName="bg-background">
     <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
       <Text accessibilityRole="header" style={{fontSize:24,fontWeight:'700',color:c.foreground}}>대학 기출</Text>
@@ -80,62 +87,92 @@ export function OfficialLogicPractice() {
             }} />
           <ExamButton label="기출 불러오기" action={()=>fileInput.current?.click()} />
         </>}
+      </> : target && !selected ? <>
+        <Text style={{color:c.foreground}}>이 기출 자료에서 요청한 원문을 확인하지 못했습니다. 다른 문항으로 대체하지 않았습니다.</Text>
+        <ExamButton label="기출 목록 보기" action={() => setTarget(undefined)} />
       </> : <>
         <View style={row}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
-          action={() => { setSchool(name); setYear(0); setForm(''); }} />)}</View>
+          action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</View>
         <View style={row}>{years.map(y => <ExamButton key={y} label={`${y}학년도`} selected={y === selectedYear}
-          action={() => { setYear(y); setForm(''); }} />)}</View>
+          action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</View>
         <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
-          selected={value === selectedKind} action={() => { setKind(value); setForm(''); }} />)}</View>
-        {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={examSetId(set)}
-          label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => setForm(set.form)} />)}</View>}
-        {selected ? <ExamQuestions key={examSetId(selected)} set={selected} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>}
+          selected={value === selectedKind} action={() => { setTarget(undefined); setKind(value); setForm(''); }} />)}</View>
+        {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={JSON.stringify([examSetId(set), set.form])}
+          label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => { setTarget(undefined); setForm(set.form); }} />)}</View>}
+        {selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
+          set={selected} requested={target?.number} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>}
       </>}
       {sets.length > 0 && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}
       {!sets.length && <ExamButton label="파일 없이 예문 동의어 풀기" action={()=>router.replace({
         pathname:'/quiz', params:{ mode:'syn-context', rangeId:'all', count:10 },
       })} />}
+      {target && <ExamButton label="복습 목록으로 돌아가기" action={()=>router.canGoBack() ? router.back() : router.replace('/stats')} />}
       <ExamButton label="문풀로 돌아가기" action={()=>router.replace('/')} />
     </ScrollView>
   </ScreenContainer>;
 }
 
-function ExamQuestions({set}: {set: ScannedExamSet}) {
+function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: number}) {
   const c = useColors();
+  const router = useRouter();
+  const clock = useQuestionTimer();
   const [progress,setProgress] = useState(emptyExamProgress);
   const [busy,setBusy] = useState(true);
+  const [ready,setReady] = useState(false);
   const [message,setMessage] = useState('');
-  const [review,setReview] = useState(false);
-  const [index,setIndex] = useState(0);
-  const [retry,setRetry] = useState(false);
-  const writable = useRef(false), writing = useRef(false);
+  // Freeze this pass. Correcting or unmarking an item must not move the
+  // selected question onto the next row before its feedback is read.
+  const [review,setReview] = useState<typeof set.questions | null>(null);
+  const [index,setIndex] = useState(() => requested === undefined ? 0 : set.questions.findIndex(q => q.number === requested));
+  const [retry,setRetry] = useState<'blind' | 'revealed' | null>(requested === undefined ? null : 'blind');
+  const [loaded,setLoaded] = useState<number>();
+  const [imageError,setImageError] = useState(false);
+  const attempt = useRef<{ id: string; value: number; elapsedMs?: number } | null>(null);
+  const [writable,setWritable] = useState(false);
+  const writing = useRef(false);
   useEffect(()=>{
     let active = true;
     void readExamProgress(set).then(record=>{
       if (!active) return;
-      writable.current = true;
+      setWritable(true);
       setProgress(record);
       const pending = set.questions.findIndex(q=>record.picks[q.number] === undefined);
-      setIndex(pending < 0 ? 0 : pending);
+      if (requested === undefined) setIndex(Math.max(0, pending));
     }).catch(()=>{if (active) setMessage('저장된 답안을 읽지 못했습니다. 기존 답안은 덮어쓰지 않습니다.');})
-      .finally(()=>{if (active) setBusy(false);});
+      .finally(()=>{if (active) { setReady(true); setBusy(false); }});
     return ()=>{active = false;};
-  },[set]);
+  },[set, requested]);
+  if (!ready) return <Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text>;
   const marked = set.questions.filter(q=>progress.revisit[q.number] ||
     (q.answer !== undefined && progress.picks[q.number] !== undefined && progress.picks[q.number] !== q.answer));
-  const list = review ? marked : set.questions;
+  const list = review ?? set.questions;
   const position = Math.min(index, Math.max(0,list.length-1));
   const q = list[position];
   const pick = q && !retry ? progress.picks[q.number] : undefined;
-  const change = (next: number) => {setIndex(next);setRetry(false);};
+  const change = (next: number, nextList = list) => {
+    if (busy || writing.current) return;
+    if (nextList[next]?.number !== q?.number) {
+      setLoaded(undefined); setImageError(false); setRetry(null); attempt.current = null;
+      if (writable) setMessage('');
+    }
+    setIndex(next);
+  };
   const choose = async (value: number) => {
-    if (busy || writing.current || pick !== undefined) return;
+    if (busy || writing.current || pick !== undefined || loaded !== q.number) return;
     writing.current = true; setBusy(true);
     try {
-      if (writable.current) await writeExamPick(set,q.number,value);
-      setProgress(before=>({...before,picks:{...before.picks,[q.number]:value}}));
-      setRetry(false);
-    } catch { setMessage('답을 저장하지 못했습니다. 다시 눌러 주세요.'); }
+      if (writable) {
+        if (!attempt.current || attempt.current.value !== value) {
+          const { responseMs } = clock.read();
+          attempt.current = { id: newExamAttemptId(), value, elapsedMs: responseMs > 0 ? responseMs : undefined };
+        }
+        const { id, elapsedMs } = attempt.current;
+        setProgress(await writeExamPick(set,q.number,value,{ id, elapsedMs, expectedRevision: progress.revisions[q.number] ?? 0,
+          revealed: retry === 'revealed' && q.answer !== undefined }));
+        setMessage('');
+      } else setProgress(before=>({...before,picks:{...before.picks,[q.number]:value}}));
+      setRetry(null);
+    } catch { setMessage('저장을 확인하지 못했습니다. 같은 답을 다시 누르거나 기록을 다시 열어 주세요.'); }
     finally { writing.current=false;setBusy(false); }
   };
   const toggleMark = async () => {
@@ -143,26 +180,30 @@ function ExamQuestions({set}: {set: ScannedExamSet}) {
     writing.current = true; setBusy(true);
     const markedNow = !progress.revisit[q.number];
     try {
-      if (writable.current) await writeExamRevisit(set,q.number,markedNow);
-      setProgress(before=>({...before,revisit:{...before.revisit,[q.number]:markedNow}}));
-      setRetry(false);
+      if (writable) {
+        setProgress(await writeExamRevisit(set,q.number,markedNow,progress.revisions[q.number] ?? 0));
+        setMessage('');
+      } else setProgress(before=>({...before,revisit:{...before.revisit,[q.number]:markedNow}}));
     } catch { setMessage('표시를 저장하지 못했습니다. 다시 눌러 주세요.'); }
     finally { writing.current=false;setBusy(false); }
   };
   return <View style={{gap:10}}>
     <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.form ? ` · ${set.form}` : ''} · {set.questions.length}문항</Text>
     <View style={row}>
-      <ExamButton label={`전체 · ${Object.keys(progress.picks).length}/${set.questions.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(false);change(0);}} />
-      <ExamButton label={`다시 볼 문제 · ${marked.length}`} selected={review} disabled={busy} action={()=>{setReview(true);change(0);}} />
+      <ExamButton label={`전체 · ${Object.keys(progress.picks).length}/${set.questions.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(null);change(0,set.questions);}} />
+      <ExamButton label={`다시 볼 문제 · ${review?.length ?? marked.length}`} selected={!!review} disabled={busy} action={()=>{setReview(marked);change(0,marked);}} />
     </View>
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
       <View style={row}>{list.map((item,i)=><ExamButton key={item.number} label={`${item.number}번`} selected={i===position}
         disabled={busy} action={()=>change(i)}>{item.number}{progress.picks[item.number] !== undefined ? ' ✓' : ''}</ExamButton>)}</View>
       <Text style={{color:c.foreground,fontWeight:'700'}}>{q.number}번</Text>
-      <Image accessibilityLabel={`${q.number}번 기출 지문과 선지 원본`} source={{uri:`data:image/jpeg;base64,${q.jpeg}`}}
+      <Image key={q.number} accessibilityLabel={`${q.number}번 기출 지문과 선지 원본`} source={{uri:`data:image/jpeg;base64,${q.jpeg}`}}
+        onLoad={() => { if (loaded !== q.number) { clock.reset(); setLoaded(q.number); setImageError(false); } }}
+        onError={() => { setLoaded(undefined); setImageError(true); }}
         resizeMode="contain" style={{width:'100%',maxWidth:670,alignSelf:'center',aspectRatio:q.w/q.h,backgroundColor:'white'}} />
+      {imageError && <Text accessibilityRole="alert" style={{ color:c.foreground }}>원문 이미지를 표시하지 못해 선택을 중지했습니다.</Text>}
       <View style={row}>{Array.from(set.choices).map((label,i)=>
-        <ExamButton key={label} label={`${label} 선택`} selected={pick===i+1} disabled={busy || pick!==undefined} action={()=>{void choose(i+1);}}>{label}</ExamButton>)}</View>
+        <ExamButton key={label} label={`${label} 선택`} selected={pick===i+1} disabled={busy || loaded !== q.number || pick!==undefined} action={()=>{void choose(i+1);}}>{label}</ExamButton>)}</View>
       {pick!==undefined && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>
         {q.answer===undefined ? `선택 ${set.choices[pick-1]} · 공식 정답 미확인` :
           `${q.answer===pick ? '정답' : '오답'} · 공식 정답 ${set.choices[q.answer-1]}`}
@@ -170,9 +211,12 @@ function ExamQuestions({set}: {set: ScannedExamSet}) {
       <View style={row}>
         <ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
         <ExamButton label="다음" disabled={busy || position>=list.length-1} action={()=>change(position+1)} />
-        {pick!==undefined && <ExamButton label="다시 풀기" disabled={busy} action={()=>setRetry(true)} />}
+        {pick!==undefined && <ExamButton label="다시 풀기" disabled={busy} action={()=>{ attempt.current = null; clock.reset(); setRetry('revealed'); }} />}
         <ExamButton label={progress.revisit[q.number]?'표시 해제':'다시 볼 문제 표시'} disabled={busy} action={()=>{void toggleMark();}} />
       </View>
+      {pick !== undefined && <ExamSenseReview key={q.number} target={{ school:set.school, year:set.year, form:set.form, kind:set.kind,
+        sourceSha256:set.sourceSha256, number:q.number, dueAt:progress.due[q.number] ?? null }} />}
+      {pick !== undefined && writable && <ExamButton label="기출 통계·재확인" action={() => router.replace('/stats')} />}
     </>}
     {!!message && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{message}</Text>}
   </View>;

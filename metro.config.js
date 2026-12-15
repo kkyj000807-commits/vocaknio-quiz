@@ -7,6 +7,12 @@ const config = getDefaultConfig(__dirname);
 // Covers direct Expo dev as well as the guarded Production entrypoint.
 config.maxWorkers = resource.chooseResourceBudget(resource.readMemorySnapshotSync(), { kind: "build" }).workers;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  const studyDir = process.env.FINETUNE_WEB_STUDY_INPUT;
+  if (platform === "web" && studyDir && process.env.FINETUNE_PERSONAL_VOCAB !== "1") {
+    const file = moduleName === "@/assets/vocab-v1.4.json" ? "vocab.json"
+      : moduleName === "@/assets/public-book-manifest.json" ? "book.json" : undefined;
+    if (file) return { type: "sourceFile", filePath: require("node:path").join(studyDir, file) };
+  }
   if (moduleName === "@/assets/book-edition-v1.5.json" && process.env.FINETUNE_PERSONAL_VOCAB === "1") {
     if (process.env.FINETUNE_DEPLOY_TARGET !== "private") throw new Error("Private book edition cannot be public");
     return { type: "sourceFile", filePath: require('node:path').join(__dirname, 'analysis/book-edition-v1.5/current.json') };

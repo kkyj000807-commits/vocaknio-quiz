@@ -30,13 +30,23 @@ export function getWordbookScopeMasteryProgress(scope: Pick<WordbookPracticeScop
 
 /** Shared ranking identity: counts must follow the selector's existing dedup contract. */
 export function practiceCandidate(item: VocabItem, mode: QuizMode, state: SenseLearningState, reviewKeys: string[] = []) {
-  const ranked = getQuizLearningTargets(item, mode).filter(target => !reviewKeys.length || reviewKeys.includes(target.key))
-    .map(target => ({ target, score: learningPriority(getLearningTargetState(state, target.key)) }))
-    .sort((a, b) => b.score - a.score);
-  const target = ranked[0] && getLearningTargetState(state, ranked[0].target.key);
-  return { num: item.num, conceptId: item.conceptId, word: item.w, learningKey: ranked[0]?.target.key,
-    learningPriority: ranked[0]?.score ?? 0, learningStatus: target?.status ?? 'NEW', lastStudiedAt: target?.lastStudiedAt ?? 0,
-    scheduleEligible: ranked.length === 1 };
+  let count = 0, best = 0;
+  let learningKey: string | undefined;
+  let target: ReturnType<typeof getLearningTargetState> | undefined;
+  for (const { key } of getQuizLearningTargets(item, mode)) {
+    if (reviewKeys.length && !reviewKeys.includes(key)) continue;
+    const candidate = getLearningTargetState(state, key);
+    const score = learningPriority(candidate);
+    // Ties keep the first target, just as the stable descending sort did.
+    if (++count === 1 || score > best) {
+      best = score;
+      learningKey = key;
+      target = candidate;
+    }
+  }
+  return { num: item.num, conceptId: item.conceptId, word: item.w, learningKey,
+    learningPriority: best, learningStatus: target?.status ?? 'NEW', lastStudiedAt: target?.lastStudiedAt ?? 0,
+    scheduleEligible: count === 1 };
 }
 
 /** Read-only preflight. No session, history, storage writes or automatic fallback. */

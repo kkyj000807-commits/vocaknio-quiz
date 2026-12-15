@@ -21,14 +21,25 @@ export function createIntegratedWordbook(original: readonly VocabItem[], edition
   return projectEdition(original, edition, false);
 }
 
-function projectEdition(original: readonly VocabItem[], edition: BookEdition, bookRowsOnly: boolean): VocabItem[] {
-  if (!edition.privateContent) return bookRowsOnly ? [] : [...original];
+function indexOriginal(original: readonly VocabItem[]) {
   const byWord = new Map<string, VocabItem[]>();
-  for (const item of original) { const rows = byWord.get(item.w) ?? []; rows.push(item); byWord.set(item.w, rows); }
+  const ids = new Set<string>(), nums = new Set<number>();
+  for (const item of original) {
+    const rows = byWord.get(item.w);
+    if (rows) rows.push(item); else byWord.set(item.w, [item]);
+    ids.add(item.id);
+    nums.add(item.num);
+  }
+  return { byWord, ids, nums };
+}
+
+function projectEdition(original: readonly VocabItem[], edition: BookEdition, bookRowsOnly: boolean, index?: ReturnType<typeof indexOriginal>): VocabItem[] {
+  if (!edition.privateContent) return bookRowsOnly ? [] : [...original];
+  const { byWord, ids, nums } = index ?? indexOriginal(original);
   const consumed = new Set<string>();
   const rows: VocabItem[] = [];
-  const seenIds = new Set(original.map(item => item.id));
-  const seenNums = new Set(original.map(item => item.num));
+  const seenIds = new Set<string>();
+  const seenNums = new Set<number>();
   const anchors = new Map<string, number>();
   for (const entry of edition.entries) {
     if (!entry.display?.meaning_display.trim()) throw new Error('Missing study meaning');
@@ -40,7 +51,8 @@ function projectEdition(original: readonly VocabItem[], edition: BookEdition, bo
           (!entry.pronunciation?.ipa || item.p === entry.pronunciation.ipa))) : undefined;
     if (exact) { consumed.add(exact.id); rows.push({ ...exact, book: entry }); continue; }
     const identity = localBookIdentity(entry);
-    if (seenIds.has(identity.id) || seenNums.has(identity.num)) throw new Error('Conflicting study identity');
+    if (ids.has(identity.id) || nums.has(identity.num) || seenIds.has(identity.id) || seenNums.has(identity.num))
+      throw new Error('Conflicting study identity');
     seenIds.add(identity.id); seenNums.add(identity.num);
     rows.push({ ...identity, sourceIndex: entry.order, sourceNumber: entry.id,
       w: entry.word, k: entry.display.meaning_display, k_short: entry.display.meaning_display,
@@ -104,9 +116,10 @@ export function activateLocalBook(edition: BookEdition) {
 /** Publish a verified revised edition, retaining old identities for bookmarks and
  * archived sessions. Historical content is not a source of current displayed meanings. */
 export function activateRevisedBook(base: BookEdition, edition: BookEdition) {
-  const current = createIntegratedWordbook(WORDBOOK_VOCAB, edition);
+  const index = indexOriginal(WORDBOOK_VOCAB);
+  const current = projectEdition(WORDBOOK_VOCAB, edition, false, index);
   const currentIds = new Set(current.map(item => item.id));
-  for (const item of projectEdition(WORDBOOK_VOCAB, base, true)) {
+  for (const item of projectEdition(WORDBOOK_VOCAB, base, true, index)) {
     if (!currentIds.has(item.id)) current.push({ ...item, book: { ...item.book!, historical: true } });
   }
   registerStudyItems(current);

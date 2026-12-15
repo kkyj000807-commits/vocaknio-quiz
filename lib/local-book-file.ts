@@ -73,7 +73,7 @@ export async function inspectLocalBook(raw: string, expected = getLegacyBookEdit
   return validateLocalBook(JSON.parse(envelope.payload), expected);
 }
 
-async function contentTransaction(mode: IDBTransactionMode, raw?: string, expected = getLegacyBookEdition(), contentKey?: string): Promise<string | undefined> {
+async function contentTransaction(mode: 'readwrite' | 'readonly' | 'exists', raw: string | undefined, expected: BookEdition | string): Promise<string | undefined> {
   if (typeof indexedDB === 'undefined') throw new LocalBookStorageError('unavailable');
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
     let finished = false;
@@ -113,13 +113,13 @@ async function contentTransaction(mode: IDBTransactionMode, raw?: string, expect
       try { transaction?.abort(); } catch { /* already finished */ }
     }, 30_000);
     try {
-      transaction = db.transaction(STORE, mode);
+      transaction = db.transaction(STORE, mode === 'exists' ? 'readonly' : mode);
       transaction.oncomplete = () => finish();
       transaction.onabort = transaction.onerror = () => finish(storageFailure(transaction?.error));
       const store = transaction.objectStore(STORE);
-      const key = contentKey ?? `${expected.edition}:${expected.datasetSha256}`;
-      const request = mode === 'readwrite' ? store.put(raw, key) : store.get(key);
-      request.onsuccess = () => { if (mode === 'readonly') value = request.result; };
+      const key = typeof expected === 'string' ? expected : `${expected.edition}:${expected.datasetSha256}`;
+      const request = mode === 'readwrite' ? store.put(raw, key) : mode === 'exists' ? store.getKey(key) : store.get(key);
+      request.onsuccess = () => { if (mode !== 'readwrite') value = request.result; };
       // A successful put request is NOT a committed transaction.
     } catch (error) { finish(storageFailure(error)); }
   });
@@ -138,16 +138,20 @@ export async function saveLocalBook(raw: string, expected = getLegacyBookEdition
 // edition or write learner keys. Callers must validate before write and after read.
 const REVISED_BOOK_KEY = 'verified-encrypted-package:1.7.4';
 export function readRevisedBookContent() {
-  return contentTransaction('readonly', undefined, getLegacyBookEdition(), REVISED_BOOK_KEY);
+  return contentTransaction('readonly', undefined, REVISED_BOOK_KEY);
 }
 export async function writeRevisedBookContent(raw: string) {
-  await contentTransaction('readwrite', raw, getLegacyBookEdition(), REVISED_BOOK_KEY);
+  await contentTransaction('readwrite', raw, REVISED_BOOK_KEY);
 }
 
 const PRIVATE_EXAM_KEY = 'verified-private-exam-images:2024-2026:v1';
+/** A navigation hint only. Opening a paper still requires full hash verification. */
+export async function hasPrivateExamContent() {
+  return (await contentTransaction('exists', undefined, PRIVATE_EXAM_KEY)) === PRIVATE_EXAM_KEY;
+}
 export function readPrivateExamContent() {
-  return contentTransaction('readonly', undefined, getLegacyBookEdition(), PRIVATE_EXAM_KEY);
+  return contentTransaction('readonly', undefined, PRIVATE_EXAM_KEY);
 }
 export async function writePrivateExamContent(raw: string) {
-  await contentTransaction('readwrite', raw, getLegacyBookEdition(), PRIVATE_EXAM_KEY);
+  await contentTransaction('readwrite', raw, PRIVATE_EXAM_KEY);
 }

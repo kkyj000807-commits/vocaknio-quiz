@@ -172,42 +172,104 @@ export interface ReviewSchedule {
 }
 export const reviewScheduleKey = (mode: string, targetKey: string) => `${mode}\u0000${targetKey}`;
 
-/** Rebuild from the bounded answer log only. Early success does not postpone a
- * review. Old unlinked data and manual MASTER marks are not recall evidence. */
+/** Only evicted responses are folded here. An early success can change the
+ * latest event without moving the actual review anchor, so keep both times. */
+type ReviewCheckpoint = readonly [stage: number, lastReviewedAt: number, dueAt: number, ms: number | null,
+  delayedChecks: number, delayedCorrect: number, throughAt: number, throughId: string];
+export type ReviewCheckpoints = Record<string, ReviewCheckpoint>;
+
+export function validReviewCheckpoints(value: unknown): value is ReviewCheckpoints {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  return Object.entries(value).every(([key, row]) => {
+    const parts = key.split("\u0000");
+    if (parts.length !== 2 || parts.some(p => !p.trim()) || !Array.isArray(row) || row.length !== 8) return false;
+    const [stage, reviewed, due, ms, checks, correct, through, id] = row;
+    return [stage, reviewed, due, checks, correct, through].every(Number.isSafeInteger) &&
+      stage >= -1 && stage < REVIEW_SCHEDULE_POLICY.stagesDays.length &&
+      reviewed > 0 && reviewed <= through && through < due && due - reviewed <= Math.max(...REVIEW_SCHEDULE_POLICY.stagesDays) * DAY_MS &&
+      (ms === null || validResponseMs(ms) === ms) && correct >= 0 && correct <= checks &&
+      typeof id === "string" && !!id.trim();
+  });
+}
+
+function restoreSchedule(row: ReviewCheckpoint): ReviewSchedule {
+  const [stage, lastReviewedAt, dueAt, estimatedResponseMs, delayedChecks, delayedCorrect] = row;
+  return { stage, lastReviewedAt, dueAt, estimatedResponseMs, delayedChecks, delayedCorrect,
+    intervalDays: (dueAt - lastReviewedAt) / DAY_MS };
+}
+
+function reviewEvent(e: LearningAnswerEvent) {
+  return typeof e.targetKey === "string" && e.targetKey.trim() && !e.targetKey.includes("\u0000") &&
+    e.id?.trim() && e.mode?.trim() && !e.mode.includes("\u0000") && Number.isSafeInteger(e.answeredAt) && e.answeredAt > 0 &&
+    (e.outcome === "correct" || e.outcome === "wrong" || e.outcome === "skip");
+}
+export const reviewEventOrder = (a: LearningAnswerEvent, b: LearningAnswerEvent) =>
+  a.answeredAt - b.answeredAt || a.id.localeCompare(b.id);
+function followsCheckpoint(e: LearningAnswerEvent, row?: ReviewCheckpoint) {
+  return !row || (e.id !== row[7] && (e.answeredAt > row[6] ||
+    (e.answeredAt === row[6] && e.id.localeCompare(row[7]) > 0)));
+}
+
+function advanceReview(prior: ReviewSchedule | undefined, e: LearningAnswerEvent, baseline: number,
+  policy: ReviewSchedulePolicy): ReviewSchedule {
+  const time = validResponseMs(e.responseMs);
+  const assisted = e.hintUsed || (time !== null && time > baseline * ADAPTIVE_POLICY.slowRatio);
+  const due = !!prior && e.answeredAt >= prior.dueAt;
+  const correct = e.outcome === "correct";
+  const delayedChecks = (prior?.delayedChecks ?? 0) + (due && !e.hintUsed ? 1 : 0);
+  const delayedCorrect = (prior?.delayedCorrect ?? 0) + (due && !e.hintUsed && correct ? 1 : 0);
+  const estimatedResponseMs = time ?? prior?.estimatedResponseMs ?? null;
+  if (prior && correct && !assisted && !due) return { ...prior, estimatedResponseMs };
+  const stage = correct
+    ? assisted ? Math.max(0, (prior?.stage ?? 0) - 1) : Math.min(policy.stagesDays.length - 1, (prior?.stage ?? -1) + 1)
+    : Math.max(-1, (prior?.stage ?? 0) - 1);
+  const intervalDays = correct ? policy.stagesDays[Math.max(0, stage)] * (assisted ? policy.assistedFraction : 1)
+    : e.outcome === "wrong" ? policy.wrongDays : policy.unknownDays;
+  const proposedDue = e.answeredAt + intervalDays * DAY_MS;
+  const dueAt = prior && !due && (assisted || !correct) ? Math.min(prior.dueAt, proposedDue) : proposedDue;
+  return { stage, intervalDays: (dueAt - e.answeredAt) / DAY_MS, dueAt,
+    lastReviewedAt: e.answeredAt, estimatedResponseMs, delayedChecks, delayedCorrect };
+}
+
+/** Freeze the speed baseline when the detailed record ages out, not when the
+ * app next opens. A delayed write must never rewind a newer folded schedule. */
+export function retainReviewHistory(events: LearningAnswerEvent[], checkpoints?: ReviewCheckpoints) {
+  const overflow = events.length - ADAPTIVE_POLICY.recentEventLimit;
+  if (overflow <= 0) return { events, ...(checkpoints && { reviewCheckpoints: checkpoints }) };
+  events.sort(reviewEventOrder);
+  const baselines = new Map<string, number>();
+  let updated: ReviewCheckpoints | undefined;
+  for (const e of events.slice(0, overflow)) {
+    if (!reviewEvent(e)) continue;
+    const key = reviewScheduleKey(e.mode, e.targetKey);
+    const prior = (updated ?? checkpoints)?.[key];
+    if (!followsCheckpoint(e, prior)) continue;
+    if (!baselines.has(e.mode)) baselines.set(e.mode, responseBaseline(events.filter(reviewEvent), e.mode));
+    const s = advanceReview(prior && restoreSchedule(prior), e, baselines.get(e.mode)!, REVIEW_SCHEDULE_POLICY);
+    updated ??= { ...checkpoints };
+    updated[key] = [s.stage, s.lastReviewedAt, s.dueAt, s.estimatedResponseMs, s.delayedChecks, s.delayedCorrect, e.answeredAt, e.id];
+  }
+  const reviewCheckpoints = updated ?? checkpoints;
+  return { events: events.slice(overflow), ...(reviewCheckpoints && { reviewCheckpoints }) };
+}
+
+/** Replay the retained suffix exactly once over the archived prefix. Manual
+ * MASTER marks and old unlinked answers do not establish recall evidence. */
 export function buildReviewScheduleIndex(events: readonly LearningAnswerEvent[], now: number,
-  policy = REVIEW_SCHEDULE_POLICY) {
-  const valid = events.filter(e => typeof e.targetKey === "string" && e.targetKey.trim() && e.id && e.mode &&
-    Number.isFinite(e.answeredAt) && e.answeredAt > 0 && e.answeredAt <= now &&
-    (e.outcome === "correct" || e.outcome === "wrong" || e.outcome === "skip"))
-    .sort((a, b) => a.answeredAt - b.answeredAt || a.id.localeCompare(b.id));
+  policy = REVIEW_SCHEDULE_POLICY, checkpoints?: ReviewCheckpoints, modeFilter?: string) {
+  const valid = events.filter(e => (!modeFilter || e.mode === modeFilter) && reviewEvent(e) && e.answeredAt <= now)
+    .sort(reviewEventOrder);
   const baselines = new Map([...new Set(valid.map(e => e.mode))].map(mode => [mode, responseBaseline(valid, mode)]));
   const seen = new Set<string>();
   const out = new Map<string, ReviewSchedule>();
+  if (checkpoints) for (const [key, row] of Object.entries(checkpoints)) {
+    if (row[6] <= now && (!modeFilter || key.startsWith(modeFilter + "\u0000"))) out.set(key, restoreSchedule(row));
+  }
   for (const e of valid) {
-    if (seen.has(e.id)) continue;
-    seen.add(e.id);
     const key = reviewScheduleKey(e.mode, e.targetKey);
-    const prior = out.get(key);
-    const time = validResponseMs(e.responseMs);
-    const assisted = e.hintUsed || (time !== null && time > baselines.get(e.mode)! * ADAPTIVE_POLICY.slowRatio);
-    const due = !!prior && e.answeredAt >= prior.dueAt;
-    const correct = e.outcome === "correct";
-    const delayedChecks = (prior?.delayedChecks ?? 0) + (due && !e.hintUsed ? 1 : 0);
-    const delayedCorrect = (prior?.delayedCorrect ?? 0) + (due && !e.hintUsed && correct ? 1 : 0);
-    const estimatedResponseMs = time ?? prior?.estimatedResponseMs ?? null;
-    if (prior && correct && !assisted && !due) {
-      out.set(key, { ...prior, estimatedResponseMs });
-      continue;
-    }
-    const stage = correct
-      ? assisted ? Math.max(0, (prior?.stage ?? 0) - 1) : Math.min(policy.stagesDays.length - 1, (prior?.stage ?? -1) + 1)
-      : Math.max(-1, (prior?.stage ?? 0) - 1);
-    const intervalDays = correct ? policy.stagesDays[Math.max(0, stage)] * (assisted ? policy.assistedFraction : 1)
-      : e.outcome === "wrong" ? policy.wrongDays : policy.unknownDays;
-    const proposedDue = e.answeredAt + intervalDays * DAY_MS;
-    const dueAt = prior && !due && (assisted || !correct) ? Math.min(prior.dueAt, proposedDue) : proposedDue;
-    out.set(key, { stage, intervalDays: (dueAt - e.answeredAt) / DAY_MS, dueAt,
-      lastReviewedAt: e.answeredAt, estimatedResponseMs, delayedChecks, delayedCorrect });
+    if (seen.has(e.id) || !followsCheckpoint(e, checkpoints?.[key])) continue;
+    seen.add(e.id);
+    out.set(key, advanceReview(out.get(key), e, baselines.get(e.mode)!, policy));
   }
   return out;
 }

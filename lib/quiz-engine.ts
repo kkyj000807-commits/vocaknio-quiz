@@ -1,6 +1,7 @@
 import {
   RANGES,
   VOCAB,
+  VOCAB_BY_ID,
   getRangeItems,
   getStudyVocab,
   VOCAB_WITH_SYNONYMS,
@@ -110,7 +111,6 @@ interface SynonymOption extends SynonymDetail {
 }
 
 let synonymOptions: SynonymOption[] | undefined;
-const vocabById = new Map(VOCAB.map((item) => [item.id, item]));
 // These rows are the regression fixtures that originally exposed a confirmed
 // wrong-sense or wrong-part-of-speech synonym.  Their legacy synonym links were
 // deliberately removed by the v1 semantic guard.  Do not silently reintroduce
@@ -326,7 +326,7 @@ function buildOewnDefinitionQuestion(item: VocabItem): QuizQuestion | null {
       isCorrect: true,
     },
     ...distractors.map((distractor, index) => {
-      const distractorItem = vocabById.get(distractor.itemId);
+      const distractorItem = VOCAB_BY_ID.get(distractor.itemId);
       return {
         id: `${definitionRecall.senseId}:distractor:${index}`,
         value: distractor.headword,
@@ -386,7 +386,7 @@ function buildOewnSynonymQuestion(
       value: distractor.headword,
       label: distractor.headword,
       word: distractor.headword,
-      meaning: vocabById.get(distractor.itemId)?.k_short ?? "한국어 뜻 검수 대기",
+      meaning: VOCAB_BY_ID.get(distractor.itemId)?.k_short ?? "한국어 뜻 검수 대기",
       isCorrect: false,
     })),
   ]);

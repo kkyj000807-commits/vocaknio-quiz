@@ -11,6 +11,7 @@ import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { WordSectionLabel } from "@/components/word-section-label";
+import { ExamFeedback } from "@/components/exam-feedback";
 import { getVocabItem, QUIZ_MODES, getSynonymSourceGroups } from "@/lib/vocab";
 import { LearningDetails } from "@/components/learning-details";
 import { useColors } from "@/hooks/use-colors";
@@ -155,6 +156,7 @@ export default function ResultScreen() {
           </View>
         )}
 
+        <ExamFeedback view="result" />
         {/* Wrong Items List */}
         {wrongItems.length > 0 && (
           <View style={s.wrongSection}>
@@ -190,7 +192,7 @@ export default function ResultScreen() {
                   </View>
                 )}
                 <LearningDetails itemId={item!.id} bookEntry={item!.book} />
-                {item!.book ? <Text style={s.wrongKor}>{item!.book.section}</Text> : <WordSectionLabel groups={[item!.group]} />}
+                <WordSectionLabel groups={[item!.group]} book={item!.book} />
               </View>
             ))}
           </View>

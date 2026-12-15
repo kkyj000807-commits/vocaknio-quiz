@@ -4,6 +4,7 @@ import { senseQuestionSchema } from "@/lib/sense-questions";
 import { activeRecallSenseSchema } from "@/lib/active-recall";
 import { definitionQuizEntrySchema, getDefinitionAnswerRelations } from "@/lib/definition-quiz";
 import { sentenceCompletionSchema } from "@/lib/sentence-completion";
+import { canReorderQuizQuestion } from "@/lib/quiz-navigation";
 import {
   isChoiceCorrect,
   isContextSynonymSnapshot,
@@ -226,9 +227,39 @@ export function parseQuizSession(value: unknown): QuizSession | null {
   return saved && saved.questions.every(validateQuestion) ? saved : null;
 }
 
+function matchesCatalog(item: VocabItem): boolean {
+  const current = getVocabItem(item.num);
+  if (!current) return false;
+  if (JSON.stringify(item) === JSON.stringify(current)) return true;
+  // The compact web book omits only pronunciation audit provenance. Do not
+  // erase it from a restored snapshot or relax comparison of study fields.
+  const oldAudio = item.book?.pronunciation;
+  const newAudio = current.book?.pronunciation;
+  if (!oldAudio || typeof oldAudio !== "object" || !newAudio || typeof newAudio !== "object" ||
+    ("evidence_fields" in oldAudio) === ("evidence_fields" in newAudio)) return false;
+  const studyContent = (row: VocabItem) => JSON.stringify(row, function (key, value) {
+    return this === row.book?.pronunciation && key === "evidence_fields" ? undefined : value;
+  });
+  return studyContent(item) === studyContent(current);
+}
+
 export function isQuizSessionContentCurrent(saved: QuizSession): boolean {
-  return !!parseQuizSession(saved) && saved.questions.every(q =>
-    JSON.stringify(q.item) === JSON.stringify(getVocabItem(q.item.num)));
+  return !!parseQuizSession(saved) && saved.questions.every(q => matchesCatalog(q.item));
+}
+
+/** handleNext may swap the next untouched slot with one later in the same
+ * quiz. Any other difference (including a saved draft) remains archival. */
+export function isUnansweredSwap(previous: QuizSession, next: QuizSession): boolean {
+  const first = next.currentIndex;
+  if (previous.completed || next.completed || previous.sessionId !== next.sessionId ||
+    previous.requestKey !== next.requestKey || first !== previous.currentIndex + 1 ||
+    !previous.states[previous.currentIndex].answered || previous.questions.length !== next.questions.length) return false;
+  const other = previous.questions.findIndex(q => q.item.num === next.questions[first].item.num);
+  if (other <= first || !canReorderQuizQuestion(previous.states[first]) ||
+    !canReorderQuizQuestion(previous.states[other])) return false;
+  const questions = [...previous.questions];
+  [questions[first], questions[other]] = [questions[other], questions[first]];
+  return JSON.stringify({ ...previous, currentIndex: first, questions }) === JSON.stringify(next);
 }
 
 export type QuizSessionArchive = { schema: 1; sessions: string[] };

@@ -19,7 +19,7 @@ export function WordbookPractice({ scope, label, items, learningState, hasLocalC
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const selected = STUDY_QUIZ_MODES.find(option => option.id === mode)!;
-  const availability = useWordbookPractice(open && !searchPending, items, learningState, scope.includeMastered);
+  const availability = useWordbookPractice(open && !searchPending, items, learningState, scope.includeMastered, mode, count);
   const available = availability.counts[mode];
   const actualCount = Math.min(count, available ?? 0);
   const startDisabled = searchPending || actualCount === 0;
@@ -51,15 +51,18 @@ export function WordbookPractice({ scope, label, items, learningState, hasLocalC
       </>}
       {hasLocalContent && <Text style={[styles.note, { color: colors.muted }]}>자동채점은 검수된 단어만 사용합니다. 나머지 뜻은 단어장에서 볼 수 있어요.</Text>}
       <Text accessibilityLiveRegion="polite" style={[styles.note, { color: colors.muted }]}>{searchPending ? '검색 결과를 확인하는 중이에요.'
-        : availability.failed ? '문제 수를 확인하지 못했어요. 학습 설정을 닫았다 다시 열어 주세요.'
+        : availability.failed ? '이 유형의 문제 수를 확인하지 못했어요.'
         : available === undefined ? '출제 가능한 문제 확인 중…' : available === 0 ? '이 범위에는 해당 유형의 문제가 없어요. 다른 유형을 선택해 주세요.'
         : actualCount < count ? `이 범위에서는 ${actualCount}문제를 풀 수 있어요.` : `현재 범위에서 ${actualCount}문제를 풉니다.`}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${selected.title} ${actualCount}문제 시작`}
+      {availability.failed && !searchPending ? <Pressable accessibilityRole="button" onPress={availability.retry}
+        style={[styles.start, { backgroundColor: colors.primary }]}>
+        <Text style={styles.startText}>다시 확인</Text>
+      </Pressable> : <Pressable accessibilityRole="button" accessibilityLabel={startDisabled ? undefined : `${selected.title} ${actualCount}문제 시작`}
         accessibilityState={{ disabled: startDisabled }} disabled={startDisabled}
         onPress={() => { if (!startDisabled) router.push(buildWordbookPracticeHref(scope, mode, actualCount) as Href); }}
         style={[styles.start, { backgroundColor: colors.primary, opacity: startDisabled ? 0.45 : 1 }]}>
         <Text style={styles.startText}>{searchPending ? '검색 중…' : actualCount ? `학습 시작 · ${actualCount}문제` : available === undefined ? '확인 중…' : '이 유형의 문제가 없어요'}</Text>
-      </Pressable>
+      </Pressable>}
     </View>}
   </View>;
 }

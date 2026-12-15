@@ -93,7 +93,7 @@ export default function BookmarksScreen() {
         </View>
       )}
       <LearningDetails itemId={item.id} bookEntry={item.book} />
-      {item.book ? <Text style={s.korText}>{item.book.section}</Text> : <WordSectionLabel groups={[item.group]} />}
+      <WordSectionLabel groups={[item.group]} book={item.book} />
     </View>
   );
 

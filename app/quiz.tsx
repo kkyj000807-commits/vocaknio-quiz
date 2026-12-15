@@ -52,6 +52,7 @@ import { PronunciationButton } from "@/components/pronunciation-button";
 import { LearningDetails } from "@/components/learning-details";
 import { BookLearningDetails } from "@/components/book-learning-details";
 import { quizBookCategory } from "@/lib/wordbook-concepts";
+import { chapterTone } from "@/lib/chapter-colors";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { SynonymDetails } from "@/components/synonym-details";
 import { QuizEmptyState, QuizSessionHold, type QuizPreparationFailure } from "@/components/quiz-empty-state";
@@ -1388,7 +1389,8 @@ function VocabularyQuizScreen() {
               {/* 해설 패널 */}
               {answered && <Animated.View style={answerRevealStyle}>
               {!contextSynonym && !q.sentenceCompletion && (categoryFeedback
-                ? <Text style={{ color: colors.primary, fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
+                ? <Text style={{ color: chapterTone(q.item.book?.section ?? q.item.group, colors.background)?.ink ?? colors.primary,
+                    fontSize: 12, lineHeight: 17, marginVertical: 4 }}>{categoryFeedback}</Text>
                 : <QuizChoiceMeta word={q.item.w} meaning={q.item.k} gloss="" answered scopeOnly itemId={q.item.id} />)}
               {answered && q.sentenceCompletion ? <SentenceCompletionAnswer question={q.sentenceCompletion} selectedId={selectedChoice !== null ? q.choices[selectedChoice]?.id : undefined} /> : null}
               {q.answerKind === "target" && <DefinitionChoiceMeanings choices={q.choices} />}

@@ -1,6 +1,7 @@
 import React, { useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
+import { chapterTone } from "@/lib/chapter-colors";
 import { getQuizBookReference } from "@/lib/quiz-book-reference";
 import { getStudyRevision, subscribeStudyVocab } from "@/lib/vocab";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
@@ -21,7 +22,7 @@ export function QuizChoiceMeta({ word, meaning, gloss, answered, scopeOnly, item
   const text = scopeOnly ? "" : reference?.gloss || gloss;
   if (!text && !reference?.scope) return null;
   return <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 17 }}>
-    {text}{reference?.scope ? <Text style={{ color: colors.primary }}>
+    {text}{reference?.scope ? <Text style={{ color: chapterTone(reference.scope, colors.background)?.ink ?? colors.primary }}>
       {text ? " · " : ""}단어장 {reference.scope}
     </Text> : null}
   </Text>;
@@ -56,7 +57,7 @@ export function MeaningChoiceLocations({ choices }: { choices: readonly QuizChoi
   return <KoreanReveal label="선지의 단어장 위치">
     <View style={{ gap: 4 }}>
       {locations.map(row => <Text key={row.id} style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>
-        {row.number}. {row.word} · 단어장 {row.scope}
+        {row.number}. {row.word} · <Text style={{ color: chapterTone(row.scope, colors.background)?.ink ?? colors.primary }}>단어장 {row.scope}</Text>
       </Text>)}
     </View>
   </KoreanReveal>;

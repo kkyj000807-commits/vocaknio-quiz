@@ -282,7 +282,8 @@ describe('v1.5 uses existing vocabulary cards and learning contracts', () => {
     expect(source).toContain('itemNums: scopedNums ??');
     expect(source).toContain('practiceMasteredKeys(learningState, selectedScope?.includeMastered)');
     const screen = fs.readFileSync('app/(tabs)/wordbook.tsx', 'utf8');
-    expect(screen).toContain('getWordbookPracticeItems(practiceScope, bookmarks, learningState)');
+    expect(screen).toContain('const bookmarkFilter = showOnlyBookmarks ? bookmarks : NO_BOOKMARK_FILTER');
+    expect(screen).toContain('getWordbookPracticeItems(practiceScope, bookmarkFilter, learningState)');
     expect(screen).not.toContain('slice(0, 200)');
     expect(screen).not.toContain('행 묶음');
   });

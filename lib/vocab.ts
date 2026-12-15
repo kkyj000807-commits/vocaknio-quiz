@@ -2,6 +2,7 @@ import vocabRaw from "@/assets/vocab-v1.4.json";
 import vocabMetaRaw from "@/assets/vocab-meta-v1.4.json";
 import { makePersonalStudyItems, makeRetiredPersonalReferenceItems } from "@/lib/personal-vocab";
 import type { BookEntry } from "@/lib/book-edition";
+import { unpackVocabRow, type PackedVocabRow } from "@/lib/packed-study";
 
 export type VocabGroup =
   | "V101"
@@ -118,21 +119,35 @@ function inferType(word: string): VocabItem["type"] {
     : "phrase";
 }
 
-export const VOCAB: VocabItem[] = (vocabRaw as RawVocabItem[]).map((item) => ({
-  ...item,
-  k_short: item.k,
-  category: item.majorConceptLabel || item.conceptLabel || item.group,
-  type: inferType(item.w),
-}));
+export const VOCAB: VocabItem[] = (vocabRaw as (RawVocabItem | PackedVocabRow)[]).map(row => {
+  const item = Array.isArray(row) ? unpackVocabRow(row) : row;
+  return {
+    ...item,
+    k_short: item.k,
+    category: item.majorConceptLabel || item.conceptLabel || item.group,
+    type: inferType(item.w),
+  };
+});
 
 // Canonical quiz input stays untouched. The private book is an additive study layer.
 export const PERSONAL_STUDY_ITEMS: VocabItem[] = makePersonalStudyItems(VOCAB);
 export const WORDBOOK_VOCAB = [...VOCAB, ...PERSONAL_STUDY_ITEMS];
-export const WORDBOOK_HEADWORD_COUNT = new Set(WORDBOOK_VOCAB.map(item => item.w.trim().toLowerCase().replace(/\s+/g, " "))).size;
-const retiredPersonalReferences: VocabItem[] = makeRetiredPersonalReferenceItems();
-export const VOCAB_BY_NUM = new Map([...retiredPersonalReferences, ...WORDBOOK_VOCAB].map((item) => [item.num, item]));
-export const VOCAB_HEADWORD_COUNT = new Set(VOCAB.map(item => item.w.trim().toLowerCase().replace(/\s+/g, " "))).size;
-export const VOCAB_BY_ID = new Map([...retiredPersonalReferences, ...WORDBOOK_VOCAB].map((item) => [item.id, item]));
+function headwordCounts() {
+  const heads = new Set<string>();
+  for (const item of VOCAB) heads.add(normalizeWord(item.w).replace(/\s+/g, " "));
+  const canonical = heads.size;
+  for (const item of PERSONAL_STUDY_ITEMS) heads.add(normalizeWord(item.w).replace(/\s+/g, " "));
+  return [canonical, heads.size] as const;
+}
+export const [VOCAB_HEADWORD_COUNT, WORDBOOK_HEADWORD_COUNT] = headwordCounts();
+export const VOCAB_BY_NUM = new Map<number, VocabItem>();
+export const VOCAB_BY_ID = new Map<string, VocabItem>();
+for (const collection of [makeRetiredPersonalReferenceItems(), WORDBOOK_VOCAB]) {
+  for (const item of collection) {
+    VOCAB_BY_NUM.set(item.num, item);
+    VOCAB_BY_ID.set(item.id, item);
+  }
+}
 let studyItems: VocabItem[] = WORDBOOK_VOCAB;
 let studyRevision = 0;
 const studyListeners = new Set<() => void>();
@@ -142,12 +157,17 @@ export function subscribeStudyVocab(listener: () => void) { studyListeners.add(l
 export function registerStudyItems(items: VocabItem[]) {
   // Validate the full update before changing maps. Original objects stay canonical
   // for restored sessions and existing learning identities.
-  for (const item of items.filter(item => item.localBook)) {
+  for (const item of items) {
+    if (!item.localBook) continue;
     const prior = VOCAB_BY_NUM.get(item.num);
     if ((prior && prior.id !== item.id) || (VOCAB_BY_ID.has(item.id) && VOCAB_BY_ID.get(item.id)!.num !== item.num))
       throw new Error('Study identity collision');
   }
-  for (const item of items.filter(item => item.localBook)) { VOCAB_BY_NUM.set(item.num, item); VOCAB_BY_ID.set(item.id, item); }
+  for (const item of items) {
+    if (!item.localBook) continue;
+    VOCAB_BY_NUM.set(item.num, item);
+    VOCAB_BY_ID.set(item.id, item);
+  }
   studyItems = items; studyRevision++;
   for (const listener of studyListeners) listener();
 }
@@ -291,15 +311,14 @@ export function meaningsOverlap(left: string, right: string): boolean {
 }
 
 const CONCEPTS_BY_ID = new Map(VOCAB_META.concepts.map((concept) => [concept.id, concept]));
-const ITEMS_BY_CONCEPT_AND_WORD = new Map<string, VocabItem[]>();
 const ITEMS_BY_WORD = new Map<string, VocabItem[]>();
-const RELATED_WORDS_BY_WORD = new Map<string, Set<string>>();
+// Keep shared concept lists instead of copying all siblings once per word.
+const RELATED_WORDS_BY_WORD = new Map<string, string[][]>();
 
 for (const concept of VOCAB_META.concepts) {
   for (const word of concept.words) {
-    if (!RELATED_WORDS_BY_WORD.has(word)) RELATED_WORDS_BY_WORD.set(word, new Set());
-    const related = RELATED_WORDS_BY_WORD.get(word)!;
-    for (const candidate of concept.words) related.add(candidate);
+    if (!RELATED_WORDS_BY_WORD.has(word)) RELATED_WORDS_BY_WORD.set(word, []);
+    RELATED_WORDS_BY_WORD.get(word)!.push(concept.words);
   }
 }
 
@@ -308,11 +327,6 @@ for (const item of VOCAB) {
   if (!ITEMS_BY_WORD.has(normalized)) ITEMS_BY_WORD.set(normalized, []);
   ITEMS_BY_WORD.get(normalized)!.push(item);
 
-  if (item.conceptId) {
-    const key = `${item.conceptId}\u0000${normalized}`;
-    if (!ITEMS_BY_CONCEPT_AND_WORD.has(key)) ITEMS_BY_CONCEPT_AND_WORD.set(key, []);
-    ITEMS_BY_CONCEPT_AND_WORD.get(key)!.push(item);
-  }
 }
 
 export function getVocabItem(num: number): VocabItem | undefined {
@@ -363,17 +377,19 @@ export function getRelatedWords(item: VocabItem): Set<string> {
   const related = new Set<string>([normalizeWord(item.w), ...item.s.map(normalizeWord)]);
   const wordsToExpand = [...related];
   for (const word of wordsToExpand) {
-    for (const candidate of RELATED_WORDS_BY_WORD.get(word) ?? []) related.add(candidate);
+    for (const group of RELATED_WORDS_BY_WORD.get(word) ?? []) {
+      for (const candidate of group) related.add(candidate);
+    }
   }
   return related;
 }
 
 function getSynonymCandidates(item: VocabItem, synonym: string): VocabItem[] {
   const normalized = normalizeWord(synonym);
-  const conceptMatches = item.conceptId
-    ? ITEMS_BY_CONCEPT_AND_WORD.get(`${item.conceptId}\u0000${normalized}`) ?? []
-    : [];
-  return conceptMatches.length > 0 ? conceptMatches : ITEMS_BY_WORD.get(normalized) ?? [];
+  const rows = ITEMS_BY_WORD.get(normalized) ?? [];
+  if (!item.conceptId || rows.length < 2) return rows;
+  const conceptMatches = rows.filter(row => row.conceptId === item.conceptId);
+  return conceptMatches.length > 0 ? conceptMatches : rows;
 }
 
 /** Reuse the exact candidate rows behind the existing synonym meaning lookup. */

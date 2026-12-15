@@ -1,5 +1,27 @@
 # FINETUNE 현행 스냅샷
 
+## 2026-12-16 KST · 누적 요구 및 재개 지점
+
+확인 범위: 현재 대화에서 보이는 사용자 요청·사진, 12/16 통합개선 지시 0~7절, 현재 Git·호출부·테스트·Pages. 다른 대화와 학습자 실기기 내용은 확인하지 않았다. 아래 10월 메모는 이력이다. 운영 기준은 기본 main이 아니라 finetune-exam-stable-1-0의 09efd9ef58350a8c9de55f46af4036076450460e → gh-pages abb1a2795e6f288658dd0b24824cd0d291733c25. 같은 주소·경로만 허용. Cloudflare 보류. 사용자 원본 및 별도 미커밋 작업은 합치지 않는다.
+
+|ID·근거|유효 요구 / 수용 조건·의존|구현 위치·상태|검증 / 앱 반영 / 다음 행동|
+|---|---|---|---|
+|C16 · 단원색 §4|v1.7.4 색·소속·텍스트 병기. 숙어는 소속 기준, 채점 전 힌트 없음|lib/chapter-colors, wordbook·index·bookmarks·quiz·wrong·result, 출처 컴포넌트 구현|단위 통과 / 후보 / 세 테마·실화면 확인|
+|P16 · Safari 사진·느린 출제 §6|V301 20문제 복원, 학습값 동일, 중복 저장과 초기 메모리 축소|packed-study, pack-web-study, public-book, vocab, integrated-wordbook, quiz-engine, store, quiz-session 구현|원본 왕복·저장 통과 / 후보 / 구버전→신버전·용량·응답 확인. 실기기 미검증|
+|U16 · 범위·랜덤·문제 수|선택 유형/수만 검사, 범위 바뀌면 취소, 북마크·암기 시 순서 유지|use-wordbook-practice, wordbook-practice, wordbook-display 구현|필터 검사 갱신 후 통과 / 후보 / 범위에서 시작 확인|
+|E16 · 개인 기출 §2~3|공식 정답만 집계, 최초·재시도·무힌트 시차·이전 표시·백업 유지|official-exam-images, exam-attempts, store, learning-storage-core, official-logic-practice, exam-feedback 구현|저장·복구 검사 통과 / 후보 / 로컬 원문 응답·복원 확인. 26세트 178문항 중 45문항 채점, 133문항은 정답 미확인|
+|S16 · 뜻·다른 문맥 §3|근거 있는 뜻만 학습. 오답에서 해당 뜻 우선, 적중 후 가중 해제|exam-sense-links, exam-sense-review, store. 7문항 뜻 연결·1문항 기존 문맥 대조|근거·MASTER 테스트 통과 / 후보 / 나머지 연결은 대조 전 미분류. 독립 전이·점수 효과 미측정|
+|R16 · 일정 §5|상세 1000건과 장기 복습 분리, 통계·출제 일치|adaptive-quiz, learning-analytics, learning-statistics 구현|1001번째 응답 테스트 통과 / 후보 / 옛 유실 이벤트 복원 추정 금지|
+|D16 · 배포마다 확인 §0·7|깨끗한 동일 소스·감사·Pages SHA·실제 동작|verify-project → build-production-web → audit-production-output → 기존 Pages|통합 검사 중 / 미반영 / 결과는 아래 검증 기록 참조|
+|L01 · 단어장 배열·중복·IPA|v1.5·1.7.3 대신 1.7.4 단원·의도된 용법과 기록 유지, 의미 중복·공란 점검|book-edition, wordbook-display, Korean pronunciation, 퀴즈 범위 기존 기능|현재 17,906항목(301 2,501·숙어 5,789) / 기존 / 전수 발음 청취·다의어 편집은 미완료|
+|L02 · 동의어·정의·예문·상설|101→601·부록·숙어별 단문, 직역→의역, 오답·구문 근거와 발음 보강|sense-questions, context-synonym-drills, learning-details, pronunciation-button 기존 일부|기본 38,163행 정의 연결 34,726·미발견 3,437, 별도 문맥 연습 183 / 기존 / 미연결부터 뜻·출처·대체 가능성 검수. 숫자는 전수 의미 검수 아님|
+|L03 · 학습 흐름·모바일|답 공개 위치·모션, 회전·오답·북마크·통계·검색·세션·일정 보존|app/quiz 및 탭, adaptive-quiz, learning-storage 기존+P16/U16/R16|기기별 회귀 계속 / 기존+후보 / Safari·삼성인터넷 실기기 필요|
+|X01 · 후속 취소·보호|기출을 홈에서 제외. 독립 창작 논리·3초 직접입력·과거 PR 재활성화 아님. 기존 보호·개인 원문 로컬 한정|home, quiz, local-book-file, private hash, release audit|기존 / 공개 원문·주소 추가 금지. 실사용자 자료·다른 대화 접근 없음. 외부 마스터 동기화 unverified|
+
+색상 근거: 사용자가 제공한 1.7.4 본책 목차 2·5쪽의 최종 색표(참조 SHA c8e44282ff3b94e79fa98bc3aa74d2192940a227e7d58b65664a92b0e512be64), 제작 코드 build_integrated_contents_v174 / build_book.palette, 현행 section·숙어 concept. 배포용 manifest pdfSha256 a2d2dfda7be3f8c0e08fd69615321f1b26d6fe2a8bebe83c40e6384f3be72955와 별개이며 교재·검증 해시 변경 없음.
+
+검증 기록: 후보의 최종 반영은 원격 release.json·자산·브라우저와 별도 대조한다. 배포 성공을 이 문서의 작성 시점만으로 추정하지 않는다.
+
 ## 2026-10-18 예약 A — 사용자 인증 완료 회신 이후에도 연결 계정 이메일 인증 차단 지속
 
 트리거2026-10-18T03:56:17.192Z,기준HEAD89c712ddc3725deeae02fa10e089d487ff3e5dd1/미커밋없음. 사용자 '어 했어' 회신 뒤 중단된 확인을 재개했다. 현재 사용가능 브라우저는 IAB뿐이고 이전탭0개여서 같은계정 Workers 페이지를 새탭으로 열고 1회새로고침. 로그인세션은유지되나 실제 Verify your account 모달이 여전히 gamil.com 도메인 주소의 메일링크인증을 요구하고 프로젝트0개/Access계정보호off로표시된다. 사용자 인증 완료를 부정하거나 gmail로추측수정하지 않으며, 다른계정에서인증했는지 또는연결계정에반영안됐는지 아직확정불가. 이메일/자격증명변경·인증우회·Resend·새Worker/정책생성·배포·새공개주소활성화없음.

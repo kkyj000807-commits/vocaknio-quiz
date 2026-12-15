@@ -1,30 +1,79 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 
-const {disk} = vi.hoisted(()=>({disk:new Map<string,string>()}));
+const {disk, failure} = vi.hoisted(()=>({disk:new Map<string,string>(), failure:{write:false}}));
 vi.mock('@/lib/learning-storage',()=>({default:{
   getItem: async (k:string)=>disk.get(k) ?? null,
+  readSnapshot: async (keys:string[]) => Object.fromEntries(keys.map(k => [k,disk.get(k) ?? null])),
   setItem: async (k:string,v:string)=>{disk.set(k,v);},
+  multiSet: async (entries:[string,string][])=>{
+    if (failure.write) throw new Error('storage unavailable');
+    for (const [k,v] of entries) disk.set(k,v);
+  },
+  removeItem: async (k:string)=>{disk.delete(k);},
 }}));
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
-  writeExamPick, writeExamRevisit } from '@/lib/official-exam-images';
+  writeExamPick, writeExamRevisit, readExamSummary } from '@/lib/official-exam-images';
+import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
+import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {writePrivateExamContent} from '@/lib/local-book-file';
 
-const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'fixture-a',form:'영어',
+const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
 beforeEach(()=>disk.clear());
 
 it('records each source question and review mark separately and restores only the selected set',async()=>{
   const vocab = {...set,kind:'vocabulary' as const};
-  const otherSchool = {...set,school:'중앙대',sourceSha256:'fixture-b'};
+  const otherSchool = {...set,school:'중앙대'};
   disk.set('vocaknio_stats','existing records');
   await writeExamPick(set,15,2);
   await writeExamRevisit(set,15,true);
   await writeExamPick(vocab,15,3);
-  expect(await readExamProgress(set)).toEqual({picks:{15:2},revisit:{15:true}});
-  expect(await readExamProgress(vocab)).toEqual({picks:{15:3},revisit:{}});
+  expect(await readExamProgress(set)).toEqual({picks:{15:2},revisit:{15:true},revisions:{15:2},due:{15:expect.any(Number)}});
+  expect(await readExamProgress(vocab)).toEqual({picks:{15:3},revisit:{},revisions:{15:1},due:{}});
   expect(await readExamProgress(otherSchool)).toEqual(emptyExamProgress());
+  expect(await readExamProgress({...set,form:'다른 시험지'})).toEqual(emptyExamProgress());
   expect(disk.get('vocaknio_stats')).toBe('existing records');
+});
+
+it('preserves legacy picks and marks without fabricating first answers or overwriting either original', async () => {
+  const key = examProgressKey(set, 15, 'pick');
+  const mark = examProgressKey(set, 15, 'revisit');
+  disk.set(key, '2'); disk.set(mark, '1');
+  expect(await readExamProgress(set)).toMatchObject({picks:{15:2}, revisit:{15:true}});
+  expect((await readExamSummary()).total).toBe(0);
+  await writeExamPick(set,15,3,{id:'retake',expectedRevision:0,revealed:true,elapsedMs:900});
+  await writeExamRevisit(set,15,false,1);
+  expect(await readExamSummary()).toMatchObject({total:1,first:{graded:0},retry:{correct:1},delayed:{graded:0}});
+  expect(disk.get(key)).toBe('2'); expect(disk.get(mark)).toBe('1');
+  expect(await readExamProgress(set)).toMatchObject({picks:{15:3},revisit:{}});
+});
+
+it('deduplicates replay after storage failure, rejects stale updates and restores only the validated snapshot', async () => {
+  const submit = { id:'first', expectedRevision:0, revealed:false, elapsedMs:2300 };
+  disk.set('vocaknio_vocab_storage_version','v1.4');
+  failure.write = true;
+  try { await expect(writeExamPick(set,15,2,submit)).rejects.toThrow(); }
+  finally { failure.write = false; }
+  expect(disk.has(EXAM_ATTEMPTS_KEY)).toBe(false);
+  await writeExamPick(set,15,2,submit);
+  await writeExamPick(set,15,2,submit);
+  await expect(writeExamPick(set,15,1,{...submit,id:'stale'})).rejects.toThrow('Stale');
+  await expect(writeExamRevisit(set,15,true,0)).rejects.toThrow('Stale');
+  expect((await readExamSummary()).total).toBe(1);
+  const backup = await exportLearningBackup();
+  const raw = backup.records[EXAM_ATTEMPTS_KEY]!;
+  expect(raw).not.toContain('jpeg'); expect(raw).not.toContain('unused');
+  disk.delete(EXAM_ATTEMPTS_KEY);
+  const old = structuredClone(backup);
+  delete old.records[EXAM_ATTEMPTS_KEY];
+  expect((await inspectLearningBackup(JSON.stringify(old))).conflicts).toEqual([]);
+  const invalid = structuredClone(backup);
+  invalid.records[EXAM_ATTEMPTS_KEY] = JSON.stringify({...JSON.parse(raw),jpeg:'private'});
+  await expect(inspectLearningBackup(JSON.stringify(invalid))).rejects.toThrow();
+  await restoreLearningBackup(await inspectLearningBackup(JSON.stringify(backup)));
+  expect(disk.get(EXAM_ATTEMPTS_KEY)).toBe(raw);
+  expect((await readExamSummary()).wrong).toHaveLength(1);
 });
 
 it('rejects invalid records and cannot write answers outside that exam form',async()=>{

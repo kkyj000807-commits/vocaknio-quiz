@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { EXAM_ATTEMPTS_KEY } from "./exam-attempts";
 
 /** These are the existing store/journal/migration keys, not a key-prefix scan.
  * Settings and theme deliberately remain on the existing AsyncStorage path. */
@@ -14,7 +15,9 @@ const RECORDS = "records";
 const MARKER = "__finetune_idb_migration_v1__";
 const BASELINE = "__finetune_legacy_baseline_v1__";
 const ORIGINAL = "__finetune_legacy_original_v1__";
-const allowed = new Set<string>(INDEXED_LEARNING_KEYS);
+// This new key has no legacy localStorage equivalent. Keep the exact v1
+// baseline/original shape readable, including by an already-open older tab.
+const allowed = new Set<string>([...INDEXED_LEARNING_KEYS, EXAM_ATTEMPTS_KEY]);
 type Snapshot = Record<string, string | null>;
 export interface LearningStorageChange { key: string; before: string | null; after: string | null }
 interface LegacyStorage {
@@ -360,8 +363,8 @@ export function createLearningStorageAdapter(
           if (marker.result === undefined) { done(null); return; }
           if (marker.result !== 1) { abort(new LearningStorageError("migration-marker-unreadable")); return; }
           const records: Snapshot = {};
-          let remaining = INDEXED_LEARNING_KEYS.length;
-          for (const key of INDEXED_LEARNING_KEYS) {
+          let remaining = allowed.size;
+          for (const key of allowed) {
             const read = store.get(key);
             read.onsuccess = () => {
               if (read.result !== undefined && typeof read.result !== "string") {

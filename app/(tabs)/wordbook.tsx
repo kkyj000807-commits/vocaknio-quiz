@@ -36,7 +36,9 @@ import { getWordbookPracticeItems, getWordbookMasteryProgress, getWordbookScopeM
 import { getLegacyBookEdition } from "@/lib/book-edition";
 import { getActiveBookEdition } from "@/lib/integrated-wordbook";
 import { useStudyVocab } from "@/hooks/use-study-vocab";
-import { arrangeWordbook, groupWordbookHeadwords, includeLegacySearch, isVolumeOneWord, type DisplayWord } from "@/lib/wordbook-display";
+import { arrangeWordbook, groupWordbookHeadwords, includeLegacySearch, isVolumeOneWord, shuffledCards, type DisplayWord } from "@/lib/wordbook-display";
+import { chapterTone } from "@/lib/chapter-colors";
+import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 import { getProductionSenseQuestions, hasSenseQuestionMapping, senseMatchesItem } from "@/lib/sense-questions";
 import { WORDBOOK_RANGES, getVocabItem, type VocabItem, type VocabRange } from "@/lib/vocab";
 import {
@@ -64,14 +66,7 @@ function getRangeChipLabel(range: (typeof RANGE_OPTIONS)[number]) {
   return range.group ?? range.label;
 }
 
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+const NO_BOOKMARK_FILTER: ReadonlySet<number> = new Set();
 
 const SEARCH_IDLE_MS = 145;
 const CARD_SETTLE_MS = 260;
@@ -126,6 +121,11 @@ function WordCard({
   }, [onSwipeOpen]);
   const handleSwipeClose = useCallback(() => setSwipeOpen(false), []);
   const isBookmarked = bookmarks.has(item.num);
+  const section = item.book?.section ?? item.group;
+  const subchapter = item.book?.section === "숙어"
+    ? getIdiomBookPlacement(item.book.id)?.section ?? item.book.concept : undefined;
+  const tone = !item.book && (item.displaySourceGroups?.length ?? 0) > 1 ? undefined
+    : chapterTone(section === "숙어" ? subchapter : section, colors.background);
   const chunkMeaning = item.book?.section === 'V301' ? item.book.chunk?.trim() : '';
   const displayMeaning = item.book?.display?.meaning_display ?? item.k_short;
   const s = useMemo(() => cardStyles(colors), [colors]);
@@ -189,7 +189,7 @@ function WordCard({
           <Text style={{ color: '#fff', fontSize: 11, marginTop: 4 }}>암기 완료</Text>
         </Pressable>
       )}>
-    <View style={s.card}>
+    <View style={[s.card, tone && { borderLeftColor: tone.accent, borderLeftWidth: 3 }]}>
       <View style={s.topRow}>
         <View style={s.wordArea}>
           <Text style={s.wordText}>{item.w}</Text>
@@ -242,7 +242,10 @@ function WordCard({
       <View style={s.metadataRow}>
         <View style={s.sourceMetadata}>
           <Text style={s.numText}>{nested ? "다른 용법" : item.book ? `#${item.book.printedNumber ?? item.book.order}` : item.localBook ? "내 교재 · 빠른 암기" : item.referenceOnly ? "추가 단어 · 검수 중" : `#${item.num}`}</Text>
-          {item.book ? <Text style={s.numText}>{item.book.section}</Text> : <WordSectionLabel groups={item.displaySourceGroups ?? [item.group]} />}
+          {item.book ? <Text style={[s.numText, tone && { color: tone.ink, fontWeight: "700" }]}>
+            {subchapter === "추가 숙어" ? subchapter : subchapter && tone
+              ? `숙어 · ${subchapter}` : section}
+          </Text> : <WordSectionLabel groups={item.displaySourceGroups ?? [item.group]} />}
         </View>
         {learningStatus === "MASTERED" && <Pressable
           accessibilityRole="button"
@@ -433,7 +436,7 @@ export default function WordbookScreen() {
     ...edition.sections.filter(section => section !== '보카바이블 B').map(section => RANGE_OPTIONS.find(range => section === '숙어' ? range.kind === 'idioms'
       : section === '보카바이블 B' ? range.id === 'book-b' : (range.group === 'APPENDIX' ? '부록' : range.group) === section)!)] : RANGE_OPTIONS, [edition]);
   const VOCAB = useStudyVocab();
-  const VOCAB_HEADWORD_COUNT = useMemo(() => new Set(VOCAB.map(item => item.w)).size, [VOCAB]);
+  const VOCAB_HEADWORD_COUNT = useMemo(() => edition.privateContent ? 0 : new Set(VOCAB.map(item => item.w)).size, [VOCAB, edition.privateContent]);
   const [searchDraft, setSearchDraft] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const requestedQuery = searchDraft.trim();
@@ -446,7 +449,8 @@ export default function WordbookScreen() {
   const [showMastered, setShowMastered] = useState(false);
   // The book's main volume and whole-book search retain printed placements.
   const includeLegacy = includeLegacySearch(edition.privateContent, searchQuery, rangeOptions[selectedRange] ?? rangeOptions[0], edition.edition);
-  const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState<number | null>(null);
+  const isShuffled = shuffleSeed !== null;
   const [maskMode, setMaskMode] = useState(false);
   const [learningState, setLearningState] = useState<SenseLearningState | null>(null);
   const masteryPending = useRef(false);
@@ -550,12 +554,14 @@ export default function WordbookScreen() {
     if (rangeId === 'all' && !concept) return masteryProgress;
     return getWordbookScopeMasteryProgress({ rangeId, concept }, learningState);
   }, [learningState, VOCAB, storageIssue, rangeOptions, selectedRange, concept, masteryProgress]);
+  const bookmarkFilter = showOnlyBookmarks ? bookmarks : NO_BOOKMARK_FILTER;
   const practiceItems = useMemo(() => {
-    const items = VOCAB.length ? getWordbookPracticeItems(practiceScope, bookmarks, learningState) : [];
+    const items = VOCAB.length ? getWordbookPracticeItems(practiceScope, bookmarkFilter, learningState) : [];
     if (!showMastered) return items;
     const keys = new Set(Object.values(learningState?.targets ?? {}).filter(target => target.status === 'MASTERED').map(target => target.key));
     return items.filter(item => itemIsFullyMastered(item, keys));
-  }, [practiceScope, bookmarks, learningState, VOCAB, showMastered]);
+  }, [practiceScope, bookmarkFilter, learningState, VOCAB, showMastered]);
+  const hasLocalContent = useMemo(() => practiceItems.some(item => item.localBook), [practiceItems]);
   const firstLegacySection = useMemo(() => {
     const first = new Map<string, string>();
     if (edition.privateContent) return first;
@@ -566,8 +572,8 @@ export default function WordbookScreen() {
     }
     return first;
   }, [VOCAB, edition.privateContent]);
-  const filteredVocab = useMemo(() => {
-    if (edition.privateContent && !includeLegacy) return isShuffled ? shuffle(practiceItems) : practiceItems;
+  const displayRows = useMemo(() => {
+    if (edition.privateContent && !includeLegacy) return practiceItems;
     const active = rangeOptions[selectedRange];
     // In the legacy-only list, a word belongs to its first original section.
     // Bookmark-only views remain able to reach every old individual record.
@@ -578,9 +584,9 @@ export default function WordbookScreen() {
       bookmarks.has(item.num),
       getItemLearningTargets(item).map(target => [item.localBook ? 'local' : target.key, learningState?.targets[target.key] ?? null]),
     ]), edition.privateContent);
-    const grouped = groupWordbookHeadwords(rows);
-    return isShuffled ? shuffle(grouped) : grouped;
-  }, [practiceItems, bookmarks, isShuffled, learningState, edition, includeLegacy, firstLegacySection, rangeOptions, selectedRange, showOnlyBookmarks]);
+    return groupWordbookHeadwords(rows);
+  }, [practiceItems, bookmarks, learningState, edition, includeLegacy, firstLegacySection, rangeOptions, selectedRange, showOnlyBookmarks]);
+  const filteredVocab = useMemo(() => shuffleSeed === null ? displayRows : shuffledCards(displayRows, shuffleSeed), [displayRows, shuffleSeed]);
 
   const getLearningStatus = useCallback((row: VocabItem): LearningStatus =>
     learningState?.targets[getItemLearningTargets(row)[0]?.key]?.status ?? "NEW", [learningState]);
@@ -610,7 +616,8 @@ export default function WordbookScreen() {
 
   const handleShuffle = useCallback(() => {
     setMasteryMotionItem(null);
-    setIsShuffled((v) => !v);
+    const nextSeed = Math.floor(Math.random() * 0x100000000);
+    setShuffleSeed(value => value === null ? nextSeed : null);
     if (Platform.OS !== "web") {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
@@ -630,6 +637,27 @@ export default function WordbookScreen() {
     ? [...new Set(edition.entries.filter(entry => entry.section === conceptSection).map(entry => entry.concept).filter(Boolean))] : [], [edition, conceptSection]);
   const overview = useMemo(() => edition.privateContent ? getPrintedConceptOverview(edition.entries, conceptSection) : [], [edition, conceptSection]);
   const currentOverview = showConceptOverview ? overview.find(group => group.name === concept) : undefined;
+  const chapter = chapterTone(conceptSection === "숙어" && concept ? concept : conceptSection, colors.background);
+  const sectionInk = chapter?.ink ?? colors.primary;
+  const conceptBar = useMemo(() => concepts.length > 0 && (
+    <ScrollView key={conceptSection} horizontal showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled" contentContainerStyle={styles.rangeContent}>
+      {["", ...concepts].map(value => {
+        const section = conceptSection === "숙어" && value ? value : conceptSection;
+        const tone = chapterTone(section, colors.background);
+        const active = value === concept;
+        return <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: active }}
+          onPress={() => { setMasteryMotionItem(null); setConcept(value); }}
+          style={[styles.rangeChip, { backgroundColor: active ? tone?.tint ?? colors.card : colors.surface,
+            borderColor: active ? tone?.ink ?? colors.primary : colors.border }]}>
+          {conceptSection === "숙어" && tone && <View style={[styles.chapterMark, { backgroundColor: tone.accent }]} />}
+          <Text style={{ color: active ? tone?.ink ?? colors.primary : colors.foreground, fontWeight: active ? "700" : "400" }}>
+            {value || (conceptSection === "숙어" ? "숙어 전체" : "개념 전체")}
+          </Text>
+        </Pressable>;
+      })}
+    </ScrollView>
+  ), [conceptSection, concept, concepts, colors]);
 
   const listHeader = (
     <>
@@ -810,17 +838,20 @@ export default function WordbookScreen() {
           directionalLockEnabled
           nestedScrollEnabled
         >
-          {rangeOptions.map((item, index) => (
+          {rangeOptions.map((item, index) => {
+            const active = selectedRange === index;
+            const tone = chapterTone(item.kind === "idioms" ? "숙어" : item.group, colors.background);
+            return (
             <TouchableOpacity
               key={item.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
               activeOpacity={0.7}
               style={[
                 styles.rangeChip,
                 {
-                  backgroundColor:
-                    selectedRange === index ? colors.primary : colors.surface,
-                  borderColor:
-                    selectedRange === index ? colors.primary : colors.border,
+                  backgroundColor: active ? tone?.tint ?? colors.primary : colors.surface,
+                  borderColor: active ? tone?.ink ?? colors.primary : colors.border,
                 },
               ]}
               onPress={() => {
@@ -829,32 +860,30 @@ export default function WordbookScreen() {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                 }
                 setSelectedRange(index);
+                setShowConceptOverview(false);
                 setMasteryMotionItem(null);
                 setConcept('');
               }}
             >
+              {tone && <View style={[styles.chapterMark, { backgroundColor: tone.accent }]} />}
               <Text
                 style={[
                   styles.rangeChipText,
                   {
-                    color: selectedRange === index ? "#fff" : colors.muted,
-                    fontWeight: selectedRange === index ? "700" : "500",
+                    color: active ? tone?.ink ?? "#fff" : colors.foreground,
+                    fontWeight: active ? "700" : "500",
                   },
                 ]}
               >
                 {getRangeChipLabel(item)}{edition.privateContent && item.id !== 'all' ? ` ${(item.kind === 'idioms' ? revisedIdiomCount ?? edition.sourceCounts['숙어'] : edition.sourceCounts[item.bookSection ?? (item.group === 'APPENDIX' ? '부록' : item.group ?? '')])?.toLocaleString() ?? ''}` : ''}
               </Text>
             </TouchableOpacity>
-          ))}
+            );
+          })}
         </ScrollView>
       </View>
 
-      {concepts.length > 0 && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rangeContent}>
-        {['', ...concepts].map(value => <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: value === concept }}
-          onPress={() => { setMasteryMotionItem(null); setConcept(value); }} style={[styles.rangeChip, { backgroundColor: value === concept ? colors.primary : colors.surface, borderColor: colors.border }]}>
-          <Text style={{ color: value === concept ? '#fff' : colors.foreground }}>{value || (conceptSection === '숙어' ? '숙어 전체' : '개념 전체')}</Text>
-        </Pressable>)}
-      </ScrollView>}
+      {conceptBar}
 
       {overview.length > 0 && <View style={styles.masteryPanel}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: showConceptOverview }}
@@ -868,18 +897,18 @@ export default function WordbookScreen() {
       </View>}
       {(activeRange.id !== 'all' || concept) && <View style={styles.masteryPanel}>
         <View style={styles.masteryHeading}>
-          <Text style={{ color: colors.foreground, fontWeight: '700', flex: 1 }}>{getRangeChipLabel(activeRange)}{concept ? ` · ${concept}` : ''} 암기</Text>
-          <Text style={{ color: colors.primary, fontWeight: '700' }}>{sectionProgress ? `${sectionProgress.percent.toFixed(2)}%` : '—'}</Text>
+          <Text style={{ color: sectionInk, fontWeight: '700', flex: 1 }}>{getRangeChipLabel(activeRange)}{concept ? ` · ${concept}` : ''} 암기</Text>
+          <Text style={{ color: sectionInk, fontWeight: '700' }}>{sectionProgress ? `${sectionProgress.percent.toFixed(2)}%` : '—'}</Text>
         </View>
         {sectionProgress ? <>
           <View style={styles.batteryRow} accessibilityRole="progressbar"
             accessibilityLabel={`${getRangeChipLabel(activeRange)} ${concept} 암기율`}
             accessibilityValue={{ min: 0, max: sectionProgress.total, now: sectionProgress.mastered,
               text: `${sectionProgress.percent}% 암기, ${sectionProgress.remaining}개 남음` }}>
-            <View style={[styles.batteryBody, { borderColor: colors.primary }]}>
-              <View style={{ height: '100%', borderRadius: 3, backgroundColor: colors.primary, width: `${sectionProgress.percent}%` }} />
+            <View style={[styles.batteryBody, { borderColor: sectionInk }]}>
+              <View style={{ height: '100%', borderRadius: 3, backgroundColor: chapter?.accent ?? colors.primary, width: `${sectionProgress.percent}%` }} />
             </View>
-            <View style={[styles.batteryTip, { backgroundColor: colors.primary }]} />
+            <View style={[styles.batteryTip, { backgroundColor: sectionInk }]} />
           </View>
           <Text style={{ color: colors.muted, fontSize: 12 }}>{sectionProgress.mastered.toLocaleString()} / {sectionProgress.total.toLocaleString()}개 · {sectionProgress.remaining.toLocaleString()}개 남음</Text>
         </> : <Text style={{ color: colors.muted, fontSize: 12 }}>암기 기록 확인 중</Text>}
@@ -897,8 +926,8 @@ export default function WordbookScreen() {
         </Text>
       </View>
       {storageIssue && <Text style={{ color: colors.muted, paddingHorizontal: STUDY_PAGE_GUTTER, paddingBottom: 12 }}>학습은 계속할 수 있어요. 기존 기록은 보호됩니다.</Text>}
-      <WordbookPractice scope={practiceScope} label={getRangeChipLabel(activeRange)} items={practiceItems} learningState={learningState}
-        hasLocalContent={practiceItems.some(item => item.localBook)} searchPending={searchPending} />
+      {!showMastered && <WordbookPractice scope={practiceScope} label={getRangeChipLabel(activeRange)} items={practiceItems} learningState={learningState}
+        hasLocalContent={hasLocalContent} searchPending={searchPending} />}
     </>
   );
 
@@ -1050,9 +1079,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: STUDY_PAGE_GUTTER,
     gap: 6,
     alignItems: "center",
-    height: 46,
+    minHeight: 46,
   },
+  chapterMark: { width: 4, height: 16, borderRadius: 2 },
   rangeChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     flexShrink: 0,
     paddingHorizontal: 12,
     paddingVertical: 7,

@@ -3,6 +3,7 @@ import { buildQuizQuestions } from "@/lib/quiz-engine";
 import {
   createEmptyQuestionViewState,
   parseQuizSession,
+  QUIZ_SESSION_ARCHIVE_KEY,
   QUIZ_SESSION_KEY,
   resumableQuizSession,
   summarizeQuizSession,
@@ -86,6 +87,79 @@ it('restores percent-decoded legacy synonym review keys without merging dictiona
 });
 
 describe("문제 풀이 중단 복원", () => {
+  it("keeps one resume slot through an adaptive swap, without cloning or altering old archives", async () => {
+    const s = session();
+    s.states[0] = { ...s.states[0], answered: true, selectedChoice: 0 };
+    const archive = JSON.stringify({ schema: 1, sessions: [JSON.stringify({ ...s, sessionId: "prior" })] });
+    disk.values.set(QUIZ_SESSION_ARCHIVE_KEY, archive);
+    await store.saveQuizSession(s);
+    const [a, b, c] = s.questions;
+    const next = { ...s, questions: [a, c, b], currentIndex: 1 };
+    await store.saveQuizSession(next);
+    expect(disk.values.get(QUIZ_SESSION_ARCHIVE_KEY)).toBe(archive);
+    disk.fail = true;
+    await store.saveQuizSession(next); // duplicate effect after the navigation write
+    expect(store.getQuizStorageIssue()).toBeNull();
+    disk.fail = false;
+    vi.resetModules();
+    const reopened = await import("@/lib/store");
+    expect(await reopened.loadQuizSessionForStudy(s.requestKey)).toEqual({ session: next, archived: false });
+  });
+
+  it("keeps exact pre-swap bytes for altered questions, state, draft, hint or request", async () => {
+    const s = session();
+    s.states[0] = { ...s.states[0], answered: true, selectedChoice: 0 };
+    for (const change of ["question", "answer", "draft", "hint", "request", "replacement"]) {
+      const original = structuredClone(s);
+      if (change === "draft") original.states[1].typedAnswer = "draft";
+      if (change === "hint") original.states[2].hintLevel = 1;
+      const next = structuredClone(original);
+      next.currentIndex = 1;
+      [next.questions[1], next.questions[2]] = [next.questions[2], next.questions[1]];
+      if (change === "question") next.questions[1].choices.reverse();
+      if (change === "answer") next.states[0].selectedChoice = 1;
+      if (change === "request") next.requestKey += "/different";
+      if (change === "replacement") next.sessionId = "new";
+      const raw = JSON.stringify(original, null, 2);
+      disk.values.set(QUIZ_SESSION_KEY, raw);
+      disk.values.delete(QUIZ_SESSION_ARCHIVE_KEY);
+      await store.saveQuizSession(next);
+      expect(JSON.parse(disk.values.get(QUIZ_SESSION_ARCHIVE_KEY)!).sessions, change).toEqual([raw]);
+    }
+  });
+
+  it("does not mistake a pending identical save for durable storage", async () => {
+    const s = session();
+    disk.fail = true;
+    await store.saveQuizSession(s);
+    expect(store.getQuizStorageIssue()).not.toBeNull();
+    disk.fail = false;
+    await store.saveQuizSession(s);
+    expect(disk.values.get(QUIZ_SESSION_KEY)).toBe(JSON.stringify(s));
+    expect(store.getQuizStorageIssue()).toBeNull();
+  });
+
+  it("restores old book audio audit metadata only when all study content is identical", async () => {
+    const s = session("flashcard");
+    const { VOCAB_BY_NUM } = await import("@/lib/vocab");
+    const q = s.questions[0];
+    const pronunciation = { ipa: "ipa", korean_pronunciation: "발음", pronunciation_status: "reviewed" };
+    const book = { id: "row", section: "V101", order: 1, word: q.item.w, appIds: [q.item.id],
+      concept: "", chunk: "", chapter: null, automaticGrading: false, pronunciation };
+    const current = { ...q.item, book };
+    VOCAB_BY_NUM.set(current.num, current);
+    const originalAudio = { ...pronunciation, evidence_fields: ["source"] };
+    q.item = { ...current, book: { ...book, pronunciation: originalAudio } };
+    const raw = JSON.stringify(s);
+    disk.values.set(QUIZ_SESSION_KEY, raw);
+    expect(await store.loadQuizSessionForStudy(s.requestKey)).toEqual({ session: s, archived: false });
+    expect(disk.values.get(QUIZ_SESSION_KEY)).toBe(raw);
+    originalAudio.ipa = "different";
+    disk.values.set(QUIZ_SESSION_KEY, JSON.stringify(s));
+    expect(await store.loadQuizSessionForStudy(s.requestKey)).toEqual({ session: null, archived: true });
+    expect(JSON.parse(disk.values.get(QUIZ_SESSION_ARCHIVE_KEY)!).sessions).toEqual([JSON.stringify(s)]);
+  });
+
   it('restores scoped study without regrading and separates a changed concept', async () => {
     const original = session();
     const scope = { rangeId: 'v101', concept: 'selected', query: '', bookmarksOnly: true, includeMastered: false };

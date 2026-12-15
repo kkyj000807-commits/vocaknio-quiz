@@ -2,6 +2,7 @@ import React from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { KoreanReveal } from "@/components/korean-reveal";
 import { QuizChoiceMeta, useQuizBookReference } from "@/components/quiz-choice-meta";
+import { chapterTone } from "@/lib/chapter-colors";
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
@@ -100,7 +101,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
         {correct && correct.en !== sense.headword && <AnswerPronunciation text={correct.en} />}
         <Text style={text}><Text style={{ color: colors.primary, fontWeight: "700" }}>본문 표현 · {sense.headword}</Text>
           {" — "}{reference?.gloss || sense.definitionKo}
-          {reference?.scope ? <Text style={{ color: colors.primary, fontSize: 12 }}> · 단어장 {reference.scope}</Text> : null}
+          {reference?.scope ? <Text style={{ color: chapterTone(reference.scope, colors.background)?.ink ?? colors.primary, fontSize: 12 }}> · 단어장 {reference.scope}</Text> : null}
         </Text>
         <AnswerPronunciation item={item} text={sense.headword} />
         <Text style={text}><Text style={{ fontWeight: "700" }}>{recallLine ? "기억 한 줄 · " : "출제 포인트 · "}</Text>

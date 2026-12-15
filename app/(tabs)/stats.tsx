@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { AdaptiveStatistics } from "@/components/adaptive-statistics";
+import { ExamFeedback } from "@/components/exam-feedback";
 import { SCROLL_END_PADDING } from "@/lib/layout";
 import { loadLearningSnapshot, loadStudyTime, formatStudyTime, type StudyTimeData } from "@/lib/store";
 import { getStudyVocab, getStudyRevision, RANGES } from "@/lib/vocab";
@@ -59,6 +60,7 @@ export default function StatsScreen() {
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: SCROLL_END_PADDING }} showsVerticalScrollIndicator={false}>
       <View style={{ padding: 16, paddingTop: 28 }}><Text style={{ color: colors.foreground, fontSize: 26, fontWeight: "800" }}>학습 통계</Text><Text style={{ color: colors.muted, marginTop: 6 }}>실제 풀이 기록 · 성과와 복습 우선순위</Text></View>
       {error ? <Text accessibilityRole="alert" style={{ color: colors.error, padding: 16, lineHeight: 22 }}>{error}</Text> : null}
+      <ExamFeedback view="stats" />
       {model && snapshot && !error ? <AdaptiveStatistics model={model} lifetime={snapshot.stats} groupId={groupId} mode={mode} period={period} onGroup={setGroupId} onMode={setMode} onPeriod={setPeriod} onReview={review} onStudyGroup={studyGroup} /> : !error ? <Text style={{ padding: 16, color: colors.muted }}>학습 기록을 불러오는 중…</Text> : null}
       <View style={{ marginHorizontal: 16, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 14, padding: 14, gap: 6 }}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: showStudyTime }} onPress={() => setShowStudyTime(value => !value)} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ fontSize: 15, fontWeight: "600", color: colors.foreground }}>학습 시간·연속 학습일 {showStudyTime ? "−" : "+"}</Text></Pressable>

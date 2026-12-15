@@ -1,7 +1,10 @@
 // The common key/value boundary uses atomic IndexedDB on web and preserves
 // AsyncStorage on native; callers and existing learner key names do not change.
 import AsyncStorage from "@/lib/learning-storage";
+import { EXAM_ATTEMPTS_KEY, emptyExamHistory, isExamHistory, type ExamHistory } from "@/lib/exam-attempts";
 import { buildLogicFeedback } from "@/lib/logic-feedback";
+import { examContextEvidence } from "@/lib/exam-sense-links";
+import { getActiveBookEdition } from "@/lib/integrated-wordbook";
 import { getSentenceCompletionByKey } from "@/lib/sentence-completion";
 import { LEARNING_WRITE_JOURNAL_KEY, recoverLearningJournal, writeLearningJournal, withLearningStorageLock, type JournalStatus } from "@/lib/learning-write-journal";
 import { LEARNING_BACKUP_FORMAT, parseLearningBackup, previewLearningBackup, type LearningBackup, type LearningBackupPreview } from "@/lib/learning-backup";
@@ -35,7 +38,7 @@ import {
   type SenseLearningState,
 } from "@/lib/learning-state";
 import { learningDay } from "@/lib/learning-analytics";
-import { QUIZ_SESSION_KEY, QUIZ_SESSION_ARCHIVE_KEY, parseQuizSession, parseStoredQuizSession, parseQuizSessionArchive, mergeQuizSessionProgress, isQuizSessionContentCurrent, resumableQuizSession, type QuizSession } from "@/lib/quiz-session";
+import { QUIZ_SESSION_KEY, QUIZ_SESSION_ARCHIVE_KEY, parseQuizSession, parseStoredQuizSession, parseQuizSessionArchive, mergeQuizSessionProgress, isQuizSessionContentCurrent, isUnansweredSwap, resumableQuizSession, type QuizSession } from "@/lib/quiz-session";
 import { THEME_KEY, LEGACY_THEME_KEY, isThemeMode, resolveThemePreference, type ThemeMode } from "@/lib/theme-preference";
 
 export interface StatsData {
@@ -55,7 +58,8 @@ const STUDY_TIME_KEY = "vocaknio_study_time";
 const NUMBER_LIST_KEYS: readonly string[] = [BOOKMARKS_KEY, WRONG_WORDS_KEY, MASTERED_KEY];
 export const ADAPTIVE_QUIZ_HISTORY_KEY = "vocaknio_adaptive_quiz_history_v1";
 export const SENSE_LEARNING_STATE_KEY = "vocaknio_sense_learning_state_v1";
-const LEARNING_RECORD_KEYS = [STATS_KEY, BOOKMARKS_KEY, WRONG_WORDS_KEY, MASTERED_KEY, STUDY_TIME_KEY, ADAPTIVE_QUIZ_HISTORY_KEY, SENSE_LEARNING_STATE_KEY, QUIZ_SESSION_KEY, QUIZ_SESSION_ARCHIVE_KEY];
+const LEARNING_RECORD_KEYS = [STATS_KEY, BOOKMARKS_KEY, WRONG_WORDS_KEY, MASTERED_KEY, STUDY_TIME_KEY, ADAPTIVE_QUIZ_HISTORY_KEY, SENSE_LEARNING_STATE_KEY, QUIZ_SESSION_KEY, QUIZ_SESSION_ARCHIVE_KEY, EXAM_ATTEMPTS_KEY];
+const OPTIONAL_BACKUP_KEYS = [QUIZ_SESSION_ARCHIVE_KEY, EXAM_ATTEMPTS_KEY];
 const BACKUP_RECORD_KEYS = LEARNING_RECORD_KEYS;
 let journalStatus: JournalStatus = "clear";
 
@@ -155,6 +159,8 @@ function validateLearningValue(key: string, raw: string): void {
     valid = parseStoredQuizSession(value) !== null;
   } else if (key === QUIZ_SESSION_ARCHIVE_KEY) {
     valid = parseQuizSessionArchive(value) !== null;
+  } else if (key === EXAM_ATTEMPTS_KEY) {
+    valid = isExamHistory(value);
   } else if (isObject(value)) {
     const counts =
       key === STATS_KEY
@@ -221,6 +227,7 @@ export function getUnreadableLearningRecordNames(): string[] {
     [BOOKMARKS_KEY]: '북마크', [STUDY_TIME_KEY]: '학습 시간',
     [ADAPTIVE_QUIZ_HISTORY_KEY]: '출제 기록', [SENSE_LEARNING_STATE_KEY]: '의미별 학습',
     [QUIZ_SESSION_KEY]: '이어 풀기', [QUIZ_SESSION_ARCHIVE_KEY]: '이전 풀이 보관함',
+    [EXAM_ATTEMPTS_KEY]: '기출 응답',
   };
   return [...corruptLearningKeys].map(key => names[key] ?? '학습 기록');
 }
@@ -392,6 +399,27 @@ function enqueueLearningStorageTask<T>(task: () => Promise<T>, recover = true, l
   return result;
 }
 
+/** Keep scanned-exam responses in the same serialized journal, without
+ * inventing word/sense IDs or merging them into vocabulary accuracy. */
+export function withExamHistory<T>(operation: (history: ExamHistory) => Promise<T> | T, write = false): Promise<T> {
+  return enqueueLearningStorageTask(async () => {
+    if (pendingLearningWrites.has(EXAM_ATTEMPTS_KEY)) await persistLearningEntries([]);
+    const raw = await readLearningItem(EXAM_ATTEMPTS_KEY);
+    if (getLearningStorageIssue([EXAM_ATTEMPTS_KEY]) || pendingLearningWrites.has(EXAM_ATTEMPTS_KEY))
+      throw new Error('Exam history unavailable');
+    const history: ExamHistory = raw === null ? emptyExamHistory() : JSON.parse(raw);
+    const result = await operation(history);
+    if (write) {
+      if (!isExamHistory(history)) throw new Error('Invalid exam record');
+      const next = JSON.stringify(history);
+      if (next !== raw) await persistLearningEntries([[EXAM_ATTEMPTS_KEY, next]]);
+      if (pendingLearningWrites.has(EXAM_ATTEMPTS_KEY) || getLearningStorageIssue([EXAM_ATTEMPTS_KEY]))
+        throw new Error('Exam history not committed');
+    }
+    return result;
+  });
+}
+
 /** User-requested local export only. Never enumerate storage/auth keys. Raw
  * unreadable values and pending writes are preserved separately for recovery.
  */
@@ -432,7 +460,7 @@ export async function exportLearningBackup(): Promise<LearningBackup> {
 
 export function inspectLearningBackup(text: string): Promise<LearningBackupPreview> {
   return enqueueLearningStorageTask(async () => {
-    const backup = parseLearningBackup(text, BACKUP_RECORD_KEYS, validateLearningValue, [QUIZ_SESSION_ARCHIVE_KEY]);
+    const backup = parseLearningBackup(text, BACKUP_RECORD_KEYS, validateLearningValue, OPTIONAL_BACKUP_KEYS);
     const current = await AsyncStorage.readSnapshot(BACKUP_RECORD_KEYS);
     const preview = previewLearningBackup(backup, current, isEmptyLearningRecord);
     if (pendingLearningWrites.size || await AsyncStorage.getItem(LEARNING_WRITE_JOURNAL_KEY) !== null) preview.conflicts.push("current-pending");
@@ -465,7 +493,7 @@ export function restoreLearningBackup(preview: LearningBackupPreview): Promise<v
   // Capture and revalidate the preview; callers cannot change it while queued.
   const captured = JSON.parse(JSON.stringify(preview)) as LearningBackupPreview;
   return enqueueLearningStorageTask(async () => {
-    const backup = parseLearningBackup(JSON.stringify(captured.backup), BACKUP_RECORD_KEYS, validateLearningValue, [QUIZ_SESSION_ARCHIVE_KEY]);
+    const backup = parseLearningBackup(JSON.stringify(captured.backup), BACKUP_RECORD_KEYS, validateLearningValue, OPTIONAL_BACKUP_KEYS);
     const current = await AsyncStorage.readSnapshot(BACKUP_RECORD_KEYS);
     for (const key of BACKUP_RECORD_KEYS) {
       if (current[key] !== captured.current[key]) throw new Error("Backup preview is stale");
@@ -839,9 +867,12 @@ export async function prepareAdaptiveQuizSession({
     ]);
     const logicAllocatedAt = mode === "sentence-completion" ? Date.now() : undefined;
     const feedback = logicAllocatedAt !== undefined ? buildLogicFeedback(history, undefined, logicAllocatedAt) : undefined;
+    const context = mode === "syn-context" ? await readContextEvidence(history.events ?? []) : undefined;
     const ranked = feedback ? candidates.map(candidate => ({
       ...candidate, priorityMultiplier: candidate.learningKey ? feedback.multipliers[candidate.learningKey] ?? 1 : 1,
-    })) : candidates;
+    })) : context && context.multiplier > 1 ? candidates.map(candidate =>
+      candidate.learningKey === context.key && candidate.scheduleEligible && candidate.learningStatus !== "MASTERED"
+        ? { ...candidate, priorityMultiplier: context.multiplier } : candidate) : candidates;
     // Recalculate from the same queued snapshot used by the selector. When
     // evidence changed, a stats-to-practice request must not become a mixed quiz.
     const scoped = feedback && rangeId === "logic-pattern-practice"
@@ -868,6 +899,16 @@ export async function prepareAdaptiveQuizSession({
     ]);
     return itemNums;
   });
+}
+
+async function readContextEvidence(events: Parameters<typeof examContextEvidence>[1]) {
+  const raw = await readLearningItem(EXAM_ATTEMPTS_KEY);
+  if (!raw || pendingLearningWrites.has(EXAM_ATTEMPTS_KEY) || getLearningStorageIssue([EXAM_ATTEMPTS_KEY])) return;
+  return examContextEvidence(JSON.parse(raw), events, getActiveBookEdition(), Date.now());
+}
+
+export function loadExamContextEvidence() {
+  return enqueueLearningStorageTask(async () => readContextEvidence((await readAdaptiveHistoryUnsafe()).events ?? []));
 }
 
 export async function loadAdaptiveQuizHistory() {
@@ -932,6 +973,9 @@ export function saveQuizSession(session: QuizSession): Promise<void> {
   if (!parseQuizSession(snapshot)) return Promise.reject(new Error("This session cannot be used with current content"));
   return enqueueLearningStorageTask(async () => {
     const previousRaw = await readLearningItem(QUIZ_SESSION_KEY);
+    // A successful answer/navigation write can be followed by an identical
+    // view effect. A pending write or failed read is NOT proof of durability.
+    if (previousRaw === raw && !pendingLearningWrites.size && !getQuizStorageIssue()) return;
     const previous = previousRaw ? parseStoredQuizSession(JSON.parse(previousRaw)) : null;
     if (previous?.sessionId === snapshot.sessionId && previous.completed && !snapshot.completed) return;
     const mergedRaw = JSON.stringify(mergeQuizSessionProgress(previous, snapshot));
@@ -940,7 +984,11 @@ export function saveQuizSession(session: QuizSession): Promise<void> {
       // Keep a conflicting incoming snapshot for diagnosis; never rewrite the
       // already committed answer to match another tab's late UI state.
       entries.push(await archiveSessionEntryUnsafe(raw));
-    } else if (previous && previousRaw && ((!previous.completed && previous.sessionId !== snapshot.sessionId) || JSON.stringify(previous.questions) !== JSON.stringify(snapshot.questions) || !parseQuizSession(previous) || previous.questions.some(q => JSON.stringify(q.item) !== JSON.stringify(getVocabItem(q.item.num))))) {
+    } else if (previous && previousRaw && (
+      (!previous.completed && previous.sessionId !== snapshot.sessionId) ||
+      (JSON.stringify(previous.questions) !== JSON.stringify(snapshot.questions) && !isUnansweredSwap(previous, snapshot)) ||
+      !isQuizSessionContentCurrent(previous)
+    )) {
       // Preserve exact old bytes in the same recoverable transaction as replacement.
       entries.push(await archiveSessionEntryUnsafe(previousRaw));
     }

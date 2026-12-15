@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
 import { LOGIC_SKILL_IDS } from "@/lib/sentence-completion";
+import { chapterTone } from "@/lib/chapter-colors";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
 
 // Exercise the actual setup component without mounting native modules, loading
@@ -39,6 +40,7 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     return React.createElement(tag, {}, props.children);
   };
   const dependencies: Record<string, unknown> = {
+    "@/lib/chapter-colors": { chapterTone },
     react: testReact, "react/jsx-runtime": jsx,
     "react-native": { View: element("div"), Text: element("span"), ScrollView: element("div"), Pressable: element("button"),
       Image: () => null, StyleSheet: { create: (value: unknown) => value }, Platform: { OS: "web" }, Alert: { alert: vi.fn() } },

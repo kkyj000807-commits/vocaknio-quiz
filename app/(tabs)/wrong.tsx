@@ -17,6 +17,7 @@ import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { WordSectionLabel } from "@/components/word-section-label";
+import { ExamFeedback } from "@/components/exam-feedback";
 import { getVocabItem, getSynonymSourceGroups, type VocabItem } from "@/lib/vocab";
 import {
   loadWrongWords,
@@ -190,7 +191,7 @@ export default function WrongScreen() {
             <Text style={s.maskedText}>탭하여 뜻 확인</Text>
           </View>
         )}
-        <WordSectionLabel groups={[item.group]} />
+        <WordSectionLabel groups={[item.group]} book={item.book} />
       </Pressable>
     );
   };
@@ -204,7 +205,7 @@ export default function WrongScreen() {
           <Text style={s.headerSub}>
             {wrongItems.length || logicWords.length
               ? `${wrongItems.length}개 단어 · 논리 복습 ${logicWords.length}문항`
-              : wrongNums.length ? "교재를 불러와 오답을 확인하세요" : "아직 오답이 없어요"}
+              : wrongNums.length ? "교재를 불러와 오답을 확인하세요" : "오답 단어 0개"}
           </Text>
           {wrongNums.length > wrongItems.length && <Text style={s.headerSub}>기록은 있지만 아직 표시할 수 없는 단어 {wrongNums.length - wrongItems.length}개 · 단어장에서 내 교재를 불러오세요.</Text>}
         </View>
@@ -240,15 +241,6 @@ export default function WrongScreen() {
         )}
       </View>
 
-      {wrongItems.length === 0 && logicWords.length === 0 ? (
-        <View style={s.emptyContainer}>
-          <Text style={s.emptyEmoji}>🎯</Text>
-          <Text style={s.emptyTitle}>{wrongNums.length ? '교재를 불러와 주세요' : '오답 단어가 없어요'}</Text>
-          <Text style={s.emptyText}>
-            {wrongNums.length ? '오답 기록은 있지만 단어를 아직 표시할 수 없습니다.' : '문제 풀이에서 틀린 단어가 여기에 자동으로 쌓입니다'}
-          </Text>
-        </View>
-      ) : (
         <FlatList
           data={wrongItems}
           keyExtractor={(item) => item.num.toString()}
@@ -257,7 +249,7 @@ export default function WrongScreen() {
           showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           ListHeaderComponent={
-            <>{logicHeader}{wrongItems.length ? hideMode ? (
+            <><ExamFeedback view="wrong" />{logicHeader}{wrongItems.length ? hideMode ? (
               <View style={s.hideModeInfoBox}>
                 <Text style={s.hideModeInfoText}>
                   뜻 가리기 모드 — 각 카드를 탭하면 뜻이 공개됩니다
@@ -274,8 +266,14 @@ export default function WrongScreen() {
               </View>
             ) : null}</>
           }
+          ListEmptyComponent={!logicWords.length ? <View style={s.emptyContainer}>
+            <Text style={s.emptyEmoji}>🎯</Text>
+            <Text style={s.emptyTitle}>{wrongNums.length ? '교재를 불러와 주세요' : '오답 단어가 없어요'}</Text>
+            <Text style={s.emptyText}>
+              {wrongNums.length ? '오답 기록은 있지만 단어를 아직 표시할 수 없습니다.' : '문제 풀이에서 틀린 단어가 여기에 자동으로 쌓입니다'}
+            </Text>
+          </View> : null}
         />
-      )}
     </ScreenContainer>
   );
 }

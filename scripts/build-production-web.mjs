@@ -33,6 +33,15 @@ await runTask("learning build", ["scripts/build-vocab-learning-v1.4.mjs"]);
 await runTask("definition audit", ["scripts/audit-vocab-definitions.mjs"]);
 await runTask("Korean pronunciation evidence", ["--import", "tsx", "scripts/build-korean-pronunciation.ts"]);
 
+// Production-only derived inputs, never overwrite source assets or reuse an
+// earlier build's Metro inputs. Keep the full public book for existing clients.
+let studyDir = "";
+if (!personalData.requiresAccess && process.env.FINETUNE_DEPLOY_TARGET !== "private") {
+  fs.mkdirSync("output", { recursive: true });
+  studyDir = fs.mkdtempSync(path.resolve("output", "web-study-"));
+  await runTask("compact web study", ["--import", "tsx", "scripts/pack-web-study.ts", studyDir]);
+}
+
 const releaseConfig = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "release.config.json"), "utf8"),
 );
@@ -76,6 +85,7 @@ const result = await runMonitoredNode(
     cwd: process.cwd(),
     env: {
       ...process.env,
+      FINETUNE_WEB_STUDY_INPUT: studyDir,
       EXPO_PUBLIC_RELEASED_AT_KST: releasedAtKst,
       EXPO_PUBLIC_RELEASE_CHANNEL: "production",
     },
@@ -85,6 +95,20 @@ const result = await runMonitoredNode(
 
 if (result.status !== 0) {
   process.exit(result.status ?? 1);
+}
+
+if (studyDir) {
+  const { file, sha256, packed } = JSON.parse(fs.readFileSync(path.join(studyDir, "book.json"), "utf8"));
+  const bytes = fs.readFileSync(path.join(studyDir, "study.json"));
+  const digest = data => crypto.createHash("sha256").update(data).digest("hex");
+  const index = fs.readFileSync(path.join(outputDir, "index.html"), "utf8");
+  const bundle = index.match(/src="\/vocaknio-quiz\/([^"]*entry-[a-f0-9]+\.js)"/)?.[1];
+  if (!bundle || !fs.readFileSync(path.join(outputDir, bundle)).includes(packed.sha256) ||
+      digest(bytes) !== packed.sha256 || digest(fs.readFileSync(path.join(outputDir, file))) !== sha256 ||
+      packed.file !== "data/book/study-" + packed.sha256.slice(0, 16) + ".json") {
+    throw new Error("Web book asset or bundle manifest mismatch");
+  }
+  fs.writeFileSync(path.join(outputDir, packed.file), bytes, { flag: "wx" });
 }
 
 fs.writeFileSync(

@@ -64,7 +64,7 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
     .map(id => rowFor(id, selected.filter(r => meta(r).groupId === id), "group"));
   const modes = [...new Set(selected.map(r => r.mode).concat(days.map(r => r.mode)))].map(id => rowFor(id, selected.filter(r => r.mode === id), "mode"));
   const index = buildAdaptiveEvidenceIndex(history, items.filter(item => !item.mode));
-  const schedules = buildReviewScheduleIndex(history.events ?? [], now);
+  const schedules = buildReviewScheduleIndex(history.events ?? [], now, undefined, history.reviewCheckpoints);
   type WordBucket = { item: LearningItemMeta; modes: AdaptiveItemStats[]; clusters: Map<string, LearningCluster>; unclassified: boolean };
   const wordRows = new Map<string, WordBucket>();
   for (const row of selected) {

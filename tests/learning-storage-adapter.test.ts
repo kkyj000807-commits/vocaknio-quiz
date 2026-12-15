@@ -3,6 +3,7 @@ vi.mock("@react-native-async-storage/async-storage", () => ({ default: {
   getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn(), multiSet: vi.fn(),
 } }));
 import { createLearningStorageAdapter, INDEXED_LEARNING_KEYS, LearningStorageConflictError } from "../lib/learning-storage";
+import { EXAM_ATTEMPTS_KEY } from "../lib/exam-attempts";
 
 type RequestStub = { result?: unknown; onsuccess?: () => void; onerror?: () => void };
 
@@ -122,6 +123,19 @@ function fixture() {
 }
 
 describe("web learning storage adapter", () => {
+  it('adds exam responses to atomic storage without invalidating a pre-exam migration baseline', async () => {
+    const f = fixture();
+    f.raw.set(STATS, 'prior');
+    await f.adapter.getItem(STATS);
+    const original = await f.adapter.exportMigrationOriginalBackup();
+    expect(Object.hasOwn(original!, EXAM_ATTEMPTS_KEY)).toBe(false);
+    const reopened = createLearningStorageAdapter(f.legacy, () => f.env);
+    await reopened.compareAndSet!([{ key: EXAM_ATTEMPTS_KEY, before: null, after: 'exam' }]);
+    expect(await reopened.readSnapshot([EXAM_ATTEMPTS_KEY, STATS])).toEqual({ [EXAM_ATTEMPTS_KEY]: 'exam', [STATS]: 'prior' });
+    expect(await reopened.exportMigrationOriginalBackup()).toEqual(original);
+    expect((await reopened.exportCurrentIndexedBackup())?.[EXAM_ATTEMPTS_KEY]).toBe('exam');
+    expect(f.raw.has(EXAM_ATTEMPTS_KEY)).toBe(false);
+  });
   it('settles a timed-out write even when the browser omits its abort event, preserving records', async () => {
     const f = fixture(); f.raw.set(STATS, 'original'); await f.adapter.getItem(STATS);
     vi.useFakeTimers();

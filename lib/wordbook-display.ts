@@ -6,6 +6,17 @@ const volumeOneSections = new Set([...managed, "APPENDIX", "부록"]);
 const ranks = new Map(bookOrder.headwords.map((word, index) => [word, index]));
 export type DisplayWord = VocabItem & { displaySourceIds?: string[]; displaySourceGroups?: string[]; displayDuplicates?: VocabItem[] };
 
+/** A stable random rank per card until the learner toggles shuffle again. */
+export function shuffledCards<T extends Pick<VocabItem, "num">>(items: readonly T[], seed: number): T[] {
+  const rank = (num: number) => {
+    let x = num ^ Math.imul(Math.floor(num / 0x100000000), 0x9e3779b1) ^ seed;
+    x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+    x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+    return (x ^ (x >>> 16)) >>> 0;
+  };
+  return [...items].sort((a, b) => rank(a.num) - rank(b.num) || a.num - b.num);
+}
+
 export function isVolumeOneWord(item: VocabItem): boolean {
   return item.type === "word" && volumeOneSections.has(item.book?.section ?? item.group);
 }

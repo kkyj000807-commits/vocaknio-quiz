@@ -1,7 +1,11 @@
 import storage from '@/lib/learning-storage';
 import { readPrivateExamContent, writePrivateExamContent } from '@/lib/local-book-file';
+import { findExamItem, summarizeExams, updateExamItem, type ExamHistory, type ExamIdentity,
+  type ExamKind, type ExamSubmission } from '@/lib/exam-attempts';
+import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytics';
+import { withExamHistory } from '@/lib/store';
 
-export type ExamKind = 'vocabulary' | 'logic';
+export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number };
 export type ScannedExamSet = { school: string; year: number; kind: ExamKind; form: string;
   choices: string; sourceSha256: string; questions: ExamQuestionImage[] };
@@ -37,8 +41,9 @@ export async function importExamPack(raw: string) {
   }
 }
 
-export type ExamProgress = { picks: Record<number, number>; revisit: Record<number, boolean> };
-export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {} });
+export type ExamProgress = { picks: Record<number, number>; revisit: Record<number, boolean>;
+  revisions: Record<number, number>; due: Record<number, number> };
+export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {}, revisions: {}, due: {} });
 export function examSetId(set: ScannedExamSet) {
   return `${set.sourceSha256}:${set.year}:${set.kind}`;
 }
@@ -46,9 +51,26 @@ export function examProgressKey(set: ScannedExamSet, number: number, field: 'pic
   if (!set.questions.some(q => q.number === number)) throw new Error('Exam question does not exist');
   return `finetune_private_exam_v1:${examSetId(set)}:${number}:${field}`;
 }
-export async function readExamProgress(set: ScannedExamSet) {
+function identity(set: ScannedExamSet, number: number): ExamIdentity {
+  const { school, year, kind, form, sourceSha256 } = set;
+  return { school, year, kind, form, sourceSha256, number };
+}
+
+async function progressFor(set: ScannedExamSet, history: ExamHistory) {
   const result = emptyExamProgress();
   await Promise.all(set.questions.map(async q => {
+    const item = findExamItem(history, identity(set, q.number));
+    if (item) {
+      if (item.choices !== set.choices.length) throw new Error('Changed exam format');
+      const pick = item.attempts.at(-1)?.pick ?? item.legacyPick;
+      if (pick !== null) result.picks[q.number] = pick;
+      if (item.revisit) result.revisit[q.number] = true;
+      if (item.dueAt !== null) result.due[q.number] = item.dueAt;
+      result.revisions[q.number] = item.revision;
+      return;
+    }
+    // Read only the legacy pair belonging to this verified source and number.
+    // An old pick is not evidence of a first attempt, time, or error cause.
     const [pick, revisit] = await Promise.all([
       storage.getItem(examProgressKey(set,q.number,'pick')), storage.getItem(examProgressKey(set,q.number,'revisit')),
     ]);
@@ -61,10 +83,41 @@ export async function readExamProgress(set: ScannedExamSet) {
   }));
   return result;
 }
-export async function writeExamPick(set: ScannedExamSet, number: number, pick: number) {
-  if (!Number.isInteger(pick) || pick < 1 || pick > set.choices.length) throw new Error('Invalid answer');
-  await storage.setItem(examProgressKey(set, number, 'pick'), String(pick));
+export function readExamProgress(set: ScannedExamSet) {
+  return withExamHistory(history => progressFor(set, history));
 }
-export async function writeExamRevisit(set: ScannedExamSet, number: number, marked: boolean) {
-  await storage.setItem(examProgressKey(set, number, 'revisit'), marked ? '1' : '0');
+export function readExamSummary(now = Date.now()) {
+  return withExamHistory(history => summarizeExams(history, now));
+}
+export function newExamAttemptId(): string {
+  return globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+}
+function writeExamChange(set: ScannedExamSet, number: number, change: Parameters<typeof updateExamItem>[4]) {
+  return withExamHistory(async history => {
+    if (!set.questions.some(q => q.number === number)) throw new Error('Exam question does not exist');
+    const ref = identity(set, number);
+    const progress = await progressFor(set, history);
+    updateExamItem(history, ref, set.choices.length,
+      { pick: progress.picks[number], revisit: progress.revisit[number] }, change);
+    const item = findExamItem(history, ref)!;
+    const pick = item.attempts.at(-1)?.pick ?? item.legacyPick;
+    if (pick !== null) progress.picks[number] = pick;
+    if (item.revisit) progress.revisit[number] = true;
+    else delete progress.revisit[number];
+    if (item.dueAt !== null) progress.due[number] = item.dueAt;
+    else delete progress.due[number];
+    progress.revisions[number] = item.revision;
+    return progress;
+  }, true);
+}
+export function writeExamPick(set: ScannedExamSet, number: number, pick: number, submission?: ExamSubmission) {
+  return writeExamChange(set, number, {
+    id: submission?.id ?? newExamAttemptId(), expectedRevision: submission?.expectedRevision,
+    pick, answer: set.questions.find(q => q.number === number)?.answer, at: Date.now(),
+    elapsedMs: validResponseMs(submission?.elapsedMs) || null, revealed: submission?.revealed ?? false,
+    wrongDelayMs: REVIEW_SCHEDULE_POLICY.wrongDays * 86_400_000,
+  });
+}
+export function writeExamRevisit(set: ScannedExamSet, number: number, marked: boolean, expectedRevision?: number) {
+  return writeExamChange(set, number, { mark: marked, expectedRevision });
 }

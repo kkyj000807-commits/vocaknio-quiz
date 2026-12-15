@@ -1,4 +1,4 @@
-import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, reviewScheduleKey, validLogicChoiceId, validLogicErrorType, validLogicMutation, validLogicPracticeKind, validResponseMs,
+import { ADAPTIVE_POLICY, buildReviewScheduleIndex, calculateLearningNeed, emptyEvidence, eventPerformance, learningDay, mergePerformance, responseBaseline, retainReviewHistory, reviewScheduleKey, validReviewCheckpoints, type ReviewCheckpoints, validLogicChoiceId, validLogicErrorType, validLogicMutation, validLogicPracticeKind, validResponseMs,
   type ItemEvidence, type LearningAnswerEvent, type DailyPerformance, type EvidenceStatus, type LogicErrorType, type LogicMutationType, type LogicPracticeKind } from "./learning-analytics";
 
 export const ADAPTIVE_HISTORY_SCHEMA_VERSION = 1 as const;
@@ -68,6 +68,7 @@ export interface AdaptiveHistory {
   seenSessionIds: string[];
   processedAnswerKeys: string[];
   events?: LearningAnswerEvent[];
+  reviewCheckpoints?: ReviewCheckpoints;
   daily?: Record<string, DailyPerformance>;
 }
 
@@ -150,7 +151,7 @@ type CompactHistory = [
   recentSessions: CompactSession[],
   seenSessionIds: string[],
   processedAnswerKeys: string[],
-  telemetry?: { events: LearningAnswerEvent[]; daily: Record<string, DailyPerformance> },
+  telemetry?: { events: LearningAnswerEvent[]; daily: Record<string, DailyPerformance>; reviewCheckpoints?: ReviewCheckpoints },
 ];
 
 function nonNegativeInteger(value: unknown, fallback = 0): number {
@@ -262,7 +263,7 @@ function sanitizeEvidence(value: ItemEvidence): ItemEvidence {
 function sanitizeEvents(value: LearningAnswerEvent[]): LearningAnswerEvent[] {
   const seen = new Set<string>();
   return Array.isArray(value) ? value.filter(e => e && typeof e.id === "string" && typeof e.mode === "string" && positiveInteger(e.itemNum) && isAdaptiveOutcome(e.outcome) && Number.isFinite(e.answeredAt) && !seen.has(e.id) && !!seen.add(e.id))
-    .slice(-ADAPTIVE_POLICY.recentEventLimit).map(e => {
+    .map(e => {
       const { logicErrorType: storedType, logicChoiceId: storedChoice, logicMutation: storedMutation,
         logicPracticeKind: storedKind, logicFreshContext: storedFresh, logicContextAllocatedAt: storedAllocated, ...event } = e;
       const logicErrorType = validLogicErrorType(storedType, e.mode, e.outcome);
@@ -467,6 +468,8 @@ export function isReadableAdaptiveHistory(value: unknown): boolean {
     !Array.isArray(history.stats) &&
     Array.isArray(history.recentSessions) &&
     Array.isArray(history.seenSessionIds) &&
+    (history.reviewCheckpoints === undefined || (validReviewCheckpoints(history.reviewCheckpoints) &&
+      Array.isArray(history.events) && !!history.revision)) &&
     Array.isArray(history.processedAnswerKeys)
   );
 }
@@ -546,7 +549,8 @@ export function sanitizeAdaptiveHistory(value: unknown): AdaptiveHistory {
       candidate.processedAnswerKeys,
       MAX_PROCESSED_ANSWERS,
     ),
-    ...(candidate.events ? { events: sanitizeEvents(candidate.events) } : {}),
+    ...(candidate.events ? retainReviewHistory(sanitizeEvents(candidate.events),
+      validReviewCheckpoints(candidate.reviewCheckpoints) ? candidate.reviewCheckpoints : undefined) : {}),
     ...(candidate.daily ? { daily: sanitizeDaily(candidate.daily) } : {}),
   };
 }
@@ -592,7 +596,8 @@ export function serializeAdaptiveHistory(history: AdaptiveHistory): string {
     compactSessions,
     safe.seenSessionIds,
     safe.processedAnswerKeys,
-    safe.events || safe.daily ? { events: safe.events ?? [], daily: safe.daily ?? {} } : undefined,
+    safe.events || safe.daily ? { events: safe.events ?? [], daily: safe.daily ?? {},
+      ...(safe.reviewCheckpoints && { reviewCheckpoints: safe.reviewCheckpoints }) } : undefined,
   ];
   return JSON.stringify(compact);
 }
@@ -699,7 +704,8 @@ export function recordAdaptiveAnswer(
     return next;
 
   const processedKey = answerKey(sessionId, mode, itemNum);
-  if (next.processedAnswerKeys.includes(processedKey) || next.events?.some(e => e.id === processedKey)) return next;
+  if (next.processedAnswerKeys.includes(processedKey) || next.events?.some(e => e.id === processedKey) ||
+      (input.targetKey && next.reviewCheckpoints?.[reviewScheduleKey(mode, input.targetKey)]?.[7] === processedKey)) return next;
 
   const stats = getOrCreateStats(next, mode, itemNum);
   const answeredAt = nonNegativeInteger(input.answeredAt ?? Date.now());
@@ -774,7 +780,13 @@ export function recordAdaptiveAnswer(
     ...(logicChoiceId && firstAllocation?.logicAllocatedAt && firstAllocation.logicAllocatedAt <= answeredAt
       ? { logicContextAllocatedAt: firstAllocation.logicAllocatedAt } : {}),
   };
-  next.events = [...(next.events ?? []), event].sort((a, b) => a.answeredAt - b.answeredAt).slice(-ADAPTIVE_POLICY.recentEventLimit);
+  const events = [...(next.events ?? []), event];
+  if (delayed || (events.length > 1 && events[events.length - 2].answeredAt > answeredAt)) {
+    events.sort((a, b) => a.answeredAt - b.answeredAt);
+  }
+  const retained = retainReviewHistory(events, next.reviewCheckpoints);
+  next.events = retained.events;
+  if (retained.reviewCheckpoints) next.reviewCheckpoints = retained.reviewCheckpoints;
   const day = learningDay(event.answeredAt);
   const dayKey = `${day}\u0000${event.groupId}\u0000${mode}`;
   const daily = { ...(next.daily ?? {}) };
@@ -1222,7 +1234,7 @@ function selectWeightedItemNums(options: SelectAdaptiveItemNumsOptions): number[
   const index = buildAdaptiveEvidenceIndex(history, candidates);
   const baseline = responseBaseline(history.events ?? [], options.mode);
   const now = options.now ?? Date.now();
-  const schedules = buildReviewScheduleIndex((history.events ?? []).filter(event => event.mode === options.mode), now);
+  const schedules = buildReviewScheduleIndex(history.events ?? [], now, undefined, history.reviewCheckpoints, options.mode);
   const random = options.random ?? Math.random;
   const legacy = new Set(options.legacyWrongNums ?? []);
   const recent = new Set(history.recentSessions.filter(s => s.mode === options.mode).slice(-3).flatMap(s => s.itemNums));

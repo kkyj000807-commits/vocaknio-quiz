@@ -21,6 +21,7 @@ import {
   type QuizMode,
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
+import { chapterTone } from "@/lib/chapter-colors";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
 
 const DEFAULT_RANGE_ID = "all";
@@ -123,22 +124,25 @@ export default function HomeScreen() {
           <View style={s.rangeGrid}>
             {SETUP_RANGES.map((r) => {
               const active = selectedRange === r.id;
+              const tone = chapterTone(r.kind === "idioms" ? "숙어" : r.group, colors.background);
               return (
                 <Pressable
                   key={r.id}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
-                  style={[s.rangeCard, active && s.rangeCardActive]}
+                  style={[s.rangeCard, active && s.rangeCardActive, active && tone && {
+                    borderColor: tone.ink, backgroundColor: tone.tint,
+                  }]}
                   onPress={() => {
                     haptic();
                     setSelectedRange(r.id);
                   }}
                 >
-                  {active && <View style={s.rangeGlow} />}
-                  <Text style={[s.rangeLabel, active && s.rangeLabelActive]}>
+                  {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
+                  <Text style={[s.rangeLabel, active && s.rangeLabelActive, active && tone && { color: tone.ink }]}>
                     {r.label}
                   </Text>
-                  {active && <View style={s.rangeCheckDot} />}
+                  {active && <View style={[s.rangeCheckDot, tone && { backgroundColor: tone.ink }]} />}
                 </Pressable>
               );
             })}
@@ -414,17 +418,12 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       borderColor: (colors.primary as string) + "80",
       backgroundColor: (colors.primary as string) + "15",
     },
-    rangeGlow: {
+    rangeMark: {
       position: "absolute",
-      top: -10,
-      left: -10,
-      width: 50,
-      height: 50,
-      borderRadius: 25,
-      backgroundColor: (colors.primary as string) + "25",
+      top: 10, bottom: 10, left: 5, width: 3, borderRadius: 2,
     },
     rangeLabel: {
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: "700",
       color: colors.muted as string,
       letterSpacing: 0.3,
