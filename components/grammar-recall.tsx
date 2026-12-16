@@ -55,6 +55,8 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
   const restoreY = useRef<number | null>(null);
   const returnChapter = useRef<number | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  const [savedNote, setSavedNote] = useState<string | null>(null);
+  const [listFloor, setListFloor] = useState(0);
   const [compact, setCompact] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -82,7 +84,17 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
   const dirty = (editing !== null || shown) && memo !== (record?.note ?? "");
   function move(next: typeof grammarTopics) {
     if (writing.current) return;
+    setListFloor(0); setSavedNote(null);
     setEditing(null); setRound(next); setPos(0); setShown(false); setDraft(""); setMemo(""); setNotice("");
+  }
+  function openMemo(id: string) {
+    // Preserve the visible list even when shortening its last note would
+    // otherwise clamp the scroll offset. Discard the floor on navigation.
+    if (Platform.OS === "web") {
+      const list = scroll.current?.getScrollableNode() as HTMLElement | undefined;
+      if (list) setListFloor(list.scrollTop + list.clientHeight);
+    }
+    setSavedNote(null); setEditing(id); setMemo(progress?.[id]?.note ?? ""); setNotice("");
   }
   async function write(edit: { note: string } | { mark: GrammarMark }) {
     if (writing.current || !activeId || !progress) return;
@@ -95,8 +107,9 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
         setShown(false); setDraft(""); setMemo(""); setNotice("");
         setPos(pos + 1);
       } else {
+        setSavedNote(editing);
         setEditing(null);
-        setNotice("이 기기에 저장했습니다.");
+        setNotice(editing ? "" : "이 기기에 저장했습니다.");
       }
     } catch {
       setNotice("저장하지 못했습니다. 입력을 복사한 뒤 다시 열어 주세요.");
@@ -188,7 +201,8 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
       }
     }}
     keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets
-    contentContainerStyle={{ padding: width >= 700 ? 20 : STUDY_PAGE_GUTTER, paddingBottom: SCROLL_END_PADDING, gap: 14 }}>
+    scrollEnabled={!(editing && Platform.OS === "web")}
+    contentContainerStyle={{ minHeight: listFloor, padding: width >= 700 ? 20 : STUDY_PAGE_GUTTER, paddingBottom: SCROLL_END_PADDING, gap: 14 }}>
     {!nav && <View style={row}>
       {["문법 목차", "논리 목차"].map((label, i) => <View key={label} style={{ flex: 1 }}>
         {button(label, () => onSubject(i === 1), logic === (i === 1))}
@@ -212,7 +226,7 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
         </Pressable>;
       })}
     </View>}
-    {!!notice && <Text accessibilityLiveRegion="polite" style={small}>{notice}</Text>}
+    {!!notice && !(editing && Platform.OS === "web") && <Text accessibilityLiveRegion="polite" style={small}>{notice}</Text>}
     {progress && (topic ? <>
       <Text style={small}>인출 · {logic ? logicChapters[topic.chapter].page + "쪽" : grammarChapters[topic.chapter].title} · {pos + 1}/{round.length}</Text>
       <Text style={heading}>{logic ? logicChapters[topic.chapter].label : printedTopicNumber(topic.id) + "  " + topic.title}</Text>
@@ -250,15 +264,18 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
           progress[t.id]?.mark === "known" ? " · 기억남" : ""), () => move([t]))
         : <View key={t.id} style={card}>
           <Text style={{ ...text, fontWeight: "700" }}>{logic ? t.title : printedTopicNumber(t.id) + "  " + t.title}</Text>
-          {editing === t.id ? memoEditor() : <>
+          {editing === t.id && Platform.OS !== "web" ? memoEditor() : <>
             {progress[t.id]?.note && <Text selectable style={text}>{progress[t.id].note}</Text>}
             <Pressable accessibilityRole="button" accessibilityLabel={t.id + " 메모"} disabled={blocked}
-              style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center" }}
-              onPress={() => { setEditing(t.id); setMemo(progress[t.id]?.note ?? ""); setNotice(""); }}>
+              style={{ flexDirection: "row", minHeight: MIN_TOUCH_TARGET, alignItems: "center", gap: 8 }}
+              onPress={() => openMemo(t.id)}>
               <Text style={{ ...small, color: c.primary, fontWeight: "700" }}>{progress[t.id]?.note ? "메모 수정" : "＋ 메모"}</Text>
+              {savedNote === t.id && <Text accessibilityLiveRegion="polite" numberOfLines={1}
+                style={{ ...small, flex: 1, textAlign: "right" }}>이 기기에 저장했습니다.</Text>}
             </Pressable>
           </>}
         </View>)}
+      {editing && Platform.OS === "web" && memoEditor()}
     </> : <>
       <View style={line}>
         <Text style={small}>{logic ? "20장 · 메시지 " + topics.filter(t => progress[t.id]?.note).length + "/20" : grammarChapters.length + "장 · " + grammarTopics.length + "항목"}</Text>
