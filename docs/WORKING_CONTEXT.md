@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 04:01:55 KST · K23 목차 메모 위치 고정 · 운영 확인
+
+- 사용자 사진 GP 024. a28b320 로컬 390×720 첫 저장 +34px, 편집 +114px, 단축 +34px. components/grammar-recall.tsx 한 파일에서 목록과 웹 편집기 분리·높이 보전·저장 문구 행 내부 표시. 저장 계약 변경 없음.
+- 영향 44건, ESLint, node scripts/verify-project.mjs (1037 PASS / 1 skipped), pnpm security:audit, node scripts/build-production-web.mjs output/dec17-memo-web 및 감사 모두 exit 0. source f5f59e9656a2a395ac2a6c1719a78c2faa806571 → gh-pages 4eb2563cbee3ebb148a4ce9e277dba91812691ed, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49878975667) success. release 1.0/1.29 clean 및 공개 자산 확인.
+- output/dec17-memo-pages.cjs exit 0. 운영 격리 Chromium 모바일 모사: GP024 첫 저장/편집/취소/단축/긴 메모 이동 0px, GP025·논리7 메모와 인출 및 V301 20문항 복원 PASS. 실물 iPhone Safari·한글 키보드 NOT_VERIFIED. 문서 커밋은 배포 제외.
+
 ### 2026-12-17 · G20/K21/R22 · 목차·메모·압축 복습 운영 확인 03:46:10 KST
 
 - G20 사진 목차 → 하단 목차(기존 grammar 경로) → 문법 GP 24장 120항목/논리 20장 7–171쪽, 암기·인출, 사용자가 저장한 메시지의 첫 표현 차이(공백 제외), 다시 보기. 사진·필기·강의 본문 제외. 별도 논리 키, 기존 GP 키 유지. K21 사진 025 메모 가림 → 웹 편집기 visualViewport 높이 및 이동 반영. components/grammar-recall.tsx, lib/grammar-recall.ts, lib/learning-storage-core.ts, app/(tabs)/_layout.tsx.
