@@ -3,6 +3,8 @@ import vocabMetaRaw from "@/assets/vocab-meta-v1.4.json";
 import { makePersonalStudyItems, makeRetiredPersonalReferenceItems } from "@/lib/personal-vocab";
 import type { BookEntry } from "@/lib/book-edition";
 import { unpackVocabRow, type PackedVocabRow } from "@/lib/packed-study";
+import appendixSeries from "@/data/appendix-series.json";
+import appendixSound from "@/data/appendix-pronunciation.json";
 
 export type VocabGroup =
   | "V101"
@@ -86,6 +88,7 @@ export interface VocabItem extends RawVocabItem {
   book?: BookEntry;
   localBook?: boolean;
   referenceOnly?: boolean;
+  appendixSeries?: boolean;
   k_short: string;
   category: string;
   type: "word" | "idiom" | "phrase";
@@ -148,6 +151,28 @@ for (const collection of [makeRetiredPersonalReferenceItems(), WORDBOOK_VOCAB]) 
     VOCAB_BY_ID.set(item.id, item);
   }
 }
+// Frozen numbers in the source data are not display positions. An identical
+// word/gloss pair in the two lists reuses one record. No legacy row is rewritten.
+const seriesMembers = new Map<string, VocabItem[]>();
+for (const [rangeId, rows] of Object.entries(appendixSeries)) {
+  const members = (rows as [number, string, string][]).map(([num, w, k]) => {
+    const prior = VOCAB_BY_NUM.get(num);
+    if (prior) {
+      if (!prior.appendixSeries || prior.w !== w || prior.k !== k) throw new Error("Appendix identity collision");
+      return prior;
+    }
+    const id = "final-word:" + num;
+    if (VOCAB_BY_ID.has(id)) throw new Error("Appendix ID collision");
+    const readings: Record<string, string[]> = appendixSound.entries;
+    const item: VocabItem = { id, num, w, k, k_short: k, p: readings[w.toLowerCase()][0], s: [], type: "word", group: "APPENDIX",
+      category: "APPENDIX", conceptId: "", conceptLabel: "", majorConceptLabel: "", sourceIndex: -1,
+      sourceNumber: id, appendixSeries: true };
+    VOCAB_BY_NUM.set(num, item);
+    VOCAB_BY_ID.set(id, item);
+    return item;
+  });
+  seriesMembers.set(rangeId, members);
+}
 let studyItems: VocabItem[] = WORDBOOK_VOCAB;
 let studyRevision = 0;
 const studyListeners = new Set<() => void>();
@@ -204,6 +229,9 @@ export const RANGES: VocabRange[] = [
     count: VOCAB.length,
     kind: "all",
   },
+  ...Array.from(seriesMembers, ([id, members]) => ({
+    id, label: "APPENDIX " + id.slice(-3), start: 0, end: -1, count: members.length, kind: "section" as const,
+  })),
 ];
 
 export const CORE_RANGES = [
@@ -341,6 +369,8 @@ export function getVocabItem(num: number): VocabItem | undefined {
 }
 
 export function getRangeItems(range: VocabRange): VocabItem[] {
+  const series = seriesMembers.get(range.id);
+  if (series) return series.slice();
   if (studyItems !== WORDBOOK_VOCAB) {
     if (range.id === 'book-b') return studyItems.filter(item => item.book?.section === '보카바이블 B');
     if (range.kind === 'all') return studyItems;

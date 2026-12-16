@@ -518,14 +518,24 @@ function makeQuestion(
   return validateQuestion(question) ? question : null;
 }
 
+function withinRange(pool: VocabItem[], nums?: readonly number[]) {
+  if (!nums) return pool;
+  const allowed = new Map(pool.map(item => [item.num, item]));
+  return [...new Set(nums)].flatMap(num => allowed.get(num) ?? []);
+}
+
 function resolvePool(options: BuildQuizOptions): VocabItem[] {
+  if (options.rangeId?.startsWith("final-")) {
+    const range = RANGES.find(r => r.id === options.rangeId);
+    if (!range || (options.mode !== "kor-choice" && options.mode !== "flashcard") || options.choiceLang === "english") return [];
+    const pool = getRangeItems(range);
+    return withinRange(pool, options.itemNums);
+  }
   if (options.rangeId?.startsWith("idioms-")) {
     const section = IDIOM_QUIZ_RANGES.find(r => r.id === options.rangeId);
     if (!section || options.mode === "sentence-completion") return [];
     const pool = printedQuizPool(section.label, true) ?? [];
-    if (!options.itemNums) return pool;
-    const allowed = new Map(pool.map(item => [item.num, item]));
-    return [...new Set(options.itemNums)].flatMap(num => allowed.get(num) ?? []);
+    return withinRange(pool, options.itemNums);
   }
   if (options.itemNums) {
     return [...new Set(options.itemNums)]
@@ -805,6 +815,9 @@ export function isContextSynonymSnapshot(q: QuizQuestion): boolean {
 }
 
 export function validateQuestion(question: QuizQuestion): boolean {
+  if (question.item.appendixSeries && !(question.mode === 'flashcard'
+    ? question.answerKind === 'self' && question.correct === question.item.k
+    : question.mode === 'kor-choice' && question.answerKind === 'meaning' && question.correct === question.item.k)) return false;
   if (isContextSynonymMode(question.mode) && (!isContextSynonymSnapshot(question) ||
     !getContextSynonymSenses(question.item).some(sense => sense.id === question.sense?.id))) return false;
   if (question.item.localBook && (question.mode !== 'flashcard' || question.answerKind !== 'self' ||

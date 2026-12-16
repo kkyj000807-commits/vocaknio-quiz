@@ -54,6 +54,13 @@ export function WordbookPractice({ scope, label, items, learningState, hasLocalC
         : availability.failed ? '이 유형의 문제 수를 확인하지 못했어요.'
         : available === undefined ? '출제 가능한 문제 확인 중…' : available === 0 ? '이 범위에는 해당 유형의 문제가 없어요. 다른 유형을 선택해 주세요.'
         : actualCount < count ? `이 범위에서는 ${actualCount}문제를 풀 수 있어요.` : `현재 범위에서 ${actualCount}문제를 풉니다.`}</Text>
+      {scope.rangeId.startsWith('final-') && !searchPending && items.length > 0 && (
+        <Pressable accessibilityRole="button" accessibilityLabel="뜻 가리고 복습"
+          onPress={() => router.push(buildWordbookPracticeHref(scope, 'flashcard', Math.min(count, items.length)) as Href)}
+          style={[styles.start, { backgroundColor: colors.primary }]}>
+          <Text style={styles.startText}>뜻 가리고 복습</Text>
+        </Pressable>
+      )}
       {availability.failed && !searchPending ? <Pressable accessibilityRole="button" onPress={availability.retry}
         style={[styles.start, { backgroundColor: colors.primary }]}>
         <Text style={styles.startText}>다시 확인</Text>

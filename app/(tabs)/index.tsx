@@ -37,6 +37,8 @@ export default function HomeScreen() {
   const [idiomRange, setIdiomRange] = useState("idioms-all");
   const [selectedCount, setSelectedCount] = useState(10);
   const extraCards = selectedRange === "idioms" && idiomRange === "idioms-extra";
+  const appendix = selectedRange.startsWith('final-');
+  const unsupported = appendix && selectedMode !== 'kor-choice';
 
   const haptic = useCallback(() => {
     if (Platform.OS !== "web") {
@@ -133,7 +135,7 @@ export default function HomeScreen() {
           <View style={s.rangeGrid}>
             {SETUP_RANGES.map((r) => {
               const active = selectedRange === r.id;
-              const tone = chapterTone(r.kind === "idioms" ? "숙어" : r.group, colors.background);
+              const tone = chapterTone(r.kind === "idioms" ? "숙어" : r.id.startsWith("final-") ? "부록" : r.group, colors.background);
               return (
                 <Pressable
                   key={r.id}
@@ -212,14 +214,15 @@ export default function HomeScreen() {
               s.startBtn,
               pressed && { opacity: 0.9, transform: [{ scale: 0.98 }] },
             ]}
-            onPress={handleStart}
+            onPress={unsupported ? () => setSelectedMode("kor-choice") : handleStart}
           >
             <View style={s.startGlow} />
-            <Text style={s.startBtnText}>{extraCards ? "뜻 가리고 복습" : "문제 풀기"}</Text>
+            <Text style={s.startBtnText}>{unsupported ? "뜻 고르기로 전환" : extraCards ? "뜻 가리고 복습" : "문제 풀기"}</Text>
             <Text style={s.startBtnArrow}>→</Text>
           </Pressable>
           <Text style={s.startNote}>
-            {extraCards ? "추가 숙어는 직접 뜻을 떠올리고 확인하는 카드로 복습합니다."
+            {appendix ? "APPENDIX는 원문 뜻 고르기와 단어장 뜻 가리기로 학습합니다."
+              : extraCards ? "추가 숙어는 직접 뜻을 떠올리고 확인하는 카드로 복습합니다."
               : selectedMode === "sentence-completion"
               ? "문제 → 근거·판별 기준 확인 → 통계에서 약점 복습"
               : selectedMode === "syn-context-basic"

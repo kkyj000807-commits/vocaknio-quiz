@@ -6,12 +6,12 @@ import manifest from '../assets/public-book-manifest.json';
 import { inspectPublicBook } from '../lib/public-book';
 import { createIntegratedWordbook, activateRevisedBook } from '../lib/integrated-wordbook';
 import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB, IDIOM_QUIZ_RANGES, STUDY_QUIZ_MODES, normalizeWord } from '../lib/vocab';
-import { practiceCandidate } from '../lib/wordbook-practice';
+import { practiceCandidate, getWordbookPracticeItems } from '../lib/wordbook-practice';
 import { getWordbookContextDrill } from '../lib/wordbook-context-drill';
 import { getContextSynonymSenses } from '../lib/sense-questions';
 import { createEmptySenseLearningState } from '../lib/learning-state';
 import { selectAdaptiveItemNums, createEmptyAdaptiveHistory } from '../lib/adaptive-quiz';
-import { getQuizCandidateItems, buildQuizQuestions } from '../lib/quiz-engine';
+import { getQuizCandidateItems, buildQuizQuestions, validateQuestion } from '../lib/quiz-engine';
 import { createEmptyQuestionViewState, parseQuizSession, isQuizSessionContentCurrent } from '../lib/quiz-session';
 
 it('preserves the complete ordered registry and restores 20 actual V301 synonym questions', async () => {
@@ -23,6 +23,44 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     .filter(item => item.book && !ids.has(item.id)).map(item => ({ ...item, book: { ...item.book!, historical: true } }));
   activateRevisedBook(data.historical, data.current);
   assert.deepStrictEqual(getStudyVocab(), [...current, ...historical]);
+
+  const combined = new Set<number>();
+  const heads = new Set<string>();
+  for (const [rangeId, length, digest] of [
+    ['final-001', 800, 'd4f5d33d02d422abdedc3c3ac389182563f0c67335dc898ad2e1841b48e77733'],
+    ['final-002', 1439, '5ecc5a3f1840b7b3fd9ee6812a255215d8878246fdac4ef09be73fa7890945be'],
+  ] as const) {
+    const scope = { rangeId, concept: '', bookmarksOnly: false, includeMastered: false, query: '' };
+    const cards = getWordbookPracticeItems(scope, new Set(), null);
+    const words = cards.map(item => item.w.trim().toLowerCase());
+    assert.equal(words.length, length);
+    assert.equal(new Set(words).size, length);
+    assert.equal(createHash('sha256').update(cards.map(row => row.w + ':' + row.k).join('|')).digest('hex'), digest);
+    const members = new Set(cards.map(row => row.num));
+    for (const row of cards) {
+      assert.ok(row.k.trim());
+      assert.match(row.p, /^\/[^/]+\/( · \/[^/]+\/)*$/u, row.w);
+      if (row.w === 'resume') assert.equal(row.p, '/rɪˈzum/');
+      combined.add(row.num);
+      heads.add(row.w.toLowerCase());
+    }
+    const opts = { mode: 'kor-choice', count: 10, rangeId } as const;
+    const questions = buildQuizQuestions(opts);
+    assert.equal(questions.length, 10);
+    for (const q of questions) assert.ok(members.has(q.item.num) && q.item.appendixSeries && q.item.k === q.correct && validateQuestion(q));
+    const one = cards[0];
+    const itemNums = [one.num, VOCAB.find(row => !members.has(row.num))!.num];
+    assert.deepEqual(getQuizCandidateItems({ ...opts, itemNums }), [one]);
+    assert.deepEqual(getQuizCandidateItems({ ...opts, mode: 'syn-choice' }), []);
+    assert.deepEqual(getQuizCandidateItems({ ...opts, itemNums: [] }), []);
+    assert.deepEqual(getQuizCandidateItems({ ...opts, rangeId: 'final-003' }), []);
+    const flash = buildQuizQuestions({ ...opts, itemNums, mode: 'flashcard' });
+    assert.equal(flash.length, 1);
+    assert.equal(flash[0].item.num, one.num);
+    assert.ok(validateQuestion(flash[0]));
+  }
+  assert.equal(combined.size, 1884);
+  assert.equal(heads.size, 1874);
 
   const idioms = data.current.entries.filter(e => e.section === '숙어');
   const union = new Set<number>();

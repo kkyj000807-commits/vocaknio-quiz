@@ -241,7 +241,7 @@ function WordCard({
 
       <View style={s.metadataRow}>
         <View style={s.sourceMetadata}>
-          <Text style={s.numText}>{nested ? "다른 용법" : item.book ? `#${item.book.printedNumber ?? item.book.order}` : item.localBook ? "내 교재 · 빠른 암기" : item.referenceOnly ? "추가 단어 · 검수 중" : `#${item.num}`}</Text>
+          <Text style={s.numText}>{nested ? "다른 용법" : item.book ? `#${item.book.printedNumber ?? item.book.order}` : item.appendixSeries ? "APPENDIX" : item.localBook ? "내 교재 · 빠른 암기" : item.referenceOnly ? "추가 단어 · 검수 중" : `#${item.num}`}</Text>
           {item.book ? <Text style={[s.numText, tone && { color: tone.ink, fontWeight: "700" }]}>
             {subchapter === "추가 숙어" ? subchapter : subchapter && tone
               ? `숙어 · ${subchapter}` : section}
@@ -435,7 +435,8 @@ export default function WordbookScreen() {
   const revisedIdiomCount = edition.sourceCounts['숙어'];
   const rangeOptions = useMemo(() => edition.privateContent ? [RANGE_OPTIONS.find(range => range.id === 'all')!,
     ...edition.sections.filter(section => section !== '보카바이블 B').map(section => RANGE_OPTIONS.find(range => section === '숙어' ? range.kind === 'idioms'
-      : section === '보카바이블 B' ? range.id === 'book-b' : (range.group === 'APPENDIX' ? '부록' : range.group) === section)!)] : RANGE_OPTIONS, [edition]);
+      : section === '보카바이블 B' ? range.id === 'book-b' : (range.group === 'APPENDIX' ? '부록' : range.group) === section)!),
+    ...RANGE_OPTIONS.filter(range => range.id.startsWith('final-'))] : RANGE_OPTIONS, [edition]);
   const VOCAB = useStudyVocab();
   const VOCAB_HEADWORD_COUNT = useMemo(() => edition.privateContent ? 0 : new Set(VOCAB.map(item => item.w)).size, [VOCAB, edition.privateContent]);
   const [searchDraft, setSearchDraft] = useState('');
@@ -842,7 +843,7 @@ export default function WordbookScreen() {
         >
           {rangeOptions.map((item, index) => {
             const active = selectedRange === index;
-            const tone = chapterTone(item.kind === "idioms" ? "숙어" : item.group, colors.background);
+            const tone = chapterTone(item.kind === "idioms" ? "숙어" : item.id.startsWith("final-") ? "부록" : item.group, colors.background);
             return (
             <TouchableOpacity
               key={item.id}
@@ -878,7 +879,7 @@ export default function WordbookScreen() {
                   },
                 ]}
               >
-                {getRangeChipLabel(item)}{edition.privateContent && item.id !== 'all' ? ` ${(item.kind === 'idioms' ? revisedIdiomCount ?? edition.sourceCounts['숙어'] : edition.sourceCounts[item.bookSection ?? (item.group === 'APPENDIX' ? '부록' : item.group ?? '')])?.toLocaleString() ?? ''}` : ''}
+                {getRangeChipLabel(item)}{item.id.startsWith('final-') ? ' ' + item.count.toLocaleString() : edition.privateContent && item.id !== 'all' ? ` ${(item.kind === 'idioms' ? revisedIdiomCount ?? edition.sourceCounts['숙어'] : edition.sourceCounts[item.bookSection ?? (item.group === 'APPENDIX' ? '부록' : item.group ?? '')])?.toLocaleString() ?? ''}` : ''}
               </Text>
             </TouchableOpacity>
             );

@@ -39,6 +39,13 @@ const recall = {
 beforeEach(() => { pronunciation.get.mockReset().mockReturnValue("커프리셔스"); });
 
 describe("pronunciation study aid stays out of unanswered recall prompts", () => {
+  it("renders the supplement IPA with a reading aid only after grading or in study", () => {
+    const row = { id: "final-word:850000001", w: "abate", p: "/əˈbeɪt/", appendixSeries: true };
+    const answer = renderToStaticMarkup(<WordPronunciation item={row} context="answer" />);
+    expect(answer).toContain(row.p);
+    expect(answer).toContain("≈");
+    expect(renderToStaticMarkup(<WordPronunciation item={row} context="question" />)).not.toContain("≈");
+  });
   it("prefers the device book's exact pronunciation and never fills its missing fields from old data", () => {
     const book = { id: 'study-1', order: 1, section: 'V101', word: item.w, appIds: [], concept: '', chunk: '', chapter: null,
       automaticGrading: false, pronunciation: { ipa: '/book/', korean_pronunciation: '≈ 책발음', pronunciation_status: null } };

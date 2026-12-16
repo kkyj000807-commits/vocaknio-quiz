@@ -176,6 +176,9 @@ export async function loadVocabDefinition(itemId: string, bookWord?: string): Pr
   // Display-only dictionary reference: never overwrite a book ID or approve a quiz sense.
   if (bookWord?.trim()) return loadBookReference(bookWord);
   const vocabItem = VOCAB_BY_ID.get(itemId);
+  // These series supply the word and answer only. Dictionary senses are
+  // display-only references, not alternative answers or learner identities.
+  if (vocabItem?.appendixSeries) return loadBookReference(vocabItem.w);
   // Private source references have no approved dictionary group/row pointer.
   // This is intentional absence, not a failed request for personal.json.
   if (!vocabItem || vocabItem.referenceOnly) return null;

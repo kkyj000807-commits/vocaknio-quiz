@@ -123,6 +123,7 @@ let layoutRevision = -1;
 let layoutHasBook = false;
 const orderedRanges = new Map<string, VocabItem[]>();
 function getOrderedRange(range: VocabRange, includeLegacy: boolean, bookmarksOnly: boolean) {
+  if (range.id.startsWith("final-")) return getRangeItems(range);
   const revision = getStudyRevision();
   if (revision !== layoutRevision) {
     orderedRanges.clear();

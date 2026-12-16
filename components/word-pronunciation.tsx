@@ -2,12 +2,13 @@ import React from "react";
 import { Platform, StyleSheet, Text, View, type StyleProp, type TextStyle } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { getKoreanPronunciation } from "@/lib/korean-pronunciation-data";
+import { getKoreanPronunciation as approximateReading } from "@/lib/korean-pronunciation";
 import type { BookEntry } from "@/lib/book-edition";
 import { PronunciationButton } from "@/components/pronunciation-button";
 
 /** Study/answer only. The required context prevents a pronunciation hint in a prompt. */
 export function WordPronunciation({ item, context, ipaStyle }: {
-  item: { id: string; w: string; p: string; book?: BookEntry };
+  item: { id: string; w: string; p: string; book?: BookEntry; appendixSeries?: boolean };
   context: "study" | "answer" | "question";
   ipaStyle?: StyleProp<TextStyle>;
 }) {
@@ -17,7 +18,7 @@ export function WordPronunciation({ item, context, ipaStyle }: {
   if (!ipa && !book) return null;
   const korean = context === "question" ? null : book
     ? book.pronunciation?.korean_pronunciation?.replace(/^≈\s*/, '') || null
-    : getKoreanPronunciation(item);
+    : item.appendixSeries ? appendixReading(ipa) : getKoreanPronunciation(item);
   return <View style={s.row}>
     <Text style={[s.ipa, { color: colors.primary }, ipaStyle]}>{ipa || 'IPA 미확인'}</Text>
     {korean && <Text
@@ -26,6 +27,11 @@ export function WordPronunciation({ item, context, ipaStyle }: {
       style={[s.korean, { color: colors.metadata ?? colors.muted }]}
     >≈ {korean}</Text>}
   </View>;
+}
+
+function appendixReading(ipa: string | undefined) {
+  const parts = ipa?.split(" · ").map(part => approximateReading(part));
+  return parts?.length && parts.every(Boolean) ? parts.join(" · ") : null;
 }
 
 /** Only the precisely linked row supplies written pronunciation. A bare answer

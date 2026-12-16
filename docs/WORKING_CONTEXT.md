@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · A17 / P17 / L17
+
+- D16 / U17 / L02 / S16 운영 확인 00:37:30 KST: source 2551b52e22228b1bfd4eaa03bae7569f6e5dc1bf, gh-pages 519b80436b8883b4c417e51a5163b98d75ad0b13, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49834715102) 성공. 감사·해시·실서비스 Chrome 모사: 숙어 101/601/추가, 예문 2모드 채점·회전·복원, 테마, 9카드, V301 20문제 1회 응답 복원 PASS. 실제 시험자료는 로컬 격리 검사만.
+- A17 사용자 “기존 공개 사이트에 단어·뜻 그대로 반영”: APPENDIX SERIES 001/002만 추가. 원문 순서·표기·뜻 800+1439(줄바꿈 superannuated 한 항목), 철자 대소문자 무시 표제어 1874, 동일 표기+뜻 355쌍은 번호 공유, 기존 교재 번호 불변. data/appendix-series.json, lib/vocab·quiz-engine·wordbook-practice, 홈·단어장. 뜻 고르기/뜻 가리기만, 이전 편집안 폐기. D-10/PDF 미배포.
+- P17 “발음 비어있냐 … 소리”: appendix-pronunciation·word-pronunciation 및 pronunciation-playback. 교재 IPA 1725, ipa-dict en_US 101, 뜻에 맞춘 선택/정렬 14, 편집 전사 34. 전체 IPA 존재와 발음 정확성 전수 청취는 다름. L17 lib/vocab-definitions: 사전 참고 전용 연결(1874 중 정의 1731·동의어 있는 표제어 1474·사전 예문 1179), 개별 뜻 검수/예문 보충 미완.
+- 직렬 영향 335/335, eslint 0 errors·기존 경고 2, node scripts/verify-project.mjs Tests  1022 passed | 1 skipped (1023), pnpm security:audit (각 exit 0). 다음: 새 출력 감사, 모바일 브라우저·배포·운영 검증. iOS/Samsung 실기기 미검증.
+
 ### 2026-12-17 00:25 KST · f3c5006 기반
 
 - U17 “관용어 안에서도 하부 범주” → 문풀 설정/출제/표기: 전체·101~601·부록·추가 숙어. 채점 근거 없는 추가 숙어는 뜻 가리기 전용.

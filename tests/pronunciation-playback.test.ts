@@ -4,7 +4,7 @@ import { DEFAULT_PRONUNCIATION } from "@/lib/pronunciation-preference";
 
 function fixture() {
   let voices = [{ lang: "en-US", name: "Microsoft Aria Natural", voiceURI: "aria" }] as SpeechSynthesisVoice[];
-  class Utterance { constructor(public text: string) {} }
+  class Utterance { voice: SpeechSynthesisVoice | null = null; constructor(public text: string) {} }
   const synthesis = { speak: vi.fn(), cancel: vi.fn(), getVoices: () => voices, paused: false, resume: vi.fn() };
   let rejectPlay!: (reason: Error) => void;
   const audios: Audio[] = [];
@@ -49,16 +49,37 @@ describe("shared pronunciation playback", () => {
     utterance.onend();
     expect(request.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: false, source: "synthesis", failed: false });
   });
-  it("reports a synthesized end before start as retryable without canceling or claiming playback", () => {
+  it("retries silent pre-start endings once without canceling or claiming playback", () => {
     const f = fixture();
     const request = f.start();
     const utterance = f.synthesis.speak.mock.calls[0][0];
     utterance.onend();
+    expect(f.synthesis.speak).toHaveBeenCalledTimes(2);
+    f.synthesis.speak.mock.calls[1][0].onend();
     expect(request.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: false, source: "synthesis", failed: true });
     expect(request.onStatus.mock.calls.every(([status]) => !status.speaking)).toBe(true);
     expect(f.synthesis.cancel).not.toHaveBeenCalled();
-    f.start({ useDefaultVoice: true });
     expect(f.synthesis.speak.mock.calls[1][0]).toMatchObject({ lang: "en-US", voice: null });
+  });
+  it("falls back on a missing voice, ignores stale callbacks and never replays after start", () => {
+    const f = fixture();
+    const request = f.start();
+    const first = f.synthesis.speak.mock.calls[0][0];
+    const stale = first.onend;
+    first.onerror({ error: "voice-unavailable" });
+    const fallback = f.synthesis.speak.mock.calls[1][0];
+    expect(fallback.voice).toBeNull();
+    fallback.onstart(); stale();
+    expect(request.onStatus.mock.lastCall?.[0].speaking).toBe(true);
+    fallback.onerror({ error: "audio-hardware" });
+    expect(f.synthesis.speak).toHaveBeenCalledTimes(2);
+    expect(request.onStatus.mock.lastCall?.[0].failed).toBe(true);
+  });
+  it("falls back if a recording ends without playing", () => {
+    const f = fixture();
+    f.start({ recordingUrl: 'https://example.test/test.mp3' });
+    f.audios[0].onended?.();
+    expect(f.synthesis.speak).toHaveBeenCalledOnce();
   });
   it("changing owner stops the old voice and ignores late callbacks and old cleanup", () => {
     const f = fixture(); const first = f.start();
@@ -122,7 +143,7 @@ describe("shared pronunciation playback", () => {
     const g = fixture(); g.synthesis.speak.mockImplementation(() => { throw new Error("unavailable"); });
     expect(g.start().onStatus.mock.lastCall?.[0]).toMatchObject({ speaking: false, failed: true });
   });
-  it("does not claim audio without a start event and a second click uses the OS default", () => {
+  it("automatically retries stalled preferred voices once using the OS default", () => {
     vi.useFakeTimers();
     try {
       const f = fixture();
@@ -132,9 +153,9 @@ describe("shared pronunciation playback", () => {
       expect(first.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: true, source: "synthesis", failed: false });
       const late = f.synthesis.speak.mock.calls[0][0].onstart;
       vi.advanceTimersByTime(2200);
-      expect(first.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: false, source: "synthesis", failed: true });
+      expect(first.onStatus).toHaveBeenLastCalledWith({ speaking: false, starting: true, source: "synthesis", failed: false });
       expect(f.synthesis.cancel).toHaveBeenCalledOnce();
-      const retry = f.start({ useDefaultVoice: true, recordingUrl: "https://example.test/licensed.ogg" });
+      const retry = first;
       expect(f.audios).toHaveLength(0);
       const utterance = f.synthesis.speak.mock.calls[1][0];
       expect(utterance).toMatchObject({ voice: null, lang: "en-US" });

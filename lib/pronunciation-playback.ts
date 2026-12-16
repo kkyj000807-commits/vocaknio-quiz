@@ -53,7 +53,7 @@ export function createPronunciationPlayer(env: Environment) {
       const started = () => { clearStart(); report(true); };
       stopActive = stop;
       const canSynthesize = !!(env.speechSynthesis && env.SpeechSynthesisUtterance);
-      const speak = () => {
+      const speak = (useDefault = !!request.useDefaultVoice) => {
         if (!active) return;
         source = "synthesis";
         if (!canSynthesize) { finish(true, false); return; }
@@ -67,19 +67,43 @@ export function createPronunciationPlayer(env: Environment) {
           // Query on every click: delayed voice lists and removed/manual voices
           // must not leave a stale object. If empty, retain the user gesture and
           // use the OS en-US fallback; never replay automatically on voiceschanged.
-          utterance.voice = null;
-          if (!request.useDefaultVoice) {
-            try { utterance.voice = selectAmericanVoice(env.speechSynthesis.getVoices(), request.preference.voiceURI); }
-            catch { /* Voice enumeration failure does not rule out the default en-US voice. */ }
+          if (!useDefault) {
+            // Native utterances already default to null. Some engines reject
+            // assigning null or assigning a voice removed since enumeration.
+            try {
+              const voice = selectAmericanVoice(env.speechSynthesis.getVoices(), request.preference.voiceURI);
+              if (voice) utterance.voice = voice;
+            } catch { /* The OS can still resolve en-US. */ }
           }
-          utterance.onstart = () => { synthesisStarted = true; started(); };
+          const current = utterance;
+          const retry = (interrupt: boolean) => {
+            if (!active || current !== utterance) return;
+            if (synthesisStarted || !current.voice || useDefault) { finish(true, interrupt); return; }
+            clearStart();
+            current.onstart = null; current.onend = null; current.onerror = null;
+            utterance = undefined;
+            if (interrupt) { try { env.speechSynthesis.cancel(); } catch { /* unavailable */ } }
+            speak(true);
+          };
+          utterance.onstart = () => {
+            if (!active || current !== utterance) return;
+            synthesisStarted = true; started();
+          };
           // A terminal event without playback silently hid some failures and
           // prevented the button from retrying with the OS default.
-          utterance.onend = () => finish(!synthesisStarted, false);
-          utterance.onerror = () => finish(true, false);
+          utterance.onend = () => {
+            if (current !== utterance) return;
+            if (!synthesisStarted) retry(false);
+            else finish(false, false);
+          };
+          utterance.onerror = event => {
+            if (current !== utterance) return;
+            if (event?.error === 'canceled' || event?.error === 'interrupted') finish(true, false);
+            else retry(false);
+          };
           if (env.speechSynthesis.paused) env.speechSynthesis.resume();
-          waitForStart();
-          env.speechSynthesis.speak(utterance);
+          waitForStart(() => retry(true));
+          try { env.speechSynthesis.speak(current); } catch { retry(true); }
         } catch { finish(true, true); }
       };
       if (!request.text.trim()) { finish(true, false); return stop; }
@@ -96,8 +120,13 @@ export function createPronunciationPlayer(env: Environment) {
         try {
           const recording = new env.Audio(request.recordingUrl);
           audio = recording;
-          recording.onplaying = () => { if (audio === recording) started(); };
-          recording.onended = () => { if (audio === recording) finish(false, false); };
+          let audibleStart = false;
+          recording.onplaying = () => { if (audio === recording) { audibleStart = true; started(); } };
+          recording.onended = () => {
+            if (audio !== recording) return;
+            if (audibleStart) finish(false, false);
+            else fallback();
+          };
           recording.onerror = fallback;
           waitForStart(fallback);
           void audio.play().catch(fallback);
