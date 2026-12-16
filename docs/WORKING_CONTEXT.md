@@ -1,5 +1,10 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 01:15:43 KST · P17b 운영 반영 완료
+
+- [기존 주소](https://kkyj000807-commits.github.io/vocaknio-quiz/) 1.0 / 1.29 / clean Production source ccd071cba90cf9dc140884ec40d55c96e65e0bf8, gh-pages 912868d8c4aa00969b1c98b80bdf175b184865e1 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49843271256) 01:14:46 성공. 아래 사후 이력과 이 영수증은 각 시점 운영 소스와 구분한다.
+- 운영 빌드/감사·자산 대조·공개 Chrome 모바일 모사 PASS(exit 0). APPENDIX 001/002 각 10문제·첫 응답·복원·검색·IPA·한글·뜻 가리기·사전, abdicate/abjure 음성 start, 예문 두 모드·회전, V301 20문제 복원. 한글 표기 1874/1874 화면 단위 검사. 청취·실기기 미검증. 남은 L17: 원뜻별 동의어/예문 미연결 건 추가 검수. 기존 기록·원본 유지.
+
 ### 2026-12-17 01:01:19 KST · 운영 및 보완
 
 - A17 / P17 / L17 운영 확인: 18fa42ff673ad5b4de33710ae4e7aa05e514588e → 7f3928b137298642076ff69ca3c000e0535f7d08 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49839910240) 성공. Production 빌드/감사, 공개 자산·release 일치, Chrome 모바일 모사에서 각 시리즈 10문제, 1회 응답·복원, 단어장 검색/뜻 가리기, 사전 정의·zealot/zephyr 음성 start, 숙어 101/601/추가, 예문 2유형, V301 복원 확인. 직접 청취·실기기 아님.
