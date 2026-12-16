@@ -13,6 +13,7 @@ export function GrammarRecall() {
   const scroll = useRef<ScrollView>(null);
   const lastY = useRef(0);
   const restoreY = useRef<number | null>(null);
+  const returnChapter = useRef<number | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [compact, setCompact] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
@@ -88,7 +89,12 @@ export function GrammarRecall() {
   function back() {
     if (blocked) return;
     if (round.length) move([]);
-    else if (selected) { restoreY.current = lastY.current; move([]); setChapter(null); }
+    else if (selected) {
+      restoreY.current = lastY.current;
+      returnChapter.current = chapter;
+      move([]);
+      setChapter(null);
+    }
 
   }
   function memoEditor() {
@@ -111,10 +117,16 @@ export function GrammarRecall() {
   return <ScrollView key={topic?.id ?? (round.length ? "done" : (recall ? "r" : "m") + (chapter ?? "toc"))}
     ref={scroll}
     onScroll={!selected && !round.length ? event => { lastY.current = event.nativeEvent.contentOffset.y; } : undefined}
-    scrollEventThrottle={100}
+    scrollEventThrottle={16}
     onContentSizeChange={() => {
       if (restoreY.current !== null && !selected && !round.length) {
-        scroll.current?.scrollTo({ y: restoreY.current, animated: false });
+        // A quick tap can precede the last scroll event. After a resize the old
+        // offset can also refer to a different column. Prefer the actual chapter.
+        const anchor = typeof document !== "undefined" && returnChapter.current !== null
+          ? document.getElementById("gp-chapter-" + returnChapter.current) : null;
+        if (anchor?.scrollIntoView) anchor.scrollIntoView({ block: "nearest", inline: "nearest" });
+        else scroll.current?.scrollTo({ y: restoreY.current, animated: false });
+        returnChapter.current = null;
         restoreY.current = null;
       }
     }}
@@ -213,7 +225,7 @@ export function GrammarRecall() {
             borderLeftWidth: side && twoColumns ? 1 : 0, borderStyle: "dotted",
             borderLeftColor: c.dim, paddingLeft: side && twoColumns ? 16 : 0 }}>
             {column.map(ch => (
-              <Pressable key={ch.index} accessibilityRole="button" accessibilityLabel={ch.label}
+              <Pressable key={ch.index} nativeID={"gp-chapter-" + ch.index} accessibilityRole="button" accessibilityLabel={ch.label}
                 onPress={() => { move([]); setChapter(ch.index); }}
                 style={({ pressed }) => ({ minHeight: MIN_TOUCH_TARGET, justifyContent: "center",
                   backgroundColor: pressed ? c.card : "transparent", gap: 2 })}>

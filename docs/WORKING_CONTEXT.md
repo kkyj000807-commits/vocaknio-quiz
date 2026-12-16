@@ -1,5 +1,10 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · L18 · 세 범위 문맥별 동의어 보강 / 배포 전
+
+- G19/L17 운영 검증 전 상태: 705923d의 Production 감사는 통과했으나 24장에서 목차 복귀 시 y=0 재현, push하지 않음. 현재 후보에서 DOM 장 위치 기준 복귀 적용.
+- 요구 L18 기존 세 범위 보강: data/context-swaps.json / tests/public-book-v301.test.ts, components/grammar-recall.tsx. V501 59/1395, V601 59/1654, APPENDIX 001 34/800 + 002 46/1439 (공통 15 제외 65/1884). 새 문맥 해설 183개, 대체 구문 366개, 채점용 아님. 기존 사전 자료는 별도. 남은 전용 해설 4750개는 뜻/용법 대조 필요. 다음 미연결 시작점: V501 study-05190 absenteeism, V601 study-08227 abacus, APPENDIX final-word:850000007 abscission. 로컬 output/dec17-context-pending.json은 미배포 초안, 자동 승격하지 말고 먼저 검토. V601 study-08233은 기관/사람 뜻 불일치로 별도 확인. 같은 표제어라도 ID나 뜻이 다르면 별도 판단하고 APPENDIX 001/002 공통 ID는 한 번만 집계. 잠금 16336/PID 5352. 41/41 영향 검사 및 ESLint 통과, node scripts/verify-project.mjs Tests  1030 passed | 1 skipped (1031), pnpm security:audit 각 exit 0. 다음: 새 Production·감사·모바일 모사·기존 Pages 검증. 실기기 미검증.
+
 ### 2026-12-17 · G19 문법 GP 목차 + L17 문맥별 동의어 / 배포 전
 
 - G18 중간본 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49855772886) 02:11:51 KST 성공. 운영 26dd833 / Pages 10a1e72 자산 및 동작 확인 02:12:50 KST. 이후 요구: 목차를 원본처럼 보존하고 제목은 문법 GP 목차. 앱 분류 여섯 묶음을 대체, 암기·인출·메모·기존 저장키 유지.
