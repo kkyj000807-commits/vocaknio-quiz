@@ -1,5 +1,10 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 01:49:21 KST · G17 운영 확인
+
+- [기존 주소](https://kkyj000807-commits.github.io/vocaknio-quiz/) 1.0 / 1.29 clean Production source cc473a33f933e08406f25518848357016064e100, Pages 58cb22588ab474f07daa5e22a56f7cedbadc9ce2. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49850704060) 성공 01:48:24 KST. 새 빌드·산출물 감사·원격 SHA·일반/새 요청 release 및 HTML/JS/CSS/교재 해시 확인, exit 0.
+- 격리 Chrome: 로컬 전체 120제목·운영 24장+첫/끝장 세부, 인출→메모 저장→자가 평가→새로고침→이어서/다시 보기→회전·복귀 PASS. APPENDIX 001/002, 문맥 두 유형, 카드(로컬 62·운영 9), V301 20문제 복원 PASS. iPhone/Samsung 실기기 미검증. 개인 기록 무접근. 이 사후 영수증은 운영 소스와 구분.
+
 ### 2026-12-17 · G17 문법 목차 인출 / 배포 전
 
 - 요청: 201 초입 목차만으로 인출하고 메모하기. 기존 운영 ccd071c / 문서 a3356ea 위에서 작업. G201 ver 10.2 p.1의 24장 001–120 순서·제목 대조 일치. 301 공통 중복/번외·교재 본문/PDF 제외. 문풀 상단 → 문법 인출 → 장별 인출·세부 목차 → 대조 → 기억남/다시 보기. 미평가분 이어서, 다시 볼 항목 전체.
