@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · G20/K21/R22 · 목차·메모·압축 복습 운영 확인 03:46:10 KST
+
+- G20 사진 목차 → 하단 목차(기존 grammar 경로) → 문법 GP 24장 120항목/논리 20장 7–171쪽, 암기·인출, 사용자가 저장한 메시지의 첫 표현 차이(공백 제외), 다시 보기. 사진·필기·강의 본문 제외. 별도 논리 키, 기존 GP 키 유지. K21 사진 025 메모 가림 → 웹 편집기 visualViewport 높이 및 이동 반영. components/grammar-recall.tsx, lib/grammar-recall.ts, lib/learning-storage-core.ts, app/(tabs)/_layout.tsx.
+- R22 공부법 적용: 문풀 선지 가리기 → 자기보고와 정오답 구분 → 결과 압축 복습/단원 → 첫 선택 복원, 최종 선택 1회 채점, 정정 별도 집계. app/quiz.tsx, app/result.tsx, lib/result-review.ts, lib/quiz-session.ts, lib/learning-analytics.ts, components/adaptive-statistics.tsx. c90567d 로컬 QA에서 Expo hash 뒤에 query가 붙어 발생한 복습 준비 실패 확인, 배포하지 않고 단일 fragment로 수정.
+- 운영 e446c2e → a28b320dee1f50659d78bb58d973a6ededd13213 → gh-pages defe10171ccc93dde37b30a962fbb946110abb31, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49875508600) success. node scripts/verify-project.mjs 0 (1037 pass/1 skipped), pnpm exec eslint 변경 19파일 0, 테스트 import 정리 후 목차 9건·lint 재통과, pnpm security:audit 0. node scripts/build-production-web.mjs output/dec17-outline-web 및 scripts/audit-production-output.mjs 0, clean 1.0/1.29. 출력·실 자산 해시 일치. output/dec17-outline-pages.cjs recheck 0.
+- 로컬/운영 격리 Chrome: 320/820/990px 20장·쪽수, GP025/논리7 메모·230px 키보드 영역 모사·재접속·재인출, 360/800px 뜻·예문 동의어 5→3 압축 및 첫 선택 복구·통계, V301 20문항 복원 PASS. 실기기 iOS Safari/삼성·IME 및 유료 강의 미검증. 다음: 실기기 키보드, G19/L18 미연결 해설은 별도 추적. 문서 확인 커밋은 배포하지 않음.
+
 ### 2026-12-17 G19/L17/L18 운영 확인 · 02:49:49 KST
 
 - [Pages Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49863696714) success · finetune-exam-stable-1-0 e446c2ef60efe03781ea1fc183d4f05a7ee601ba → gh-pages eb23fcee48585013e5fe4ab55472d51614ec7e2e. production 1.0/1.29 clean. 새 output/dec17-more-web 빌드·감사, 실 자산 해시·release·앱 검증 통과. 빌드 및 배포·격리 QA 기록: output/dec17-mrelease.log.
