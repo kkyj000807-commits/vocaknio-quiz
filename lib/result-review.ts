@@ -42,11 +42,14 @@ export function compressedReview(session: Pick<QuizSession, 'questions' | 'state
 export function parseCompressedReview(fragment?: string) {
   if (!fragment?.startsWith("retry:")) return;
   try {
-    const { nums, keys } = JSON.parse(fragment.slice(6));
+    const { nums, keys, mode, choiceLang } = JSON.parse(fragment.slice(6));
+    if (!["kor-choice","syn-choice","syn-kor-choice","syn-context","syn-context-basic","definition-choice"].includes(mode)
+      || (choiceLang !== "english" && choiceLang !== "korean")) return;
     if (!Array.isArray(nums) || !Array.isArray(keys) || !nums.length || nums.length > 200 ||
         nums.length !== keys.length || !nums.every(n => Number.isSafeInteger(n) && n > 0) ||
         !keys.every(k => typeof k === "string" && k.trim())) return;
-    return { bookmarkNums: nums.join(","), reviewKeys: JSON.stringify(keys) };
+    return { bookmarkNums: nums.join(","), reviewKeys: JSON.stringify(keys), mode: mode as QuizMode,
+      choiceLang: choiceLang as "english" | "korean", count: nums.length };
   } catch { return; }
 }
 

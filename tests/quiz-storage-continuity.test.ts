@@ -57,7 +57,7 @@ function preparation() {
   const file = ts.createSourceFile('quiz.tsx', fs.readFileSync('app/quiz.tsx', 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   let initializer = '';
   const requestDeclarations = new Map<string, string>();
-  const names = ['logicSkill', 'logicRelation', 'invalidLogicSelection', 'recallFirst', 'fragment', 'retry', 'invalidRetry', 'requestKey'];
+  const names = ['fragment', 'retry', 'logicSkill', 'logicRelation', 'invalidLogicSelection', 'recallFirst', 'invalidRetry', 'requestKey'];
   const visit = (node: ts.Node) => {
     if (ts.isVariableDeclaration(node)) {
       const name = node.name.getText(file);

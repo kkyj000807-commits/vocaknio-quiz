@@ -18,7 +18,8 @@ const ORIGINAL = "__finetune_legacy_original_v1__";
 // This new key has no legacy localStorage equivalent. Keep the exact v1
 // baseline/original shape readable, including by an already-open older tab.
 export const GRAMMAR_RECALL_KEY = "finetune_grammar_g201_v1";
-const allowed = new Set<string>([...INDEXED_LEARNING_KEYS, EXAM_ATTEMPTS_KEY, GRAMMAR_RECALL_KEY]);
+export const LOGIC_RECALL_KEY = "finetune_logic_outline_v1";
+const allowed = new Set<string>([...INDEXED_LEARNING_KEYS, EXAM_ATTEMPTS_KEY, GRAMMAR_RECALL_KEY, LOGIC_RECALL_KEY]);
 type Snapshot = Record<string, string | null>;
 export interface LearningStorageChange { key: string; before: string | null; after: string | null }
 interface LegacyStorage {

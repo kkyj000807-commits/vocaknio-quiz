@@ -60,7 +60,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="grammar"
         options={{
-          title: "문법",
+          title: "목차",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={metrics.iconSize} name="graduationcap.fill" color={color} />
           ),

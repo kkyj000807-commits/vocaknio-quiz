@@ -87,10 +87,10 @@ export default function ResultScreen() {
   function startReview({ nums, keys }: { nums: number[]; keys: string[] }) {
     if (!reviewMode || !nums.length) return;
     haptic();
-    const fragment = encodeURIComponent("retry:" + JSON.stringify({ nums, keys }));
-    router.replace(("/quiz?recallFirst=1&rangeId=compressed-review&mode=" + encodeURIComponent(reviewMode) +
-      "&choiceLang=" + (params.choiceLang === "english" ? "english" : "korean") +
-      "&count=" + nums.length + "#" + fragment) as Href);
+    // Expo serializes query parameters after the hash on internal navigation.
+    const fragment = encodeURIComponent("retry:" + JSON.stringify({ nums, keys, mode: reviewMode,
+      choiceLang: params.choiceLang === "english" ? "english" : "korean" }));
+    router.replace(("/quiz#" + fragment) as Href);
   }
 
   return (

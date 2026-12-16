@@ -214,7 +214,9 @@ function VocabularyQuizScreen() {
     if (wordbookScope === undefined) return undefined;
     try { return parseWordbookPracticeRequest(wordbookScope); } catch { return undefined; }
   }, [wordbookScope]);
-  const mode = wordbookRequest?.mode ?? params.mode ?? DEFAULT_QUIZ_MODE;
+  const fragment = params["#"];
+  const retry = useMemo(() => parseCompressedReview(fragment), [fragment]);
+  const mode = retry?.mode ?? wordbookRequest?.mode ?? params.mode ?? DEFAULT_QUIZ_MODE;
   const logicSkill = isLogicSkill(params.logicSkill) ? params.logicSkill : undefined;
   const logicRelation = isPassageRelation(params.logicRelation) ? params.logicRelation : undefined;
   const invalidLogicSelection = (params.logicSkill !== undefined && (!logicSkill || mode !== "sentence-completion"))
@@ -222,15 +224,13 @@ function VocabularyQuizScreen() {
     || (params.logicPractice !== undefined && (params.logicPractice !== "1" || mode !== "sentence-completion"));
   const rangeStart = parseInt(params.rangeStart ?? "0");
   const rangeEnd = parseInt(params.rangeEnd ?? "999");
-  const count = wordbookRequest?.count ?? parseInt(params.count ?? "20");
-  const rangeId = wordbookRequest?.rangeId ?? params.rangeId ?? "";
-  const recallFirst = params.recallFirst === "1" && mode !== "sentence-completion" && mode !== "flashcard" && mode !== "syn-type";
-  const fragment = params["#"];
-  const retry = useMemo(() => parseCompressedReview(fragment), [fragment]);
+  const count = retry?.count ?? wordbookRequest?.count ?? parseInt(params.count ?? "20");
+  const rangeId = retry ? "compressed-review" : wordbookRequest?.rangeId ?? params.rangeId ?? "";
+  const recallFirst = !!retry || (params.recallFirst === "1" && mode !== "sentence-completion" && mode !== "flashcard" && mode !== "syn-type");
   const requestedNums = retry?.bookmarkNums ?? params.bookmarkNums;
   const requestedKeys = retry?.reviewKeys ?? params.reviewKeys;
   const choiceLang: ChoiceLang =
-    wordbookScope === undefined && params.choiceLang === "english" ? "english" : "korean";
+    retry?.choiceLang ?? (wordbookScope === undefined && params.choiceLang === "english" ? "english" : "korean");
   const itemNums = useMemo(
     () => [
       ...new Set(

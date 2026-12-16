@@ -78,7 +78,9 @@ it("restores recall before grading and compresses only marked, graded targets", 
   const recap = compressedReview(s);
   expect(recap).toMatchObject({ recalled: 1, recognized: 1, mistaken: 1,
     nums: s.questions.slice(0, 2).map(q => q.item.num), keys: s.questions.slice(0, 2).map(getQuestionLearningTargetKey) });
-  const request = parseCompressedReview("retry:" + JSON.stringify(recap))!;
+  const request = parseCompressedReview("retry:" + JSON.stringify({ ...recap, mode: "syn-context", choiceLang: "english" }))!;
+  expect(request).toMatchObject({count: 2, mode: "syn-context", choiceLang: "english"});
+  expect(parseCompressedReview("retry:" + JSON.stringify(recap))).toBeUndefined();
   expect(parseLearningReviewKeys(request.reviewKeys, s.questions.map(q => q.item))).toEqual(recap.keys);
   expect(parseCompressedReview('retry:{"nums":[],"keys":[]}')).toBeUndefined();
   expect(parseCompressedReview("retry:bad")).toBeUndefined();

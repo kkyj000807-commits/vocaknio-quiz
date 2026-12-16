@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS } from "@/lib/learning-storage";
-import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar } from "@/lib/grammar-recall";
+import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS, LOGIC_RECALL_KEY } from "@/lib/learning-storage";
+import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar,
+  compareMessage, logicChapters, logicTopics } from "@/lib/grammar-recall";
 vi.mock("@react-native-async-storage/async-storage", () => ({ default: {
   getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn(), multiSet: vi.fn(),
 } }));
@@ -23,6 +24,35 @@ it("preserves the GP page columns, original caption case and printed numbering",
     expect(grammarColumns[1][0].topics[0].id).toBe("060");
     expect(grammarColumns.flatMap(col => col.flatMap(ch => ch.topics.map(t => t.id)))).toEqual(grammarTopics.map(t => t.id));
     expect(["105","106","107"].map(printedTopicNumber)).toEqual(["105.", "106", "107."]);
+  });
+
+  it("keeps all 20 chapter pages and their independent recall keys in photo order", () => {
+    expect(logicChapters.map(c => c.page)).toEqual([7,21,35,43,51,59,67,75,83,91,99,107,115,123,131,139,147,155,163,171]);
+    expect(logicChapters[6].title).toBe("역접 ③: 통념반박 ①");
+    expect(logicChapters[11].title).toBe("상술 ①: 예시 ②");
+    expect(logicChapters[19].title).toBe("함축 ②");
+    expect(new Set([...logicTopics,...grammarTopics].map(t => t.id)).size).toBe(140);
+  });
+
+  it("does not merge a logic message, assessment or conflict with GP", async () => {
+    await saveGrammar("001", undefined, { note: "문법" });
+    const orig = device.get(GRAMMAR_RECALL_KEY);
+    const first = await saveGrammar("logic-1", undefined, { note: "통념" }, true);
+    await saveGrammar("logic-1", first["logic-1"], { mark: "again" }, true);
+    expect(grammarCounts(logicTopics, await loadGrammar(true))).toEqual({known:0,again:1,remaining:19});
+    expect(device.get(GRAMMAR_RECALL_KEY)).toBe(orig);
+    const raw = device.get(LOGIC_RECALL_KEY);
+    await expect(saveGrammar("logic-1", undefined, { note: "stale" }, true)).rejects.toThrow();
+    await expect(saveGrammar("001", undefined, { note: "wrong key" }, true)).rejects.toThrow();
+    expect(device.get(LOGIC_RECALL_KEY)).toBe(raw);
+    expect(await loadGrammar()).toEqual({"001":{note:"문법"}});
+  });
+
+  it("contrasts wording without grading non-answers or ignoring negation and scope", () => {
+    expect(compareMessage("일부만", "일부 만")).toContain("일치");
+    expect(compareMessage("일부만", "전체")).toContain("첫 차이");
+    expect(compareMessage("인과 아님", "인과")).toContain("아님");
+    expect(compareMessage("인과 아님", " ")).toBeUndefined();
   });
 
   it("does not treat memo-only study as successful recall", async () => {
