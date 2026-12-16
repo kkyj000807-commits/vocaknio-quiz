@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 04:20:12 KST · L19 전용 문맥 해설 · 운영 확인
+
+- FINETUNE A lock 34692/57656. 기준 c197339f5c4d774b9d606ed04014981a047b98d3 (운영 f5f59e9 + K23 확인 문서). data/context-swaps.json, tests/public-book-v301.test.ts만 변경. 전용 해설 ID 183→243, 연결 198→268 (공유 10개 추가). V501 78/1395, V601 81/1654, APPENDIX 001 53/800, 002 56/1439. 원뜻·정답·저장 경로 불변. 영영 정의·직역·의역·문맥 표현 두 가지·한글 풀이. output/dec17-L19-dispositions.json 참조.
+- git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, node scripts/verify-project.mjs (1037 통과/1 건너뜀), pnpm security:audit, node scripts/build-production-web.mjs output/dec17-L19-web 및 산출물 감사, output/dec17-L19-pages.cjs approved 모두 exit 0.
+- d2fd5fa34ff21ddb0d52b122f0ac8f4062dd60b7 → gh-pages 7761845c00ffe3ce3ade1126f71621b07de3cdd0, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49882882404) success. 공개 1.0/1.29 clean·자산 9개 SHA 비교. 로컬/운영 격리 Chromium 360px 카드 8개에서 교체·해석·차이 확인. localhost V301 20문항 중 첫 응답과 순서·진도 업데이트 복원 3화면·태블릿 회전 통과. 실기기·전수 의미 검수·마스터 동기화 미확인.
+- 미연결 고유 ID 4690. 다음: V501 study-05198, V601 study-08233 뜻 대조 후 불확실하면 study-08239, APPENDIX final-word:850000018 / final-word:850010007. dec17-context-pending은 소진, 재사용 금지. 확인 문서 커밋은 배포 제외.
+
 ### 2026-12-17 04:01:55 KST · K23 목차 메모 위치 고정 · 운영 확인
 
 - 사용자 사진 GP 024. a28b320 로컬 390×720 첫 저장 +34px, 편집 +114px, 단축 +34px. components/grammar-recall.tsx 한 파일에서 목록과 웹 편집기 분리·높이 보전·저장 문구 행 내부 표시. 저장 계약 변경 없음.
