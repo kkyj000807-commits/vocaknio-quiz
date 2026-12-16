@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · G17 문법 목차 인출 / 배포 전
+
+- 요청: 201 초입 목차만으로 인출하고 메모하기. 기존 운영 ccd071c / 문서 a3356ea 위에서 작업. G201 ver 10.2 p.1의 24장 001–120 순서·제목 대조 일치. 301 공통 중복/번외·교재 본문/PDF 제외. 문풀 상단 → 문법 인출 → 장별 인출·세부 목차 → 대조 → 기억남/다시 보기. 미평가분 이어서, 다시 볼 항목 전체.
+- data/grammar-outline.json, app/(tabs)/index.tsx, components/grammar-recall.tsx, lib/grammar-recall.ts 및 learning-storage-core.ts. 기기별 새 단일 키, 웹은 기존 IDB 잠금·journal 비교 후 변경, 기존 이전 스냅샷/어휘 통계·백업 키 불변. 메모는 명시 저장, 연습장은 임시, 동기화/백업 포함 아님.
+- 잠금 82953 / PID 9012. 영향 4파일 64/64, 변경 ESLint 0 errors (테스트 import 순서 경고 2), node scripts/verify-project.mjs Tests  1028 passed | 1 skipped (1029), pnpm security:audit 각 exit 0. 다음: 새 Production·감사·Chrome 모사·기존 Pages 배포/실동작 확인. 실기기 미검증.
+
 ### 2026-12-17 01:15:43 KST · P17b 운영 반영 완료
 
 - [기존 주소](https://kkyj000807-commits.github.io/vocaknio-quiz/) 1.0 / 1.29 / clean Production source ccd071cba90cf9dc140884ec40d55c96e65e0bf8, gh-pages 912868d8c4aa00969b1c98b80bdf175b184865e1 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49843271256) 01:14:46 성공. 아래 사후 이력과 이 영수증은 각 시점 운영 소스와 구분한다.
