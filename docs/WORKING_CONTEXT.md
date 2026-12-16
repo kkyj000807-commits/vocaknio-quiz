@@ -1,5 +1,10 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · G18 전체 구조와 암기·인출 분리 / 배포 전
+
+- 요청: 문법 전용 화면·글자 크기·큰 그림·암기와 인출 분리. 운영 cc473a3 / 문서 3e3039c 위에서 문풀 → /grammar. 기존 24장 120항목 그대로, 여섯 묶음은 앱용 탐색 분류. 암기는 내 메모를 노출하고 인출은 대조 전 비공개. 진도는 인출 평가만 반영. 저장키·교재·채점 무변경.
+- app/(tabs)/index.tsx, app/grammar.tsx, components/grammar-recall.tsx, lib/grammar-recall.ts, home-quiz-setup·grammar-recall tests. 잠금 16336 / PID 5352. 영향 66/66, ESLint 0 errors/warnings, node scripts/verify-project.mjs Tests  1030 passed | 1 skipped (1031), pnpm security:audit 각 exit 0. 다음: Production 빌드·검사·모바일 모사·기존 Pages 검증. iOS/Samsung 실기기 미검증.
+
 ### 2026-12-17 01:49:21 KST · G17 운영 확인
 
 - [기존 주소](https://kkyj000807-commits.github.io/vocaknio-quiz/) 1.0 / 1.29 clean Production source cc473a33f933e08406f25518848357016064e100, Pages 58cb22588ab474f07daa5e22a56f7cedbadc9ce2. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49850704060) 성공 01:48:24 KST. 새 빌드·산출물 감사·원격 SHA·일반/새 요청 release 및 HTML/JS/CSS/교재 해시 확인, exit 0.

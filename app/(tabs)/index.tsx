@@ -13,7 +13,6 @@ import { useRouter, type Href } from "expo-router";
 import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
-import { GrammarRecall } from "@/components/grammar-recall";
 import {
   COUNTS,
   DEFAULT_QUIZ_MODE,
@@ -37,7 +36,6 @@ export default function HomeScreen() {
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
   const [idiomRange, setIdiomRange] = useState("idioms-all");
   const [selectedCount, setSelectedCount] = useState(10);
-  const [grammar, setGrammar] = useState(false);
   const extraCards = selectedRange === "idioms" && idiomRange === "idioms-extra";
   const appendix = selectedRange.startsWith('final-');
   const unsupported = appendix && selectedMode !== 'kor-choice';
@@ -74,12 +72,6 @@ export default function HomeScreen() {
 
   const s = styles(colors);
 
-  if (grammar) return (
-    <ScreenContainer containerClassName="bg-background">
-      <GrammarRecall onExit={() => setGrammar(false)} />
-    </ScreenContainer>
-  );
-
   return (
     <ScreenContainer containerClassName="bg-background">
       <ScrollView
@@ -94,10 +86,10 @@ export default function HomeScreen() {
             <Text style={s.headerTitle} accessibilityLabel={PRODUCT_NAME}>FineTune</Text>
             <Text style={s.headerSub}>{PRODUCT_PHILOSOPHY}</Text>
           </View>
-          <Pressable accessibilityRole="button" onPress={() => setGrammar(true)}
+          <Pressable accessibilityRole="button" onPress={() => router.push("/grammar" as Href)}
             style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: 10,
               borderRadius: 12, borderWidth: 1, borderColor: colors.border }}>
-            <Text style={{ color: colors.primary, fontWeight: "700" }}>문법 인출</Text>
+            <Text style={{ color: colors.primary, fontWeight: "700", fontSize: 16 }}>문법</Text>
           </Pressable>
         </View>
 

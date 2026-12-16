@@ -40,8 +40,6 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     return React.createElement(tag, {}, props.children);
   };
   const dependencies: Record<string, unknown> = {
-    "@/components/grammar-recall": { GrammarRecall: ({ onExit }: { onExit: () => void }) =>
-      React.createElement(element("button"), { onPress: onExit }, "단어 문제로") },
     "@/lib/chapter-colors": { chapterTone },
     react: testReact, "react/jsx-runtime": jsx,
     "react-native": { View: element("div"), Text: element("span"), ScrollView: element("div"), Pressable: element("button"),
@@ -75,13 +73,13 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
 }
 
 describe("study setup starts with Korean meaning and keeps other modes available", () => {
-  it("returns from grammar without changing the selected vocabulary range", () => {
+  it("pushes a dedicated grammar screen without changing the selected vocabulary range", () => {
     const v = renderSetup();
     const tap = (label: string) => { v.buttons.find(b => b.label === label)!.press(); v.render(); };
     tap(RANGES.find(r => r.id === "v301")!.label);
-    tap("문법 인출");
-    expect(v.push).not.toHaveBeenCalled();
-    tap("단어 문제로");
+    tap("문법");
+    expect(v.push).toHaveBeenCalledTimes(1);
+    expect(v.push).toHaveBeenCalledWith("/grammar");
     tap("문제 풀기→");
     expect(v.push.mock.calls.at(-1)![0].params.rangeId).toBe("v301");
   });

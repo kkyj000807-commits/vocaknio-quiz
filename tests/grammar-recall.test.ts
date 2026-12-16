@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS } from "@/lib/learning-storage";
+import { grammarMap, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar } from "@/lib/grammar-recall";
 vi.mock("@react-native-async-storage/async-storage", () => ({ default: {
   getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn(), multiSet: vi.fn(),
 } }));
-import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS } from "@/lib/learning-storage";
-import { grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar } from "@/lib/grammar-recall";
 
 describe("G201 recall", () => {
   const device = new Map<string, string>();
@@ -12,6 +12,21 @@ describe("G201 recall", () => {
     device.set("vocaknio_mastered", "[12]");
     vi.spyOn(storage, "getItem").mockImplementation(async k => device.get(k) ?? null);
     vi.spyOn(storage, "setItem").mockImplementation(async (k, v) => { device.set(k, v); });
+  });
+
+  it("maps all chapters in source order with no holes or overlaps", () => {
+    expect(grammarMap.flatMap(unit => unit.chapters)).toEqual(grammarChapters);
+    expect(grammarMap.flatMap(unit => unit.topics)).toEqual(grammarTopics);
+  });
+
+  it("does not treat memo-only study as successful recall", async () => {
+    const first = await saveGrammar("001", undefined, { note: "rule" });
+    expect(grammarCounts(grammarTopics, first)).toEqual({ known: 0, again: 0, remaining: 120 });
+    const second = await saveGrammar("001", first["001"], { mark: "again" });
+    const third = await saveGrammar("002", undefined, { mark: "known" });
+    expect(grammarCounts(grammarMap[0].topics, second).again).toBe(1);
+    expect(grammarCounts(grammarTopics, third)).toEqual({ known: 1, again: 1, remaining: 118 });
+    expect(grammarCounts(grammarMap[1].topics, third).known).toBe(0);
   });
 
   it("keeps the printed 001–120 order, without duplicating shared 301 chapters", () => {
