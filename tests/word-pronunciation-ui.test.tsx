@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AnswerPronunciation, WordPronunciation } from "@/components/word-pronunciation";
+import appendixSound from "@/data/appendix-pronunciation.json";
 import { ActiveRecallAnswer, ActiveRecallPrompt, DefinitionRecallAnswer, DefinitionRecallPrompt, SynonymRecallAnswer } from "@/components/active-recall-card";
 import type { ActiveRecallSense } from "@/lib/active-recall";
 import type { VocabItem } from "@/lib/vocab";
@@ -39,6 +40,16 @@ const recall = {
 beforeEach(() => { pronunciation.get.mockReset().mockReturnValue("커프리셔스"); });
 
 describe("pronunciation study aid stays out of unanswered recall prompts", () => {
+  it("shows IPA and a Korean approximation on every APPENDIX answer", () => {
+    const entries = Object.entries(appendixSound.entries);
+    expect(entries.length).toBe(1874);
+    for (const [w, [p]] of entries) {
+      const item = { id: 'series:' + w, w, p, appendixSeries: true };
+      const html = renderToStaticMarkup(<WordPronunciation item={item} context="answer" />);
+      expect(html, w).toContain(p);
+      expect(html, w).toMatch(/≈ [가-힣]/u);
+    }
+  });
   it("renders the supplement IPA with a reading aid only after grading or in study", () => {
     const row = { id: "final-word:850000001", w: "abate", p: "/əˈbeɪt/", appendixSeries: true };
     const answer = renderToStaticMarkup(<WordPronunciation item={row} context="answer" />);

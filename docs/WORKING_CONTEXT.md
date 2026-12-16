@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 01:01:19 KST · 운영 및 보완
+
+- A17 / P17 / L17 운영 확인: 18fa42ff673ad5b4de33710ae4e7aa05e514588e → 7f3928b137298642076ff69ca3c000e0535f7d08 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49839910240) 성공. Production 빌드/감사, 공개 자산·release 일치, Chrome 모바일 모사에서 각 시리즈 10문제, 1회 응답·복원, 단어장 검색/뜻 가리기, 사전 정의·zealot/zephyr 음성 start, 숙어 101/601/추가, 예문 2유형, V301 복원 확인. 직접 청취·실기기 아님.
+- P17b 후속: 표제어 1874개 중 한글 근사치 공란 175개 → 교재 동일 IPA 표기 130, 편집 45 보완. 코드: data/appendix-pronunciation.json, components/word-pronunciation.tsx + 대응 UI 테스트. 기존 저장/정답·교재 원문 무변경.
+- 직렬 영향 88/88, eslint 0 errors·0 warnings, node scripts/verify-project.mjs Tests  1023 passed | 1 skipped (1024), pnpm security:audit (각 exit 0). 다음: 새 출력 감사, 모바일 브라우저·배포·운영 검증. iOS/Samsung 실기기 미검증.
+
 ### 2026-12-17 · A17 / P17 / L17
 
 - D16 / U17 / L02 / S16 운영 확인 00:37:30 KST: source 2551b52e22228b1bfd4eaa03bae7569f6e5dc1bf, gh-pages 519b80436b8883b4c417e51a5163b98d75ad0b13, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49834715102) 성공. 감사·해시·실서비스 Chrome 모사: 숙어 101/601/추가, 예문 2모드 채점·회전·복원, 테마, 9카드, V301 20문제 1회 응답 복원 PASS. 실제 시험자료는 로컬 격리 검사만.

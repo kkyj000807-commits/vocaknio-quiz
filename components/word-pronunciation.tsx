@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, View, type StyleProp, type TextStyle } from
 import { useColors } from "@/hooks/use-colors";
 import { getKoreanPronunciation } from "@/lib/korean-pronunciation-data";
 import { getKoreanPronunciation as approximateReading } from "@/lib/korean-pronunciation";
+import appendixSound from "@/data/appendix-pronunciation.json";
 import type { BookEntry } from "@/lib/book-edition";
 import { PronunciationButton } from "@/components/pronunciation-button";
 
@@ -18,7 +19,7 @@ export function WordPronunciation({ item, context, ipaStyle }: {
   if (!ipa && !book) return null;
   const korean = context === "question" ? null : book
     ? book.pronunciation?.korean_pronunciation?.replace(/^≈\s*/, '') || null
-    : item.appendixSeries ? appendixReading(ipa) : getKoreanPronunciation(item);
+    : item.appendixSeries ? appendixReading(item.w, ipa) : getKoreanPronunciation(item);
   return <View style={s.row}>
     <Text style={[s.ipa, { color: colors.primary }, ipaStyle]}>{ipa || 'IPA 미확인'}</Text>
     {korean && <Text
@@ -29,7 +30,11 @@ export function WordPronunciation({ item, context, ipaStyle }: {
   </View>;
 }
 
-function appendixReading(ipa: string | undefined) {
+function appendixReading(word: string, ipa: string | undefined) {
+  const key = word.toLowerCase();
+  const aids: Record<string, string> = appendixSound.readingAid;
+  const readings: Record<string, string[]> = appendixSound.entries;
+  if (aids[key] && readings[key]?.[0] === ipa) return aids[key];
   const parts = ipa?.split(" · ").map(part => approximateReading(part));
   return parts?.length && parts.every(Boolean) ? parts.join(" · ") : null;
 }
