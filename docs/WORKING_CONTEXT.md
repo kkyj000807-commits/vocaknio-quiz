@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 G19/L17/L18 운영 확인 · 02:49:49 KST
+
+- [Pages Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49863696714) success · finetune-exam-stable-1-0 e446c2ef60efe03781ea1fc183d4f05a7ee601ba → gh-pages eb23fcee48585013e5fe4ab55472d51614ec7e2e. production 1.0/1.29 clean. 새 output/dec17-more-web 빌드·감사, 실 자산 해시·release·앱 검증 통과. 빌드 및 배포·격리 QA 기록: output/dec17-mrelease.log.
+- GP 별도 탭 24장/120항목, 이미지 확대, 24장 복귀, 구 메모 승계·인출·재시도·회전. 새 문맥 예문 183개/대체 366개, 실제 카드 8개 운영 확인. 기존 문맥 카드 62개 로컬, 운영 표본, V301 20문항 복원 확인. Chromium 화면 모사, 실기기·음질 미확인. 학습·저장·정답 원본 변경 없음.
+- 다음 작업은 V501·V601·APPENDIX 미연결 ID 4,750개. 로컬 초안 60개는 현재 수치에서 제외. 현행 교재 뜻과 대조 후 반영. study-08233 기관/회원 충돌 유의. 운영 소스 기준 문서 영수증 커밋은 배포하지 않음.
+
 ### 2026-12-17 · L18 · 세 범위 문맥별 동의어 보강 / 배포 전
 
 - G19/L17 운영 검증 전 상태: 705923d의 Production 감사는 통과했으나 24장에서 목차 복귀 시 y=0 재현, push하지 않음. 현재 후보에서 DOM 장 위치 기준 복귀 적용.
