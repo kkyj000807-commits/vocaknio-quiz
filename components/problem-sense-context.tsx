@@ -5,6 +5,7 @@ import { QuizChoiceMeta, useQuizBookReference } from "@/components/quiz-choice-m
 import { chapterTone } from "@/lib/chapter-colors";
 import { useColors } from "@/hooks/use-colors";
 import { contextTargetSpan, type SenseQuestion } from "@/lib/sense-questions";
+import { contextClueKo } from "@/lib/context-clues";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { PronunciationButton } from "@/components/pronunciation-button";
 import type { VocabItem } from "@/lib/vocab";
@@ -63,6 +64,7 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
   const recallLine = cue && (skipped || (selected && cue.confusedWith.includes(selected.en))) ? cue.line : undefined;
   const sentenceAudio = <PronunciationButton text={sentence} label="본문 예문" compact />;
   if (contextSynonym) {
+    const reading = showFeedback ? contextClueKo(sense) : undefined;
     const text = { color: colors.foreground, fontSize: 14, lineHeight: 21 };
     const detail = <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
@@ -106,7 +108,11 @@ export function ProblemSenseContext({ sense, answered = false, contextSynonym = 
         <AnswerPronunciation item={item} text={sense.headword} />
         <Text style={text}><Text style={{ fontWeight: "700" }}>{recallLine ? "기억 한 줄 · " : "출제 포인트 · "}</Text>
           {recallLine ?? (explanation?.focus || sense.bridgeKo)}</Text>
-        <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
+        {reading && <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Text style={[text, { flex: 1 }]}><Text style={{ fontWeight: "600" }}>{sense.evidence}</Text>{" → "}{reading}</Text>
+          <PronunciationButton text={sense.evidence} label="영어 단서" compact />
+        </View>}
+        <Text style={text}><Text style={{ fontWeight: "700" }}>정답 근거 · </Text>{!reading && !explanation && <Text style={{ fontWeight: "600" }}>{sense.evidence} — </Text>}{explanation?.reason || correct?.reasonKo}</Text>
       </View>}
       {showFeedback && <KoreanReveal key={sense.id} label="본문 해석·오답 해설">{detail}</KoreanReveal>}
     </View>;

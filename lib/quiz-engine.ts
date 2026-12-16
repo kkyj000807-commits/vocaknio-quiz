@@ -1,5 +1,6 @@
 import {
   RANGES,
+  IDIOM_QUIZ_RANGES,
   VOCAB,
   VOCAB_BY_ID,
   getRangeItems,
@@ -518,6 +519,14 @@ function makeQuestion(
 }
 
 function resolvePool(options: BuildQuizOptions): VocabItem[] {
+  if (options.rangeId?.startsWith("idioms-")) {
+    const section = IDIOM_QUIZ_RANGES.find(r => r.id === options.rangeId);
+    if (!section || options.mode === "sentence-completion") return [];
+    const pool = printedQuizPool(section.label, true) ?? [];
+    if (!options.itemNums) return pool;
+    const allowed = new Map(pool.map(item => [item.num, item]));
+    return [...new Set(options.itemNums)].flatMap(num => allowed.get(num) ?? []);
+  }
   if (options.itemNums) {
     return [...new Set(options.itemNums)]
       .map(getVocabItem)

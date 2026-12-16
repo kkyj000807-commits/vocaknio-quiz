@@ -6,7 +6,7 @@ import React from "react";
 import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_QUIZ_MODE, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
+import { DEFAULT_QUIZ_MODE, IDIOM_QUIZ_RANGES, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
 import { LOGIC_SKILL_IDS } from "@/lib/sentence-completion";
 import { chapterTone } from "@/lib/chapter-colors";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
@@ -48,7 +48,7 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     "react-native-reanimated": { __esModule: true, default: { View: element("div") }, FadeIn: { duration: () => ({}) } },
     "@/components/screen-container": { ScreenContainer: element("div") },
     "@/lib/layout": { SCROLL_END_PADDING: 16, STUDY_PAGE_GUTTER: 12, STUDY_CARD_PADDING: 12, MIN_TOUCH_TARGET: 44 },
-    "@/lib/vocab": { DEFAULT_QUIZ_MODE, STUDY_QUIZ_MODES, RANGES, COUNTS: [5, 10, 20, 30] },
+    "@/lib/vocab": { DEFAULT_QUIZ_MODE, STUDY_QUIZ_MODES, RANGES, IDIOM_QUIZ_RANGES, COUNTS: [5, 10, 20, 30] },
     "@/hooks/use-colors": { useColors: () => ({ primary: "#456", onPrimary: "#fff", foreground: "#222", muted: "#666", card: "#fff", border: "#ddd" }) },
     "@/hooks/use-study-vocab": { useStudyVocab: () => localContent ? [{ localBook: true }] : [] },
     "@/constants/brand": { PRODUCT_NAME: "FINETUNE", PRODUCT_PHILOSOPHY: "Study" },
@@ -78,6 +78,24 @@ describe("study setup starts with Korean meaning and keeps other modes available
     expect(html).not.toContain('v1.5 단권화 전체 구성');
     expect(html).not.toContain('3초 인출');
     expect(buttons.find(button => button.label.includes('정확한 뜻 4택'))?.selected).toBe(true);
+  });
+  it("opens idiom units only under idioms and never carries them over to other ranges", () => {
+    const v = renderSetup();
+    const tap = (label: string) => { v.buttons.filter(b => b.label === label).at(-1)!.press(); v.render(); };
+    expect(v.html).not.toContain("숙어 단원");
+    tap("숙어+관용어구");
+    for (const r of IDIOM_QUIZ_RANGES.slice(0, -1)) {
+      tap(r.label);
+      tap("문제 풀기→");
+      expect(v.push.mock.calls.at(-1)![0].params.rangeId).toBe(r.id);
+    }
+    tap("추가 숙어");
+    tap("뜻 가리고 복습→");
+    expect(decodeURIComponent(v.push.mock.calls.at(-1)![0])).toContain('"concept":"추가 숙어"');
+    tap(RANGES.find(r => r.id === "v301")!.label);
+    expect(v.render()).not.toContain("숙어 단원");
+    tap("문제 풀기→");
+    expect(v.push.mock.calls.at(-1)![0].params.rangeId).toBe("v301");
   });
   it("keeps meaning as default and puts both contextual synonym modes first", () => {
     expect(STUDY_QUIZ_MODES.map(mode => mode.id)).toEqual([

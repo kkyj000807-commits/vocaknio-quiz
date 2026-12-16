@@ -42,17 +42,18 @@ function indexBook(rows: readonly BookRow[]) {
 /** Only assign a location, never substitute a new answer or a learning ID.
  * Source IDs decide volume one. Idioms lack appIds, so only a unique printed
  * location can place an already gradable occurrence of that expression. */
-export function printedQuizPool(group: string): VocabItem[] | undefined {
+export function printedQuizPool(group: string, idiomsOnly = false): VocabItem[] | undefined {
   indexBook(getStudyVocab());
   if (!hasVolumeOne) return undefined;
-  const scope = group === "APPENDIX" ? "부록" : group.slice(1);
+  const scope = idiomsOnly ? group : group === "APPENDIX" ? "부록" : group.slice(1);
   const result: VocabItem[] = [];
   for (const [word, entries] of byWord) {
-    if (!entries.some(entry => printedScope(entry) === scope)) continue;
+    if (idiomsOnly && !entries.every(entry => entry.section === "숙어")) continue;
+    if (scope !== "전체" && !entries.some(entry => printedScope(entry) === scope)) continue;
     for (const item of getVocabHeadwordRows(word)) {
       const linked = entries.filter(entry => entry.appIds.includes(item.id));
       const locations = linked.length ? linked : entries;
-      if (locations.every(entry => printedScope(entry) === scope) &&
+      if ((scope === "전체" || locations.every(entry => printedScope(entry) === scope)) &&
           (linked.length || locations.every(entry => entry.section === "숙어"))) result.push(item);
     }
   }

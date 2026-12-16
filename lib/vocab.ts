@@ -213,6 +213,13 @@ export const CORE_RANGES = [
 // Canonical numeric slices keep their v1.4 contract. Device-only sections have
 // no numeric slice and are resolved by their verified content section instead.
 export const SECTION_RANGES = RANGES.filter((range) => range.kind === "section" && range.group);
+// Quiz only. Keep the old "idioms" route intact for saved sessions.
+export const IDIOM_QUIZ_RANGES = [
+  { id: "idioms-all", label: "전체" },
+  ...["101", "201", "301", "401", "501", "502", "601"].map(label => ({ id: "idioms-" + label, label })),
+  { id: "idioms-appendix", label: "부록" },
+  { id: "idioms-extra", label: "추가 숙어" },
+];
 /** Display the existing wordbook groups, never infer a section from a number or spelling. */
 export function formatVocabSections(groups: readonly (string | undefined)[]): string {
   const selected = new Set(groups);

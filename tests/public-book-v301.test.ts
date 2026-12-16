@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import manifest from '../assets/public-book-manifest.json';
 import { inspectPublicBook } from '../lib/public-book';
 import { createIntegratedWordbook, activateRevisedBook } from '../lib/integrated-wordbook';
-import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB } from '../lib/vocab';
+import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB, IDIOM_QUIZ_RANGES, STUDY_QUIZ_MODES, normalizeWord } from '../lib/vocab';
 import { practiceCandidate } from '../lib/wordbook-practice';
 import { getWordbookContextDrill } from '../lib/wordbook-context-drill';
 import { getContextSynonymSenses } from '../lib/sense-questions';
@@ -23,6 +23,28 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     .filter(item => item.book && !ids.has(item.id)).map(item => ({ ...item, book: { ...item.book!, historical: true } }));
   activateRevisedBook(data.historical, data.current);
   assert.deepStrictEqual(getStudyVocab(), [...current, ...historical]);
+
+  const idioms = data.current.entries.filter(e => e.section === '숙어');
+  const union = new Set<number>();
+  for (const r of IDIOM_QUIZ_RANGES.slice(1, -1)) {
+    const terms = new Set(idioms.filter(e => e.concept === r.label).map(e => normalizeWord(e.word)));
+    for (const { id: mode } of STUDY_QUIZ_MODES) {
+      const options = { mode, count: 5, rangeId: r.id };
+      const pool = getQuizCandidateItems(options);
+      if (mode === 'kor-choice') {
+        expect(pool.length, r.id).toBeGreaterThan(0);
+        for (const item of pool) union.add(item.num);
+      }
+      assert.ok(pool.every(row => terms.has(normalizeWord(row.w))), r.id);
+      const qs = buildQuizQuestions(options);
+      if (mode === 'kor-choice') expect(qs.length, r.id).toBeGreaterThan(0);
+      assert.ok(qs.every(q => terms.has(normalizeWord(q.item.w))), mode);
+    }
+  }
+  const idiomOptions = { mode: 'kor-choice', count: 20, rangeId: 'idioms-all' } as const;
+  expect(new Set(getQuizCandidateItems(idiomOptions).map(e => e.num))).toEqual(union);
+  expect(getQuizCandidateItems({ ...idiomOptions, rangeId: 'idioms-999' })).toEqual([]);
+  expect(getQuizCandidateItems({ ...idiomOptions, rangeId: 'idioms-601', itemNums: [978] })).toEqual([]);
 
   // Reuse the verified registry. The card must use the original, current
   // question and answer, not a second synonym/answer ledger.

@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 00:25 KST · f3c5006 기반
+
+- U17 “관용어 안에서도 하부 범주” → 문풀 설정/출제/표기: 전체·101~601·부록·추가 숙어. 채점 근거 없는 추가 숙어는 뜻 가리기 전용.
+- L02 예문 단서 해설/발음: context-clues와 problem-sense-context, 채점 후 기존 188문항 연결. S16 exam-sense-links 가천 13건 추가, 답 미확인 문항 출제 금지 유지.
+- 관련 188 통과, ESLint 오류 0(기존 경고 2), verify-project 1019 통과 1 생략, security:audit 0건(각 exit 0). D16 다음: 새 출력 감사·브라우저·Pages 실동작. A17 “어펜딕스 파일 내용 추가 범주” 별도 검증 예정, 원본 비공개.
+
 ### 2026-12-16 03:06:56 KST · 운영 확인 및 재개 기준
 
 - 최신 소스 finetune-exam-stable-1-0 **f3c5006e9e060937ceb5cc915726ab9443acaa49**, gh-pages **c7d12eb13b2f5cdb59eea36089e2b4754a9b653b**. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49610570970) 03:06:19 성공, [기존 주소](https://kkyj000807-commits.github.io/vocaknio-quiz/) 03:06:56 확인. 1.0 / 1.29 / Production 03:02:20 / sourceDirty=false. 아래 후보 기록은 시점별 이력. 이 사후 기록만 로컬이며 운영 소스와 구분한다.

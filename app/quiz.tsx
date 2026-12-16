@@ -239,7 +239,7 @@ function VocabularyQuizScreen() {
   const reviewKeys = useMemo(() => parseLearningReviewKeys(params.reviewKeys ?? "", itemNums.map(getVocabItem).filter((item): item is VocabItem => Boolean(item))), [params.reviewKeys, itemNums]);
 
   const printedSection = wordbookScope === undefined && !itemNums.length && mode !== "sentence-completion" && Platform.OS === "web"
-    ? SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
+    ? rangeId.startsWith("idioms-") ? "숙어" : SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
   const [questionsReady, setQuestionsReady] = useState(false);
   const [waitingForBook, setWaitingForBook] = useState(false);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -328,7 +328,7 @@ function VocabularyQuizScreen() {
         restoreQuestionViewState(saved.currentIndex);
         setCurrentIdx(saved.currentIndex);
         setQuestions(saved.questions);
-        const expected = printedSection === "APPENDIX" ? "부록" : printedSection?.slice(1);
+        const expected = printedSection === "숙어" ? undefined : printedSection === "APPENDIX" ? "부록" : printedSection?.slice(1);
         const previousRange = expected && getActiveBookEdition() && saved.questions.some(({ item }) =>
           getQuizBookReference(item.w, item.k, item.id).scope !== expected);
         setSessionNotice(previousRange

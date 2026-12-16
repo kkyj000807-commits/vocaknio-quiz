@@ -10,6 +10,25 @@ const book = JSON.parse(fs.readFileSync("public/" + manifest.file, "utf8")).curr
 const ref = { sourceSha256: "1c7dad7a74074a4434d9259dc09ef0748c66e6f6ed63296ef45a887dcbd3bdb7",
   school: "가천대", kind: "vocabulary" as const, form: "영어", year: 2026, number: 4 };
 
+it("separates identically numbered vocabulary items across verified years and forms", () => {
+  const papers = [
+    { year: 2024, form: "영어 A형", sourceSha256: "5e135adcc33826a23c08a257e239412219af3e22187b540b8a84e91e18cb9e3f",
+      words: ["arrogance", "conspicuous", "egregious", "bear out sb/sth", undefined, "pander to", undefined, "nascent"] },
+    { year: 2025, form: "영어", sourceSha256: "d38662a76a694a6bb3d06185930b36de19ce0d2f93da731655e7db0dc7d479f2",
+      words: ["maverick", "rickety", "sanctimonious", undefined, "tether", "cull", "jot down sth", "finesse"] },
+  ];
+  for (const { words, ...paper } of papers) {
+    words.forEach((word, index) => {
+      const target = { ...ref, ...paper, number: index + 1 };
+      const result = reviewedExamSense(target, book);
+      expect(result?.entry.word).toBe(word);
+      if (word) expect(result?.cue.length).toBeGreaterThan(25);
+      for (const change of [{ year: 2026 }, { form: "B" }, { kind: "logic" }, { sourceSha256: ref.sourceSha256 }])
+        expect(reviewedExamSense({ ...target, ...change }, book)).toBeUndefined();
+    });
+  }
+});
+
 it("requires an exact verified paper, book and meaning; never guesses held or unrelated questions", () => {
   for (const number of [1, 2, 4, 5, 6, 7, 8]) expect(reviewedExamSense({ ...ref, number }, book)).toBeDefined();
   for (const delta of [{ number: 3 }, { year: 2024 }, { form: "B" }, { kind: "logic" }, { sourceSha256: "x" }])

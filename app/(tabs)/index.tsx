@@ -9,7 +9,7 @@ import {
   Platform,
   Image,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -17,11 +17,13 @@ import {
   COUNTS,
   DEFAULT_QUIZ_MODE,
   STUDY_QUIZ_MODES,
+  IDIOM_QUIZ_RANGES,
   RANGES,
   type QuizMode,
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
 import { chapterTone } from "@/lib/chapter-colors";
+import { buildWordbookPracticeHref } from "@/lib/wordbook-practice";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
 
 const DEFAULT_RANGE_ID = "all";
@@ -32,7 +34,9 @@ export default function HomeScreen() {
   const router = useRouter();
   const [selectedMode, setSelectedMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
+  const [idiomRange, setIdiomRange] = useState("idioms-all");
   const [selectedCount, setSelectedCount] = useState(10);
+  const extraCards = selectedRange === "idioms" && idiomRange === "idioms-extra";
 
   const haptic = useCallback(() => {
     if (Platform.OS !== "web") {
@@ -46,6 +50,11 @@ export default function HomeScreen() {
     }
     const range = RANGES.find((r) => r.id === selectedRange);
     if (!range) return;
+    if (extraCards) {
+      router.push(buildWordbookPracticeHref({ rangeId: "idioms", concept: "추가 숙어",
+        query: "", bookmarksOnly: false, includeMastered: false }, "flashcard", selectedCount) as Href);
+      return;
+    }
     router.push({
       pathname: "/quiz",
       params: {
@@ -53,11 +62,11 @@ export default function HomeScreen() {
         rangeStart: range.start,
         rangeEnd: range.end,
         count: selectedCount,
-        rangeId: selectedRange,
+        rangeId: range.kind === "idioms" ? idiomRange : selectedRange,
         choiceLang: "korean",
       },
     });
-  }, [selectedMode, selectedRange, selectedCount, router]);
+  }, [selectedMode, selectedRange, idiomRange, extraCards, selectedCount, router]);
 
   const s = styles(colors);
 
@@ -137,6 +146,7 @@ export default function HomeScreen() {
                   onPress={() => {
                     haptic();
                     setSelectedRange(r.id);
+                    if (r.kind !== "idioms") setIdiomRange("idioms-all");
                   }}
                 >
                   {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
@@ -148,6 +158,22 @@ export default function HomeScreen() {
               );
             })}
           </View>
+          {selectedRange === "idioms" && <View style={s.idiomSection}>
+            <Text style={s.sectionTitle}>숙어 단원</Text>
+            <View style={s.rangeGrid}>
+              {IDIOM_QUIZ_RANGES.map(({ id, label }) => {
+                const active = idiomRange === id;
+                const tone = chapterTone(label === "전체" ? "숙어" : label, colors.background);
+                return <Pressable key={id} accessibilityRole="button" accessibilityLabel={label === "추가 숙어" ? label : "숙어 " + label}
+                  accessibilityState={{ selected: active }} aria-pressed={active}
+                  onPress={() => { haptic(); setIdiomRange(id); }}
+                  style={[s.rangeCard, s.idiomChip, active && tone && { borderColor: tone.ink, backgroundColor: tone.tint }]}>
+                  {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
+                  <Text style={[s.rangeLabel, active && tone && { color: tone.ink }]}>{label}</Text>
+                </Pressable>;
+              })}
+            </View>
+          </View>}
         </View>
 
         {/* ── 문제 수 ───────────────────────────── */}
@@ -189,11 +215,12 @@ export default function HomeScreen() {
             onPress={handleStart}
           >
             <View style={s.startGlow} />
-            <Text style={s.startBtnText}>문제 풀기</Text>
+            <Text style={s.startBtnText}>{extraCards ? "뜻 가리고 복습" : "문제 풀기"}</Text>
             <Text style={s.startBtnArrow}>→</Text>
           </Pressable>
           <Text style={s.startNote}>
-            {selectedMode === "sentence-completion"
+            {extraCards ? "추가 숙어는 직접 뜻을 떠올리고 확인하는 카드로 복습합니다."
+              : selectedMode === "sentence-completion"
               ? "문제 → 근거·판별 기준 확인 → 통계에서 약점 복습"
               : selectedMode === "syn-context-basic"
               ? "밑줄 친 표현을 문맥으로 판단합니다. 영어 선지와 한글 뜻을 함께 봅니다."
@@ -397,6 +424,8 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       color: colors.primary as string,
     },
     // ── 범위 그리드
+    idiomSection: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border as string, gap: 8 },
+    idiomChip: { minWidth: 60, paddingLeft: 14, justifyContent: "center" },
     rangeGrid: {
       flexDirection: "row",
       flexWrap: "wrap",

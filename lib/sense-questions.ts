@@ -95,6 +95,14 @@ export function contextTargetSpan(sense: Pick<SenseQuestion, "contextEn" | "head
   return match;
 }
 
+export function matchesContextEvidence(sense: SenseQuestion): boolean {
+  const source = authoredById.get(sense.id);
+  return !!source && source.status === "production" && sense.status === "production" &&
+    source.senseId === sense.senseId && source.headword === sense.headword &&
+    source.contextEn === sense.contextEn && source.evidence === sense.evidence &&
+    source.correctId === sense.correctId;
+}
+
 const contextByItem = new Map<string, SenseQuestion[]>();
 for (const original of authoredContextQuestions) {
   const sense = revisedById.get(original.id) ?? original;

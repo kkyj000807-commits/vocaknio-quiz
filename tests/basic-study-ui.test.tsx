@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildExplicitMeaningStudyRoute, QuizEmptyState, QuizSessionHold } from "@/components/quiz-empty-state";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
 import { CONTEXT_DRILLS, SENSE_QUESTIONS } from "@/lib/sense-questions";
+import { contextClueKo } from "@/lib/context-clues";
 
 // Isolated presentation and route contracts: no corpus, learner disk or browser.
 const native = vi.hoisted(() => ({ buttons: [] as { label: string; press: () => void }[], openDetails: false }));
@@ -65,6 +66,28 @@ vi.mock("@/components/korean-reveal", async importOriginal => {
 });
 
 const request = { mode: "definition-choice" as const, choiceLang: "korean" as const, rangeId: "v501", rangeStart: 18000, rangeEnd: 19000, count: 10 };
+
+it("pairs each authored clue with its reading and speech only after grading", () => {
+  const entries = [...CONTEXT_DRILLS, ...SENSE_QUESTIONS.filter(q =>
+    ["capricious.unpredictable-mood.v1", "blind-alley.fruitless-course.v1", "all-but.almost.v1",
+      "sanction.authorize.v1", "sanction.penalize.v1"].includes(q.id))];
+  expect(new Set(entries.map(q => q.id)).size).toBe(188);
+  for (const sense of entries) {
+    const ko = contextClueKo(sense)!;
+    expect(ko, sense.id).toMatch(/[가-힣]/);
+    const prompt = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" />);
+    expect(prompt).not.toContain(ko);
+    expect(prompt).not.toContain("영어 단서");
+    const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
+    expect(feedback).toContain(ko);
+    expect(feedback).toContain('aria-label="영어 단서"');
+    expect(feedback).toContain("정답 근거");
+    expect(contextClueKo({ ...sense, evidence: sense.headword })).toBeUndefined();
+  }
+  const sanction = entries.filter(q => q.headword === "sanction").map(contextClueKo);
+  expect(sanction).toEqual(expect.arrayContaining(["위원회가 동의하지 않으면 모집을 시작할 수 없다", "상당한 벌금을 부과함으로써"]));
+  expect(contextClueKo(entries.find(q => q.headword === "sporadic")!)).toContain("방송 신호");
+});
 
 it("underlines only the tested expression; translation, evidence and per-choice reasons follow submission", () => {
   const sense = SENSE_QUESTIONS.find(entry => entry.id === "capricious.unpredictable-mood.v1")!;
