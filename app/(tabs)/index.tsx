@@ -86,11 +86,6 @@ export default function HomeScreen() {
             <Text style={s.headerTitle} accessibilityLabel={PRODUCT_NAME}>FineTune</Text>
             <Text style={s.headerSub}>{PRODUCT_PHILOSOPHY}</Text>
           </View>
-          <Pressable accessibilityRole="button" onPress={() => router.push("/grammar" as Href)}
-            style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center", paddingHorizontal: 10,
-              borderRadius: 12, borderWidth: 1, borderColor: colors.border }}>
-            <Text style={{ color: colors.primary, fontWeight: "700", fontSize: 16 }}>문법</Text>
-          </Pressable>
         </View>
 
         {/* ── 문제 풀이 방식 ─────────────────────── */}

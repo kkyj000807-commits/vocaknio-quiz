@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { Image, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { MIN_TOUCH_TARGET, SCROLL_END_PADDING, STUDY_PAGE_GUTTER } from "@/lib/layout";
-import { grammarMap, grammarCounts, grammarChapters, grammarTopics, loadGrammar, saveGrammar,
+import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, saveGrammar,
   type GrammarProgress, type GrammarMark } from "@/lib/grammar-recall";
 
-export function GrammarRecall({ onExit }: { onExit: () => void }) {
+export function GrammarRecall() {
   const c = useColors();
   const { width, height, fontScale } = useWindowDimensions();
   const [large, setLarge] = useState(false);
   const [recall, setRecall] = useState(false);
-  const [group, setGroup] = useState<number | null>(null);
+  const scroll = useRef<ScrollView>(null);
+  const lastY = useRef(0);
+  const restoreY = useRef<number | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [imageOpen, setImageOpen] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const imageWidth = zoom ? 1120 : Math.min(880, width) - (width >= 700 ? 40 : 24);
   const [progress, setProgress] = useState<GrammarProgress | null>(null);
   const [chapter, setChapter] = useState<number | null>(null);
   const [round, setRound] = useState<typeof grammarTopics>([]);
@@ -58,8 +63,7 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
   }
   const blocked = busy || dirty;
   const size = (large ? 19 : 16) + (width >= 700 ? 1 : 0);
-  const cols = width >= 780 && fontScale <= 1.2 ? 3 : width >= (large ? 380 : 335) * fontScale ? 2 : 1;
-  const section = group === null ? null : grammarMap[group];
+  const twoColumns = width >= (large ? 800 : 680) * fontScale;
   const selected = chapter === null ? null : grammarChapters[chapter];
   const items = grammarTopics.filter(t => t.chapter === chapter);
   const remaining = items.filter(t => !progress?.[t.id]?.mark);
@@ -72,7 +76,7 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
   const small = { color: c.metadata, fontSize: size - 3, lineHeight: size + 4 };
   const field = { ...text, minHeight: Math.min(180, Math.max(100, height * 0.17)), padding: 12,
     borderWidth: 1, borderColor: c.border, borderRadius: 12, backgroundColor: c.card };
-  const number = (n: number) => String(n).padStart(2, "0");
+
   function button(label: string, press: () => void, primary = false, disabled = false) {
     return <Pressable key={label} accessibilityRole="button" disabled={busy || disabled} onPress={press}
       style={({ pressed }) => ({ minHeight: MIN_TOUCH_TARGET, paddingVertical: 10, paddingHorizontal: 12,
@@ -84,9 +88,8 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
   function back() {
     if (blocked) return;
     if (round.length) move([]);
-    else if (selected) { move([]); setChapter(null); }
-    else if (section) { move([]); setGroup(null); }
-    else onExit();
+    else if (selected) { restoreY.current = lastY.current; move([]); setChapter(null); }
+
   }
   function memoEditor() {
     return <>
@@ -104,20 +107,31 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
     </>;
   }
   const showTopics = !recall || shown;
-  const nav = round.length ? "‹ 목록" : selected ? "‹ 단원" : section ? "‹ 전체" : "‹ 문풀";
-  return <ScrollView key={topic?.id ?? (round.length ? "done" : (recall ? "r" : "m") + (chapter ?? "g" + group))}
+  const nav = round.length ? "‹ 목록" : selected ? "‹ 목차" : "";
+  return <ScrollView key={topic?.id ?? (round.length ? "done" : (recall ? "r" : "m") + (chapter ?? "toc"))}
+    ref={scroll}
+    onScroll={!selected && !round.length ? event => { lastY.current = event.nativeEvent.contentOffset.y; } : undefined}
+    scrollEventThrottle={100}
+    onContentSizeChange={() => {
+      if (restoreY.current !== null && !selected && !round.length) {
+        scroll.current?.scrollTo({ y: restoreY.current, animated: false });
+        restoreY.current = null;
+      }
+    }}
     keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets
     contentContainerStyle={{ padding: width >= 700 ? 20 : STUDY_PAGE_GUTTER, paddingBottom: SCROLL_END_PADDING, gap: 14 }}>
     <View style={line}>
-      {button(nav, back, false, dirty)}
-      <Text accessibilityRole="header" style={{ ...text, fontWeight: "800" }}>문법 201</Text>
-      {button(large ? "기본 글자" : "큰 글자", () => setLarge(!large))}
+      {!!nav && button(nav, back, false, dirty)}
+      <Text accessibilityRole="header" style={{ ...text, fontWeight: "800" }}>문법 GP 목차</Text>
+      {!recall && !selected && imageOpen
+        ? button(zoom ? "한눈에" : "확대", () => setZoom(!zoom))
+        : button(large ? "기본 글자" : "큰 글자", () => setLarge(!large))}
     </View>
     {!round.length && <View style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: 14, backgroundColor: c.card }}>
       {["암기", "인출"].map((label, i) => {
         const active = recall === (i === 1);
         return <Pressable key={label} accessibilityRole="button" accessibilityState={{ selected: active }}
-          disabled={blocked || active || !progress} onPress={() => { move([]); setRecall(i === 1); }}
+          disabled={blocked || active || !progress} onPress={() => { move([]); setImageOpen(false); setZoom(false); setRecall(i === 1); }}
           style={{ flex: 1, minHeight: 46, justifyContent: "center", alignItems: "center",
             borderRadius: 11, backgroundColor: active ? c.primary : c.card }}>
           <Text style={{ ...text, fontWeight: "700", color: active ? c.onPrimary : c.metadata }}>{label}</Text>
@@ -127,7 +141,7 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
     {!!notice && <Text accessibilityLiveRegion="polite" style={small}>{notice}</Text>}
     {progress && (topic ? <>
       <Text style={small}>인출 · {grammarChapters[topic.chapter].title} · {pos + 1}/{round.length}</Text>
-      <Text style={heading}>{topic.id}  {topic.title}</Text>
+      <Text style={heading}>{printedTopicNumber(topic.id)}  {topic.title}</Text>
       <Text style={small}>규칙과 예외를 말하거나 써 보세요.</Text>
       <TextInput accessibilityLabel="이번 인출" placeholder="이번 인출 · 임시 연습장" placeholderTextColor={c.muted}
         multiline textAlignVertical="top" value={draft} onChangeText={setDraft} style={field} />
@@ -144,10 +158,9 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
       <Text style={heading}>이번 인출을 마쳤어요</Text>
       <Text style={text}>이번 범위 · 기억남 {grammarCounts(round, progress).known}/{round.length}</Text>
       {retry.length > 0 && button("다시 볼 항목 전체 · " + retry.length, () => move(retry), true)}
-      {button("전체 구조", () => { move([]); setChapter(null); setGroup(null); })}
+      {button("전체 구조", () => { move([]); setChapter(null); })}
     </> : selected ? <>
-      <Text style={small}>{section?.name}   /   {items.length}항목</Text>
-      <Text style={heading}>{number((chapter ?? 0) + 1)}  {selected.title}</Text>
+      <Text style={heading}>{grammarColumns.flat()[chapter!].label}</Text>
       {recall && <>
         <Text style={text}>목차를 보기 전에 세부 항목 {items.length}개를 떠올려 보세요.</Text>
         {remaining.length > 0 && remaining.length < items.length &&
@@ -156,10 +169,10 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
         {button(shown ? "세부 목차 접기" : "세부 목차 확인", () => setShown(!shown))}
       </>}
       {showTopics && items.map(t => recall
-        ? button(t.id + "  " + t.title + (progress[t.id]?.mark === "again" ? " · 다시 보기" :
+        ? button(printedTopicNumber(t.id) + "  " + t.title + (progress[t.id]?.mark === "again" ? " · 다시 보기" :
           progress[t.id]?.mark === "known" ? " · 기억남" : ""), () => move([t]))
         : <View key={t.id} style={card}>
-          <Text style={{ ...text, fontWeight: "700" }}>{t.id}  {t.title}</Text>
+          <Text style={{ ...text, fontWeight: "700" }}>{printedTopicNumber(t.id)}  {t.title}</Text>
           {editing === t.id ? memoEditor() : <>
             {progress[t.id]?.note && <Text selectable style={text}>{progress[t.id].note}</Text>}
             <Pressable accessibilityRole="button" accessibilityLabel={t.id + " 메모"} disabled={blocked}
@@ -169,54 +182,56 @@ export function GrammarRecall({ onExit }: { onExit: () => void }) {
             </Pressable>
           </>}
         </View>)}
-    </> : section ? <>
-      <Text style={heading}>{section.name}</Text>
-      <Text style={small}>{recall ? "장을 골라 세부 항목부터 떠올려 보세요." : "장을 골라 목차와 내 메모를 함께 읽으세요."}</Text>
-      {section.chapters.map((ch, i) => {
-        const count = grammarCounts(ch.topics, progress);
-        return <Pressable key={ch.title} accessibilityRole="button"
-          onPress={() => { move([]); setChapter(section.start - 1 + i); }} style={card}>
-          <Text style={{ ...text, fontWeight: "700" }}>{number(section.start + i)}  {ch.title}</Text>
-          <Text style={small}>{recall ? "기억남 " + count.known + " · 다시 보기 " + count.again + " · 미평가 " + count.remaining
-            : ch.topics.length + "항목 · 메모 " + ch.topics.filter(t => progress[t.id]?.note).length}</Text>
-        </Pressable>;
-      })}
     </> : <>
       <View style={line}>
-        <Text style={heading}>전체 구조</Text>
         <Text style={small}>{grammarChapters.length}장 · {grammarTopics.length}항목</Text>
+        {!recall && <View style={row}>
+          {!imageOpen && button(compact ? "세부 목차" : "장 제목만", () => setCompact(!compact))}
+          {button(imageOpen ? "장별 학습" : "목차 이미지", () => { setZoom(false); setImageOpen(!imageOpen); })}
+        </View>}
       </View>
-      <View style={{ gap: 6 }}>
-        <Text style={small}>인출 기준 · 기억남 {summary.known}   다시 보기 {summary.again}   미평가 {summary.remaining}</Text>
+      {recall && <>
+        <Text style={small}>기억남 {summary.known}   다시 보기 {summary.again}   미평가 {summary.remaining}</Text>
         <View style={{ flexDirection: "row", height: 7, backgroundColor: c.border, borderRadius: 4, overflow: "hidden" }}>
           <View style={{ width: `${100 * summary.known / grammarTopics.length}%`, backgroundColor: c.success }} />
           <View style={{ width: `${100 * summary.again / grammarTopics.length}%`, backgroundColor: c.warning }} />
         </View>
-      </View>
-      {recall && retry.length > 0 && button("다시 볼 항목 전체 · " + retry.length, () => move(retry), true)}
-      <View style={{ ...row, alignItems: "stretch", justifyContent: "space-between" }}>
-        {grammarMap.map((unit, i) => {
-          const count = grammarCounts(unit.topics, progress);
-          return <View key={unit.start} style={{ ...card, width: cols === 3 ? "32.4%" : cols === 2 ? "48.6%" : "100%",
-            padding: width > 420 ? 14 : 10, gap: 5 }}>
-            <Pressable accessibilityRole="button" accessibilityLabel={unit.name}
-              style={{ gap: 6, flexGrow: 1, minHeight: MIN_TOUCH_TARGET }}
-              onPress={() => setGroup(i)}>
-              <Text style={{ ...small, fontWeight: "700", color: c.primary }}>{number(unit.start)}–{number(unit.end)}장  ›</Text>
-              <Text style={{ ...text, fontWeight: "800", flexGrow: 1 }}>{unit.name}</Text>
-              <Text style={small}>{recall ? "기억남 " + count.known + "/" + unit.topics.length :
-                unit.topics.length + "항목 · 메모 " + unit.topics.filter(t => progress[t.id]?.note).length}</Text>
-            </Pressable>
-            {all && unit.chapters.map((ch, j) =>
-              <Pressable key={ch.title} accessibilityRole="button" onPress={() => {
-                setGroup(i); setChapter(unit.start - 1 + j);
-              }} style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center", borderTopWidth: 1, borderColor: c.border }}>
-                <Text style={text}>{number(unit.start + j)}  {ch.title}</Text>
-              </Pressable>)}
-          </View>;
-        })}
-      </View>
-      {button(all ? "목차 접기" : "24장 전체 목차 펼치기", () => setAll(!all))}
+        {retry.length > 0 && button("다시 볼 항목 전체 · " + retry.length, () => move(retry), true)}
+      </>}
+      {!recall && imageOpen ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={zoom} style={{ flexGrow: 0 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={zoom ? "목차 이미지 축소" : "목차 이미지 확대"}
+            onPress={() => setZoom(!zoom)}>
+            <Image source={require("@/assets/images/grammar-gp-outline.png")} resizeMode="contain"
+              accessibilityLabel="문법 GP 목차 01장부터 24장까지" style={{ width: imageWidth, height: imageWidth * 2620 / 1560 }} />
+          </Pressable>
+        </ScrollView>
+      ) : <View style={{ flexDirection: twoColumns ? "row" : "column", backgroundColor: c.surface,
+        padding: twoColumns ? 16 : 10, gap: twoColumns ? 16 : 14 }}>
+        {grammarColumns.map((column, side) => (
+          <View key={side} style={{ flex: twoColumns ? 1 : undefined, minWidth: 0, gap: compact || recall ? 0 : 14,
+            borderLeftWidth: side && twoColumns ? 1 : 0, borderStyle: "dotted",
+            borderLeftColor: c.dim, paddingLeft: side && twoColumns ? 16 : 0 }}>
+            {column.map(ch => (
+              <Pressable key={ch.index} accessibilityRole="button" accessibilityLabel={ch.label}
+                onPress={() => { move([]); setChapter(ch.index); }}
+                style={({ pressed }) => ({ minHeight: MIN_TOUCH_TARGET, justifyContent: "center",
+                  backgroundColor: pressed ? c.card : "transparent", gap: 2 })}>
+                <Text style={{ alignSelf: "flex-start", maxWidth: "100%", color: c.foreground, fontWeight: "800",
+                  backgroundColor: c.border, fontSize: size - 1, lineHeight: size + 6 }}>{ch.label}</Text>
+                {recall ? <Text style={small}>기억남 {grammarCounts(ch.topics, progress).known}/{ch.topics.length}</Text>
+                  : !compact && ch.topics.map(t => (
+                    <View key={t.id} style={{ flexDirection: "row", alignItems: "flex-start", gap: 5 }}>
+                      <Text style={{ fontSize: size - 2, lineHeight: size + 4, color: c.metadata,
+                        fontVariant: ["tabular-nums"], minWidth: (size - 2) * 2.1 }}>{printedTopicNumber(t.id)}</Text>
+                      <Text style={{ flex: 1, fontSize: size - 2, lineHeight: size + 4, color: c.foreground }}>{t.title}</Text>
+                    </View>
+                  ))}
+              </Pressable>
+            ))}
+          </View>
+        ))}
+      </View>}
     </>)}
   </ScrollView>;
 }

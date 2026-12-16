@@ -1,5 +1,10 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 · G19 문법 GP 목차 + L17 문맥별 동의어 / 배포 전
+
+- G18 중간본 [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49855772886) 02:11:51 KST 성공. 운영 26dd833 / Pages 10a1e72 자산 및 동작 확인 02:12:50 KST. 이후 요구: 목차를 원본처럼 보존하고 제목은 문법 GP 목차. 앱 분류 여섯 묶음을 대체, 암기·인출·메모·기존 저장키 유지.
+- components/grammar-recall.tsx, lib/grammar-recall.ts, tests/grammar-recall.test.ts. 원본 제목·번호·순서(공백 제외 2015자) 일치. 01–12장/13–24장 2단, 좁은 화면에서는 1단으로 연속 배치. 잠금 16336 / PID 5352. 하단 문법 탭, 확대 목차 이미지. L17: data/context-swaps.json → lib/context-swaps.ts → components/context-swap-example.tsx → wordbook. 정의·직역·의역·예문·풀이·표현 차이 60 ID, 120 대체 표현. V501 18/1395, V601 18/1654, APPENDIX 001 12/800 + 002 19/1439 (공통 7 제외 24/1884). 학습 전용, 채점·저장 변경 없음. 영향 40/40 + 20/20, ESLint 0 errors/warnings, node scripts/verify-project.mjs Tests  1030 passed | 1 skipped (1031), pnpm security:audit 각 exit 0. 다음: 새 Production·감사·모바일 모사·기존 Pages 검증. 실기기 미검증.
+
 ### 2026-12-17 · G18 전체 구조와 암기·인출 분리 / 배포 전
 
 - 요청: 문법 전용 화면·글자 크기·큰 그림·암기와 인출 분리. 운영 cc473a3 / 문서 3e3039c 위에서 문풀 → /grammar. 기존 24장 120항목 그대로, 여섯 묶음은 앱용 탐색 분류. 암기는 내 메모를 노출하고 인출은 대조 전 비공개. 진도는 인출 평가만 반영. 저장키·교재·채점 무변경.

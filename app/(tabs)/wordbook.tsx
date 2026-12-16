@@ -28,6 +28,8 @@ import { LearningDetails } from "@/components/learning-details";
 import { ProblemSenseContext } from "@/components/problem-sense-context";
 import { SemanticRelationCluster } from "@/components/semantic-relation-cluster";
 import { SynonymDetails } from "@/components/synonym-details";
+import { ContextSwapExample } from "@/components/context-swap-example";
+import { getContextSwap } from "@/lib/context-swaps";
 import { getDefinitionQuizEntry, getDefinitionAnswerRelations } from "@/lib/definition-quiz";
 import { WordSectionLabel } from "@/components/word-section-label";
 import { formatWordbookConcept, getPrintedConceptOverview } from "@/lib/wordbook-concepts";
@@ -130,6 +132,7 @@ function WordCard({
   const displayMeaning = item.book?.display?.meaning_display ?? item.k_short;
   const s = useMemo(() => cardStyles(colors), [colors]);
   const hasReviewedMapping = useMemo(() => hasSenseQuestionMapping(item.id), [item.id]);
+  const swap = !meaningHidden ? getContextSwap(item) : undefined;
   const dictionaryEntry = useMemo(() => getDefinitionQuizEntry(item.id), [item.id]);
   const hasDictionarySynonyms = useMemo(() => !!dictionaryEntry && getDefinitionAnswerRelations(dictionaryEntry).synonyms.length > 0, [dictionaryEntry]);
   const reviewedSenses = useMemo(() => getProductionSenseQuestions(item.id).filter(sense => senseMatchesItem(sense, item)), [item]);
@@ -257,8 +260,7 @@ function WordCard({
           <Text style={[s.learningStateText, { color: colors.warning }]}>↻ 다시 학습</Text>
         </Pressable>}
       </View>
-      {!meaningHidden && expanded && !hasReviewedMapping && <SynonymDetails item={item} compact />}
-      {!meaningHidden && (hasReviewedMapping || item.s.length > 0 || hasDictionarySynonyms) && (
+      {!meaningHidden && (swap || hasReviewedMapping || item.s.length > 0 || hasDictionarySynonyms) && (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${item.w} 동의어 ${expanded ? "접기" : "보기"}`}
@@ -270,10 +272,12 @@ function WordCard({
           ]}
         >
           <Text style={s.expandHint}>
-            {expanded ? "▲ 동의어 접기" : "▼ 동의어 보기"}
+            {expanded ? "▲ 동의어 접기" : swap ? "▼ 동의어·예문 보기" : "▼ 동의어 보기"}
           </Text>
         </Pressable>
       )}
+      {expanded && swap && <ContextSwapExample key={swap.id} lesson={swap} />}
+      {!meaningHidden && expanded && !hasReviewedMapping && <SynonymDetails item={item} compact />}
       {!meaningHidden && expanded && hasReviewedMapping && <View>
         <Text style={s.expandHint}>검수된 문맥별 뜻 · 다른 뜻과 섞지 않아요</Text>
         {reviewedSenses.length === 0 && <Text style={s.expandHint}>의미 관계 재검수 중</Text>}

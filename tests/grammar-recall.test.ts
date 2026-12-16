@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS } from "@/lib/learning-storage";
-import { grammarMap, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar } from "@/lib/grammar-recall";
+import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar } from "@/lib/grammar-recall";
 vi.mock("@react-native-async-storage/async-storage", () => ({ default: {
   getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn(), multiSet: vi.fn(),
 } }));
@@ -14,9 +14,15 @@ describe("G201 recall", () => {
     vi.spyOn(storage, "setItem").mockImplementation(async (k, v) => { device.set(k, v); });
   });
 
-  it("maps all chapters in source order with no holes or overlaps", () => {
-    expect(grammarMap.flatMap(unit => unit.chapters)).toEqual(grammarChapters);
-    expect(grammarMap.flatMap(unit => unit.topics)).toEqual(grammarTopics);
+it("preserves the GP page columns, original caption case and printed numbering", () => {
+    expect(grammarColumns.map(column => column.length)).toEqual([12, 12]);
+    expect(grammarColumns.flat().map(ch => ch.title)).toEqual(grammarChapters.map(ch => ch.title));
+    expect(grammarColumns[0][7].label).toBe("Chapter 08. 가정법 ②");
+    expect(grammarColumns[1][0].label).toBe("CHAPTER 13. 동명사");
+    expect(grammarColumns[0].at(-1)?.topics.at(-1)?.id).toBe("059");
+    expect(grammarColumns[1][0].topics[0].id).toBe("060");
+    expect(grammarColumns.flatMap(col => col.flatMap(ch => ch.topics.map(t => t.id)))).toEqual(grammarTopics.map(t => t.id));
+    expect(["105","106","107"].map(printedTopicNumber)).toEqual(["105.", "106", "107."]);
   });
 
   it("does not treat memo-only study as successful recall", async () => {
@@ -24,9 +30,9 @@ describe("G201 recall", () => {
     expect(grammarCounts(grammarTopics, first)).toEqual({ known: 0, again: 0, remaining: 120 });
     const second = await saveGrammar("001", first["001"], { mark: "again" });
     const third = await saveGrammar("002", undefined, { mark: "known" });
-    expect(grammarCounts(grammarMap[0].topics, second).again).toBe(1);
+    expect(grammarCounts(grammarColumns[0][0].topics, second).again).toBe(1);
     expect(grammarCounts(grammarTopics, third)).toEqual({ known: 1, again: 1, remaining: 118 });
-    expect(grammarCounts(grammarMap[1].topics, third).known).toBe(0);
+    expect(grammarCounts(grammarColumns[0][1].topics, third).known).toBe(0);
   });
 
   it("keeps the printed 001–120 order, without duplicating shared 301 chapters", () => {

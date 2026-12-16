@@ -10,19 +10,18 @@ export type GrammarRecord = { note?: string; mark?: GrammarMark };
 export type GrammarProgress = Record<string, GrammarRecord>;
 const ids = new Set(grammarTopics.map(topic => topic.id));
 
-// Navigation only: do not reassign G201 numbers or create new learning keys.
-export const grammarMap = [
-  { name: "문장 구조·일치", start: 1, end: 4 },
-  { name: "시제·가정법", start: 5, end: 8 },
-  { name: "관계사·문장 연결", start: 9, end: 12 },
-  { name: "준동사·태·조동사", start: 13, end: 16 },
-  { name: "비교·도치·강조", start: 17, end: 19 },
-  { name: "명사·수식·전치사", start: 20, end: 24 },
-].map(group => ({
-  ...group,
-  chapters: grammarChapters.slice(group.start - 1, group.end),
-  topics: grammarTopics.filter(t => t.chapter >= group.start - 1 && t.chapter < group.end),
-}));
+// Display the two printed columns in reading order. Entry IDs remain unchanged.
+export const grammarColumns = [0, 12].map(start =>
+  grammarChapters.slice(start, start + 12).map((chapter, i) => {
+    const index = start + i;
+    const prefix = index === 7 ? "Chapter" : "CHAPTER";
+    return { ...chapter, index, label: `${prefix} ${String(index + 1).padStart(2, "0")}. ${chapter.title}` };
+  })
+);
+
+export function printedTopicNumber(id: string) {
+  return id === "106" ? id : id + ".";
+}
 
 export function grammarCounts(items: readonly { id: string }[], progress: GrammarProgress) {
   const known = items.filter(t => progress[t.id]?.mark === "known").length;

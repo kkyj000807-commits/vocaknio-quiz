@@ -8,6 +8,8 @@ import { createIntegratedWordbook, activateRevisedBook } from '../lib/integrated
 import { getStudyVocab, WORDBOOK_VOCAB, SECTION_RANGES, VOCAB, IDIOM_QUIZ_RANGES, STUDY_QUIZ_MODES, normalizeWord } from '../lib/vocab';
 import { practiceCandidate, getWordbookPracticeItems } from '../lib/wordbook-practice';
 import { getWordbookContextDrill } from '../lib/wordbook-context-drill';
+import { getContextSwap } from '../lib/context-swaps';
+import swaps from '../data/context-swaps.json';
 import { getContextSynonymSenses } from '../lib/sense-questions';
 import { createEmptySenseLearningState } from '../lib/learning-state';
 import { selectAdaptiveItemNums, createEmptyAdaptiveHistory } from '../lib/adaptive-quiz';
@@ -23,6 +25,30 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     .filter(item => item.book && !ids.has(item.id)).map(item => ({ ...item, book: { ...item.book!, historical: true } }));
   activateRevisedBook(data.historical, data.current);
   assert.deepStrictEqual(getStudyVocab(), [...current, ...historical]);
+
+  const linked = new Set<string>();
+  const examples = new Set<string>();
+  for (const [rangeId, count] of [['v501',18], ['v601',18], ['final-001',12], ['final-002',19]] as const) {
+    const scope = { rangeId, concept: '', bookmarksOnly: false, includeMastered: false, query: '' };
+    const cards = getWordbookPracticeItems(scope, new Set(), null);
+    const lessons = cards.filter(item => getContextSwap(item));
+    console.log('Context links', rangeId, lessons.length, '/', cards.length);
+    assert.equal(lessons.length, count);
+    for (const card of lessons) {
+      const row = getContextSwap(card)!;
+      assert.equal(row.gloss, card.k);
+      assert.equal(row.word, card.w);
+      assert.equal(getContextSwap({ ...card, k: '다른 뜻' }), undefined);
+      assert.equal(getContextSwap({ ...card, referenceOnly: true }), undefined);
+      if (card.book) assert.equal(getContextSwap({ ...card, book: { ...card.book, historical: true } }), undefined);
+      linked.add(row.id);
+      assert.ok([row.definition, row.literal, row.natural, row.why, row.ko].every(t => t.trim()));
+      assert.equal(new Set([row.target, ...row.swaps]).size, 3);
+      for (const phrase of [row.target, ...row.swaps]) examples.add(row.prefix + phrase + row.suffix);
+    }
+  }
+  assert.equal(linked.size, swaps.rows.length);
+  assert.equal(examples.size, linked.size * 3);
 
   const combined = new Set<number>();
   const heads = new Set<string>();
