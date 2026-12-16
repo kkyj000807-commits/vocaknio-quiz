@@ -18,6 +18,18 @@ export function fixtureHistory() {
   return history;
 }
 const state = createEmptySenseLearningState();
+it("keeps recognition correct without upgrading independent recall, inventing hints or changing old answers", () => {
+  const input = { itemNum: 1, targetKey: "sense:abate", mode: "kor-choice", outcome: "correct" as const, answeredAt: NOW, responseMs: 1000 };
+  let history = recordAdaptiveAnswer(createEmptyAdaptiveHistory(), { ...input, sessionId: "old" });
+  history = recordAdaptiveAnswer(history, { ...input, sessionId: "retry", answeredAt: NOW + 86400000, preChoice: "blank" });
+  const reopened = deserializeAdaptiveHistory(serializeAdaptiveHistory(history));
+  expect(reopened.events![0].preChoice).toBeUndefined();
+  expect(reopened.events![1]).toMatchObject({ preChoice: "blank", outcome: "correct", hintUsed: false });
+  const schedule = buildReviewScheduleIndex(reopened.events!, NOW + 86400000);
+  expect(schedule.get(reviewScheduleKey(input.mode, input.targetKey))?.intervalDays).toBe(0.5);
+  expect(buildLearningStatistics(reopened, state, fixtureItems).preChoice).toEqual({ total: 1, recalled: 0, recognized: 1, mistaken: 0, corrected: 0 });
+  expect(buildLearningStatistics(reopened, state, fixtureItems, { mode: "syn-choice" }).preChoice.total).toBe(0);
+});
 function forOutcome(outcome: "correct" | "wrong" | "skip", ms = 5000, count = 1) {
   let history = createEmptyAdaptiveHistory();
   for (let i = 0; i < count; i++) history = recordAdaptiveAnswer(history, { sessionId: `s${i}`, itemNum: 1, mode: "definition-choice", outcome, responseMs: ms, answeredAt: NOW - (count - i - 1) * 86400000 });

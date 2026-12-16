@@ -18,6 +18,8 @@ export const QUIZ_SESSION_ARCHIVE_KEY = "vocaknio_problem_session_archive_v1";
 
 const viewStateSchema = z.object({
   answered: z.boolean(),
+  preChoice: z.enum(["ready", "blank"]).optional(),
+  firstPick: z.number().int().min(0).max(3).optional(),
   selectedChoice: z.number().int().min(0).max(3).nullable(),
   skipped: z.boolean(),
   revealed: z.boolean(),
@@ -171,6 +173,7 @@ const storedSessionSchema = z
       new Set(s.questions.map((q) => q.item.num)).size === s.questions.length &&
       s.states.every((state, i) => {
         const q = s.questions[i];
+        if (state.firstPick !== undefined && (!state.preChoice || state.firstPick >= q.choices.length)) return false;
         if (
           state.selectedChoice !== null &&
           state.selectedChoice >= q.choices.length
@@ -269,7 +272,11 @@ export function mergeQuizSessionProgress(previous: QuizSession | null, next: Qui
   const answer = (s: QuizQuestionViewState) => JSON.stringify([s.skipped, s.selectedChoice, s.flashGrade, s.typeResult, s.typedAnswer]);
   return { ...next, completed: previous.completed || next.completed, states: next.states.map((state, i) => {
     const old = previous.states[i];
-    return old.answered && (!state.answered || answer(old) !== answer(state)) ? old : state;
+    if (old.answered && (!state.answered || answer(old) !== answer(state))) return old;
+    // Seeing the choices is irreversible, including a stale tab's draft.
+    if (old.firstPick !== undefined && old.firstPick !== state.firstPick)
+      return { ...state, preChoice: old.preChoice, firstPick: old.firstPick };
+    return old.preChoice && state.preChoice !== old.preChoice ? { ...state, preChoice: old.preChoice } : state;
   }) };
 }
 

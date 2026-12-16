@@ -1,5 +1,6 @@
 type NavigationState = {
   answered?: boolean;
+  preChoice?: "ready" | "blank";
   typedAnswer?: string;
   hintLevel?: number;
   revealed?: boolean;
@@ -19,5 +20,5 @@ export function classifyQuizSwipe(dx: number, dy: number): "next" | "previous" |
 }
 
 export function canReorderQuizQuestion(state?: NavigationState): boolean {
-  return !state || (!state.answered && !state.typedAnswer && !state.hintLevel && !state.revealed && !state.mastered);
+  return !state || (!state.answered && !state.preChoice && !state.typedAnswer && !state.hintLevel && !state.revealed && !state.mastered);
 }

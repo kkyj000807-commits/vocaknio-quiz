@@ -73,6 +73,17 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
 }
 
 describe("study setup starts with Korean meaning and keeps other modes available", () => {
+  it("only requests recall when enabled and preserves the selected range", () => {
+    const v = renderSetup();
+    const tap = (label: string) => { v.buttons.find(b => b.label === label)!.press(); v.render(); };
+    tap(RANGES.find(r => r.id === "v501")!.label);
+    tap("선지 가리기");
+    tap("문제 풀기→");
+    expect(v.push.mock.calls.at(-1)![0].params).toMatchObject({ rangeId: "v501", recallFirst: "1" });
+    tap("선지 가리기");
+    tap("문제 풀기→");
+    expect(v.push.mock.calls.at(-1)![0].params).not.toHaveProperty("recallFirst");
+  });
   it("keeps grammar in a dedicated tab rather than the quiz header", () => {
     const v = renderSetup();
     const tap = (label: string) => { v.buttons.find(b => b.label === label)!.press(); v.render(); };

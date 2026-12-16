@@ -36,6 +36,7 @@ export default function HomeScreen() {
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
   const [idiomRange, setIdiomRange] = useState("idioms-all");
   const [selectedCount, setSelectedCount] = useState(10);
+  const [recallFirst, setRecallFirst] = useState(false);
   const extraCards = selectedRange === "idioms" && idiomRange === "idioms-extra";
   const appendix = selectedRange.startsWith('final-');
   const unsupported = appendix && selectedMode !== 'kor-choice';
@@ -66,9 +67,10 @@ export default function HomeScreen() {
         count: selectedCount,
         rangeId: range.kind === "idioms" ? idiomRange : selectedRange,
         choiceLang: "korean",
+        ...(recallFirst ? { recallFirst: "1" } : {}),
       },
     });
-  }, [selectedMode, selectedRange, idiomRange, extraCards, selectedCount, router]);
+  }, [selectedMode, selectedRange, idiomRange, extraCards, selectedCount, router, recallFirst]);
 
   const s = styles(colors);
 
@@ -208,6 +210,17 @@ export default function HomeScreen() {
 
         {/* ── 시작 버튼 ─────────────────────────── */}
         <View style={s.startWrap}>
+          {!extraCards && !unsupported && (
+            <Pressable accessibilityRole="switch" accessibilityState={{ checked: recallFirst }}
+              accessibilityLabel="선지 가리기" onPress={() => setRecallFirst(value => !value)}
+              style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 48 }}>
+              <Text style={{ flex: 1, color: colors.foreground, fontWeight: "600" }}>선지 가리기</Text>
+              <View style={{ width: 42, padding: 3, borderRadius: 14, backgroundColor: recallFirst ? colors.primary : colors.muted,
+                alignItems: recallFirst ? "flex-end" : "flex-start" }}>
+                <View style={{ backgroundColor: "white", width: 19, height: 19, borderRadius: 10 }} />
+              </View>
+            </Pressable>
+          )}
           <Pressable
             accessibilityRole="button"
             style={({ pressed }) => [

@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import { loadQuizSession } from "@/lib/store";
+import { isQuizSessionContentCurrent } from "@/lib/quiz-session";
+import { compressedReview } from "@/lib/result-review";
 import {
   View,
   Text,
@@ -6,7 +10,7 @@ import {
   StyleSheet,
   Platform,
 } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, type Href } from "expo-router";
 import * as Haptics from "expo-haptics";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -29,7 +33,23 @@ export default function ResultScreen() {
     choiceLang?: string;
     practiceOnly?: string;
     logicPractice?: string;
+    recallSession?: string;
   }>();
+  const [recap, setRecap] = useState<ReturnType<typeof compressedReview>>();
+  const { recallSession, reviewMode } = params;
+  useEffect(() => {
+    let active = true;
+    setRecap(undefined);
+    if (recallSession && reviewMode) {
+      void loadQuizSession().then(saved => {
+        if (active && saved?.completed && saved.sessionId === recallSession &&
+          saved.questions.every(q => q.mode === reviewMode) && isQuizSessionContentCurrent(saved)) {
+          setRecap(compressedReview(saved));
+        }
+      }).catch(() => { /* Keep the normal score and wrong-answer route available. */ });
+    }
+    return () => { active = false; };
+  }, [recallSession, reviewMode]);
 
   const correct = parseInt(params.correct ?? "0");
   const total = parseInt(params.total ?? "0");
@@ -64,6 +84,14 @@ export default function ResultScreen() {
   };
 
   const s = styles(colors);
+  function startReview({ nums, keys }: { nums: number[]; keys: string[] }) {
+    if (!reviewMode || !nums.length) return;
+    haptic();
+    const fragment = encodeURIComponent("retry:" + JSON.stringify({ nums, keys }));
+    router.replace(("/quiz?recallFirst=1&rangeId=compressed-review&mode=" + encodeURIComponent(reviewMode) +
+      "&choiceLang=" + (params.choiceLang === "english" ? "english" : "korean") +
+      "&count=" + nums.length + "#" + fragment) as Href);
+  }
 
   return (
     <ScreenContainer containerClassName="bg-background">
@@ -100,6 +128,24 @@ export default function ResultScreen() {
             </View>
           </View>
         </View>
+
+        {recap && reviewMode && <View style={{ paddingHorizontal: 16, gap: 8, marginBottom: 16 }}>
+          <Text style={{ color: colors.foreground, fontWeight: "700" }}>선지 보기 전 · 자기 점검</Text>
+          <Text style={{ color: colors.muted, lineHeight: 21 }}>떠올리고 맞힘 {recap.recalled} · 선지 보고 맞힘 {recap.recognized}</Text>
+          {recap.corrected > 0 && <Text style={{ color: colors.foreground }}>답을 바꿔 맞힘 {recap.corrected} · 다음 회독에서 다시 확인</Text>}
+          {recap.mistaken > 0 && <Text style={{ color: colors.foreground }}>떠올랐지만 틀린 문제 {recap.mistaken}개</Text>}
+          {recap.nums.length > 0 && <>
+            <Pressable accessibilityRole="button" style={[s.btn, s.btnPrimary, { flex: 0, minHeight: 50 }]}
+              onPress={() => startReview(recap)}>
+              <Text style={s.btnPrimaryText}>압축 복습 · {recap.nums.length}개</Text>
+            </Pressable>
+            <Text style={s.subText}>오답·패스와 선지를 보고 맞힌 뜻만 다시 풉니다.</Text>
+            {recap.focus && <Pressable accessibilityRole="button" style={[s.btn, s.btnSecondary, { flex: 0 }]}
+              onPress={() => recap.focus && startReview(recap.focus)}>
+              <Text style={s.btnSecondaryText}>{recap.focus.label}만 집중 복습 · {recap.focus.nums.length}개</Text>
+            </Pressable>}
+          </>}
+        </View>}
 
         {/* Action Buttons */}
         <View style={s.btnRow}>

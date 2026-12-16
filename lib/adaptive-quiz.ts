@@ -110,6 +110,8 @@ export interface AdaptiveAnswerInput {
   statusBefore?: EvidenceStatus;
   statusAfter?: EvidenceStatus;
   hintUsed?: boolean;
+  preChoice?: LearningAnswerEvent["preChoice"];
+  changedChoice?: true;
   /** Classification of the option actually selected, never inferred from a miss. */
   logicErrorType?: LogicErrorType;
   logicChoiceId?: string;
@@ -264,7 +266,7 @@ function sanitizeEvents(value: LearningAnswerEvent[]): LearningAnswerEvent[] {
   const seen = new Set<string>();
   return Array.isArray(value) ? value.filter(e => e && typeof e.id === "string" && typeof e.mode === "string" && positiveInteger(e.itemNum) && isAdaptiveOutcome(e.outcome) && Number.isFinite(e.answeredAt) && !seen.has(e.id) && !!seen.add(e.id))
     .map(e => {
-      const { logicErrorType: storedType, logicChoiceId: storedChoice, logicMutation: storedMutation,
+      const { preChoice, changedChoice, logicErrorType: storedType, logicChoiceId: storedChoice, logicMutation: storedMutation,
         logicPracticeKind: storedKind, logicFreshContext: storedFresh, logicContextAllocatedAt: storedAllocated, ...event } = e;
       const logicErrorType = validLogicErrorType(storedType, e.mode, e.outcome);
       const logicChoiceId = logicErrorType ? validLogicChoiceId(storedChoice) : undefined;
@@ -272,6 +274,8 @@ function sanitizeEvents(value: LearningAnswerEvent[]): LearningAnswerEvent[] {
       const logicPracticeKind = e.mode === "sentence-completion" ? validLogicPracticeKind(storedKind) : undefined;
       const allocated = positiveInteger(storedAllocated);
       return { ...event, responseMs: validResponseMs(e.responseMs), ...(logicErrorType ? { logicErrorType } : {}),
+        ...(preChoice === "ready" || preChoice === "blank" ? { preChoice } : {}),
+        ...(changedChoice === true && (preChoice === "ready" || preChoice === "blank") ? { changedChoice: true as const } : {}),
         ...(logicChoiceId ? { logicChoiceId } : {}), ...(logicMutation ? { logicMutation } : {}),
         ...(logicPracticeKind ? { logicPracticeKind } : {}), ...(logicChoiceId && storedFresh === true ? { logicFreshContext: true as const } : {}),
         ...(logicChoiceId && storedFresh === true && allocated && allocated <= e.answeredAt ? { logicContextAllocatedAt: allocated } : {}) };
@@ -740,13 +744,14 @@ export function recordAdaptiveAnswer(
   const baseline = responseBaseline(next.events ?? [], mode);
   const time = validResponseMs(input.responseMs);
   const success = input.outcome === "correct" || input.outcome === "mastered";
+  const independent = success && !input.hintUsed && input.preChoice !== "blank" && !input.changedChoice;
   const masterCheck = input.statusBefore === "MASTERED";
   stats.evidence = { ...previous,
     targetKey: delayed ? previous.targetKey || input.targetKey || "" : input.targetKey || previous.targetKey,
     sourceId: delayed ? previous.sourceId || input.sourceId || "" : input.sourceId || previous.sourceId,
     groupId: delayed ? previous.groupId || input.groupId || "" : input.groupId || previous.groupId,
     correctStreak: delayed ? previous.correctStreak : success ? previous.correctStreak + 1 : 0,
-    spacedSuccesses: previous.spacedSuccesses + (!delayed && success && !input.hintUsed && previous.lastSuccessAt > 0 && answeredAt - previous.lastSuccessAt >= ADAPTIVE_POLICY.spacedSuccessGapMs ? 1 : 0),
+    spacedSuccesses: previous.spacedSuccesses + (!delayed && independent && previous.lastSuccessAt > 0 && answeredAt - previous.lastSuccessAt >= ADAPTIVE_POLICY.spacedSuccessGapMs ? 1 : 0),
     lastSuccessAt: success ? Math.max(answeredAt, previous.lastSuccessAt) : previous.lastSuccessAt,
     lastFailureAt: success ? previous.lastFailureAt : Math.max(answeredAt, previous.lastFailureAt),
     lastResponseMs: delayed ? previous.lastResponseMs : time,
@@ -756,7 +761,7 @@ export function recordAdaptiveAnswer(
     responseCount: previous.responseCount + (time === null ? 0 : 1),
     responseTotalMs: previous.responseTotalMs + (time ?? 0),
     slowCorrect: previous.slowCorrect + (success && time !== null && time > baseline * ADAPTIVE_POLICY.slowRatio ? 1 : 0),
-    fastCorrect: previous.fastCorrect + (success && !input.hintUsed && time !== null && time < baseline * ADAPTIVE_POLICY.fastRatio ? 1 : 0),
+    fastCorrect: previous.fastCorrect + (independent && time !== null && time < baseline * ADAPTIVE_POLICY.fastRatio ? 1 : 0),
     lapses: previous.lapses + (masterCheck && !success ? 1 : 0),
     masterChecks: previous.masterChecks + (masterCheck ? 1 : 0),
     masterRetained: previous.masterRetained + (masterCheck && success ? 1 : 0),
@@ -773,6 +778,8 @@ export function recordAdaptiveAnswer(
     presentedAt: typeof input.presentedAt === "number" && input.presentedAt <= answeredAt ? input.presentedAt : null,
     answeredAt, responseMs: time,
     statusBefore: input.statusBefore ?? null, statusAfter: input.statusAfter ?? null, hintUsed: input.hintUsed === true,
+    ...(input.preChoice === "ready" || input.preChoice === "blank" ? { preChoice: input.preChoice } : {}),
+    ...(input.preChoice && input.changedChoice === true ? { changedChoice: true as const } : {}),
     ...(logicErrorType ? { logicErrorType } : {}),
     ...(logicChoiceId ? { logicChoiceId } : {}), ...(logicMutation ? { logicMutation } : {}),
     ...(logicPracticeKind ? { logicPracticeKind } : {}),

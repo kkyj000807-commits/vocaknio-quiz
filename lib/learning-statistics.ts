@@ -47,6 +47,14 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
   })));
   const performance = cutoff ? mergePerformance(days) : countsFor(selected);
   const recentEvents = events.slice(-100);
+  const marked = recentEvents.filter(e => e.preChoice === 'ready' || e.preChoice === 'blank');
+  const preChoice = {
+    total: marked.length,
+    recalled: marked.filter(e => !e.changedChoice && e.preChoice === 'ready' && e.outcome === 'correct').length,
+    recognized: marked.filter(e => !e.changedChoice && e.preChoice === 'blank' && e.outcome === 'correct').length,
+    corrected: marked.filter(e => e.changedChoice && e.outcome === 'correct').length,
+    mistaken: marked.filter(e => e.preChoice === 'ready' && e.outcome === 'wrong').length,
+  };
   const recent = mergePerformance(recentEvents.map(e => eventPerformance(e)));
   const rowFor = (id: string, rows: AdaptiveItemStats[], kind: "group" | "mode"): PerformanceRow => {
     const relevantEvents = events.filter(e => (kind === "group" ? e.groupId : e.mode) === id).slice(-100);
@@ -177,7 +185,7 @@ export function buildLearningStatistics(history: AdaptiveHistory, learning: Sens
   }).filter(row => row.available > 0);
   const logicPracticeTargets = logicItems.filter(item => getLearningTargetState(learning, item.learningKey!).status !== "MASTERED")
     .map(item => ({ num: item.num, key: item.learningKey!, recommendation: logicFeedback.recommendations[item.learningKey!] }));
-  return { performance, accuracy: accuracyPercent(performance), recent, recentAccuracy: accuracyPercent(recent), today, todayPerformance,
+  return { performance, accuracy: accuracyPercent(performance), recent, preChoice, recentAccuracy: accuracyPercent(recent), today, todayPerformance,
     groups, modes, words, stateCounts, trend, stableMaster, dueMaster: stateCounts.MASTERED - stableMaster,
     clusterPerformance, delayedChecks, delayedCorrect, delayedAccuracy: accuracyPercent({ attempts: delayedChecks, correct: delayedCorrect }),
     allLifetimeAttempts: countsFor(all).attempts,

@@ -67,7 +67,7 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
     ["최근 응답 중앙값", timeLabel(model.medianMs), "2분 초과·누락 제외"],
     ["최근 평균 응답", timeLabel(model.recentMeanMs), `유효 시간 ${model.recent.responseCount}건`],
     ["MASTER 유지율", percentLabel(model.masterRetention), `${model.performance.masterRetained}/${model.performance.masterChecks} 재검증 성공`],
-    ["간격을 둔 인출 정답률", percentLabel(model.delayedAccuracy), `${model.delayedCorrect}/${model.delayedChecks} · 최근 기록의 예정 시점 이후 무힌트 응답`],
+    ["간격을 둔 복습 정답률", percentLabel(model.delayedAccuracy), `${model.delayedCorrect}/${model.delayedChecks} · 최근 기록의 예정 시점 이후 무힌트 응답`],
   ];
   const table = (title: string, rows: PerformanceRow[], kind: "group" | "mode") => <View style={card}>
     <Text style={heading}>{title}</Text>
@@ -87,6 +87,13 @@ export function AdaptiveStatistics({ model, lifetime, onGroup, onMode, onPeriod,
       <Text style={note}>누적 {percentLabel(lifetime.totalAnswered ? Math.round(100 * lifetime.totalCorrect / lifetime.totalAnswered) : null)} · {lifetime.totalCorrect}/{lifetime.totalAnswered} 정답{groupId || mode || period !== "lifetime" ? " · 아래 요약에 상세 필터 적용 중" : ""}</Text>
       {onReview && reviewWords.length ? <Pressable accessibilityRole="button" accessibilityLabel="약점 복습 시작" onPress={() => onReview()} style={{ minHeight: 48, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: colors.primary }}><Text style={{ color: colors.onPrimary, fontSize: 16, fontWeight: "600" }}>약점 복습 시작 · 최대 10문제</Text></Pressable> : <Text style={text}>지금 필요한 약점 복습이 없습니다. 새 학습 기록이 쌓이면 우선순위가 표시됩니다.</Text>}
     </View>
+    {model.preChoice?.total > 0 && <View style={card}>
+      <Text style={heading}>선지 보기 전 · 자기 점검</Text>
+      <Text style={note}>최근 100문제 중 선지를 가린 {model.preChoice.total}건</Text>
+      <Text style={text}>떠올리고 맞힘 {model.preChoice.recalled} · 선지 보고 맞힘 {model.preChoice.recognized}</Text>
+      {model.preChoice.corrected > 0 && <Text style={text}>답을 바꿔 맞힘 {model.preChoice.corrected} · 다음엔 첫 선택의 근거를 확인하세요.</Text>}
+      {model.preChoice.mistaken > 0 && <Text style={text}>떠올랐지만 틀림 {model.preChoice.mistaken} · 비슷한 뜻의 차이를 확인하세요.</Text>}
+    </View>}
     {model.clusterPerformance.length ? <View style={card}>
       <Text style={heading}>301·502 개념별 복습</Text>
       {model.clusterPerformance.slice(0, 5).map(({ cluster, targets, weak, due, weakest }) => <View key={cluster.id} style={{ paddingVertical: 8 }}>

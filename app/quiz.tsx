@@ -45,7 +45,7 @@ import Animated, {
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
 import { ScreenContainer } from "@/components/screen-container";
-import { resultReviewParams } from '@/lib/result-review';
+import { parseCompressedReview, resultReviewParams } from '@/lib/result-review';
 import { QUIZ_CONTENT_MAX_WIDTH, STUDY_PAGE_GUTTER, STUDY_CARD_PADDING } from "@/lib/layout";
 import { FlipCard } from "@/components/flip-card";
 import { PronunciationButton } from "@/components/pronunciation-button";
@@ -202,6 +202,7 @@ function VocabularyQuizScreen() {
     choiceLang?: string;
     bookmarkNums?: string;
     reviewKeys?: string;
+    recallFirst?: string;
     logicPractice?: string;
     logicSkill?: string;
     logicRelation?: string;
@@ -223,20 +224,27 @@ function VocabularyQuizScreen() {
   const rangeEnd = parseInt(params.rangeEnd ?? "999");
   const count = wordbookRequest?.count ?? parseInt(params.count ?? "20");
   const rangeId = wordbookRequest?.rangeId ?? params.rangeId ?? "";
+  const recallFirst = params.recallFirst === "1" && mode !== "sentence-completion" && mode !== "flashcard" && mode !== "syn-type";
+  const fragment = params["#"];
+  const retry = useMemo(() => parseCompressedReview(fragment), [fragment]);
+  const requestedNums = retry?.bookmarkNums ?? params.bookmarkNums;
+  const requestedKeys = retry?.reviewKeys ?? params.reviewKeys;
   const choiceLang: ChoiceLang =
     wordbookScope === undefined && params.choiceLang === "english" ? "english" : "korean";
   const itemNums = useMemo(
     () => [
       ...new Set(
-        (params.bookmarkNums ?? "")
+        (requestedNums ?? "")
           .split(",")
           .map((value) => Number(value))
           .filter((value) => Number.isInteger(value) && value > 0),
       ),
     ],
-    [params.bookmarkNums],
+    [requestedNums],
   );
-  const reviewKeys = useMemo(() => parseLearningReviewKeys(params.reviewKeys ?? "", itemNums.map(getVocabItem).filter((item): item is VocabItem => Boolean(item))), [params.reviewKeys, itemNums]);
+  const reviewKeys = useMemo(() => parseLearningReviewKeys(requestedKeys ?? "", itemNums.map(getVocabItem).filter((item): item is VocabItem => Boolean(item))), [requestedKeys, itemNums]);
+  const invalidRetry = (rangeId === "compressed-review" || params["#"]?.startsWith("retry:")) &&
+    (!retry || !recallFirst || rangeId !== "compressed-review" || !itemNums.length || !reviewKeys.length);
 
   const printedSection = wordbookScope === undefined && !itemNums.length && mode !== "sentence-completion" && Platform.OS === "web"
     ? rangeId.startsWith("idioms-") ? "숙어" : SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
@@ -245,6 +253,8 @@ function VocabularyQuizScreen() {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answered, setAnswered] = useState(false);
+  const [preChoice, setPreChoice] = useState<QuizQuestionViewState["preChoice"]>(undefined);
+  const [firstPick, setFirstPick] = useState<number>();
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [skipped, setSkipped] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -263,12 +273,14 @@ function VocabularyQuizScreen() {
   const [hintLevel, setHintLevel] = useState(0);
   const [imageRevealed, setImageRevealed] = useState(false);
   const [masteredOnCard, setMasteredOnCard] = useState(false);
-  const requestKey = useMemo(() => JSON.stringify({ mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, ...(reviewKeys.length ? { reviewKeys } : {}), ...(wordbookScope !== undefined ? { wordbookScope } : {}), ...(mode === "sentence-completion" ? { logicPractice: "1" } : {}), ...(logicSkill ? { logicSkill } : {}), ...(logicRelation ? { logicRelation } : {}) }),
-    [mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, reviewKeys, wordbookScope, logicSkill, logicRelation]);
+  const requestKey = useMemo(() => JSON.stringify({ mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, ...(recallFirst ? { recallFirst: true } : {}), ...(reviewKeys.length ? { reviewKeys } : {}), ...(wordbookScope !== undefined ? { wordbookScope } : {}), ...(mode === "sentence-completion" ? { logicPractice: "1" } : {}), ...(logicSkill ? { logicSkill } : {}), ...(logicRelation ? { logicRelation } : {}) }),
+    [mode, rangeStart, rangeEnd, count, rangeId, choiceLang, itemNums, recallFirst, reviewKeys, wordbookScope, logicSkill, logicRelation]);
 
   const restoreQuestionViewState = useCallback((index: number) => {
     const snapshot = questionViewStatesRef.current.get(index) ?? createEmptyQuestionViewState();
     setAnswered(snapshot.answered);
+    setPreChoice(snapshot.preChoice);
+    setFirstPick(snapshot.firstPick);
     setSelectedChoice(snapshot.selectedChoice);
     setSkipped(snapshot.skipped);
     setRevealed(snapshot.revealed);
@@ -308,6 +320,7 @@ function VocabularyQuizScreen() {
       // Invalid filters cannot resume an unrelated session or widen the pool,
       // including the same request's read-only storage-recovery attempt.
       if (invalidLogicSelection) throw new Error("Invalid logic training selection");
+      if (invalidRetry) throw new Error("Missing exact recall targets");
       if (mode === "sentence-completion" && ((params.reviewKeys !== undefined && !reviewKeys.length) ||
           (params.bookmarkNums !== undefined && !itemNums.length) ||
           (rangeId === "logic-pattern-practice" && (!itemNums.length || !reviewKeys.length))))
@@ -409,6 +422,8 @@ function VocabularyQuizScreen() {
       questionViewStatesRef.current.clear();
       setCurrentIdx(0);
       setAnswered(false);
+      setPreChoice(undefined);
+      setFirstPick(undefined);
       setSelectedChoice(null);
       setSkipped(false);
       setCorrectCount(0);
@@ -445,7 +460,7 @@ function VocabularyQuizScreen() {
     return () => {
       cancelled = true;
     };
-  }, [choiceLang, count, itemNums, mode, params.bookmarkNums, params.reviewKeys, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, logicSkill, logicRelation, invalidLogicSelection, printedSection, requestKey, restartToken, restoreQuestionViewState]);
+  }, [choiceLang, count, itemNums, mode, params.bookmarkNums, params.reviewKeys, rangeEnd, rangeId, rangeStart, reviewKeys, wordbookScope, logicSkill, logicRelation, invalidLogicSelection, invalidRetry, printedSection, requestKey, restartToken, restoreQuestionViewState]);
 
   const retryPreparation = async () => {
     if (recoveryBusyRef.current) return;
@@ -498,6 +513,8 @@ function VocabularyQuizScreen() {
     (overrides: Partial<QuizQuestionViewState> = {}) => {
       const snapshot: QuizQuestionViewState = {
         answered,
+        ...(preChoice ? { preChoice } : {}),
+        ...(firstPick !== undefined ? { firstPick } : {}),
         selectedChoice,
         skipped,
         revealed,
@@ -515,6 +532,8 @@ function VocabularyQuizScreen() {
       answered,
       currentIdx,
       flashGrade,
+      preChoice,
+      firstPick,
       hintLevel,
       masteredOnCard,
       revealed,
@@ -615,6 +634,9 @@ function VocabularyQuizScreen() {
         learningTargetKey: getQuestionLearningTargetKey(q),
         learningEvent: outcome === "skip" ? "unknown" : undefined,
         hintUsed: hintLevel > 0 || imageRevealed,
+        preChoice,
+        ...(firstPick !== undefined && selectedId && q.choices[firstPick]?.id !== selectedId
+          ? { changedChoice: true as const } : {}),
         // Record the selected option's observable error label, not a guessed
         // mental cause, and leave skips/unmatched responses unclassified.
         logicErrorType: selected?.errorType,
@@ -624,7 +646,7 @@ function VocabularyQuizScreen() {
           : reviewKeys.length ? "review" : "mixed" : undefined,
       };
     },
-    [hintLevel, imageRevealed, logicSkill, logicRelation, q, questionTimer, rangeId, reviewKeys.length],
+    [hintLevel, imageRevealed, preChoice, firstPick, logicSkill, logicRelation, q, questionTimer, rangeId, reviewKeys.length],
   );
 
   useEffect(() => {
@@ -651,6 +673,13 @@ function VocabularyQuizScreen() {
       )
         return;
       haptic("light");
+      if (retry && firstPick === undefined) {
+        if (questionViewStatesRef.current.get(currentIdx)?.firstPick !== undefined) return;
+        captureQuestionViewState({ firstPick: idx });
+        setFirstPick(idx);
+        suppressTouchPressUntilRef.current = Date.now() + 240;
+        return;
+      }
       setSelectedChoice(idx);
       setAnswered(true);
       setSkipped(false);
@@ -688,6 +717,8 @@ function VocabularyQuizScreen() {
       currentIdx,
       q,
       haptic,
+      retry,
+      firstPick,
       captureQuestionViewState,
       makeAdaptiveAnswerContext,
       makeSessionSnapshot,
@@ -848,6 +879,7 @@ function VocabularyQuizScreen() {
           total: questions.length,
           wrongNums: finalWrongNums.join(","),
           ...resultReviewParams(makeSessionSnapshot(), mode, choiceLang),
+          ...(recallFirst && !practiceOnlyRef.current ? { recallSession: sessionIdRef.current } : {}),
         },
       });
       return;
@@ -893,6 +925,7 @@ function VocabularyQuizScreen() {
     mode,
     correctCount,
     wrongItems,
+    recallFirst,
     choiceLang,
     haptic,
     router,
@@ -1004,7 +1037,7 @@ function VocabularyQuizScreen() {
           onSettings={() => router.replace("/")}
           onStart={() => { void retryPreparation(); }} /> : <QuizEmptyState ready={questionsReady}
           request={{ mode, choiceLang, rangeId, rangeStart, rangeEnd, count,
-            reviewKeys: params.reviewKeys, bookmarkNums: params.bookmarkNums, wordbookScope }}
+            reviewKeys: requestedKeys, bookmarkNums: requestedNums, wordbookScope }}
           onSettings={() => router.replace(wordbookScope !== undefined ? "/(tabs)/wordbook" : "/")}
           onMeaningStudy={(route) => router.replace(route)} />}
       </ScreenContainer>
@@ -1159,7 +1192,7 @@ function VocabularyQuizScreen() {
               {q.recall ? <ActiveRecallPrompt recall={q.recall} promptId={q.recallPromptId} /> : null}
               {q.definitionRecall ? <DefinitionRecallPrompt definition={q.definitionRecall.definition} /> : null}
               <ProblemSenseContext sense={q.sense} contextSynonym={contextSynonym} placement="prompt" />
-              {!contextSynonym && questionMode !== "flashcard" && mnemonicVisual && (!answered || q.answerKind === "target") ? (
+              {!contextSynonym && (!recallFirst || answered) && questionMode !== "flashcard" && mnemonicVisual && (!answered || q.answerKind === "target") ? (
                 <View style={s.mnemonicHintArea}>
                   {!imageRevealed ? (
                     <Pressable
@@ -1176,9 +1209,29 @@ function VocabularyQuizScreen() {
                   )}
                 </View>
               ) : null}
-              {isChoiceMode && (
+              {isChoiceMode && recallFirst && !preChoice && !answered && (
+                <View>
+                  <Text style={s.hintText}>{q.answerKind === "target" ? "영어 표현을 먼저 떠올려 보세요." : "뜻을 먼저 떠올린 뒤 선지를 확인하세요."}</Text>
+                  <View style={{ flexDirection: "row", gap: 10 }}>
+                    {(["ready", "blank"] as const).map(mark => (
+                      <Pressable key={mark} accessibilityRole="button"
+                        style={[s.skipBtn, { flex: 1 }, mark === "ready" && { borderColor: colors.primary }]}
+                        onPress={() => {
+                          if (isMovingRef.current || questionViewStatesRef.current.get(currentIdx)?.preChoice) return;
+                          captureQuestionViewState({ preChoice: mark });
+                          setPreChoice(mark);
+                        }}>
+                        <Text style={[s.skipBtnText, { fontSize: 16, color: colors.foreground }]}>{mark === "ready" ? "떠올랐어요" : "안 떠올라요"}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              )}
+              {isChoiceMode && (!recallFirst || preChoice || answered) && (
                 <>
-                  <Text style={s.hintText}>{getHintText()}</Text>
+                  <Text style={s.hintText}>{retry && !answered
+                    ? firstPick === undefined ? "먼저 답을 고르세요. 아직 채점하지 않아요." : "근거를 다시 보고 최종 답을 누르세요."
+                    : getHintText()}</Text>
                   <View style={s.choicesContainer}>
                     {q.choices.map((choice, idx) => {
                       const choiceIsCorrect = isChoiceCorrect(q, choice);
@@ -1206,7 +1259,8 @@ function VocabularyQuizScreen() {
                         <Pressable
                           key={choice.id}
                           accessibilityRole="button"
-                          style={choiceStyle}
+                          style={[choiceStyle, !answered && firstPick === idx && { borderColor: colors.primary }]}
+                          accessibilityState={{ selected: !answered ? firstPick === idx : selectedChoice === idx }}
                           onPress={() => handleChoiceSelect(idx)}
                           disabled={answered}
                         >
@@ -1253,6 +1307,10 @@ function VocabularyQuizScreen() {
                   </View>
 
                   {/* 모르겠다 버튼 */}
+                  {answered && !skipped && firstPick !== undefined && selectedChoice !== null &&
+                    <Text style={s.hintText}>첫 선택 {firstPick + 1}번 → 최종 {selectedChoice + 1}번 · {firstPick === selectedChoice
+                      ? "선택 유지" : isChoiceCorrect(q, q.choices[firstPick]) ? "처음 고른 답이 맞았어요"
+                        : isChoiceCorrect(q, q.choices[selectedChoice]) ? "스스로 정정했어요" : "두 선택의 차이를 확인하세요"}</Text>}
                   {!answered && (
                     <Pressable style={s.skipBtn} onPress={handleSkip}>
                       <Text style={s.skipBtnText}>🤷 모르겠다 (패스)</Text>

@@ -10,7 +10,8 @@ import {
   type QuizSession,
 } from "@/lib/quiz-session";
 import type { QuizMode } from "@/lib/vocab";
-import { resultReviewParams } from '@/lib/result-review';
+import { compressedReview, parseCompressedReview, resultReviewParams } from '@/lib/result-review';
+import { canReorderQuizQuestion } from '@/lib/quiz-navigation';
 import { getQuestionLearningTargetKey, parseLearningReviewKeys } from '@/lib/canonical-learning';
 
 const disk = vi.hoisted(() => ({
@@ -57,6 +58,34 @@ function session(mode: QuizMode = "kor-choice"): QuizSession {
     completed: false,
   };
 }
+
+it("restores recall before grading and compresses only marked, graded targets", async () => {
+  const s = session();
+  s.states[0].preChoice = "blank";
+  s.states[0].firstPick = 0;
+  expect(parseQuizSession({ ...s, states: [{ ...s.states[0], firstPick: 4 }, ...s.states.slice(1)] })).toBeNull();
+  expect(canReorderQuizQuestion(s.states[0])).toBe(false);
+  await store.saveQuizSession(s);
+  expect(await store.loadQuizSession()).toEqual(s);
+  expect(summarizeQuizSession(s)).toMatchObject({ correctCount: 0, wrongCount: 0 });
+  expect(compressedReview(s).nums).toEqual([]);
+  s.states[0].firstPick = undefined;
+  s.states.forEach((row, i) => {
+    row.preChoice = i === 0 ? "blank" : "ready";
+    row.answered = true;
+    row.selectedChoice = s.questions[i].choices.findIndex(c => c.isCorrect === (i !== 1));
+  });
+  const recap = compressedReview(s);
+  expect(recap).toMatchObject({ recalled: 1, recognized: 1, mistaken: 1,
+    nums: s.questions.slice(0, 2).map(q => q.item.num), keys: s.questions.slice(0, 2).map(getQuestionLearningTargetKey) });
+  const request = parseCompressedReview("retry:" + JSON.stringify(recap))!;
+  expect(parseLearningReviewKeys(request.reviewKeys, s.questions.map(q => q.item))).toEqual(recap.keys);
+  expect(parseCompressedReview('retry:{"nums":[],"keys":[]}')).toBeUndefined();
+  expect(parseCompressedReview("retry:bad")).toBeUndefined();
+  s.states[2].skipped = true;
+  s.states[2].selectedChoice = null;
+  expect(compressedReview(s)).toMatchObject({ mistaken: 1, recalled: 0, nums: s.questions.map(q => q.item.num) });
+});
 
 it('retains the exact failed target, question mode and language for result review without mutating records', () => {
   const saved = session();

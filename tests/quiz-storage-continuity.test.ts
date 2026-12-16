@@ -3,6 +3,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { expect, it, vi } from 'vitest';
 import { isLogicSkill, isPassageRelation } from '@/lib/sentence-completion';
+import { parseCompressedReview } from '@/lib/result-review';
 
 it('passes the actual book entry to the same expanded dictionary after quiz and review answers', () => {
   for (const name of ['quiz', 'wrong-quiz']) {
@@ -56,17 +57,18 @@ function preparation() {
   const file = ts.createSourceFile('quiz.tsx', fs.readFileSync('app/quiz.tsx', 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   let initializer = '';
   const requestDeclarations = new Map<string, string>();
+  const names = ['logicSkill', 'logicRelation', 'invalidLogicSelection', 'recallFirst', 'fragment', 'retry', 'invalidRetry', 'requestKey'];
   const visit = (node: ts.Node) => {
     if (ts.isVariableDeclaration(node)) {
       const name = node.name.getText(file);
       if (name === 'prepareQuestions') initializer = node.initializer!.getText(file);
-      if (['logicSkill', 'logicRelation', 'invalidLogicSelection', 'requestKey'].includes(name)) requestDeclarations.set(name, node.getText(file));
+      if (names.includes(name)) requestDeclarations.set(name, node.getText(file));
     }
     ts.forEachChild(node, visit);
   };
   visit(file);
   if (!initializer) throw new Error('Actual quiz preparation missing');
-  const declarations = ['logicSkill', 'logicRelation', 'invalidLogicSelection', 'requestKey'].map(name => {
+  const declarations = names.map(name => {
     const declaration = requestDeclarations.get(name);
     if (!declaration) throw new Error(`Actual quiz request missing ${name}`);
     return `const ${declaration};`;
@@ -87,7 +89,7 @@ it('continues the exact scope after unreadable records without saving, migrating
     ...setters, printedSection: undefined, practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
     questionViewStatesRef: { current: new Map() }, sessionIdRef: { current: '' }, failureStage: '', cancelled: false,
     wordbookScope: JSON.stringify(selectedScope), requestKey: 'same-request', mode: 'flashcard', count: 2,
-    params: {}, isLogicSkill, isPassageRelation, useMemo: (factory: () => unknown) => factory(),
+    params: {}, isLogicSkill, isPassageRelation, parseCompressedReview, useMemo: (factory: () => unknown) => factory(),
     rangeStart: 1, rangeEnd: 2, rangeId: 'book-idioms', choiceLang: 'korean', itemNums: [], reviewKeys: ['book-target:exact'],
     parseWordbookPracticeRequest: JSON.parse,
     loadQuizSessionForStudy: vi.fn().mockRejectedValue(new Error('unreadable original')),
@@ -128,7 +130,7 @@ function logicPreparation(params: Record<string, string | undefined>) {
   const learning = { targets: {} };
   const history = { sessions: [] };
   const ctx = {
-    ...setters, params, printedSection: undefined, isLogicSkill, isPassageRelation, useMemo: (factory: () => unknown) => factory(),
+    ...setters, params, printedSection: undefined, isLogicSkill, isPassageRelation, parseCompressedReview, useMemo: (factory: () => unknown) => factory(),
     mode: params.mode ?? 'sentence-completion', rangeStart: 100, rangeEnd: 110, count: 2, rangeId: 'exact-range',
     choiceLang: 'korean', itemNums: [101, 102], reviewKeys: ['sentence:logic-roles-first'], wordbookScope: undefined,
     practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
@@ -172,6 +174,16 @@ it.each([
   expect(ctx.buildQuizQuestions).not.toHaveBeenCalled();
   expect(ctx.prepareAdaptiveQuizSession).not.toHaveBeenCalled();
   expect(ctx.saveQuizSession).not.toHaveBeenCalled();
+});
+
+it('never widens compressed practice after a missing or invalid fragment', async () => {
+  for (const hash of ['retry:bad', 'retry:{"nums":[],"keys":[]}']) {
+    const { run, ctx } = logicPreparation({ mode: 'kor-choice', recallFirst: '1', '#': hash });
+    await expect(run()).rejects.toThrow('Missing exact recall targets');
+    await expect(run(true)).rejects.toThrow('Missing exact recall targets');
+    expect(ctx.loadQuizSessionForStudy).not.toHaveBeenCalled();
+    expect(ctx.getQuizCandidateItems).not.toHaveBeenCalled();
+  }
 });
 
 it('waits for a missing web edition without drawing from the old section or overwriting the session', async () => {

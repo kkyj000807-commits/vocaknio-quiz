@@ -68,6 +68,9 @@ export interface LearningAnswerEvent {
   presentedAt: number | null; answeredAt: number; responseMs: number | null;
   statusBefore: EvidenceStatus | null; statusAfter: EvidenceStatus | null;
   hintUsed: boolean;
+  /** Self-report before showing choices. Never a grade or a hint. */
+  preChoice?: "ready" | "blank";
+  changedChoice?: true;
   /** Only recorded from the actual selected logic option; absent in older data. */
   logicErrorType?: LogicErrorType;
   logicChoiceId?: string;
@@ -139,7 +142,7 @@ export function eventPerformance(event: LearningAnswerEvent, baseline: number = 
 export interface PriorityInput {
   attempts: number; correct: number; wrong: number; skips: number; wrongStreak: number;
   lastOutcome: string | null; lastAnsweredAt: number; evidence?: ItemEvidence;
-  confusions?: ReadonlyArray<{ count: number }>;
+  confusions?: readonly { count: number }[];
 }
 
 const DAY_MS = 86_400_000;
@@ -213,7 +216,7 @@ function followsCheckpoint(e: LearningAnswerEvent, row?: ReviewCheckpoint) {
 function advanceReview(prior: ReviewSchedule | undefined, e: LearningAnswerEvent, baseline: number,
   policy: ReviewSchedulePolicy): ReviewSchedule {
   const time = validResponseMs(e.responseMs);
-  const assisted = e.hintUsed || (time !== null && time > baseline * ADAPTIVE_POLICY.slowRatio);
+  const assisted = e.hintUsed || e.preChoice === "blank" || e.changedChoice || (time !== null && time > baseline * ADAPTIVE_POLICY.slowRatio);
   const due = !!prior && e.answeredAt >= prior.dueAt;
   const correct = e.outcome === "correct";
   const delayedChecks = (prior?.delayedChecks ?? 0) + (due && !e.hintUsed ? 1 : 0);
