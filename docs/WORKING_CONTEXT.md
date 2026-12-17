@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 01:33:47 KST · FT-MULTI 문풀·단어장 시험 범위 복수 선택 운영 확인
+
+- 요청: 범주별 추가·해제, 마지막 해제 시 전체, 단어장 시험 설정 일치. 잠금 28020/89375, 기준 1162d217de552644b91c110053edd769f493a9eb. QuizRangePicker·quiz-ranges와 문풀·단어장·quiz-engine 연결(테스트 포함 12파일). 검색·북마크 유지, 학습 데이터·저장 키 변경 없음. L33 범위 유지.
+- 영향 검사 최초 exit 1(테스트 선언 중복) 수정 후 105+1 통과. 전체 검사 최초 exit 1(카드 테스트 범위 mock 누락) 수정 후 layout 12 통과. git diff --check, 관련 ESLint, node scripts/verify-project.mjs(1039 통과/1 skip), pnpm security:audit(0건), node scripts/build-production-web.mjs output/dec18-multi-web 및 감사 exit 0. output/dec18-multi-pages.cjs approved는 240ms 연타 방지 중 이전 버튼을 누른 검사로 exit 1. 검사 간격 수정, 같은 산출물 recheck exit 0.
+- d11e90f811bc26e057738026d293ca10bbd51847 → Pages bd9cbcca8eef199a14fe1c0168c4c79e41c71aec. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/50102294883) 성공. clean 1.0/1.29, 운영 자산 9개 일치. 로컬·운영 Chromium 360px 복수 토글/마지막 해제/4범위·단어장 6유형/5문제·선지 가림·재접속. 로컬 혼합 10문항 응답 복원, V301 20문항 3화면 및 회전 통과. 실기기 iOS·Android 미검증.
+
 ### 2026-12-18 01:06:12 KST · A L33 전용 문맥 해설 운영 확인
 
 - 잠금 37072/18292. 기준 845766dcfb181f967272bbbb681bb48497c12647. data/context-swaps.json·tests/public-book-v301.test.ts. 검수표 output/dec18-L33-dispositions.json. 64 ID 추가·67개 연결(공유 3). V501 261/1395, V601 267/1654, APPENDIX 001 284/800, 002 355/1439. 총 1025 ID·1167개 연결, 남은 고유 ID 3908. 채점·원뜻·배열·기록 불변.
