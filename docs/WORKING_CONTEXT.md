@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 01:48:22 KST · FT-GP1 기본 회독 운영 확인
+
+- 기준 16cedd924634c1cf3c275af58711df069a95324b, 잠금 23360/27882. lib/grammar-reading.ts · components/grammar-recall.tsx · tests/grammar-recall.test.ts. GP 001~004 강의 근거 8시점, 독립 요약·메모 분리·인출 대조 후 공개. 005~120 근거 대기. 기기 실측 미확인.
+- 최초 테스트 fixture chapter 누락 exit 1 수정, 자원 검사 exit 2 회복 후 재개. 문법 10 통과, ESLint·diff·verify-project(1040 통과/1 skip)·security:audit·build-production-web output/dec18-gp1-web 및 감사·dec18-gp1-pages.cjs approved exit 0. Chromium 로컬 메모 복원, 로컬·운영 360/800 회독·가림·대조·FT-MULTI 확인.
+- c16d3f559596b68a69c483928b52b97f32aeb1e8 → Pages 4c3ee8cf52966d158ae2d94095b5d6cd0fb98933. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/50105228538) 성공, clean 1.0/1.29 운영 자산 9개 일치.
+
 ### 2026-12-18 01:33:47 KST · FT-MULTI 문풀·단어장 시험 범위 복수 선택 운영 확인
 
 - 요청: 범주별 추가·해제, 마지막 해제 시 전체, 단어장 시험 설정 일치. 잠금 28020/89375, 기준 1162d217de552644b91c110053edd769f493a9eb. QuizRangePicker·quiz-ranges와 문풀·단어장·quiz-engine 연결(테스트 포함 12파일). 검색·북마크 유지, 학습 데이터·저장 키 변경 없음. L33 범위 유지.
