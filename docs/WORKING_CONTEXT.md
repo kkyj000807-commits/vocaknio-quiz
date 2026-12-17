@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 13:40:36 KST · A L22 전용 문맥 해설 운영 확인
+
+- 잠금 544/70521. 기준 c3642212580f69ae58c95de63e58bac1fbd81cfa. data/context-swaps.json·tests/public-book-v301.test.ts 두 파일, 검수표 output/dec17-L22-dispositions.json. 신규 55 ID·62개 카드(공유 7). V501 112/1395, V601 119/1654, APPENDIX 001 94/800, 002 115/1439. 전용 해설 총 394 ID·440개 연결, 미연결 고유 ID 4539. 채점·원뜻·배열·기록 계약 불변.
+- git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, node scripts/verify-project.mjs (1037 통과/1 skip), pnpm security:audit, node scripts/build-production-web.mjs output/dec17-L22-web 및 산출물 감사, output/dec17-L19-pages.cjs L22 모두 exit 0.
+- 소스 7944fb73d260ce5072996229523fd05d40574b8b → Pages ffbd21092343d37c3cd882439005c76561863c4a. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49977421029) 성공. clean 1.0/1.29 release·실자산 9개 일치. 로컬/공개 격리 Chromium 360px 각 12카드(공유 apothegm 가림·복원 포함), localhost V301 20문항 중 첫 응답·진도·선지 순서 복원 3화면 및 태블릿 회전 통과. 실기기·전수 의미 검수·마스터 동기화 미확인.
+- 다음 study-05226 / study-08251 / final-word:850000038 / final-word:850010035. 법률 용어의 적용 범위 확인 후 연결. study-08233·08270 원뜻 충돌 유지. 다음 배치의 현행 SHA·표본·검사 대조 후 배포. 확인 문서 커밋은 배포 제외.
+
 ### 2026-12-17 12:48:08 KST · A L21 전용 문맥 해설 운영 확인
 
 - 잠금 29556/44280. 기준 b81970ef5e6ab2000e9bd4dd3cb813443c6aae14. data/context-swaps.json·tests/public-book-v301.test.ts 두 파일, 검수표 output/dec17-L21-dispositions.json. 신규 44 ID·51개 카드(공유 7). V501 98/1395, V601 105/1654, APPENDIX 001 79/800, 002 96/1439. 전용 해설 총 339 ID·378개 연결, 미연결 고유 ID 4594. 채점·원뜻·배열·기록 계약 불변.
