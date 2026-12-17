@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 05:10:49 KST · A L20 문맥 해설 · BLOCKED (미배포)
+
+- 잠금 28548/39245. 기준 0e02e7e9f636adf018966be9c0dba2db2c64c631, 운영 L19 d2fd5fa / gh-pages 7761845 유지. A 소유 미커밋: data/context-swaps.json, tests/public-book-v301.test.ts, 이 체크포인트. output/dec17-L20-dispositions.json 및 A-latest.contextL20Pending20261217 해시 참조. 교재·저장·채점 변경 없음.
+- 독자 풀이 52건 추가(243→295), 공유 7 포함 연결 +59(268→327). getContextSwap 실연결 V501 90/1395, V601 97/1654, APPENDIX 001 65/800, 002 75/1439. 미연결 ID 로컬 4638, 운영 4690. study-08233, study-08270 원뜻 충돌 보류.
+- git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, pnpm security:audit 모두 exit 0. 자원 사전검사 exit 2: 물리 3015864 / commit 16784540 KiB. 둘 다 3145728 KiB 이상일 때 다음 잠금에서 소유·입력·운영 대조 후 전체 verify→새 빌드/감사→격리 UI·복원→Pages 및 운영 확인부터. 실기기·마스터 동기화 미확인.
+- L20 미배포분 우선. 이후 study-05220, study-08249, final-word:850000028, final-word:850010026.
+
 ### 2026-12-17 04:20:12 KST · L19 전용 문맥 해설 · 운영 확인
 
 - FINETUNE A lock 34692/57656. 기준 c197339f5c4d774b9d606ed04014981a047b98d3 (운영 f5f59e9 + K23 확인 문서). data/context-swaps.json, tests/public-book-v301.test.ts만 변경. 전용 해설 ID 183→243, 연결 198→268 (공유 10개 추가). V501 78/1395, V601 81/1654, APPENDIX 001 53/800, 002 56/1439. 원뜻·정답·저장 경로 불변. 영영 정의·직역·의역·문맥 표현 두 가지·한글 풀이. output/dec17-L19-dispositions.json 참조.
