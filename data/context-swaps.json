@@ -7489,6 +7489,899 @@
       "definition": "a disappointing letdown after mounting expectations",
       "literal": "기대가 높아진 뒤 찾아오는 실망스러운 허탈감",
       "natural": "잔뜩 기대했다가 맥이 빠지는 결말"
+    },
+    {
+      "id": "study-05226",
+      "section": "V501",
+      "word": "malice aforethought",
+      "gloss": "사전의 범죄 의도; 악의(惡意)",
+      "pos": "n",
+      "prefix": "The prosecutor cited the intent to kill as evidence of ",
+      "target": "malice aforethought",
+      "suffix": ".",
+      "swaps": [
+        "the mental element of murder",
+        "the state of mind required for murder"
+      ],
+      "ko": "검사는 살해 의도를 살인죄의 주관적 요건을 뒷받침하는 증거로 제시했다.",
+      "why": "여기서는 죽이려는 의도가 단서다. 개인적 원한이나 오래전부터 세운 계획과 같은 말은 아니며 법체계에 따라 요건이 다르다.",
+      "definition": "the culpable state of mind required for murder at common law",
+      "literal": "보통법상 살인죄에 필요한 비난 가능한 정신 상태",
+      "natural": "살인죄를 성립시키는 주관적 요건"
+    },
+    {
+      "id": "study-05227",
+      "section": "V501",
+      "word": "aggravated assault",
+      "gloss": "가중처벌 적용 공격행위",
+      "pos": "n",
+      "prefix": "The serious injuries led to a charge of ",
+      "target": "aggravated assault",
+      "suffix": ".",
+      "swaps": [
+        "a more serious form of assault",
+        "assault involving serious bodily harm"
+      ],
+      "ko": "심각한 부상 때문에 가중폭행 혐의가 적용됐다.",
+      "why": "이 사건에서는 피해 정도가 가중 사유다. aggravated는 가해자가 화가 났다는 말이 아니며 기소가 곧 유죄 판결도 아니다.",
+      "definition": "assault treated as more serious because of factors such as severe injury",
+      "literal": "중상 같은 사유로 더 중하게 다루는 폭행",
+      "natural": "피해 정도 등으로 가중되는 폭행"
+    },
+    {
+      "id": "study-05238",
+      "section": "V501",
+      "word": "anti-Semitic",
+      "gloss": "반(反)유대주의의",
+      "pos": "adj",
+      "prefix": "The editor removed ",
+      "target": "anti-Semitic",
+      "suffix": " slurs aimed at Jewish students.",
+      "swaps": [
+        "anti-Jewish",
+        "prejudiced"
+      ],
+      "ko": "편집자는 유대인 학생들을 겨냥한 반유대주의적 비방을 삭제했다.",
+      "why": "여기서 유대인 학생을 겨냥한 편견은 반유대주의다. prejudiced만으로는 어느 집단이 대상인지 알 수 없어 뒤의 대상까지 함께 읽어야 한다.",
+      "definition": "expressing hostility or prejudice against Jewish people",
+      "literal": "유대인에게 적대감이나 편견을 드러내는",
+      "natural": "유대인이라는 이유로 차별하는"
+    },
+    {
+      "id": "study-05240",
+      "section": "V501",
+      "word": "apartheid",
+      "gloss": "남아프리카의 인종차별정책",
+      "pos": "n",
+      "prefix": "The exhibit documents how ",
+      "target": "apartheid",
+      "suffix": " divided South African neighborhoods by race.",
+      "swaps": [
+        "legally enforced racial segregation",
+        "South Africa’s system of racial separation"
+      ],
+      "ko": "전시는 아파르트헤이트가 남아프리카의 주거지를 인종별로 어떻게 갈라놓았는지 보여 준다.",
+      "why": "법과 제도가 거주지를 갈랐다. 개인 한 명의 편견보다 국가가 강제한 분리 체제에 초점을 둔다.",
+      "definition": "South Africa’s former system of legally enforced racial segregation",
+      "literal": "남아프리카에서 과거 법으로 강제했던 인종 분리 제도",
+      "natural": "남아공의 제도적 인종 분리 정책"
+    },
+    {
+      "id": "study-05278",
+      "section": "V501",
+      "word": "appellate court",
+      "gloss": "상소법원",
+      "pos": "n",
+      "prefix": "An ",
+      "target": "appellate court",
+      "suffix": " reviewed the trial judge’s ruling.",
+      "swaps": [
+        "appeals court",
+        "upper court hearing the appeal"
+      ],
+      "ko": "상소법원이 1심 판사의 결정을 검토했다.",
+      "why": "판결을 내린 쪽은 trial judge, 그 판단을 다시 살핀 쪽은 appellate court다. reviewed만으로 판결을 뒤집었다고 볼 수 없다.",
+      "definition": "a court that reviews decisions of a lower court on appeal",
+      "literal": "상소가 제기되면 하급 법원의 판단을 검토하는 법원",
+      "natural": "하급심 판단을 다시 살피는 상소법원"
+    },
+    {
+      "id": "study-05282",
+      "section": "V501",
+      "word": "artificial intelligence",
+      "gloss": "인공지능 (AI)",
+      "pos": "n",
+      "prefix": "The museum uses ",
+      "target": "artificial intelligence",
+      "suffix": " to recognize faces in old photographs.",
+      "swaps": [
+        "AI",
+        "a computer system trained to identify patterns"
+      ],
+      "ko": "박물관은 오래된 사진에서 얼굴을 인식하는 데 인공지능을 쓴다.",
+      "why": "여기서 맡긴 일은 사진 속 패턴 인식이다. AI는 약칭이고 두 번째 풀이는 이 작업을 수행하는 시스템에 한정된다.",
+      "definition": "technology that enables machines to perform tasks such as recognizing patterns or reasoning",
+      "literal": "기계가 패턴 인식이나 추론 같은 일을 수행하게 하는 기술",
+      "natural": "기계가 인식하고 판단하도록 하는 기술"
+    },
+    {
+      "id": "study-05294",
+      "section": "V501",
+      "word": "axiom",
+      "gloss": "격언; 이치에 맞는 말; 자명한 이치; 공리",
+      "pos": "n",
+      "prefix": "The proof takes this ",
+      "target": "axiom",
+      "suffix": " as its starting point.",
+      "swaps": [
+        "basic assumption",
+        "unproved starting principle"
+      ],
+      "ko": "이 증명은 이 공리를 출발점으로 삼는다.",
+      "why": "증명으로 끌어낼 결론이 아니라 증명 전에 받아들이는 전제다. 일상에서 통하는 격언을 말하지 않는다.",
+      "definition": "a principle accepted without proof within a system",
+      "literal": "한 체계 안에서 증명 없이 받아들이는 원리",
+      "natural": "증명의 출발점으로 삼는 공리"
+    },
+    {
+      "id": "study-05300",
+      "section": "V501",
+      "word": "backwater",
+      "gloss": "낙후지역; 역류; 배수; 침체된 지역",
+      "pos": "n",
+      "prefix": "Once a trading hub, the town became ",
+      "target": "a backwater",
+      "suffix": " when the port closed.",
+      "swaps": [
+        "an isolated town",
+        "a place bypassed by development"
+      ],
+      "ko": "한때 무역의 중심지였던 그 도시는 항구가 폐쇄되자 발전에서 소외된 곳이 됐다.",
+      "why": "hub와 대비되는 것은 도시의 위상이다. 항구가 나와도 물의 역류를 말하는 게 아니다.",
+      "definition": "a place cut off from the main currents of activity or development",
+      "literal": "활동이나 발전의 주된 흐름에서 떨어진 곳",
+      "natural": "발전의 흐름에서 비켜난 지역"
+    },
+    {
+      "id": "study-05301",
+      "section": "V501",
+      "word": "bail",
+      "gloss": "① 구조해 주다  ② 보석(석방하다)  ③ 보석금: 피고인의 석방을 위한 담보금",
+      "pos": "n",
+      "prefix": "His family posted ",
+      "target": "bail",
+      "suffix": " to secure his release before trial.",
+      "swaps": [
+        "a financial guarantee of his return to court",
+        "money to guarantee his court appearance"
+      ],
+      "ko": "가족은 재판 전에 그가 풀려날 수 있도록 보석금을 냈다.",
+      "why": "여기서 post는 게시가 아니라 담보를 내는 일이다. 다시 출석하도록 맡긴 돈이지 유죄의 대가로 내는 벌금이 아니다.",
+      "definition": "money pledged to secure a defendant’s appearance in court",
+      "literal": "피고인의 법정 출석을 확보하려고 맡긴 돈",
+      "natural": "재판에 다시 나오겠다는 담보로 내는 보석금"
+    },
+    {
+      "id": "study-05309",
+      "section": "V501",
+      "word": "bare-knuckled",
+      "gloss": "맨주먹의; 인정사정없는",
+      "pos": "adj",
+      "prefix": "The two firms waged ",
+      "target": "a bare-knuckled",
+      "suffix": " battle for market share.",
+      "swaps": [
+        "a ruthless",
+        "an uncompromising"
+      ],
+      "ko": "두 기업은 시장 점유율을 놓고 가차 없이 싸웠다.",
+      "why": "싸우는 주체가 기업이고 목표가 시장 점유율이다. 맨주먹으로 싸우는 모습에서 비유적으로 거친 경쟁 방식을 읽는다.",
+      "definition": "showing no restraint or mercy in a contest",
+      "literal": "경쟁에서 자제하거나 상대를 봐주지 않는",
+      "natural": "인정사정없이 밀어붙이는"
+    },
+    {
+      "id": "study-05312",
+      "section": "V501",
+      "word": "barrage",
+      "gloss": "일제사격; 일제 엄호사격; 집중 포화; 질문 공세 / n. 일제 엄호 사격, 집중포화(=blast); 질문공세 vt. 일제히 퍼붓다",
+      "pos": "n",
+      "prefix": "The minister faced ",
+      "target": "a barrage of",
+      "suffix": " questions as soon as she arrived.",
+      "swaps": [
+        "a flood of",
+        "a rapid succession of"
+      ],
+      "ko": "장관은 도착하자마자 쏟아지는 질문 공세에 직면했다.",
+      "why": "of 뒤가 questions다. 포탄처럼 질문이 잇달아 날아온다는 비유로, 한 질문이 어려웠다는 말이 아니다.",
+      "definition": "a large number of things directed at someone in quick succession",
+      "literal": "짧은 시간에 누군가에게 잇따라 향하는 많은 것",
+      "natural": "한꺼번에 쏟아지는 공세"
+    },
+    {
+      "id": "study-05319",
+      "section": "V501",
+      "word": "bastion",
+      "gloss": "요새; 성벽; 군사적 거점; 보루; 아성",
+      "pos": "n",
+      "prefix": "The island remained ",
+      "target": "a bastion of",
+      "suffix": " the local language long after it faded on the mainland.",
+      "swaps": [
+        "a stronghold of",
+        "a place that preserved"
+      ],
+      "ko": "본토에서 지역어가 쇠퇴한 뒤에도 섬은 오랫동안 그 언어를 지키는 보루였다.",
+      "why": "방어하는 대상이 언어다. 군사 시설이 아니라 다른 곳에서 약해진 전통이 여전히 굳건한 곳을 뜻한다.",
+      "definition": "a place where a tradition or belief remains strong",
+      "literal": "어떤 전통이나 신념이 강하게 남아 있는 곳",
+      "natural": "전통을 굳게 지켜 내는 보루"
+    },
+    {
+      "id": "study-08284",
+      "section": "V601",
+      "word": "apodictic",
+      "gloss": "필연적인; 명백한",
+      "pos": "adj",
+      "prefix": "To the logician, the conclusion was ",
+      "target": "apodictic",
+      "suffix": ": denying it meant contradicting the premises.",
+      "swaps": [
+        "logically necessary",
+        "inescapable given the premises"
+      ],
+      "ko": "논리학자가 보기에 결론은 필연적이었다. 이를 부정하면 전제와 모순됐기 때문이다.",
+      "why": "관찰을 여러 번 해서 가능성이 높아진 게 아니다. 전제를 받아들이면 다른 결론이 나올 수 없다는 강도다.",
+      "definition": "necessarily true under the stated premises",
+      "literal": "제시된 전제 아래 반드시 참인",
+      "natural": "전제상 달리 볼 수 없는"
+    },
+    {
+      "id": "study-08299",
+      "section": "V601",
+      "word": "armament",
+      "gloss": "군사력; 병기 / 군비; 병력; 무기",
+      "pos": "n",
+      "prefix": "The treaty limited the ",
+      "target": "armament",
+      "suffix": " carried by each ship.",
+      "swaps": [
+        "weaponry",
+        "weapons"
+      ],
+      "ko": "조약은 함선마다 탑재할 수 있는 무기를 제한했다.",
+      "why": "carried by each ship은 배에 실은 것을 가리킨다. 군대 규모나 병사 수가 아니라 무장이다.",
+      "definition": "the weapons with which a ship or force is equipped",
+      "literal": "함선이나 부대에 갖춘 무기",
+      "natural": "함선에 실린 무장"
+    },
+    {
+      "id": "study-08316",
+      "section": "V601",
+      "word": "atavism",
+      "gloss": "격세 유전",
+      "pos": "n",
+      "prefix": "The biologist described the return of a long-lost ancestral trait as ",
+      "target": "atavism",
+      "suffix": ".",
+      "swaps": [
+        "a throwback to an ancestral form",
+        "the reappearance of an ancestral characteristic"
+      ],
+      "ko": "생물학자는 오래 사라져 있던 조상의 형질이 다시 나타난 것을 격세유전이라고 설명했다.",
+      "why": "조상에게 있었고 중간 세대에는 보이지 않았다는 두 조건이 필요하다. 부모를 닮은 모든 경우를 가리키지는 않는다.",
+      "definition": "the return of a trait absent for generations but present in distant ancestors",
+      "literal": "먼 조상에게 있었으나 여러 세대 동안 없던 형질의 재출현",
+      "natural": "세대를 건너 다시 나타난 조상의 특징"
+    },
+    {
+      "id": "study-08322",
+      "section": "V601",
+      "word": "auroral",
+      "gloss": "여명의",
+      "pos": "adj",
+      "prefix": "The first ",
+      "target": "auroral light",
+      "suffix": " reached the valley before sunrise.",
+      "swaps": [
+        "light of dawn",
+        "glow of daybreak"
+      ],
+      "ko": "해가 뜨기 전 첫 새벽빛이 골짜기에 닿았다.",
+      "why": "before sunrise가 시간을 정한다. 이 문장에서는 극지방의 오로라가 아니라 동틀 무렵의 빛이다.",
+      "definition": "relating to the first light of day",
+      "literal": "하루의 첫 빛에 관한",
+      "natural": "동이 틀 무렵의"
+    },
+    {
+      "id": "study-08337",
+      "section": "V601",
+      "word": "bard",
+      "gloss": "말의 갑옷; 시인; 음유시인(=poet); 갑옷",
+      "pos": "n",
+      "prefix": "The ",
+      "target": "bard",
+      "suffix": " sang of fallen kings as he played his harp.",
+      "swaps": [
+        "poet",
+        "minstrel"
+      ],
+      "ko": "음유시인은 하프를 연주하며 몰락한 왕들을 노래했다.",
+      "why": "sang의 주체이고 하프도 연주한다. 무구가 아니라 이야기를 운문으로 들려주는 사람이다.",
+      "definition": "a poet who sings or recites tales in verse",
+      "literal": "이야기를 운문으로 노래하거나 낭송하는 시인",
+      "natural": "이야기를 노래로 전하는 음유시인"
+    },
+    {
+      "id": "study-08341",
+      "section": "V601",
+      "word": "bathos",
+      "gloss": "점강법(급작스런 변화); 진부한 문체",
+      "pos": "n",
+      "prefix": "The sudden shift from a hymn to a complaint about socks produced ",
+      "target": "bathos",
+      "suffix": ".",
+      "swaps": [
+        "a comic drop in tone",
+        "an abrupt descent from the solemn to the trivial"
+      ],
+      "ko": "찬가에서 양말에 대한 불평으로 갑자기 넘어가자 우스울 만큼 분위기가 깨졌다.",
+      "why": "찬가의 엄숙함과 양말의 사소함을 비교한다. 단순한 주제 전환이 아니라 격조가 뚝 떨어지는 효과다.",
+      "definition": "an abrupt fall from a lofty tone to something trivial",
+      "literal": "고상한 어조에서 사소한 것으로 갑자기 떨어짐",
+      "natural": "거창하다가 별안간 우스워지는 급전환"
+    },
+    {
+      "id": "study-08345",
+      "section": "V601",
+      "word": "bead",
+      "gloss": "구슬",
+      "pos": "n",
+      "prefix": "She threaded each ",
+      "target": "glass bead",
+      "suffix": " onto a silk cord.",
+      "swaps": [
+        "small pierced glass ball",
+        "tiny glass sphere with a hole through it"
+      ],
+      "ko": "그녀는 유리구슬을 하나씩 비단 끈에 꿰었다.",
+      "why": "threaded와 cord가 구멍을 통과하는 끈을 보여 준다. 땀방울처럼 둥근 모양만 빌린 뜻이 아니다.",
+      "definition": "a small decorative object pierced for stringing",
+      "literal": "줄에 꿰도록 구멍을 낸 작은 장식물",
+      "natural": "실에 꿰는 장식 구슬"
+    },
+    {
+      "id": "study-08347",
+      "section": "V601",
+      "word": "beatific",
+      "gloss": "행복을 주는; 기쁨에 넘친; 행복에 넘친",
+      "pos": "adj",
+      "prefix": "A ",
+      "target": "beatific",
+      "suffix": " smile spread across her face as the choir sang.",
+      "swaps": [
+        "blissful",
+        "serenely joyful"
+      ],
+      "ko": "합창단이 노래하자 그녀의 얼굴에 더없이 행복하고 평온한 미소가 번졌다.",
+      "why": "미소에 비친 사람의 기쁨을 읽는다. 남을 웃기거나 즐겁게 만드는 행동이 아니다.",
+      "definition": "showing deep and peaceful happiness",
+      "literal": "깊고 평온한 행복을 드러내는",
+      "natural": "더없이 행복한 표정의"
+    },
+    {
+      "id": "study-08353",
+      "section": "V601",
+      "word": "benison",
+      "gloss": "축복",
+      "pos": "n",
+      "prefix": "The old sailor raised his hand and offered ",
+      "target": "a benison",
+      "suffix": " before we sailed.",
+      "swaps": [
+        "a blessing",
+        "a prayer for our well-being"
+      ],
+      "ko": "늙은 선원은 우리가 출항하기 전 손을 들어 축복을 빌어 주었다.",
+      "why": "말하는 쪽은 선원이고 무사하기를 바라는 대상은 우리다. 출항을 허가하는 명령은 아니다.",
+      "definition": "a blessing spoken over someone",
+      "literal": "누군가를 위해 말로 비는 복",
+      "natural": "앞날을 축복하는 말"
+    },
+    {
+      "id": "study-08358",
+      "section": "V601",
+      "word": "bibliography",
+      "gloss": "참고문헌(일람표) / 문헌학, 참고 문헌; 출판 목록",
+      "pos": "n",
+      "prefix": "I found the title in the ",
+      "target": "bibliography",
+      "suffix": " at the end of her thesis.",
+      "swaps": [
+        "list of sources",
+        "list of works consulted"
+      ],
+      "ko": "그녀의 논문 끝에 있는 참고문헌 목록에서 그 제목을 찾았다.",
+      "why": "논문 속 주제의 위치를 찾는 색인과 달리 참고한 저작의 제목을 모아 놓은 부분이다.",
+      "definition": "a list of works used in preparing a text",
+      "literal": "글을 준비할 때 이용한 저작의 목록",
+      "natural": "글을 쓸 때 참고한 자료 목록"
+    },
+    {
+      "id": "study-08361",
+      "section": "V601",
+      "word": "billow",
+      "gloss": "큰 물결(이 치다) / (바람에 치마 등이) 부풀어 오르다; (연기가) 피어오르다; 큰 물결, 파도 / 소용돌이치다",
+      "pos": "v",
+      "prefix": "We saw the curtains ",
+      "target": "billow",
+      "suffix": " as the wind swept in.",
+      "swaps": [
+        "puff out",
+        "swell outward"
+      ],
+      "ko": "바람이 밀려들자 커튼이 불룩하게 부풀어 오르는 게 보였다.",
+      "why": "saw 뒤에서 실제로 부푸는 것은 curtains다. 바람이 원인이고 커튼이 움직이는 대상이다.",
+      "definition": "to swell outward under the force of air",
+      "literal": "공기의 힘을 받아 바깥으로 부풀다",
+      "natural": "바람을 받아 불룩해지다"
+    },
+    {
+      "id": "study-08365",
+      "section": "V601",
+      "word": "bit",
+      "gloss": "송곳이나 드릴의 날카로운 끝부분 / 작은 조각, (음식의) 한 입 → 조금",
+      "pos": "n",
+      "prefix": "The drill stopped cutting because its ",
+      "target": "bit",
+      "suffix": " was blunt.",
+      "swaps": [
+        "cutting tip",
+        "drill bit"
+      ],
+      "ko": "드릴 날이 무뎌져서 더는 구멍을 뚫지 못했다.",
+      "why": "its는 드릴을 가리키고 blunt는 날의 상태다. 소량을 뜻하는 a bit이나 컴퓨터의 정보 단위가 아니다.",
+      "definition": "the cutting part fitted to a drill",
+      "literal": "드릴에 끼우는 절삭 부분",
+      "natural": "구멍을 뚫는 드릴 날"
+    },
+    {
+      "id": "final-word:850000038",
+      "section": "APPENDIX",
+      "word": "analgesic",
+      "gloss": "진통제",
+      "pos": "n",
+      "prefix": "The novelist calls the pill ",
+      "target": "an analgesic",
+      "suffix": " because it eases the character’s pain.",
+      "swaps": [
+        "a painkiller",
+        "a pain reliever"
+      ],
+      "ko": "소설가는 그 알약이 등장인물의 통증을 덜어 준다는 뜻에서 진통제라고 부른다.",
+      "why": "목적어가 pain이다. 통증을 줄였다는 말이지 병의 원인을 없앴다고 하지는 않는다.",
+      "definition": "a substance that relieves pain",
+      "literal": "통증을 덜어 주는 물질",
+      "natural": "아픔을 가라앉히는 진통제"
+    },
+    {
+      "id": "final-word:850000041",
+      "section": "APPENDIX",
+      "word": "anodyne",
+      "gloss": "진정시키는 것",
+      "pos": "n",
+      "prefix": "For the homesick student, familiar songs served as ",
+      "target": "an anodyne",
+      "suffix": ".",
+      "swaps": [
+        "a comfort",
+        "a source of relief"
+      ],
+      "ko": "고향이 그리운 학생에게 익숙한 노래는 위안이 되었다.",
+      "why": "노래가 향수를 달래 준다는 비유다. 명사로 쓰였으므로 무난하고 자극 없다는 형용사 뜻과 구별한다.",
+      "definition": "something that soothes distress",
+      "literal": "괴로운 마음을 달래는 것",
+      "natural": "마음의 고통을 덜어 주는 위안거리"
+    },
+    {
+      "id": "final-word:850000057",
+      "section": "APPENDIX",
+      "word": "arabesque",
+      "gloss": "아라베스크 무늬",
+      "pos": "n",
+      "prefix": "The border features ",
+      "target": "an arabesque",
+      "suffix": " of curling leaves and vines.",
+      "swaps": [
+        "a decorative pattern",
+        "an interlacing design"
+      ],
+      "ko": "테두리에는 잎과 덩굴이 휘감긴 아라베스크 무늬가 있다.",
+      "why": "테두리에 잎과 덩굴이 얽혀 있다. 발레의 자세가 아니라 장식 무늬를 가리킨다.",
+      "definition": "an ornamental design of intertwined flowing lines",
+      "literal": "유려한 선이 서로 얽힌 장식 도안",
+      "natural": "덩굴처럼 휘감기는 장식 무늬"
+    },
+    {
+      "id": "final-word:850000058",
+      "section": "APPENDIX",
+      "word": "archeology",
+      "gloss": "고고학",
+      "pos": "n",
+      "prefix": "Through ",
+      "target": "archeology",
+      "suffix": ", we can trace ancient trade routes using pottery fragments.",
+      "swaps": [
+        "the study of ancient artifacts",
+        "archaeology"
+      ],
+      "ko": "고고학을 통해 토기 조각을 이용해 고대 교역로를 추적할 수 있다.",
+      "why": "단서는 사람이 만든 토기다. 문헌이 아니라 물질적 흔적으로 과거를 연구한다. archaeology는 같은 단어의 다른 철자다.",
+      "definition": "the study of past human life through physical remains",
+      "literal": "물질적 유물을 통해 과거의 인간 생활을 연구하는 학문",
+      "natural": "유물과 유적으로 옛 삶을 밝히는 고고학"
+    },
+    {
+      "id": "final-word:850000067",
+      "section": "APPENDIX",
+      "word": "aspersion",
+      "gloss": "비방",
+      "pos": "n",
+      "prefix": "Without offering evidence, the critic ",
+      "target": "cast aspersions on",
+      "suffix": " her honesty.",
+      "swaps": [
+        "questioned",
+        "cast doubt on"
+      ],
+      "ko": "비평가는 증거도 내놓지 않고 그녀의 정직성을 깎아내렸다.",
+      "why": "cast aspersions on은 상대의 평판에 흠집을 내는 말이다. 혼자 의아해하는 것보다 공격적이다.",
+      "definition": "remarks that call someone’s reputation into question",
+      "literal": "누군가의 평판을 의심하게 하는 말",
+      "natural": "남의 신용을 깎는 비방"
+    },
+    {
+      "id": "final-word:850000071",
+      "section": "APPENDIX",
+      "word": "asylum",
+      "gloss": "피난처",
+      "pos": "n",
+      "prefix": "The abbey offered ",
+      "target": "asylum",
+      "suffix": " to families fleeing the fighting.",
+      "swaps": [
+        "refuge",
+        "shelter"
+      ],
+      "ko": "수도원은 전투를 피해 달아나는 가족들에게 피난처를 제공했다.",
+      "why": "수도원이 위험을 피해 온 사람들을 받아 줬다. 국가가 법적 지위를 부여했다는 뜻까지는 없다.",
+      "definition": "protection in a safe place from danger",
+      "literal": "안전한 곳에서 위험을 피하도록 하는 보호",
+      "natural": "위험을 피해 몸을 의탁할 곳"
+    },
+    {
+      "id": "final-word:850000072",
+      "section": "APPENDIX",
+      "word": "atavism",
+      "gloss": "격세유전",
+      "pos": "n",
+      "prefix": "The stripes vanished for generations, so their return suggested ",
+      "target": "atavism",
+      "suffix": ".",
+      "swaps": [
+        "a reversion to an ancestral pattern",
+        "the return of a distant ancestor’s markings"
+      ],
+      "ko": "줄무늬가 여러 세대 동안 사라졌다가 다시 나타나 격세유전일 가능성을 시사했다.",
+      "why": "vanished와 return 사이의 시간 간격이 단서다. suggested는 해석의 실마리이지 입증을 뜻하지 않는다.",
+      "definition": "the reappearance of an ancestral feature after a gap of generations",
+      "literal": "여러 세대가 지난 뒤 조상의 특징이 다시 나타나는 현상",
+      "natural": "한동안 안 보이던 조상의 형질이 되살아남"
+    },
+    {
+      "id": "final-word:850000083",
+      "section": "APPENDIX",
+      "word": "banal",
+      "gloss": "진부한",
+      "pos": "adj",
+      "prefix": "The ending was so ",
+      "target": "banal",
+      "suffix": " that viewers could predict every line.",
+      "swaps": [
+        "trite",
+        "unoriginal"
+      ],
+      "ko": "결말이 너무 뻔해서 관객들이 대사 한 줄 한 줄을 다 예상할 수 있었다.",
+      "why": "늘 보던 방식이라 새로울 게 없다는 평가다. 문장이 짧거나 이해하기 쉬운 것 자체가 흠이라는 말은 아니다.",
+      "definition": "lacking freshness because it is so familiar",
+      "literal": "너무 익숙해서 신선함이 없는",
+      "natural": "흔해 빠져 뻔한"
+    },
+    {
+      "id": "final-word:850000084",
+      "section": "APPENDIX",
+      "word": "banter",
+      "gloss": "농담을 주고받다",
+      "pos": "v",
+      "prefix": "The hosts ",
+      "target": "banter",
+      "suffix": " with each other before the serious debate begins.",
+      "swaps": [
+        "trade jokes",
+        "exchange playful remarks"
+      ],
+      "ko": "진행자들은 진지한 토론이 시작되기 전에 서로 가벼운 농담을 주고받는다.",
+      "why": "with each other가 쌍방향을 보여 준다. 한 사람이 상대를 모욕하는 장면은 아니다.",
+      "definition": "to exchange teasing remarks in a friendly way",
+      "literal": "친근하게 놀리는 말을 서로 주고받다",
+      "natural": "스스럼없이 농담을 주고받다"
+    },
+    {
+      "id": "final-word:850000085",
+      "section": "APPENDIX",
+      "word": "bard",
+      "gloss": "시인",
+      "pos": "n",
+      "prefix": "The village ",
+      "target": "bard",
+      "suffix": " composed verses to honor the dead.",
+      "swaps": [
+        "poet",
+        "writer of verse"
+      ],
+      "ko": "마을 시인은 죽은 이들을 기리는 시를 지었다.",
+      "why": "verses를 짓는 사람이므로 시인이다. 악기를 연주하거나 노래까지 했다고 단정할 필요는 없다.",
+      "definition": "a poet, especially one remembered for telling a people’s stories",
+      "literal": "특히 공동체의 이야기를 전하는 것으로 알려진 시인",
+      "natural": "공동체의 이야기를 시로 남기는 사람"
+    },
+    {
+      "id": "final-word:850000089",
+      "section": "APPENDIX",
+      "word": "behemoth",
+      "gloss": "거대한 것",
+      "pos": "n",
+      "prefix": "The tiny startup grew into ",
+      "target": "a behemoth",
+      "suffix": " with offices in sixty countries.",
+      "swaps": [
+        "a corporate giant",
+        "a huge enterprise"
+      ],
+      "ko": "아주 작은 신생 기업이 60개국에 사무실을 둔 거대 기업으로 자랐다.",
+      "why": "tiny와 sixty countries가 규모의 변화를 보여 준다. 크기가 핵심이지 반드시 시장을 독점했다는 뜻은 아니다.",
+      "definition": "something of immense size or power",
+      "literal": "규모나 힘이 엄청나게 큰 것",
+      "natural": "몸집이 엄청나게 커진 기업"
+    },
+    {
+      "id": "final-word:850000090",
+      "section": "APPENDIX",
+      "word": "belie",
+      "gloss": "거짓임을 보여주다",
+      "pos": "v",
+      "prefix": "The empty shelves ",
+      "target": "belie",
+      "suffix": " the claim that supplies are plentiful.",
+      "swaps": [
+        "contradict",
+        "give the lie to"
+      ],
+      "ko": "텅 빈 선반이 물자가 풍부하다는 주장과 정면으로 배치된다.",
+      "why": "주어인 선반의 상태가 목적어인 주장의 신빙성을 깬다. 사람이 일부러 거짓말한다는 뜻이 아니다.",
+      "definition": "to show that a statement is false or misleading",
+      "literal": "진술이 거짓이거나 오해를 부른다는 것을 드러내다",
+      "natural": "사실과 다름을 보여 주다"
+    },
+    {
+      "id": "final-word:850000095",
+      "section": "APPENDIX",
+      "word": "bolster",
+      "gloss": "강화하다",
+      "pos": "v",
+      "prefix": "Independent accounts ",
+      "target": "bolster",
+      "suffix": " the witness’s story.",
+      "swaps": [
+        "strengthen",
+        "lend support to"
+      ],
+      "ko": "서로 독립적인 진술들이 그 목격자의 이야기에 힘을 실어 준다.",
+      "why": "다른 진술이 이야기의 신빙성을 높인다. 뒷받침하는 것과 의심의 여지 없이 입증하는 것은 다르다.",
+      "definition": "to give something additional support",
+      "literal": "어떤 것에 지지를 더해 주다",
+      "natural": "근거를 보태 설득력을 높이다"
+    },
+    {
+      "id": "final-word:850000100",
+      "section": "APPENDIX",
+      "word": "broach",
+      "gloss": "꺼내다",
+      "pos": "v",
+      "prefix": "No one dared to ",
+      "target": "broach",
+      "suffix": " the subject of layoffs at dinner.",
+      "swaps": [
+        "bring up",
+        "raise"
+      ],
+      "ko": "저녁 식사 자리에서 누구도 감히 해고 이야기를 꺼내지 못했다.",
+      "why": "the subject가 목적어다. 민감한 화제를 처음 꺼내는 일이지 문제를 해결하거나 해고를 실행하는 일이 아니다.",
+      "definition": "to introduce a sensitive subject for discussion",
+      "literal": "민감한 주제를 논의하려고 내놓다",
+      "natural": "조심스러운 이야기를 먼저 꺼내다"
+    },
+    {
+      "id": "final-word:850010035",
+      "section": "APPENDIX",
+      "word": "actuarial",
+      "gloss": "보험 통계의",
+      "pos": "adj",
+      "prefix": "The insurer used ",
+      "target": "actuarial",
+      "suffix": " estimates to set premiums.",
+      "swaps": [
+        "risk-based",
+        "statistical risk"
+      ],
+      "ko": "보험사는 보험수리적 추정치를 바탕으로 보험료를 정했다.",
+      "why": "누가 무엇을 계산하는지 본다. 보험사가 손실 위험을 숫자로 추정하는 문맥이라 일반적인 통계보다 범위가 좁다.",
+      "definition": "relating to the statistical assessment of financial risk in insurance",
+      "literal": "보험에서 금전적 위험을 통계로 평가하는 일에 관한",
+      "natural": "보험 위험을 확률과 통계로 따지는"
+    },
+    {
+      "id": "final-word:850010056",
+      "section": "APPENDIX",
+      "word": "agnostic",
+      "gloss": "불가지론자",
+      "pos": "n",
+      "prefix": "He calls himself ",
+      "target": "an agnostic",
+      "suffix": " because he thinks the existence of a god cannot be known.",
+      "swaps": [
+        "someone who suspends judgment on the existence of a god",
+        "a person unsure whether a god exists"
+      ],
+      "ko": "그는 신의 존재 여부를 알 수 없다고 보기에 스스로를 불가지론자라고 부른다.",
+      "why": "판단의 초점은 믿음 자체보다 알 수 있느냐다. 알 수 없다는 말에서 신이 없다고 확신한다는 결론은 나오지 않는다.",
+      "definition": "someone who regards the existence of a god as unknown or unknowable",
+      "literal": "신의 존재를 알지 못하거나 알 수 없다고 보는 사람",
+      "natural": "신의 존재 여부를 안다고 단언하지 않는 사람"
+    },
+    {
+      "id": "final-word:850010071",
+      "section": "APPENDIX",
+      "word": "amnesty",
+      "gloss": "사면",
+      "pos": "n",
+      "prefix": "The decree granted ",
+      "target": "amnesty",
+      "suffix": " to political prisoners.",
+      "swaps": [
+        "a collective pardon",
+        "an official pardon"
+      ],
+      "ko": "그 포고령은 정치범들에게 사면을 내렸다.",
+      "why": "국가가 집단을 대상으로 처벌을 면해 주는 문맥이다. 무죄를 증명했다거나 피해자가 개인적으로 용서했다는 뜻은 아니다.",
+      "definition": "an official pardon extended to a group of people",
+      "literal": "일정한 사람들에게 집단으로 베푸는 공식적인 용서",
+      "natural": "특정 집단에 내리는 사면"
+    },
+    {
+      "id": "final-word:850010084",
+      "section": "APPENDIX",
+      "word": "annihilate",
+      "gloss": "전멸시키다",
+      "pos": "v",
+      "prefix": "A single wildfire could ",
+      "target": "annihilate",
+      "suffix": " the island’s entire population of beetles.",
+      "swaps": [
+        "wipe out",
+        "eradicate"
+      ],
+      "ko": "산불 한 번으로 섬에 사는 딱정벌레가 모조리 사라질 수도 있다.",
+      "why": "entire가 남김없는 범위를, could가 가능성을 나타낸다. 수가 조금 줄었다거나 이미 전멸했다는 말이 아니다.",
+      "definition": "to destroy something completely",
+      "literal": "어떤 것을 완전히 파괴하다",
+      "natural": "하나도 남기지 않고 없애다"
+    },
+    {
+      "id": "final-word:850010093",
+      "section": "APPENDIX",
+      "word": "anthropologist",
+      "gloss": "인류학자",
+      "pos": "n",
+      "prefix": "The ",
+      "target": "anthropologist",
+      "suffix": " lived in the village to study kinship customs.",
+      "swaps": [
+        "researcher studying human cultures",
+        "scholar of human societies"
+      ],
+      "ko": "인류학자는 친족 관습을 연구하려고 마을에서 살았다.",
+      "why": "마을 생활은 수단이고 친족 관습은 연구 대상이다. 여기서는 인간 집단의 문화를 연구하는 역할에 초점을 둔다.",
+      "definition": "a scholar who studies humans and their societies",
+      "literal": "인간과 인간 사회를 연구하는 학자",
+      "natural": "인간의 삶과 문화를 연구하는 인류학자"
+    },
+    {
+      "id": "final-word:850010100",
+      "section": "APPENDIX",
+      "word": "aphorism",
+      "gloss": "경구",
+      "pos": "n",
+      "prefix": "She summed up years of experience in ",
+      "target": "a single aphorism",
+      "suffix": ".",
+      "swaps": [
+        "one concise saying",
+        "one short maxim"
+      ],
+      "ko": "그녀는 수년간의 경험을 한마디 경구로 압축했다.",
+      "why": "긴 경험을 짧은 말에 담았다는 대비다. 단지 길이가 짧은 문장이 아니라 보편적인 통찰을 담은 말이다.",
+      "definition": "a brief saying that expresses a general insight",
+      "literal": "일반적인 통찰을 표현하는 짧은 말",
+      "natural": "이치를 짧게 압축한 경구"
+    },
+    {
+      "id": "final-word:850010101",
+      "section": "APPENDIX",
+      "word": "aplomb",
+      "gloss": "침착함",
+      "pos": "n",
+      "prefix": "Despite the hostile questions, she replied with ",
+      "target": "aplomb",
+      "suffix": ".",
+      "swaps": [
+        "poise",
+        "calm confidence"
+      ],
+      "ko": "적대적인 질문에도 그녀는 침착하고 자신 있게 답했다.",
+      "why": "압박 속에서도 흔들리지 않는 태도다. 대답이 사실상 옳았는지까지 평가한 것은 아니다.",
+      "definition": "calm self-confidence in a difficult situation",
+      "literal": "곤란한 상황에서 보이는 차분한 자신감",
+      "natural": "당황하지 않는 여유와 자신감"
+    },
+    {
+      "id": "final-word:850010103",
+      "section": "APPENDIX",
+      "word": "apocryphal",
+      "gloss": "출처가 불확실한",
+      "pos": "adj",
+      "prefix": "The story may be ",
+      "target": "apocryphal",
+      "suffix": ": no one can trace it to a reliable source.",
+      "swaps": [
+        "of doubtful authenticity",
+        "of uncertain origin"
+      ],
+      "ko": "그 이야기는 진위가 불확실할 수 있다. 믿을 만한 출처를 아무도 찾지 못한다.",
+      "why": "근거가 부족한 것과 거짓으로 밝혀진 것은 다르다. may까지 있으므로 꾸며 낸 이야기라고 확정하면 안 된다.",
+      "definition": "widely told but of doubtful authenticity",
+      "literal": "널리 전해지지만 진짜인지 의심스러운",
+      "natural": "전해지긴 해도 출처가 미심쩍은"
+    },
+    {
+      "id": "final-word:850010112",
+      "section": "APPENDIX",
+      "word": "append",
+      "gloss": "덧붙이다",
+      "pos": "v",
+      "prefix": "Please ",
+      "target": "append",
+      "suffix": " the map to the report.",
+      "swaps": [
+        "attach",
+        "add"
+      ],
+      "ko": "보고서 끝에 지도를 덧붙여 주세요.",
+      "why": "append A to B에서 A는 새로 붙이는 지도, B는 원래 있던 보고서다. 순서를 바꾸면 어느 쪽이 본문인지 달라진다.",
+      "definition": "to add something at the end of a document",
+      "literal": "문서의 끝에 무언가를 추가하다",
+      "natural": "문서 맨 뒤에 덧붙이다"
     }
   ]
 }
