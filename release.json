@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "sourceCommit": "8a778dfba9dbd755367816f3abeb378f7c70850a",
+  "sourceCommit": "193fca823f7b6606bb4f966b77d052561dccdb2c",
   "sourceDirty": false,
   "dataVersion": "v1.4",
   "learningDataVersion": "1.29",
-  "builtAt": "2026-12-17T17:00:17.066Z",
-  "modifiedAtKst": "2026.12.18 02:00:17 KST",
+  "builtAt": "2026-12-17T18:01:29.594Z",
+  "modifiedAtKst": "2026.12.18 03:01:29 KST",
   "channel": "production",
-  "target": "1.0|2026.12.18 02:00:17 KST"
+  "target": "1.0|2026.12.18 03:01:29 KST"
 }
