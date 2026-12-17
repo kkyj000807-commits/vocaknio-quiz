@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 03:05:46 KST · A L35 문맥 해설 운영 확인
+
+- 기준 7191f7ce45cb4345034416837808986d1a4cbec8, 잠금 23160/70077. data/context-swaps.json·tests/public-book-v301.test.ts. output/dec18-L35-dispositions.json. V501 278/1395, V601 284/1654, APPENDIX 001 301/800, 002 372/1439. 각 8개 추가, 총 1093 ID·1235 연결, 남은 고유 ID 3840. 다음 검토 study-05539·study-08537·final-word:850000317·850010253. complaisance·conation·brunt 별도 대조. 원뜻·채점·기록 불변.
+- git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, node scripts/verify-project.mjs(1040 통과/1 skip), pnpm security:audit(0건), node scripts/build-production-web.mjs output/dec18-L35-web·감사 및 output/dec18-L35-pages.cjs approved 전부 exit 0.
+- 193fca823f7b6606bb4f966b77d052561dccdb2c → Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/50121533014) 성공, clean 1.0/1.29, 운영 자산 9개 일치. Chromium 360px 로컬·운영 각 32카드 뜻·대체표현·예문·해석·판별·가림, 로컬 3화면 V301 20문항 응답 복원·태블릿 회전 통과. 실기기·마스터 동기화·전체 의미 검수 미확인.
+
 ### 2026-12-18 02:04:47 KST · A L34 전용 문맥 해설 운영 확인
 
 - 잠금 19472/39794. 기준 dc9f00433b851ca2a811d67f50e38c0edaa312f7. data/context-swaps.json·tests/public-book-v301.test.ts. 검수표 output/dec18-L34-dispositions.json. V501 270/1395, V601 276/1654, APPENDIX 001 293/800, 002 364/1439. 각각 9개 추가, 총 1061 ID·1203 연결, 남은 고유 ID 3872. 다음 검토 study-05531·study-08509·final-word:850000288·850010234, 보류 목록 유지. 채점·원뜻·배열·기록 불변.
