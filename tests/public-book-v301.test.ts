@@ -28,7 +28,7 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
 
   const linked = new Set<string>();
   const examples = new Set<string>();
-  for (const [rangeId, count] of [['v501',246], ['v601',252], ['final-001',266], ['final-002',336]] as const) {
+  for (const [rangeId, count] of [['v501',261], ['v601',267], ['final-001',284], ['final-002',355]] as const) {
     const scope = { rangeId, concept: '', bookmarksOnly: false, includeMastered: false, query: '' };
     const cards = getWordbookPracticeItems(scope, new Set(), null);
     const lessons = cards.filter(item => getContextSwap(item));
