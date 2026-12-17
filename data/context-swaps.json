@@ -8382,6 +8382,1070 @@
       "definition": "to add something at the end of a document",
       "literal": "문서의 끝에 무언가를 추가하다",
       "natural": "문서 맨 뒤에 덧붙이다"
+    },
+    {
+      "id": "study-05229",
+      "section": "V501",
+      "word": "Air Force One",
+      "gloss": "미 대통령 전용비행기",
+      "pos": "n",
+      "prefix": "The president waved from ",
+      "target": "Air Force One",
+      "suffix": " before takeoff.",
+      "swaps": [
+        "the presidential plane",
+        "the Air Force aircraft carrying the president"
+      ],
+      "ko": "미국 대통령은 이륙 전 대통령 전용기에서 손을 흔들었다.",
+      "why": "여기서는 탑승한 기체를 가리킨다. 엄밀히는 대통령이 탄 미 공군기의 호출 부호이므로 특정 기종 하나의 이름으로만 외우지 않는다.",
+      "definition": "the call sign used when the US president is aboard a US Air Force aircraft",
+      "literal": "미국 대통령이 미 공군기에 탔을 때 쓰는 호출 부호",
+      "natural": "대통령이 탄 미 공군기를 이르는 말"
+    },
+    {
+      "id": "study-05230",
+      "section": "V501",
+      "word": "Albion",
+      "gloss": "영국의 옛 이름",
+      "pos": "n",
+      "prefix": "In the poem, ",
+      "target": "Albion",
+      "suffix": " is the homeland the sailors long to see again.",
+      "swaps": [
+        "Britain",
+        "the island of Britain"
+      ],
+      "ko": "시에서 앨비언은 선원들이 다시 보기를 갈망하는 고국 영국이다.",
+      "why": "고국을 가리키는 시어다. 이 작품에서는 영국의 옛 이름이지 영국과 별개의 나라를 뜻하지 않는다.",
+      "definition": "an old literary name for Britain",
+      "literal": "영국을 가리키는 옛 문학적 이름",
+      "natural": "시에서 쓰이는 영국의 옛 이름"
+    },
+    {
+      "id": "study-05257",
+      "section": "V501",
+      "word": "Armageddon",
+      "gloss": "아마겟돈; 심판의 날",
+      "pos": "n",
+      "prefix": "The novel ends with ",
+      "target": "Armageddon",
+      "suffix": ", which settles the struggle between good and evil.",
+      "swaps": [
+        "the last great battle",
+        "the climactic battle"
+      ],
+      "ko": "소설은 선과 악의 최후 결전인 아마겟돈으로 끝난다.",
+      "why": "선과 악의 대립에 종지부를 찍는 전투다. 단순히 피해가 컸다는 뜻이 아니라 마지막 대결이라는 점에 주목한다.",
+      "definition": "the final battle between good and evil in biblical prophecy",
+      "literal": "성서의 예언에서 선과 악 사이에 벌어지는 마지막 전투",
+      "natural": "세상 끝에 벌어지는 최후의 결전"
+    },
+    {
+      "id": "study-05277",
+      "section": "V501",
+      "word": "apparatchik",
+      "gloss": "공산당 기관원",
+      "pos": "n",
+      "prefix": "The novelist’s ",
+      "target": "apparatchik",
+      "suffix": " follows every order from Communist Party headquarters.",
+      "swaps": [
+        "party functionary",
+        "obedient party official"
+      ],
+      "ko": "소설 속 공산당 기관원은 당 본부의 지시를 빠짐없이 따른다.",
+      "why": "명령을 내리는 본부와 이를 따르는 실무자를 나눈다. 단순한 지지자보다 조직의 지시대로 움직이는 관료라는 뉘앙스가 강하다.",
+      "definition": "an official who dutifully follows the orders of a party organization",
+      "literal": "정당 조직의 명령을 충실히 따르는 관리",
+      "natural": "당의 지시대로 움직이는 관료"
+    },
+    {
+      "id": "study-05308",
+      "section": "V501",
+      "word": "barbed wire",
+      "gloss": "철조망",
+      "pos": "n",
+      "prefix": "The fence was topped with ",
+      "target": "barbed wire",
+      "suffix": " to keep cattle in.",
+      "swaps": [
+        "wire with sharp points",
+        "wire studded with spikes"
+      ],
+      "ko": "소가 나가지 못하도록 울타리 위에 가시철사를 둘렀다.",
+      "why": "fence는 울타리 전체이고 그 위에 얹은 것이 barbed wire다. 보통 철사와 구별하는 특징은 뾰족한 가시다.",
+      "definition": "wire fitted with sharp points at intervals",
+      "literal": "일정한 간격으로 날카로운 가시를 단 철사",
+      "natural": "가시가 돋친 철조망"
+    },
+    {
+      "id": "study-05310",
+      "section": "V501",
+      "word": "barnstorm",
+      "gloss": "지방 유세하다; 순회공연하다",
+      "pos": "v",
+      "prefix": "Both candidates will ",
+      "target": "barnstorm",
+      "suffix": " across the state before the election.",
+      "swaps": [
+        "campaign from town to town",
+        "tour small towns giving speeches"
+      ],
+      "ko": "두 후보 모두 선거 전에 주 곳곳의 소도시를 돌며 유세할 것이다.",
+      "why": "candidates와 election이 있으니 순회공연이 아닌 선거 유세다. 한 장소에 머물지 않고 여러 지역으로 이동한다.",
+      "definition": "to travel from town to town making campaign speeches",
+      "literal": "여러 마을을 돌아다니며 선거 연설을 하다",
+      "natural": "지방을 순회하며 유세하다"
+    },
+    {
+      "id": "study-05311",
+      "section": "V501",
+      "word": "barracks",
+      "gloss": "막사 [단복수 동형]",
+      "pos": "n",
+      "prefix": "The new recruits slept in ",
+      "target": "the barracks",
+      "suffix": " near the gate.",
+      "swaps": [
+        "military quarters",
+        "the soldiers’ living quarters"
+      ],
+      "ko": "신병들은 정문 근처의 막사에서 잤다.",
+      "why": "slept가 용도를 좁혀 준다. 기지 전체가 아니라 병사가 생활하는 건물이다. 끝에 s가 있어도 건물 하나를 가리킬 수 있다.",
+      "definition": "a building or group of buildings where soldiers live",
+      "literal": "병사들이 사는 건물 하나 또는 여러 채",
+      "natural": "병사들이 지내는 막사"
+    },
+    {
+      "id": "study-05321",
+      "section": "V501",
+      "word": "beachhead",
+      "gloss": "교두보; 상륙거점",
+      "pos": "n",
+      "prefix": "A small store gave the brand ",
+      "target": "a beachhead",
+      "suffix": " in a new market.",
+      "swaps": [
+        "a foothold",
+        "an initial base for expansion"
+      ],
+      "ko": "작은 매장 하나가 그 브랜드에 새 시장으로 진출할 발판을 마련해 줬다.",
+      "why": "상륙 직후 확보한 거점을 시장 진출에 빗댔다. 더 넓힐 첫 입지를 얻은 것이지 이미 시장을 장악한 것은 아니다.",
+      "definition": "an initial position from which further advances can be made",
+      "literal": "더 나아갈 수 있는 최초의 거점",
+      "natural": "다음 진출을 위한 첫 발판"
+    },
+    {
+      "id": "study-05323",
+      "section": "V501",
+      "word": "bear",
+      "gloss": "결실을 맺다; 참다 · 곰; · 낳다; 지니다·떠맡다; 지니다; 견디다; 참다; (아이를) 낳다 / 1. ~을 (몸에) 지니다, 원한 등을 품다, 나르다(carry); 출산하다, 열매를 맺다 2. 지탱하다, 유지하다, 입증하다; 책임·부담을 지다, 고통을 견디다, 참다(stand) 3. (어떤 방향으로) 향하다, 나아가다",
+      "pos": "v",
+      "prefix": "These trees will ",
+      "target": "bear",
+      "suffix": " fruit next spring.",
+      "swaps": [
+        "produce",
+        "yield"
+      ],
+      "ko": "이 나무들은 내년 봄에 열매를 맺을 것이다.",
+      "why": "주어는 나무, 목적어는 열매다. 고통을 참는 뜻이 아니다. 노력이 주어가 되면 같은 bear fruit가 ‘성과를 내다’라는 비유가 된다.",
+      "definition": "to produce fruit as a plant grows",
+      "literal": "식물이 자라면서 열매를 내다",
+      "natural": "열매를 맺다"
+    },
+    {
+      "id": "study-05324",
+      "section": "V501",
+      "word": "bearish",
+      "gloss": "(주식이) 약세인",
+      "pos": "adj",
+      "prefix": "After the profit warning, investors turned ",
+      "target": "bearish on",
+      "suffix": " bank stocks.",
+      "swaps": [
+        "pessimistic about",
+        "negative about"
+      ],
+      "ko": "실적 악화 경고 뒤 투자자들은 은행주 전망을 비관하기 시작했다.",
+      "why": "투자자들의 예상이 하락 쪽으로 기울었다. 주가가 이미 떨어졌다는 관찰과 앞으로 떨어질 것이라는 전망을 구별한다.",
+      "definition": "expecting prices to fall",
+      "literal": "가격이 하락할 것으로 예상하는",
+      "natural": "하락을 내다보는 약세 전망의"
+    },
+    {
+      "id": "study-05325",
+      "section": "V501",
+      "word": "bullish",
+      "gloss": "(주식이) 강세인",
+      "pos": "adj",
+      "prefix": "Rising orders made analysts ",
+      "target": "bullish on",
+      "suffix": " the company’s shares.",
+      "swaps": [
+        "optimistic about",
+        "positive about"
+      ],
+      "ko": "주문이 늘자 분석가들은 그 회사 주가를 낙관하게 됐다.",
+      "why": "이미 늘어난 것은 주문이다. 주가 상승은 분석가들의 전망일 뿐이다. 하락을 점치는 bearish와 방향이 반대다.",
+      "definition": "expecting prices to rise",
+      "literal": "가격이 상승할 것으로 예상하는",
+      "natural": "상승을 내다보는 강세 전망의"
+    },
+    {
+      "id": "study-05328",
+      "section": "V501",
+      "word": "colossus",
+      "gloss": "큰 조각상; 거대한 것; 거인; 거장; 거대한 동상",
+      "pos": "n",
+      "prefix": "A bronze ",
+      "target": "colossus",
+      "suffix": " towered above the harbor entrance.",
+      "swaps": [
+        "giant statue",
+        "monumental figure"
+      ],
+      "ko": "항구 입구 위로 거대한 청동상이 우뚝 솟아 있었다.",
+      "why": "bronze가 재료를, towered가 크기를 드러낸다. 업계의 거물이라는 비유가 아니라 실제 조각상이다.",
+      "definition": "a statue of enormous size",
+      "literal": "크기가 엄청나게 큰 조각상",
+      "natural": "거대한 입상"
+    },
+    {
+      "id": "study-05334",
+      "section": "V501",
+      "word": "belch",
+      "gloss": "분출하다; 내뿜다",
+      "pos": "v",
+      "prefix": "The old chimneys still ",
+      "target": "belch",
+      "suffix": " black smoke over the town.",
+      "swaps": [
+        "spew",
+        "pour out"
+      ],
+      "ko": "낡은 굴뚝들은 아직도 마을 위로 검은 연기를 뿜어낸다.",
+      "why": "굴뚝이 배출하는 쪽이고 연기가 나오는 물질이다. smoke가 주어가 되어 스스로 피어오르는 것과 구별한다.",
+      "definition": "to send out large amounts of gas or smoke forcefully",
+      "literal": "기체나 연기를 대량으로 세차게 내보내다",
+      "natural": "연기를 왈칵 뿜어내다"
+    },
+    {
+      "id": "study-08254",
+      "section": "V601",
+      "word": "alimentary",
+      "gloss": "영양이 되는 / 영양의; 영양을 주는",
+      "pos": "adj",
+      "prefix": "The essay examines the ",
+      "target": "alimentary",
+      "suffix": " function of milk in the diet.",
+      "swaps": [
+        "nutritional",
+        "nourishing"
+      ],
+      "ko": "그 글은 식단에서 우유가 영양을 공급하는 기능을 살펴본다.",
+      "why": "function이 가리키는 것은 영양 공급이다. alimentary canal은 음식이 통과하는 소화관이라는 별도 결합이다.",
+      "definition": "concerned with providing nourishment",
+      "literal": "영양을 공급하는 일과 관련된",
+      "natural": "영양을 공급하는"
+    },
+    {
+      "id": "study-08266",
+      "section": "V601",
+      "word": "angularity",
+      "gloss": "(날카로운) 모서리",
+      "pos": "n",
+      "prefix": "The architect softened the ",
+      "target": "angularity",
+      "suffix": " of the facade with curved windows.",
+      "swaps": [
+        "sharp angles",
+        "sharp-edged outline"
+      ],
+      "ko": "건축가는 곡선 창문으로 건물 정면의 각진 느낌을 누그러뜨렸다.",
+      "why": "곡선이 완화한 대상은 날카롭게 꺾인 모양이다. 크기가 작아졌다는 뜻은 아니다.",
+      "definition": "the quality of having sharp corners or angles",
+      "literal": "날카로운 모서리나 각을 지닌 특성",
+      "natural": "윤곽이 뾰족하게 각진 모습"
+    },
+    {
+      "id": "study-08332",
+      "section": "V601",
+      "word": "banausic",
+      "gloss": "실용적인; 단조로운; 기계적인",
+      "pos": "adj",
+      "prefix": "The sculptor left the ",
+      "target": "banausic",
+      "suffix": " task of sorting tools to an assistant.",
+      "swaps": [
+        "merely mechanical",
+        "routine"
+      ],
+      "ko": "조각가는 도구를 분류하는 단순 반복 작업을 조수에게 맡겼다.",
+      "why": "창의적 조각 작업과 대조한 분류 작업이다. 기계로 했다는 뜻보다는 기계처럼 반복하는 일이라는 평가다.",
+      "definition": "purely practical or mechanical rather than creative",
+      "literal": "창의적이기보다 순전히 실용적이거나 기계적인",
+      "natural": "창의성이 필요 없는 단순 작업의"
+    },
+    {
+      "id": "study-08340",
+      "section": "V601",
+      "word": "bassoon",
+      "gloss": "바순 (악기의 일종)",
+      "pos": "n",
+      "prefix": "The score assigns the low melody to ",
+      "target": "the bassoon",
+      "suffix": ".",
+      "swaps": [
+        "a low-pitched double-reed instrument",
+        "the orchestra’s low double-reed woodwind"
+      ],
+      "ko": "악보는 낮은 선율을 바순에 맡기고 있다.",
+      "why": "low는 선율의 음역이다. 뒤의 두 표현은 악기의 구조와 음역을 풀어 쓴 것이며 저음 악기를 모두 바순이라고 하지는 않는다.",
+      "definition": "a low-pitched woodwind instrument with a double reed",
+      "literal": "겹리드를 쓰는 낮은 음역의 목관 악기",
+      "natural": "낮은 소리를 내는 목관 악기 바순"
+    },
+    {
+      "id": "study-08354",
+      "section": "V601",
+      "word": "bestial",
+      "gloss": "짐승의; 흉악한",
+      "pos": "adj",
+      "prefix": "The beast in the tale let out ",
+      "target": "a bestial",
+      "suffix": " roar.",
+      "swaps": [
+        "an animal-like",
+        "a savage"
+      ],
+      "ko": "이야기 속 괴물은 짐승처럼 사납게 포효했다.",
+      "why": "소리를 꾸민 형용사다. 사람의 잔혹한 행동을 비판할 때와 달리 여기서는 짐승 같은 소리의 성질을 묘사한다.",
+      "definition": "resembling a wild animal in manner or sound",
+      "literal": "행동이나 소리가 야생 동물을 닮은",
+      "natural": "짐승처럼 사나운"
+    },
+    {
+      "id": "study-08355",
+      "section": "V601",
+      "word": "betroth",
+      "gloss": "약혼시키다",
+      "pos": "v",
+      "prefix": "In the novel, the king plans to ",
+      "target": "betroth",
+      "suffix": " his daughter to a prince.",
+      "swaps": [
+        "promise",
+        "pledge"
+      ],
+      "ko": "소설에서 왕은 딸을 왕자와 약혼시킬 계획이다.",
+      "why": "betroth A to B에서 약혼하는 사람은 딸과 왕자다. 왕은 주선자일 뿐이고 plans to는 약혼이 이미 성사됐다는 말이 아니다.",
+      "definition": "to formally promise someone in marriage to another person",
+      "literal": "한 사람을 다른 사람과 결혼시키기로 공식적으로 약속하다",
+      "natural": "두 사람을 약혼시키다"
+    },
+    {
+      "id": "study-08362",
+      "section": "V601",
+      "word": "bin",
+      "gloss": "(뚜껑 달린) 큰 상자; 포도주 저장소",
+      "pos": "n",
+      "prefix": "Please put the scraps in ",
+      "target": "the bin",
+      "suffix": " under the sink.",
+      "swaps": [
+        "the waste container",
+        "the trash can"
+      ],
+      "ko": "찌꺼기는 싱크대 아래 쓰레기통에 넣어 주세요.",
+      "why": "scraps와 싱크대 아래라는 위치가 쓰레기통을 가리킨다. bin 자체는 물건을 담는 통이라 항상 쓰레기 전용은 아니다.",
+      "definition": "a container for storing things or collecting waste",
+      "literal": "물건을 보관하거나 쓰레기를 모으는 용기",
+      "natural": "여기서는 찌꺼기를 버리는 통"
+    },
+    {
+      "id": "study-08366",
+      "section": "V601",
+      "word": "bivouac",
+      "gloss": "야영 (하다) / 야영[노숙]하다(=camp); 야영(=camp), 야영지(=campsite)",
+      "pos": "v",
+      "prefix": "With no inn nearby, the hikers decided to ",
+      "target": "bivouac",
+      "suffix": " by the river.",
+      "swaps": [
+        "camp overnight",
+        "spend the night in the open"
+      ],
+      "ko": "근처에 여관이 없어 등산객들은 강가에서 야영하기로 했다.",
+      "why": "숙소 대신 강가에서 밤을 보낸다. 단순히 잠시 쉬는 것이 아니라 임시로 묵는다는 뜻이다.",
+      "definition": "to spend the night outdoors in a temporary camp",
+      "literal": "야외에 임시로 자리를 잡고 밤을 보내다",
+      "natural": "야외에서 하룻밤 묵다"
+    },
+    {
+      "id": "study-08367",
+      "section": "V601",
+      "word": "blade",
+      "gloss": "칼날(모양의 잎)",
+      "pos": "n",
+      "prefix": "A single ",
+      "target": "blade of grass",
+      "suffix": " poked through the pavement.",
+      "swaps": [
+        "grass blade",
+        "narrow leaf of grass"
+      ],
+      "ko": "풀잎 하나가 포장도로를 뚫고 나왔다.",
+      "why": "grass와 결합한 blade는 칼날처럼 길고 좁은 잎이다. 풀 한 포기 전체가 아니라 잎 하나를 센다.",
+      "definition": "a single long narrow leaf of grass",
+      "literal": "풀의 길고 좁은 잎 한 장",
+      "natural": "가느다란 풀잎 하나"
+    },
+    {
+      "id": "study-08370",
+      "section": "V601",
+      "word": "bludgeon",
+      "gloss": "곤봉; 구타하다; 몽둥이로 치다; 으르다; 강제로 시키다",
+      "pos": "v",
+      "prefix": "The chair tried to ",
+      "target": "bludgeon",
+      "suffix": " the board into approving the deal by threatening to resign.",
+      "swaps": [
+        "bully",
+        "pressure"
+      ],
+      "ko": "의장은 사임하겠다고 위협해 이사회가 거래를 승인하도록 몰아붙이려 했다.",
+      "why": "bludgeon A into doing에서 압박받는 이사회가 승인하는 주체다. tried만으로 승인 결과는 알 수 없고 여기서는 물리적 타격도 아니다.",
+      "definition": "to force someone toward a decision through intimidation",
+      "literal": "위협으로 누군가를 특정 결정 쪽으로 몰다",
+      "natural": "겁을 줘 억지로 따르게 하다"
+    },
+    {
+      "id": "study-08371",
+      "section": "V601",
+      "word": "bodkin",
+      "gloss": "큰 바늘",
+      "pos": "n",
+      "prefix": "She used ",
+      "target": "a bodkin",
+      "suffix": " to draw ribbon through the hem.",
+      "swaps": [
+        "a blunt threading needle",
+        "a large needle with a wide eye"
+      ],
+      "ko": "그녀는 굵은 바늘로 옷단 사이에 리본을 꿰어 넣었다.",
+      "why": "리본을 끼워 통과시키는 도구다. 같은 단어가 뾰족한 무기를 가리킬 때와 달리 여기서는 재봉 용도다.",
+      "definition": "a large needle used for threading ribbon or cord",
+      "literal": "리본이나 끈을 꿰는 데 쓰는 큰 바늘",
+      "natural": "끈을 통과시키는 굵은 바늘"
+    },
+    {
+      "id": "study-08373",
+      "section": "V601",
+      "word": "bouillon",
+      "gloss": "묽은 수프",
+      "pos": "n",
+      "prefix": "The cook served ",
+      "target": "a clear beef bouillon",
+      "suffix": " before the main course.",
+      "swaps": [
+        "a clear beef broth",
+        "a light beef soup"
+      ],
+      "ko": "요리사는 본 요리 전에 맑은 소고기 육수를 내놓았다.",
+      "why": "served와 clear가 이미 끓여 낸 맑은 국물임을 보여 준다. 육수를 내는 고형 조미료를 뜻하는 bouillon cube와 구별한다.",
+      "definition": "a clear broth made by simmering meat or vegetables",
+      "literal": "고기나 채소를 은근히 끓여 만든 맑은 국물",
+      "natural": "고기나 채소를 우려낸 맑은 수프"
+    },
+    {
+      "id": "study-08376",
+      "section": "V601",
+      "word": "boycott",
+      "gloss": "불매운동",
+      "pos": "n",
+      "prefix": "Customers organized ",
+      "target": "a boycott of",
+      "suffix": " the chain and stopped shopping there.",
+      "swaps": [
+        "a collective refusal to buy from",
+        "a campaign to stop buying from"
+      ],
+      "ko": "소비자들은 그 체인점에 대한 불매운동을 조직하고 그곳에서 쇼핑을 중단했다.",
+      "why": "구매하지 않는 주체는 고객이다. 업체가 상품 판매를 중단했다는 뜻이 아니라 소비자가 구매를 거부하며 항의한 것이다.",
+      "definition": "an organized refusal to buy from or deal with someone as a protest",
+      "literal": "항의의 뜻으로 구매나 거래를 조직적으로 거부하는 일",
+      "natural": "사지 않는 방식으로 항의하는 불매운동"
+    },
+    {
+      "id": "final-word:850000082",
+      "section": "APPENDIX",
+      "word": "bacchanalian",
+      "gloss": "방탕한",
+      "pos": "adj",
+      "prefix": "The banquet turned into ",
+      "target": "a bacchanalian",
+      "suffix": " revel as wine flowed until dawn.",
+      "swaps": [
+        "a drunken",
+        "a wine-fueled"
+      ],
+      "ko": "새벽까지 술이 끊이지 않으면서 연회가 흥청망청한 술판으로 변했다.",
+      "why": "술과 흥청거림이 중심이다. 밤늦게까지 계속됐다는 사실만으로 방탕하다고 하는 것은 아니다.",
+      "definition": "marked by wild celebration and heavy drinking",
+      "literal": "떠들썩한 잔치와 과음이 두드러지는",
+      "natural": "술을 마시며 흥청망청하는"
+    },
+    {
+      "id": "final-word:850000086",
+      "section": "APPENDIX",
+      "word": "bawdy",
+      "gloss": "음란한",
+      "pos": "adj",
+      "prefix": "The editor cut the ",
+      "target": "bawdy",
+      "suffix": " jokes to make the play suitable for children.",
+      "swaps": [
+        "risqué",
+        "sexually suggestive"
+      ],
+      "ko": "편집자는 어린이에게 맞게 연극에서 야한 농담을 뺐다.",
+      "why": "어린이 관객 때문에 삭제한 농담이다. 단순히 재미없거나 시끄러운 것이 아니라 성적인 내용이 문제다.",
+      "definition": "humorous in a sexually indecent way",
+      "literal": "성적으로 외설스러운 방식으로 웃음을 주는",
+      "natural": "야한 농담을 담은"
+    },
+    {
+      "id": "final-word:850000091",
+      "section": "APPENDIX",
+      "word": "beneficent",
+      "gloss": "자비로운",
+      "pos": "adj",
+      "prefix": "A ",
+      "target": "beneficent",
+      "suffix": " patron paid for meals at the shelter.",
+      "swaps": [
+        "generous",
+        "charitable"
+      ],
+      "ko": "자선가 한 사람이 보호소의 식사 비용을 댔다.",
+      "why": "돈을 낸 후원자가 도움을 주는 쪽이다. 혜택을 받는 사람인 beneficiary와 역할을 바꾸지 않는다.",
+      "definition": "doing good by actively helping others",
+      "literal": "다른 사람을 직접 도움으로써 선을 행하는",
+      "natural": "남을 위해 선행을 베푸는"
+    },
+    {
+      "id": "final-word:850000093",
+      "section": "APPENDIX",
+      "word": "blandishment",
+      "gloss": "아첨",
+      "pos": "n",
+      "prefix": "The buyer resisted the salesman’s ",
+      "target": "blandishments",
+      "suffix": " and walked away.",
+      "swaps": [
+        "flattery",
+        "coaxing compliments"
+      ],
+      "ko": "구매자는 판매원의 듣기 좋은 칭찬에 넘어가지 않고 자리를 떴다.",
+      "why": "칭찬은 수단이고 구매를 유도하는 것이 목적이다. resisted 때문에 설득에 성공하지 못했다.",
+      "definition": "flattering words intended to persuade someone",
+      "literal": "누군가를 설득하려고 하는 아첨의 말",
+      "natural": "상대를 구슬리려고 하는 칭찬"
+    },
+    {
+      "id": "final-word:850000096",
+      "section": "APPENDIX",
+      "word": "bombastic",
+      "gloss": "과장된",
+      "pos": "adj",
+      "prefix": "The speech sounded ",
+      "target": "bombastic",
+      "suffix": ": a minor repair became a glorious national triumph.",
+      "swaps": [
+        "pompous",
+        "absurdly grand"
+      ],
+      "ko": "연설은 허풍스럽게 들렸다. 작은 보수 공사가 영광스러운 국가적 승리로 둔갑했다.",
+      "why": "사소한 일에 거창한 말을 붙인 격차가 핵심이다. 단지 목소리가 컸다는 말이 아니다.",
+      "definition": "using grand language out of proportion to the subject",
+      "literal": "주제에 어울리지 않게 거창한 말을 쓰는",
+      "natural": "작은 일도 거창하게 떠벌리는"
+    },
+    {
+      "id": "final-word:850000097",
+      "section": "APPENDIX",
+      "word": "boorish",
+      "gloss": "무례한",
+      "pos": "adj",
+      "prefix": "Interrupting every guest was ",
+      "target": "boorish",
+      "suffix": " behavior.",
+      "swaps": [
+        "rude",
+        "ill-mannered"
+      ],
+      "ko": "손님이 말할 때마다 끼어드는 건 무례한 행동이었다.",
+      "why": "말을 끊는 행동의 예절을 평가한다. 지식이 부족하다거나 말이 재미없다는 뜻은 아니다.",
+      "definition": "showing a lack of basic manners",
+      "literal": "기본적인 예의가 부족함을 드러내는",
+      "natural": "기본 예절도 지키지 않는"
+    },
+    {
+      "id": "final-word:850000099",
+      "section": "APPENDIX",
+      "word": "brazen",
+      "gloss": "뻔뻔한",
+      "pos": "adj",
+      "prefix": "It was ",
+      "target": "brazen",
+      "suffix": " of him to claim credit while the real author stood beside him.",
+      "swaps": [
+        "shameless",
+        "audacious"
+      ],
+      "ko": "진짜 저자가 옆에 서 있는데도 자기 공이라고 우기다니 뻔뻔했다.",
+      "why": "진실이 바로 드러날 상황에서도 부끄러워하지 않았다는 비판이다. audacious도 여기서는 대담함을 칭찬하지 않는다.",
+      "definition": "bold in a way that shows no shame",
+      "literal": "부끄러움을 전혀 보이지 않을 정도로 대담한",
+      "natural": "낯 두껍게 거리낌 없는"
+    },
+    {
+      "id": "final-word:850000101",
+      "section": "APPENDIX",
+      "word": "bucolic",
+      "gloss": "전원풍의",
+      "pos": "adj",
+      "prefix": "The painting shows ",
+      "target": "a bucolic",
+      "suffix": " scene of sheep grazing beside a cottage.",
+      "swaps": [
+        "a pastoral",
+        "an idyllic rural"
+      ],
+      "ko": "그림에는 오두막 옆에서 양들이 풀을 뜯는 평화로운 전원 풍경이 담겨 있다.",
+      "why": "양과 오두막이 공간을 정한다. 단순히 도심 밖이라는 정보보다 목가적인 분위기를 전한다.",
+      "definition": "evoking the peaceful charm of country life",
+      "literal": "시골 생활의 평온한 매력을 떠올리게 하는",
+      "natural": "한가롭고 목가적인"
+    },
+    {
+      "id": "final-word:850000102",
+      "section": "APPENDIX",
+      "word": "burgeon",
+      "gloss": "급증하다",
+      "pos": "v",
+      "prefix": "Demand began to ",
+      "target": "burgeon",
+      "suffix": " after the exhibition, doubling in a month.",
+      "swaps": [
+        "grow rapidly",
+        "surge"
+      ],
+      "ko": "전시회 뒤 수요가 급증하기 시작해 한 달 만에 두 배가 됐다.",
+      "why": "doubling in a month가 변화의 방향과 속도를 보여 준다. after는 순서이지 전시회가 유일한 원인이라는 증거가 아니다.",
+      "definition": "to grow or develop rapidly",
+      "literal": "빠르게 자라거나 발달하다",
+      "natural": "단기간에 크게 늘어나다"
+    },
+    {
+      "id": "final-word:850000103",
+      "section": "APPENDIX",
+      "word": "burnish",
+      "gloss": "윤을 내다",
+      "pos": "v",
+      "prefix": "She used a soft cloth to ",
+      "target": "burnish",
+      "suffix": " the silver until it reflected her face.",
+      "swaps": [
+        "polish",
+        "buff"
+      ],
+      "ko": "그녀는 얼굴이 비칠 때까지 부드러운 천으로 은에 윤을 냈다.",
+      "why": "천으로 문지르는 것이 수단이고 반사될 만큼 광택을 내는 것이 결과다. 명성을 높인다는 비유가 아니다.",
+      "definition": "to make a surface shine by rubbing it",
+      "literal": "표면을 문질러 빛나게 만들다",
+      "natural": "문질러 윤을 내다"
+    },
+    {
+      "id": "final-word:850000104",
+      "section": "APPENDIX",
+      "word": "buttress",
+      "gloss": "지지하다",
+      "pos": "v",
+      "prefix": "Two independent studies ",
+      "target": "buttress",
+      "suffix": " the claim that shade lowers street temperatures.",
+      "swaps": [
+        "support",
+        "reinforce"
+      ],
+      "ko": "서로 독립적인 두 연구가 그늘이 거리의 온도를 낮춘다는 주장을 뒷받침한다.",
+      "why": "연구가 근거이고 주장이 지지를 받는다. 증거가 보강됐다고 해서 모든 환경에서 사실로 입증됐다는 뜻은 아니다.",
+      "definition": "to give a claim stronger support",
+      "literal": "주장에 더 강한 지지를 제공하다",
+      "natural": "근거를 보태 주장을 뒷받침하다"
+    },
+    {
+      "id": "final-word:850000105",
+      "section": "APPENDIX",
+      "word": "cacophonous",
+      "gloss": "불협화음의",
+      "pos": "adj",
+      "prefix": "The orchestra sounded ",
+      "target": "cacophonous",
+      "suffix": " as each section tuned to a different pitch.",
+      "swaps": [
+        "discordant",
+        "harsh and jarring"
+      ],
+      "ko": "파트마다 다른 음높이에 맞춰 조율하니 오케스트라 소리가 귀에 거슬릴 만큼 어긋났다.",
+      "why": "여러 소리가 서로 맞지 않는 것이 문제다. 크기가 작아도 불협화음은 날 수 있다.",
+      "definition": "made up of sounds that clash unpleasantly",
+      "literal": "불쾌하게 충돌하는 소리로 이루어진",
+      "natural": "여러 소리가 어긋나 귀에 거슬리는"
+    },
+    {
+      "id": "final-word:850000107",
+      "section": "APPENDIX",
+      "word": "callous",
+      "gloss": "냉담한",
+      "pos": "adj",
+      "prefix": "His ",
+      "target": "callous",
+      "suffix": " reply dismissed the victims’ grief as an inconvenience.",
+      "swaps": [
+        "heartless",
+        "insensitive"
+      ],
+      "ko": "그는 피해자들의 슬픔을 성가신 일로 치부하며 냉담하게 대답했다.",
+      "why": "상대의 고통을 가볍게 여기는 태도다. 감정을 침착하게 통제하는 것과 공감이 없는 것을 구별한다.",
+      "definition": "showing no concern for another person’s suffering",
+      "literal": "다른 사람의 고통에 관심을 보이지 않는",
+      "natural": "남이 아파도 무심한"
+    },
+    {
+      "id": "final-word:850000109",
+      "section": "APPENDIX",
+      "word": "canard",
+      "gloss": "유언비어",
+      "pos": "n",
+      "prefix": "Records disproved ",
+      "target": "the canard",
+      "suffix": " that the library had sold its entire collection.",
+      "swaps": [
+        "the false rumor",
+        "the baseless story"
+      ],
+      "ko": "도서관이 소장 자료를 전부 팔았다는 유언비어는 기록을 통해 거짓으로 드러났다.",
+      "why": "that 이하는 소문의 내용이다. 단지 진위를 모른다는 게 아니라 disproved가 거짓임을 보여 준다.",
+      "definition": "a false story that circulates as if it were true",
+      "literal": "사실인 것처럼 퍼지는 거짓 이야기",
+      "natural": "사실처럼 떠도는 헛소문"
+    },
+    {
+      "id": "final-word:850000112",
+      "section": "APPENDIX",
+      "word": "cantankerous",
+      "gloss": "성미가 고약한",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "cantankerous",
+      "suffix": " neighbor picked a fight over every fallen leaf.",
+      "swaps": [
+        "quarrelsome",
+        "bad-tempered"
+      ],
+      "ko": "성미가 고약한 이웃은 낙엽 한 장이 떨어질 때마다 시비를 걸었다.",
+      "why": "every가 사소한 일에도 반복해서 다투는 성향을 드러낸다. 한 번 기분이 나빴다는 말보다 강하다.",
+      "definition": "easily annoyed and inclined to quarrel",
+      "literal": "쉽게 짜증을 내고 다투기 좋아하는",
+      "natural": "걸핏하면 시비를 거는"
+    },
+    {
+      "id": "final-word:850000113",
+      "section": "APPENDIX",
+      "word": "capricious",
+      "gloss": "변덕스러운",
+      "pos": "adj",
+      "prefix": "The judge seemed ",
+      "target": "capricious",
+      "suffix": ", praising today what she had condemned yesterday.",
+      "swaps": [
+        "unpredictable",
+        "fickle"
+      ],
+      "ko": "어제 비난한 것을 오늘 칭찬하는 걸 보니 그 심사위원은 변덕스러워 보였다.",
+      "why": "같은 대상을 두고 평가가 뒤집혔다. 기준을 예측하기 어렵다는 뜻이지 나쁜 평가만 한다는 말이 아니다.",
+      "definition": "changing opinions or behavior unpredictably",
+      "literal": "의견이나 행동이 예측하기 어렵게 바뀌는",
+      "natural": "종잡을 수 없이 변덕스러운"
+    },
+    {
+      "id": "final-word:850000114",
+      "section": "APPENDIX",
+      "word": "captious",
+      "gloss": "트집 잡는",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "captious",
+      "suffix": " reviewer ignored the argument and attacked a single misplaced comma.",
+      "swaps": [
+        "fault-finding",
+        "overly critical"
+      ],
+      "ko": "트집 잡기 좋아하는 평자는 논지는 외면하고 위치가 어긋난 쉼표 하나를 물고 늘어졌다.",
+      "why": "작은 흠을 찾아 공격한다는 뜻이다. 비슷하게 생긴 capricious는 판단이 들쭉날쭉한 경우다.",
+      "definition": "eager to find fault with trivial details",
+      "literal": "사소한 세부 사항에서 흠을 찾으려 드는",
+      "natural": "꼬투리를 잡기 좋아하는"
+    },
+    {
+      "id": "final-word:850000115",
+      "section": "APPENDIX",
+      "word": "cardinal",
+      "gloss": "가장 중요한",
+      "pos": "adj",
+      "prefix": "Accuracy is the ",
+      "target": "cardinal",
+      "suffix": " rule in transcription: never change a speaker’s words.",
+      "swaps": [
+        "most important",
+        "fundamental"
+      ],
+      "ko": "받아쓰기의 제일 원칙은 정확성이다. 말한 사람의 표현을 바꾸지 말라.",
+      "why": "rule을 꾸미므로 중요도의 최상위를 나타낸다. 첫 번째로 배웠다는 시간 순서나 숫자를 뜻하지 않는다.",
+      "definition": "of central or overriding importance",
+      "literal": "핵심적이거나 다른 것보다 중요한",
+      "natural": "가장 우선하는"
+    },
+    {
+      "id": "final-word:850010077",
+      "section": "APPENDIX",
+      "word": "anarchist",
+      "gloss": "무정부주의자",
+      "pos": "n",
+      "prefix": "The essay portrays ",
+      "target": "an anarchist",
+      "suffix": " who rejects all government but favors voluntary cooperation.",
+      "swaps": [
+        "an opponent of government",
+        "a supporter of a society without government"
+      ],
+      "ko": "이 글은 모든 정부를 거부하면서도 자발적 협력은 지지하는 무정부주의자를 그린다.",
+      "why": "거부하는 대상은 정부다. but 뒤의 협력은 인정하므로 어떤 질서나 협력도 원하지 않는다는 해석은 지나치다.",
+      "definition": "someone who advocates a society without government",
+      "literal": "정부가 없는 사회를 지지하는 사람",
+      "natural": "정부 없는 사회를 지향하는 무정부주의자"
+    },
+    {
+      "id": "final-word:850010102",
+      "section": "APPENDIX",
+      "word": "apocalyptic",
+      "gloss": "종말론적인",
+      "pos": "adj",
+      "prefix": "The novel opens with ",
+      "target": "an apocalyptic",
+      "suffix": " vision of the world’s final hours.",
+      "swaps": [
+        "an end-of-the-world",
+        "a doomsday"
+      ],
+      "ko": "소설은 세상의 마지막 순간을 그린 종말론적 환상으로 시작한다.",
+      "why": "final hours가 세계의 종말을 가리킨다. 이 문맥에서 단순히 사태가 심각하다고만 하면 끝이라는 의미가 빠진다.",
+      "definition": "concerning the end of the world",
+      "literal": "세계의 끝에 관한",
+      "natural": "세상의 종말을 그리는"
+    },
+    {
+      "id": "final-word:850010106",
+      "section": "APPENDIX",
+      "word": "apostate",
+      "gloss": "배교자",
+      "pos": "n",
+      "prefix": "Former fellow believers called him ",
+      "target": "an apostate",
+      "suffix": " after he renounced their faith.",
+      "swaps": [
+        "a deserter from the faith",
+        "someone who had abandoned their religion"
+      ],
+      "ko": "그가 신앙을 버리자 한때 함께 믿던 이들은 그를 배교자라 불렀다.",
+      "why": "이전에 믿었다가 떠났다는 순서가 중요하다. 처음부터 그 종교를 믿지 않은 사람과 다르다.",
+      "definition": "a person who abandons a religion once professed",
+      "literal": "전에 신봉하던 종교를 버리는 사람",
+      "natural": "믿던 종교를 떠난 배교자"
+    },
+    {
+      "id": "final-word:850010107",
+      "section": "APPENDIX",
+      "word": "apothecary",
+      "gloss": "약제사",
+      "pos": "n",
+      "prefix": "In the historical novel, ",
+      "target": "the apothecary",
+      "suffix": " prepares medicines behind the shop counter.",
+      "swaps": [
+        "the druggist",
+        "the maker and seller of medicines"
+      ],
+      "ko": "역사소설 속 약제사는 가게 계산대 뒤에서 약을 조제한다.",
+      "why": "역사적 배경과 약을 만드는 행동을 함께 본다. 환자를 진찰하는 의사가 아니라 약을 조제하고 파는 사람이다.",
+      "definition": "a person who prepared and sold medicines in earlier times",
+      "literal": "옛날에 약을 조제하고 팔던 사람",
+      "natural": "옛날의 약제사"
+    },
+    {
+      "id": "final-word:850010109",
+      "section": "APPENDIX",
+      "word": "apotheosis",
+      "gloss": "신격화",
+      "pos": "n",
+      "prefix": "The murals depict ",
+      "target": "the apotheosis of",
+      "suffix": " the ruler as he joins the gods.",
+      "swaps": [
+        "the deification of",
+        "the elevation to divine status of"
+      ],
+      "ko": "벽화는 통치자가 신들의 대열에 합류하며 신격화되는 모습을 그린다.",
+      "why": "joins the gods가 단서다. 무엇의 최고 본보기라는 비유가 아니라 인간이 신의 지위로 올라가는 뜻이다.",
+      "definition": "the elevation of a person to the rank of a god",
+      "literal": "사람을 신의 지위로 올리는 일",
+      "natural": "사람을 신으로 떠받드는 신격화"
+    },
+    {
+      "id": "final-word:850010113",
+      "section": "APPENDIX",
+      "word": "appraise",
+      "gloss": "평가하다",
+      "pos": "v",
+      "prefix": "Before the auction, experts will ",
+      "target": "appraise",
+      "suffix": " the painting.",
+      "swaps": [
+        "assess the value of",
+        "estimate the worth of"
+      ],
+      "ko": "경매 전에 전문가들이 그림의 가치를 감정할 것이다.",
+      "why": "전문가가 그림을 평가한다. 철자가 비슷한 apprise는 사람에게 정보를 알리는 말로 보통 apprise A of B로 쓴다.",
+      "definition": "to judge how much something is worth",
+      "literal": "무언가의 가치가 얼마나 되는지 판단하다",
+      "natural": "값어치를 평가하다"
+    },
+    {
+      "id": "final-word:850010114",
+      "section": "APPENDIX",
+      "word": "apprehensive",
+      "gloss": "걱정하는",
+      "pos": "adj",
+      "prefix": "He felt ",
+      "target": "apprehensive",
+      "suffix": " about the interview, fearing he might freeze.",
+      "swaps": [
+        "anxious",
+        "uneasy"
+      ],
+      "ko": "그는 면접에서 말문이 막힐까 봐 불안했다.",
+      "why": "about 뒤는 걱정의 대상이고 might는 일어날 수도 있는 상황을 가리킨다. 실제로 면접을 망쳤다고 볼 수 없다.",
+      "definition": "worried that something unpleasant may happen",
+      "literal": "불쾌한 일이 생길까 걱정하는",
+      "natural": "좋지 않은 일이 생길까 불안한"
+    },
+    {
+      "id": "final-word:850010120",
+      "section": "APPENDIX",
+      "word": "arable",
+      "gloss": "경작할 수 있는",
+      "pos": "adj",
+      "prefix": "Only a tenth of the island is ",
+      "target": "arable",
+      "suffix": "; the rest is bare rock.",
+      "swaps": [
+        "suitable for growing crops",
+        "fit for cultivation"
+      ],
+      "ko": "섬의 10분의 1만 농사를 지을 수 있고 나머지는 맨바위다.",
+      "why": "농사를 지을 수 있는 땅의 비율이다. 실제로 그만큼을 경작하고 있다는 뜻은 아니다.",
+      "definition": "able to support the cultivation of crops",
+      "literal": "농작물을 기르기에 알맞은",
+      "natural": "농사를 지을 수 있는"
+    },
+    {
+      "id": "final-word:850010122",
+      "section": "APPENDIX",
+      "word": "arboretum",
+      "gloss": "수목원",
+      "pos": "n",
+      "prefix": "Students visited ",
+      "target": "the arboretum",
+      "suffix": " to compare dozens of labeled oaks.",
+      "swaps": [
+        "the tree garden",
+        "the botanical garden devoted to trees"
+      ],
+      "ko": "학생들은 이름표가 붙은 참나무 수십 그루를 비교하려고 수목원을 찾았다.",
+      "why": "살아 있는 나무를 종류별로 길러 관찰할 수 있게 한 곳이다. 나무가 많이 자라는 숲과는 관리 목적이 다르다.",
+      "definition": "a place where different trees are grown for study or display",
+      "literal": "연구나 전시를 위해 여러 종류의 나무를 기르는 곳",
+      "natural": "여러 나무를 모아 기르는 수목원"
+    },
+    {
+      "id": "final-word:850010123",
+      "section": "APPENDIX",
+      "word": "arcane",
+      "gloss": "난해한",
+      "pos": "adj",
+      "prefix": "Only a few specialists could explain the ",
+      "target": "arcane",
+      "suffix": " rules of the guild.",
+      "swaps": [
+        "obscure",
+        "little-understood"
+      ],
+      "ko": "소수의 전문가만 그 길드의 난해한 규칙을 설명할 수 있었다.",
+      "why": "only a few specialists가 이해하는 사람의 범위를 제한한다. 오래됐다는 archaic과 달리 소수만 이해한다는 게 핵심이다.",
+      "definition": "understood by very few people",
+      "literal": "극소수의 사람에게만 이해되는",
+      "natural": "아는 사람만 아는 난해한"
+    },
+    {
+      "id": "final-word:850010126",
+      "section": "APPENDIX",
+      "word": "archives",
+      "gloss": "기록 보관소",
+      "pos": "n",
+      "prefix": "The historian spent a week in ",
+      "target": "the city archives",
+      "suffix": " reading old council minutes.",
+      "swaps": [
+        "the municipal records repository",
+        "the city’s historical records center"
+      ],
+      "ko": "역사학자는 시 기록 보관소에서 옛 의회 회의록을 읽으며 일주일을 보냈다.",
+      "why": "spent a week in 뒤라 기록을 보관하는 장소다. 실제로 읽은 문서는 minutes이며 여기서는 시간이 아니라 회의록이다.",
+      "definition": "a place where historical records are kept",
+      "literal": "역사적 기록을 보관하는 장소",
+      "natural": "옛 문서를 모아 둔 기록 보관소"
+    },
+    {
+      "id": "final-word:850010128",
+      "section": "APPENDIX",
+      "word": "arid",
+      "gloss": "건조한",
+      "pos": "adj",
+      "prefix": "Rain rarely falls in this ",
+      "target": "arid",
+      "suffix": " valley.",
+      "swaps": [
+        "extremely dry",
+        "parched"
+      ],
+      "ko": "이 메마른 계곡에는 비가 좀처럼 내리지 않는다.",
+      "why": "rarely가 강수 빈도를 보여 준다. 건조한 기후라는 말이지 비가 절대 내리지 않는다는 뜻은 아니다.",
+      "definition": "having very little rainfall",
+      "literal": "강수량이 매우 적은",
+      "natural": "비가 귀한 건조한"
     }
   ]
 }
