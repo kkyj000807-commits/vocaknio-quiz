@@ -20162,6 +20162,614 @@
       "definition": "mercy shown by someone who can impose a punishment",
       "literal": "처벌할 권한이 있는 사람이 베푸는 자비",
       "natural": "벌을 가볍게 해 주는 선처"
+    },
+    {
+      "id": "study-05531",
+      "section": "V501",
+      "word": "confab",
+      "gloss": "간담; 담소",
+      "pos": "n",
+      "prefix": "After a quick ",
+      "target": "confab",
+      "suffix": " in the hall, the two editors agreed on a title.",
+      "swaps": [
+        "chat",
+        "informal discussion"
+      ],
+      "ko": "두 편집자는 복도에서 잠깐 이야기를 나누고 제목에 합의했다.",
+      "why": "제목을 정했다고 해서 정식 회의는 아니다. in the hall과 quick이 가볍게 말을 나눈 장면을 만든다. chat은 말투가 더 편하고 discussion은 논의한 안건에 초점을 둔다.",
+      "definition": "a brief informal talk between people",
+      "literal": "사람들 사이의 짧고 격식 없는 대화",
+      "natural": "잠깐 나누는 가벼운 이야기"
+    },
+    {
+      "id": "study-05532",
+      "section": "V501",
+      "word": "confabulation",
+      "gloss": "간담; 담소",
+      "pos": "n",
+      "prefix": "The two friends’ quiet ",
+      "target": "confabulation",
+      "suffix": " over tea ended when the lecture began.",
+      "swaps": [
+        "conversation",
+        "chat"
+      ],
+      "ko": "차를 마시며 조용히 담소를 나누던 두 친구는 강의가 시작되자 말을 멈췄다.",
+      "why": "over tea는 대화가 오간 자리다. conversation은 중립적이고 chat은 일상적인 표현이다. 기억의 빈틈을 지어낸 이야기로 메운다는 전문적인 뜻은 아니다.",
+      "definition": "an exchange of remarks in a relaxed setting",
+      "literal": "편안한 자리에서 말을 주고받는 일",
+      "natural": "격식 없이 나누는 담소"
+    },
+    {
+      "id": "study-05535",
+      "section": "V501",
+      "word": "conquistador",
+      "gloss": "정복자 / (특히) 신대륙 정복자",
+      "pos": "n",
+      "prefix": "The exhibit presents Cortés as a ",
+      "target": "conquistador",
+      "suffix": ", not merely as an explorer.",
+      "swaps": [
+        "Spanish conqueror",
+        "leader of a Spanish conquest"
+      ],
+      "ko": "전시는 코르테스를 단순한 탐험가가 아니라 스페인 정복자로 소개한다.",
+      "why": "not merely가 탐험 이상의 역할을 요구한다. conqueror는 무력으로 지배권을 얻은 점을, leader는 여기서 코르테스가 원정을 이끈 점을 강조한다. 모든 탐험가를 가리키지 않는다.",
+      "definition": "a Spanish conqueror in the Americas in the early colonial era",
+      "literal": "식민지 시대 초기에 아메리카에서 정복에 나선 스페인인",
+      "natural": "아메리카 정복에 나선 스페인 정복자"
+    },
+    {
+      "id": "study-05536",
+      "section": "V501",
+      "word": "consummation",
+      "gloss": "극치; 완성; 첫날밤 치르기",
+      "pos": "n",
+      "prefix": "The signing marked the ",
+      "target": "consummation",
+      "suffix": " of years of negotiation.",
+      "swaps": [
+        "culmination",
+        "successful conclusion"
+      ],
+      "ko": "협정 서명으로 여러 해에 걸친 협상이 마침내 결실을 보았다.",
+      "why": "서명은 협상을 중단한 사건이 아니라 목표를 이룬 순간이다. culmination은 긴 과정의 정점을, successful conclusion은 성공적인 마무리를 드러낸다.",
+      "definition": "the point at which a long effort finally achieves its aim",
+      "literal": "오랜 노력이 마침내 목표를 이루는 지점",
+      "natural": "오랜 노력이 결실을 보는 순간"
+    },
+    {
+      "id": "study-05538",
+      "section": "V501",
+      "word": "contraband",
+      "gloss": "밀수; 밀수품; 수출입 금지의",
+      "pos": "n",
+      "prefix": "At the border, officers seized ",
+      "target": "contraband",
+      "suffix": " hidden inside a spare tire.",
+      "swaps": [
+        "prohibited goods",
+        "smuggled goods"
+      ],
+      "ko": "국경에서 단속관들이 예비 타이어 속에 숨겨 둔 밀수품을 압수했다.",
+      "why": "seized의 목적어는 밀수 행위가 아니라 물건이다. prohibited는 금지 규정을, smuggled는 몰래 반입한 경위를 강조한다. 금지 물품을 모두 이미 밀반입한 것은 아니다.",
+      "definition": "goods that the law forbids people to bring across a border",
+      "literal": "법이 국경을 넘어 들여오는 것을 금지한 물품",
+      "natural": "반입이 금지된 밀수품"
+    },
+    {
+      "id": "study-05540",
+      "section": "V501",
+      "word": "contretemps",
+      "gloss": "사소한 언쟁 [단복수 동형] / 1. 사소한 싸움, 논쟁(=dispute, argybargy) 2. 공교롭게 일어난 사건 / 사소한 일로 싸우다",
+      "pos": "n",
+      "prefix": "A minor ",
+      "target": "contretemps",
+      "suffix": " over seating delayed the dinner by five minutes.",
+      "swaps": [
+        "dispute",
+        "awkward exchange"
+      ],
+      "ko": "자리 배정을 놓고 잠깐 실랑이가 벌어져 저녁 식사가 5분 늦어졌다.",
+      "why": "over 뒤에 다툰 이유가 나온다. dispute는 의견 충돌을, awkward exchange는 어색하게 오간 말을 부각한다. minor와 five minutes를 보면 심각한 불화까지 읽을 근거는 없다.",
+      "definition": "a brief disagreement that makes a situation awkward",
+      "literal": "상황을 어색하게 만드는 짧은 의견 충돌",
+      "natural": "분위기가 어색해지는 작은 실랑이"
+    },
+    {
+      "id": "study-05541",
+      "section": "V501",
+      "word": "impenitent",
+      "gloss": "회개(悔改)하지 않는; 반항적인",
+      "pos": "adj",
+      "prefix": "Even after admitting the fraud, he remained ",
+      "target": "impenitent",
+      "suffix": " and said he would do it again.",
+      "swaps": [
+        "unrepentant",
+        "remorseless"
+      ],
+      "ko": "그는 사기를 인정한 뒤에도 반성하지 않고 또 그러겠다고 말했다.",
+      "why": "admitting은 사실을 인정하는 일이지 뉘우치는 일이 아니다. unrepentant는 뉘우치지 않는 태도, remorseless는 가책이 없다는 점을 강조한다. 반복하겠다는 말이 결정적이다.",
+      "definition": "feeling no regret for a wrong one has done",
+      "literal": "자기가 저지른 잘못에 뉘우침을 느끼지 않는",
+      "natural": "잘못을 저지르고도 반성하지 않는"
+    },
+    {
+      "id": "study-05544",
+      "section": "V501",
+      "word": "convoy",
+      "gloss": "전달하다; 수송대 / (특히 군함이) 호송하다, 호위하다",
+      "pos": "n",
+      "prefix": "The supply trucks crossed the pass in a ",
+      "target": "convoy",
+      "suffix": " so that none would be left behind.",
+      "swaps": [
+        "column",
+        "single group"
+      ],
+      "ko": "보급 트럭들은 한 대도 뒤처지지 않도록 대열을 이뤄 고개를 넘었다.",
+      "why": "in a 뒤에는 이동하는 무리를 나타내는 명사가 온다. column은 줄을 이룬 모양을, single group은 흩어지지 않은 점을 강조한다. 호위했다는 동사로 읽지 않는다.",
+      "definition": "a group of vehicles moving together on a journey",
+      "literal": "이동할 때 무리를 지어 함께 가는 차량들",
+      "natural": "줄지어 이동하는 차량 행렬"
+    },
+    {
+      "id": "study-08512",
+      "section": "V601",
+      "word": "compost",
+      "gloss": "혼합(물); 퇴비 / 혼합물; 혼합비료; 퇴비로 만들다",
+      "pos": "n",
+      "prefix": "Before planting, the gardener mixed ",
+      "target": "compost",
+      "suffix": " made from fallen leaves into the soil.",
+      "swaps": [
+        "decayed organic matter",
+        "leaf mold"
+      ],
+      "ko": "정원사는 심기 전에 낙엽을 썩혀 만든 퇴비를 흙에 섞었다.",
+      "why": "mixed A into B에서 A가 섞어 넣은 재료다. organic matter는 재료의 성질을 가리키며 leaf mold는 낙엽으로 만들었기에 쓸 수 있다. 모든 퇴비가 낙엽 퇴비는 아니다.",
+      "definition": "decayed organic material used to enrich soil",
+      "literal": "토양을 기름지게 하는 데 쓰는 썩은 유기물",
+      "natural": "유기물을 썩혀 만든 퇴비"
+    },
+    {
+      "id": "study-08516",
+      "section": "V601",
+      "word": "concatenate",
+      "gloss": "연쇄시키다; 연관시키다",
+      "pos": "v",
+      "prefix": "The script will ",
+      "target": "concatenate",
+      "suffix": " the two codes to turn AB and 12 into AB12.",
+      "swaps": [
+        "join",
+        "link together"
+      ],
+      "ko": "이 스크립트는 두 코드를 이어 붙여 AB와 12를 AB12로 만든다.",
+      "why": "결과를 보면 두 조각이 순서와 형태를 유지한 채 하나가 됐다. join과 link together는 연결 전반을 뜻하지만 concatenate는 끝에 이어 붙이는 방식을 지정한다.",
+      "definition": "to join pieces of text end to end in a set order",
+      "literal": "정해진 순서대로 글자 덩어리의 끝과 시작을 붙이다",
+      "natural": "문자열을 순서대로 이어 붙이다"
+    },
+    {
+      "id": "study-08524",
+      "section": "V601",
+      "word": "confection",
+      "gloss": "설탕 절임; 당과 제품; 장식품 / 과자; 합성; 기성복",
+      "pos": "n",
+      "prefix": "Each guest received a small ",
+      "target": "confection",
+      "suffix": " made of sugar and ground almonds.",
+      "swaps": [
+        "sweet",
+        "piece of candy"
+      ],
+      "ko": "손님들은 설탕과 아몬드 가루로 만든 작은 과자를 하나씩 받았다.",
+      "why": "설탕과 아몬드라는 재료가 먹는 과자임을 알려 준다. sweet는 여기서 형용사가 아니라 영국식으로 과자 한 개를 뜻하는 명사다. piece of candy는 한 조각이라는 단위를 드러낸다.",
+      "definition": "a sweet treat made with sugar",
+      "literal": "설탕을 넣어 만든 단 먹거리",
+      "natural": "달콤한 설탕 과자"
+    },
+    {
+      "id": "study-08527",
+      "section": "V601",
+      "word": "conifer",
+      "gloss": "침엽수",
+      "pos": "n",
+      "prefix": "The pine in the courtyard is a ",
+      "target": "conifer",
+      "suffix": " planted beside the gate.",
+      "swaps": [
+        "cone-bearing tree",
+        "tree that produces cones"
+      ],
+      "ko": "마당의 소나무는 대문 옆에 심은 침엽수다.",
+      "why": "pine은 개별 유형이고 conifer는 그 소나무가 속한 범주다. 두 풀이 모두 구과를 맺는 특징에 주목한다. 반대로 모든 침엽수가 소나무인 것은 아니다.",
+      "definition": "a tree or shrub that bears cones, such as a pine",
+      "literal": "소나무처럼 구과를 맺는 나무나 관목",
+      "natural": "솔방울 같은 열매 모양의 구과를 맺는 침엽수"
+    },
+    {
+      "id": "study-08531",
+      "section": "V601",
+      "word": "consort",
+      "gloss": "배우자; 동료 / 조화[일치]하다[with] / v. 일치하다, 조화하다; 교제하다[with](=associate with) n. (특히 왕·여왕의) 배우자(=spouse); 일치, 조화; 연합",
+      "pos": "n",
+      "prefix": "The queen attended with her ",
+      "target": "consort",
+      "suffix": ", a man she had married the previous spring.",
+      "swaps": [
+        "spouse",
+        "husband"
+      ],
+      "ko": "여왕은 지난봄에 결혼한 남편과 함께 참석했다.",
+      "why": "whom은 consort를 받는다. married가 동료가 아니라 혼인 관계임을 보여 준다. spouse는 성별을 특정하지 않고, husband는 a man이라는 단서 때문에 가능하다. consort는 군주와의 관계까지 담는다.",
+      "definition": "the spouse of a ruling king or queen",
+      "literal": "통치하는 왕이나 여왕의 배우자",
+      "natural": "군주의 배우자"
+    },
+    {
+      "id": "study-08532",
+      "section": "V601",
+      "word": "conspirator",
+      "gloss": "공모자; 공범자",
+      "pos": "n",
+      "prefix": "Each ",
+      "target": "conspirator",
+      "suffix": " knew only one other person involved in the secret plot.",
+      "swaps": [
+        "plotter",
+        "participant in the conspiracy"
+      ],
+      "ko": "공모자들은 비밀 음모에 가담한 다른 사람을 한 명씩만 알고 있었다.",
+      "why": "only one은 각자가 아는 사람 수이지 전체 가담자 수가 아니다. plotter는 계획을 꾸민 역할, participant는 가담 사실을 드러낸다. 단순히 음모를 아는 사람과 다르다.",
+      "definition": "someone who joins others in a secret plot",
+      "literal": "다른 사람들과 몰래 음모를 꾸미는 사람",
+      "natural": "함께 음모를 꾸민 공모자"
+    },
+    {
+      "id": "study-08533",
+      "section": "V601",
+      "word": "contagion",
+      "gloss": "전염(병) / 접촉에 의한 질병의 전염",
+      "pos": "n",
+      "prefix": "The report traced the route of ",
+      "target": "contagion",
+      "suffix": " from the first patient to three visitors.",
+      "swaps": [
+        "transmission",
+        "spread of infection"
+      ],
+      "ko": "보고서는 첫 환자에게서 방문객 세 명에게로 병이 옮은 경로를 추적했다.",
+      "why": "from은 출발점이고 to는 전염된 쪽이다. transmission은 전달 과정에, spread of infection은 감염이 퍼졌다는 데 초점이 있다. 여기서 추적한 것은 병명 자체가 아니다.",
+      "definition": "the passing of an infection from one person to another",
+      "literal": "감염이 한 사람에게서 다른 사람에게로 옮겨 가는 일",
+      "natural": "병이 다른 사람에게 전염되는 것"
+    },
+    {
+      "id": "study-08536",
+      "section": "V601",
+      "word": "contort",
+      "gloss": "잡아 비틀다; 찡그리다; 곡해하다",
+      "pos": "v",
+      "prefix": "The performer could ",
+      "target": "contort",
+      "suffix": " his body to fit through a narrow hoop.",
+      "swaps": [
+        "twist",
+        "bend and twist"
+      ],
+      "ko": "공연자는 좁은 고리를 통과하려고 몸을 이리저리 비틀 수 있었다.",
+      "why": "몸이 저절로 변한 것이 아니라 공연자가 자기 몸을 움직였다. twist는 비트는 동작, bend and twist는 구부리는 과정까지 보여 준다. contort는 보통 모양에서 크게 벗어난 결과를 강조한다.",
+      "definition": "to twist something until its usual shape is distorted",
+      "literal": "본래 모양이 일그러질 때까지 무언가를 비틀다",
+      "natural": "형체가 일그러지도록 비틀다"
+    },
+    {
+      "id": "final-word:850000288",
+      "section": "APPENDIX",
+      "word": "euthanasia",
+      "gloss": "안락사",
+      "pos": "n",
+      "prefix": "In a discussion of terminal illness, the panel debated ",
+      "target": "euthanasia",
+      "suffix": ", not pain relief alone.",
+      "swaps": [
+        "the deliberate ending of life to relieve suffering",
+        "intentionally ending a patient’s life to spare them further suffering"
+      ],
+      "ko": "위원회가 논의한 것은 단순한 통증 완화가 아니라 말기 환자의 안락사였다.",
+      "why": "not 뒤는 단순한 통증 완화만을 논의한 게 아니라는 뜻이다. 첫 풀이는 행위의 목적을, 두 번째는 생명이 끝나는 대상을 분명히 한다. debated만으로 찬성했다는 결론은 낼 수 없다.",
+      "definition": "the intentional ending of a life to relieve severe suffering",
+      "literal": "극심한 고통을 덜기 위해 의도적으로 생명을 끝내는 일",
+      "natural": "고통을 덜기 위해 생명을 마치게 하는 안락사"
+    },
+    {
+      "id": "final-word:850000298",
+      "section": "APPENDIX",
+      "word": "exorcise",
+      "gloss": "악령을 쫓아내다",
+      "pos": "v",
+      "prefix": "In the legend, the priest recites a prayer to ",
+      "target": "exorcise",
+      "suffix": " a spirit from the tower.",
+      "swaps": [
+        "drive out",
+        "expel"
+      ],
+      "ko": "전설 속 사제는 탑에서 영을 쫓아내려고 기도문을 읊는다.",
+      "why": "쫓겨나는 대상은 spirit이고 탑은 떠나야 할 장소다. drive out과 expel은 내보내는 행동을 뜻하고 exorcise는 종교적 의식이라는 방식까지 담는다.",
+      "definition": "to force an evil spirit to leave through a ritual",
+      "literal": "의식을 통해 악령이 떠나도록 강제하다",
+      "natural": "의식으로 악령을 쫓아내다"
+    },
+    {
+      "id": "final-word:850000306",
+      "section": "APPENDIX",
+      "word": "extirpate",
+      "gloss": "근절하다",
+      "pos": "v",
+      "prefix": "The island project aims to ",
+      "target": "extirpate",
+      "suffix": " invasive rats, not just reduce their numbers.",
+      "swaps": [
+        "eradicate",
+        "wipe out"
+      ],
+      "ko": "이 섬의 사업은 외래종 쥐의 수를 줄이는 데 그치지 않고 섬에서 완전히 없애는 것이 목표다.",
+      "why": "not just가 단순 감소와 완전 제거를 가른다. eradicate도 근절이고 wipe out은 하나도 남기지 않고 없앤다는 구어적 표현이다. 범위는 섬이며 aims to는 아직 목표다.",
+      "definition": "to remove something so thoroughly that none of it remains",
+      "literal": "하나도 남지 않을 만큼 철저히 없애다",
+      "natural": "뿌리까지 없애 근절하다"
+    },
+    {
+      "id": "final-word:850000310",
+      "section": "APPENDIX",
+      "word": "facetious",
+      "gloss": "익살스러운",
+      "pos": "adj",
+      "prefix": "Asked how to cover the deficit, he gave a ",
+      "target": "facetious",
+      "suffix": " reply about finding buried treasure.",
+      "swaps": [
+        "joking",
+        "tongue-in-cheek"
+      ],
+      "ko": "적자를 어떻게 메우겠느냐는 질문에 그는 묻힌 보물을 찾자고 농담조로 답했다.",
+      "why": "적자 대책을 물었는데 보물을 찾자는 대답이 나왔다. joking은 농담이라는 점, tongue-in-cheek는 겉말을 진심으로 받아들이면 안 된다는 점을 짚는다. facetious에는 상황에 맞지 않는다는 뉘앙스도 있다.",
+      "definition": "trying to be funny when a serious answer is expected",
+      "literal": "진지한 답을 기대하는 상황에서 웃기려 하는",
+      "natural": "진지한 자리에서 농담을 던지는"
+    },
+    {
+      "id": "final-word:850000312",
+      "section": "APPENDIX",
+      "word": "factotum",
+      "gloss": "잡역부",
+      "pos": "n",
+      "prefix": "As the theater’s ",
+      "target": "factotum",
+      "suffix": ", Jo sold tickets, fixed seats and painted sets.",
+      "swaps": [
+        "all-purpose helper",
+        "general assistant"
+      ],
+      "ko": "조는 극장의 온갖 일을 맡아 표도 팔고 좌석도 고치고 무대 세트에 페인트도 칠했다.",
+      "why": "동사 세 개의 주어가 모두 Jo다. all-purpose helper는 일의 종류가 다양한 점을, general assistant는 특정 분야에 한정되지 않은 보조 역할을 드러낸다. 매표만 하는 사람이 아니다.",
+      "definition": "a person whose job involves many different small tasks",
+      "literal": "여러 가지 자잘한 일을 맡아 하는 사람",
+      "natural": "온갖 일을 도맡는 잡역 담당자"
+    },
+    {
+      "id": "final-word:850000314",
+      "section": "APPENDIX",
+      "word": "fallow",
+      "gloss": "휴경지의, 활동하지 않는",
+      "pos": "adj",
+      "prefix": "The farmers left the north field ",
+      "target": "fallow",
+      "suffix": " for a year before planting wheat again.",
+      "swaps": [
+        "uncultivated",
+        "unplanted"
+      ],
+      "ko": "농부들은 북쪽 밭을 한 해 묵혔다가 다시 밀을 심었다.",
+      "why": "left 뒤의 말은 밭의 상태다. uncultivated는 경작하지 않음, unplanted는 심지 않음에 초점을 둔다. before와 again을 보면 영원히 농사를 지을 수 없는 불모지가 아니다.",
+      "definition": "left without a crop for a growing season",
+      "literal": "작물을 기르는 한 철 동안 작물을 심지 않고 둔",
+      "natural": "한 철 농사를 쉬는 휴경 상태의"
+    },
+    {
+      "id": "final-word:850000315",
+      "section": "APPENDIX",
+      "word": "fatuous",
+      "gloss": "어리석은",
+      "pos": "adj",
+      "prefix": "It was ",
+      "target": "fatuous",
+      "suffix": " to assume that painting the roof would fix a broken pipe underground.",
+      "swaps": [
+        "foolish",
+        "absurd"
+      ],
+      "ko": "지붕에 페인트를 칠하면 땅속에서 파손된 배관이 고쳐지리라 생각한 것은 터무니없었다.",
+      "why": "비판의 대상은 페인트칠이 아니라 두 일 사이에 효과가 있다고 본 판단이다. foolish는 판단이 어리석음을, absurd는 생각 자체가 이치에 맞지 않음을 강조한다.",
+      "definition": "showing a striking lack of sensible thought",
+      "literal": "상식적인 판단이 눈에 띄게 부족한",
+      "natural": "생각이 짧아 터무니없이 어리석은"
+    },
+    {
+      "id": "final-word:850000316",
+      "section": "APPENDIX",
+      "word": "fauna",
+      "gloss": "동물군",
+      "pos": "n",
+      "prefix": "The survey lists the island’s ",
+      "target": "fauna",
+      "suffix": " separately from its plant life.",
+      "swaps": [
+        "animal life",
+        "animal species"
+      ],
+      "ko": "조사서는 섬의 동물군을 식물과 구분해 싣는다.",
+      "why": "plant life와 분리한 목록이므로 동물만 가리킨다. animal life는 전체를 통틀어 부르고 animal species는 목록에 오른 종류에 주목한다. 동식물 전체로 범위를 넓히지 않는다.",
+      "definition": "the animals of a particular place or time taken together",
+      "literal": "어느 장소나 시대의 동물들을 한데 묶은 것",
+      "natural": "특정 지역이나 시대의 동물군"
+    },
+    {
+      "id": "final-word:850010234",
+      "section": "APPENDIX",
+      "word": "bouillon",
+      "gloss": "맑은 육수",
+      "pos": "n",
+      "prefix": "The chef served beef ",
+      "target": "bouillon",
+      "suffix": " in small cups before the main course.",
+      "swaps": [
+        "broth",
+        "seasoned broth"
+      ],
+      "ko": "요리사는 본요리 전에 작은 잔에 맑은 소고기 육수를 담아 냈다.",
+      "why": "served와 in small cups가 가루나 고형 조미료가 아닌 국물을 가리킨다. broth는 국물 전반을 뜻하고 seasoned broth는 간을 했다는 점까지 드러낸다. bouillon은 특히 맑은 육수를 가리킨다.",
+      "definition": "a clear broth seasoned for flavor",
+      "literal": "맛을 내려고 간을 한 맑은 국물",
+      "natural": "간을 맞춘 맑은 육수"
+    },
+    {
+      "id": "final-word:850010236",
+      "section": "APPENDIX",
+      "word": "bourgeois",
+      "gloss": "중산층의",
+      "pos": "adj",
+      "prefix": "The census classified these families as ",
+      "target": "bourgeois",
+      "suffix": " in its three-tier system.",
+      "swaps": [
+        "middle-class",
+        "members of the middle class"
+      ],
+      "ko": "인구 조사는 세 계층으로 분류하면서 이 가정들을 중산층으로 보았다.",
+      "why": "classified와 three-tier가 사회 계층을 나누는 문맥임을 알려 준다. middle-class는 형용사이고 members of the middle class는 그 계층에 속한 구성원이라고 풀어 쓴 말이다. 이 문장은 가치관이나 취향을 비난하지 않는다.",
+      "definition": "belonging to the middle class of society",
+      "literal": "사회의 중간 계층에 속하는",
+      "natural": "중산층에 속하는"
+    },
+    {
+      "id": "final-word:850010237",
+      "section": "APPENDIX",
+      "word": "bowdlerize",
+      "gloss": "삭제·수정하다",
+      "pos": "v",
+      "prefix": "The publisher chose to ",
+      "target": "bowdlerize",
+      "suffix": " the novel by cutting every passage it deemed indecent.",
+      "swaps": [
+        "censor",
+        "sanitize"
+      ],
+      "ko": "출판사는 외설적이라고 판단한 대목을 전부 삭제해 소설을 순화하기로 했다.",
+      "why": "판단한 주체는 출판사다. censor는 공개할 내용을 통제하는 데, sanitize는 불편한 부분을 없앤 결과에 초점을 둔다. 분량을 줄이기 위한 단순 축약이 아니다.",
+      "definition": "to edit a work to remove material considered offensive",
+      "literal": "불쾌하다고 여긴 내용을 없애려고 작품을 편집하다",
+      "natural": "문제 삼은 대목을 빼거나 고쳐 순화하다"
+    },
+    {
+      "id": "final-word:850010239",
+      "section": "APPENDIX",
+      "word": "braggadocio",
+      "gloss": "허풍",
+      "pos": "n",
+      "prefix": "Without a single race result to support it, his claim to be the fastest sounded like ",
+      "target": "braggadocio",
+      "suffix": ".",
+      "swaps": [
+        "empty boasting",
+        "idle bragging"
+      ],
+      "ko": "경기 기록 하나 제시하지 못하니 자신이 가장 빠르다는 그의 말은 허풍처럼 들렸다.",
+      "why": "without이 자랑을 뒷받침할 근거가 없음을 보여 준다. empty는 내용이 빈약함, idle은 말뿐임을 강조한다. sounded like는 그렇게 들렸다는 것이지 거짓임을 증명한 것은 아니다.",
+      "definition": "a noisy display of pride in achievements one cannot back up",
+      "literal": "뒷받침하지 못하는 성취를 요란하게 자랑하는 태도",
+      "natural": "근거 없이 큰소리치는 허풍"
+    },
+    {
+      "id": "final-word:850010241",
+      "section": "APPENDIX",
+      "word": "brawn",
+      "gloss": "체력",
+      "pos": "n",
+      "prefix": "Moving the stone by hand took more ",
+      "target": "brawn",
+      "suffix": " than skill.",
+      "swaps": [
+        "muscle",
+        "physical strength"
+      ],
+      "ko": "그 돌을 손으로 옮기는 데는 기술보다 힘이 더 필요했다.",
+      "why": "more A than B는 A가 더 많이 필요했다는 비교다. muscle은 근육을 빗대어 힘을 가리키고 physical strength는 신체적 힘이라고 풀어 쓴다. 기술이 전혀 필요 없었다는 말은 아니다.",
+      "definition": "the physical power that comes from strong muscles",
+      "literal": "튼튼한 근육에서 나오는 신체의 힘",
+      "natural": "몸으로 쓰는 힘, 근력"
+    },
+    {
+      "id": "final-word:850010250",
+      "section": "APPENDIX",
+      "word": "buccaneer",
+      "gloss": "해적",
+      "pos": "n",
+      "prefix": "In the tale, a ",
+      "target": "buccaneer",
+      "suffix": " boards a merchant ship to steal its cargo.",
+      "swaps": [
+        "pirate",
+        "sea robber"
+      ],
+      "ko": "이야기 속 해적이 화물을 훔치려고 상선에 올라탄다.",
+      "why": "승선 자체보다 to steal이 목적을 드러낸다. pirate는 일반적인 명칭이고 sea robber는 바다에서 물건을 빼앗는 역할을 풀어 쓴 말이다. 배를 타는 선원 전체를 뜻하지 않는다.",
+      "definition": "a pirate who raided ships or coastal settlements",
+      "literal": "배나 해안 마을을 습격한 해적",
+      "natural": "바다와 해안에서 약탈하던 해적"
+    },
+    {
+      "id": "final-word:850010257",
+      "section": "APPENDIX",
+      "word": "burlesque",
+      "gloss": "희화화하다",
+      "pos": "v",
+      "prefix": "The actors ",
+      "target": "burlesque",
+      "suffix": " the mayor’s speeches by stretching every pause into a minute of silence.",
+      "swaps": [
+        "parody",
+        "mockingly imitate"
+      ],
+      "ko": "배우들은 시장이 연설 중 말을 멈출 때마다 그 침묵을 1분으로 늘려 연설을 희화화한다.",
+      "why": "배우들이 흉내 내는 대상은 연설 방식이다. parody는 원래 형식을 비트는 일이고 mockingly imitate는 조롱하며 따라 한다는 뜻이다. by 뒤의 과장이 단순한 모사와 구분해 준다.",
+      "definition": "to imitate something in an exaggerated way for comic effect",
+      "literal": "웃음을 주려고 무언가를 과장해서 따라 하다",
+      "natural": "우스꽝스럽게 흉내 내 희화화하다"
+    },
+    {
+      "id": "final-word:850010264",
+      "section": "APPENDIX",
+      "word": "cadaver",
+      "gloss": "시체",
+      "pos": "n",
+      "prefix": "In the anatomy lab, students examined a donated ",
+      "target": "cadaver",
+      "suffix": " to trace the path of a nerve.",
+      "swaps": [
+        "body",
+        "human corpse"
+      ],
+      "ko": "해부학 실습실에서 학생들은 신경이 뻗는 경로를 따라가며 기증된 시신을 살폈다.",
+      "why": "anatomy lab과 donated가 body의 뜻을 시신으로 좁힌다. corpse는 사망한 몸임을 명시하고 cadaver는 이처럼 해부학에서 다루는 시신을 가리킬 때 쓰인다.",
+      "definition": "a dead human body, especially one used to study anatomy",
+      "literal": "특히 해부학 연구에 쓰이는 죽은 사람의 몸",
+      "natural": "해부 실습 등에 쓰이는 사람의 시신"
     }
   ]
 }
