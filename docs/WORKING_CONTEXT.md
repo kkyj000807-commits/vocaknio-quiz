@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 19:57:53 KST · A L28 전용 문맥 해설 운영 확인
+
+- 잠금 28368/6114. 기준 463461dd045983a2b4666cb2779be6ed97ceaca3. data/context-swaps.json·tests/public-book-v301.test.ts. 검수표 output/dec17-L28-dispositions.json. 63 ID 추가·74개 연결(공유 11). V501 194/1395, V601 197/1654, APPENDIX 001 196/800, 002 243/1439. 총 725 ID·830개 연결, 남은 고유 ID 4208. 채점·원뜻·배열·기록 불변.
+- 초기 물리 메모리 미달 exit 2, 전체 검사와 빌드 직전 각각 3GiB 이상 exit 0 확인. git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, node scripts/verify-project.mjs (1037 통과/1 skip), pnpm security:audit (0건), node scripts/build-production-web.mjs output/dec17-L28-web 및 감사, output/dec17-L19-pages.cjs L28 모두 exit 0.
+- 소스 905351a4c2cfd7aa6ad8353ca3bdbe9d7ff5bf4e → Pages 79c4b8a9b716b94a315ddbe625ad54de444a3509. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/50036639620) 성공. clean 1.0/1.29, 자산 9개 일치. 로컬·운영 Chromium 360px 각 12카드(공유 cozen 가림·복원 포함). localhost V301 20문항 중 1응답·위치·선지 복원 3화면 및 태블릿 회전 통과. 실제 기기 및 전수 의미 검수·마스터 동기화 미확인.
+- 다음 Check study-05374, study-08418, final-word:850000133, final-word:850010131. Hold conflicting glosses per L28 dispositions. 통계·강의·문항 작업 미포함.
+
 ### 2026-12-17 18:54:40 KST · A L27 전용 문맥 해설 운영 확인
 
 - 잠금 18912/88420. 기준 3a6a264136c14be438e21bdc78fc8753ec80cf65. data/context-swaps.json·tests/public-book-v301.test.ts. 검수표 output/dec17-L27-dispositions.json. 60 ID 추가·74개 연결(공유 14). V501 178/1395, V601 183/1654, APPENDIX 001 175/800, 002 220/1439. 총 662 ID·756개 연결, 남은 고유 ID 4271. 채점·원뜻·배열·기록 불변.
