@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { grammarReading } from "@/lib/grammar-reading";
 import storage, { GRAMMAR_RECALL_KEY, INDEXED_LEARNING_KEYS, LOGIC_RECALL_KEY } from "@/lib/learning-storage";
 import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, parseGrammar, saveGrammar,
   compareMessage, logicChapters, logicTopics } from "@/lib/grammar-recall";
@@ -53,6 +54,21 @@ it("preserves the GP page columns, original caption case and printed numbering",
     expect(compareMessage("일부만", "전체")).toContain("첫 차이");
     expect(compareMessage("인과 아님", "인과")).toContain("아님");
     expect(compareMessage("인과 아님", " ")).toBeUndefined();
+  });
+
+  it("keeps 101 readings separate from notes and hidden until recall comparison", async () => {
+    const points = grammarTopics.filter(t => grammarReading(t.id, false, false, false));
+    expect(points).toEqual(grammarChapters[0].topics.map(t => ({ ...t, chapter: 0 })));
+    expect(points.map(t => t.id)).toEqual(["001", "002", "003", "004"]);
+    for (const { id } of points) {
+      expect(grammarReading(id, true, false, true)).toBeUndefined();
+      expect(grammarReading(id, false, true, false)).toBeUndefined();
+      const p = grammarReading(id, false, true, true)!;
+      expect(p).toEqual(grammarReading(id, false, false, false));
+      expect(p.cue).toMatch(/^\d\d:\d\d:\d\d · \d\d:\d\d:\d\d$/);
+      expect([p.rule, p.contrast, p.check, p.recall].every(s => s.trim())).toBe(true);
+    }
+    expect(await loadGrammar()).toEqual({});
   });
 
   it("does not treat memo-only study as successful recall", async () => {

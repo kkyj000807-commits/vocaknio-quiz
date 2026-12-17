@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Image, Modal, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useColors } from "@/hooks/use-colors";
+import { grammarReading } from "@/lib/grammar-reading";
 import { MIN_TOUCH_TARGET, SCROLL_END_PADDING, STUDY_PAGE_GUTTER } from "@/lib/layout";
 import { grammarColumns, printedTopicNumber, grammarCounts, grammarChapters, grammarTopics, loadGrammar, saveGrammar,
   compareMessage, logicChapters, logicColumns, logicTopics,
@@ -182,6 +183,18 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
       </View>
     </>;
   }
+  function reading(id: string) {
+    const point = grammarReading(id, logic, recall, shown);
+    return point && <View style={{ gap: 8, borderLeftWidth: 3, borderColor: c.primary, paddingLeft: 12 }}>
+      <Text style={{ ...small, color: c.primary, fontWeight: "700" }}>기본 회독 · 101 1강</Text>
+      <Text selectable style={{ ...text, fontWeight: "600" }}>{point.rule}</Text>
+      <Text selectable style={text}>{point.contrast}</Text>
+      <Text selectable style={text}><Text style={{ fontWeight: "700" }}>시험 포인트  </Text>{point.check}</Text>
+      <Text selectable style={text}><Text style={{ fontWeight: "700" }}>인출  </Text>{point.recall}</Text>
+      <Text style={small}>{point.cue}</Text>
+    </View>;
+  }
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const showTopics = !recall || shown;
   const nav = round.length ? "‹ 목록" : selected ? "‹ 목차" : "";
   return <ScrollView key={topic?.id ?? (round.length ? "done" : (recall ? "r" : "m") + (chapter ?? "toc"))}
@@ -236,6 +249,7 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
       {!shown ? button("내 메모와 대조", () => { setMemo(record?.note ?? ""); setShown(true); }, true)
         : <>
           {logic && record?.note && !!draft.trim() && <Text accessibilityLiveRegion="polite" style={text}>{compareMessage(record.note, draft)}</Text>}
+          {reading(topic.id)}
           {memoEditor()}
           <Text style={small}>평가하면 다음으로 넘어가며 임시 연습장이 비워집니다.</Text>
           <View style={{ flexDirection: "row", gap: 10 }}>
@@ -265,6 +279,16 @@ function Outline({ logic, onSubject }: { logic: boolean; onSubject: (value: bool
         : <View key={t.id} style={card}>
           <Text style={{ ...text, fontWeight: "700" }}>{logic ? t.title : printedTopicNumber(t.id) + "  " + t.title}</Text>
           {editing === t.id && Platform.OS !== "web" ? memoEditor() : <>
+            {grammarReading(t.id, logic, recall, shown) && <>
+              <Pressable accessibilityRole="button" accessibilityLabel={t.id + " 기본 회독"}
+                accessibilityState={{ expanded: !!expanded[t.id] }} disabled={blocked}
+                style={{ minHeight: MIN_TOUCH_TARGET, justifyContent: "center" }}
+                onPress={() => setExpanded(prev => ({ ...prev, [t.id]: !prev[t.id] }))}>
+                <Text style={{ ...text, color: c.primary, fontWeight: "700" }}>기본 회독 {expanded[t.id] ? "▴" : "▾"}</Text>
+              </Pressable>
+              {expanded[t.id] && reading(t.id)}
+              {!!progress[t.id]?.note && <Text style={small}>내 메모</Text>}
+            </>}
             {progress[t.id]?.note && <Text selectable style={text}>{progress[t.id].note}</Text>}
             <Pressable accessibilityRole="button" accessibilityLabel={t.id + " 메모"} disabled={blocked}
               style={{ flexDirection: "row", minHeight: MIN_TOUCH_TARGET, alignItems: "center", gap: 8 }}
