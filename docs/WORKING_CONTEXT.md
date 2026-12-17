@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-17 12:37:31 KST · A L20 검증·운영 완료 (아래 보류 해소)
+
+- 잠금 29556/44280, 기준 0e02e7e9f636adf018966be9c0dba2db2c64c631. A-latest 대조로 data/context-swaps.json·tests/public-book-v301.test.ts 및 검수표 해시 일치. 52개 신규, 59개 카드 연결. 공개 295 ID, 연결 327 (90/97/65/75), 미연결 4638. 다음 study-05220 / study-08249 / final-word:850000028 / final-word:850010026.
+- 기존 동일 입력 영향 검사·lint 0, node scripts/verify-project.mjs 0 (1037 통과/1 skip), pnpm security:audit 0, node scripts/build-production-web.mjs output/dec17-L20-web 및 감사 0. dec17-L19-pages.cjs approved 1: 공유 amenable의 뜻 가림이 유지됨. QA에서 명시적으로 가림 해제 후 동일 산출물 recheck 0.
+- 소스 96ac53cfde1f4ef83b816f252a0ac571b7c3834c → Pages 44b122c335dc4fe855d684c1e784e8fec5ca989c, [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/49969047762) 성공. clean 1.0/1.29 실자산 9개 대조, 로컬·공개 격리 Chromium 카드 10건, localhost V301 20문항 첫 응답·진도 업데이트 복원(폰/태블릿/데스크톱 모사) 통과. 실기기·마스터 동기화 미확인.
+
 ### 2026-12-17 05:10:49 KST · A L20 문맥 해설 · BLOCKED (미배포)
 
 - 잠금 28548/39245. 기준 0e02e7e9f636adf018966be9c0dba2db2c64c631, 운영 L19 d2fd5fa / gh-pages 7761845 유지. A 소유 미커밋: data/context-swaps.json, tests/public-book-v301.test.ts, 이 체크포인트. output/dec17-L20-dispositions.json 및 A-latest.contextL20Pending20261217 해시 참조. 교재·저장·채점 변경 없음.
