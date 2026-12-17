@@ -226,7 +226,7 @@ function VocabularyQuizScreen() {
   const rangeEnd = parseInt(params.rangeEnd ?? "999");
   const count = retry?.count ?? wordbookRequest?.count ?? parseInt(params.count ?? "20");
   const rangeId = retry ? "compressed-review" : wordbookRequest?.rangeId ?? params.rangeId ?? "";
-  const recallFirst = !!retry || (params.recallFirst === "1" && mode !== "sentence-completion" && mode !== "flashcard" && mode !== "syn-type");
+  const recallFirst = !!retry || ((wordbookScope !== undefined ? wordbookRequest?.recallFirst : params.recallFirst === "1") && mode !== "sentence-completion" && mode !== "flashcard" && mode !== "syn-type");
   const requestedNums = retry?.bookmarkNums ?? params.bookmarkNums;
   const requestedKeys = retry?.reviewKeys ?? params.reviewKeys;
   const choiceLang: ChoiceLang =
@@ -246,8 +246,9 @@ function VocabularyQuizScreen() {
   const invalidRetry = (rangeId === "compressed-review" || params["#"]?.startsWith("retry:")) &&
     (!retry || !recallFirst || rangeId !== "compressed-review" || !itemNums.length || !reviewKeys.length);
 
-  const printedSection = wordbookScope === undefined && !itemNums.length && mode !== "sentence-completion" && Platform.OS === "web"
-    ? rangeId.startsWith("idioms-") ? "숙어" : SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
+  const needsBook = rangeId.startsWith("mix:") || rangeId.startsWith("idioms-");
+  const printedSection = !itemNums.length && mode !== "sentence-completion" && Platform.OS === "web" && (needsBook || wordbookScope === undefined)
+    ? needsBook ? "숙어" : SECTION_RANGES.find(range => range.id === rangeId)?.group : undefined;
   const [questionsReady, setQuestionsReady] = useState(false);
   const [waitingForBook, setWaitingForBook] = useState(false);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -378,7 +379,9 @@ function VocabularyQuizScreen() {
         rangeStart,
         rangeEnd,
         count,
-        rangeId,
+        // The wordbook already resolved the exact displayed rows (including private
+        // search and bookmarks). Do not intersect them with the broader printed quiz pool.
+        rangeId: selectedScope ? undefined : rangeId,
         choiceLang,
         masteredNums: loadedMastered.filter(num => { const item = getVocabItem(num); return item && getItemLearningTargets(item).some(target => masteredKeys.includes(target.key)); }),
         masteredTargetKeys: masteredKeys,

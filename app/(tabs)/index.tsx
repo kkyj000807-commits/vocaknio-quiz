@@ -17,28 +17,25 @@ import {
   COUNTS,
   DEFAULT_QUIZ_MODE,
   STUDY_QUIZ_MODES,
-  IDIOM_QUIZ_RANGES,
   RANGES,
   type QuizMode,
 } from "@/lib/vocab";
 import { useColors } from "@/hooks/use-colors";
-import { chapterTone } from "@/lib/chapter-colors";
+import { QuizRangePicker, RecallSwitch } from "@/components/quiz-range-picker";
+import { rangeOptions, toggleRange } from "@/lib/quiz-ranges";
 import { buildWordbookPracticeHref } from "@/lib/wordbook-practice";
 import { PRODUCT_NAME, PRODUCT_PHILOSOPHY } from "@/constants/brand";
 
 const DEFAULT_RANGE_ID = "all";
-const SETUP_RANGES = [...RANGES.filter(range => range.id === DEFAULT_RANGE_ID), ...RANGES.filter(range => range.id !== DEFAULT_RANGE_ID && range.id !== 'book-b')];
 
 export default function HomeScreen() {
   const colors = useColors();
   const router = useRouter();
   const [selectedMode, setSelectedMode] = useState<QuizMode>(DEFAULT_QUIZ_MODE);
   const [selectedRange, setSelectedRange] = useState(DEFAULT_RANGE_ID);
-  const [idiomRange, setIdiomRange] = useState("idioms-all");
   const [selectedCount, setSelectedCount] = useState(10);
   const [recallFirst, setRecallFirst] = useState(false);
-  const extraCards = selectedRange === "idioms" && idiomRange === "idioms-extra";
-  const appendix = selectedRange.startsWith('final-');
+  const { extraCards, appendix } = rangeOptions(selectedRange);
   const unsupported = appendix && selectedMode !== 'kor-choice';
 
   const haptic = useCallback(() => {
@@ -51,10 +48,11 @@ export default function HomeScreen() {
     if (Platform.OS !== "web") {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
-    const range = RANGES.find((r) => r.id === selectedRange);
+    const range = RANGES.find((r) => r.id === selectedRange) ?? RANGES.find(r => r.id === "all");
     if (!range) return;
     if (extraCards) {
-      router.push(buildWordbookPracticeHref({ rangeId: "idioms", concept: "추가 숙어",
+      router.push(buildWordbookPracticeHref({ rangeId: selectedRange === "idioms-extra" ? "idioms" : selectedRange,
+        concept: selectedRange === "idioms-extra" ? "추가 숙어" : "",
         query: "", bookmarksOnly: false, includeMastered: false }, "flashcard", selectedCount) as Href);
       return;
     }
@@ -65,12 +63,12 @@ export default function HomeScreen() {
         rangeStart: range.start,
         rangeEnd: range.end,
         count: selectedCount,
-        rangeId: range.kind === "idioms" ? idiomRange : selectedRange,
+        rangeId: selectedRange,
         choiceLang: "korean",
         ...(recallFirst ? { recallFirst: "1" } : {}),
       },
     });
-  }, [selectedMode, selectedRange, idiomRange, extraCards, selectedCount, router, recallFirst]);
+  }, [selectedMode, selectedRange, extraCards, selectedCount, router, recallFirst]);
 
   const s = styles(colors);
 
@@ -134,50 +132,10 @@ export default function HomeScreen() {
             <Text style={s.sectionTitle}>단어·숙어 범위</Text>
           </View>
 
-          <View style={s.rangeGrid}>
-            {SETUP_RANGES.map((r) => {
-              const active = selectedRange === r.id;
-              const tone = chapterTone(r.kind === "idioms" ? "숙어" : r.id.startsWith("final-") ? "부록" : r.group, colors.background);
-              return (
-                <Pressable
-                  key={r.id}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: active }}
-                  aria-pressed={active}
-                  style={[s.rangeCard, active && s.rangeCardActive, active && tone && {
-                    borderColor: tone.ink, backgroundColor: tone.tint,
-                  }]}
-                  onPress={() => {
-                    haptic();
-                    setSelectedRange(r.id);
-                    if (r.kind !== "idioms") setIdiomRange("idioms-all");
-                  }}
-                >
-                  {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
-                  <Text style={[s.rangeLabel, active && s.rangeLabelActive, active && tone && { color: tone.ink }]}>
-                    {r.label}
-                  </Text>
-                  {active && <View style={[s.rangeCheckDot, tone && { backgroundColor: tone.ink }]} />}
-                </Pressable>
-              );
-            })}
-          </View>
-          {selectedRange === "idioms" && <View style={s.idiomSection}>
-            <Text style={s.sectionTitle}>숙어 단원</Text>
-            <View style={s.rangeGrid}>
-              {IDIOM_QUIZ_RANGES.map(({ id, label }) => {
-                const active = idiomRange === id;
-                const tone = chapterTone(label === "전체" ? "숙어" : label, colors.background);
-                return <Pressable key={id} accessibilityRole="button" accessibilityLabel={label === "추가 숙어" ? label : "숙어 " + label}
-                  accessibilityState={{ selected: active }} aria-pressed={active}
-                  onPress={() => { haptic(); setIdiomRange(id); }}
-                  style={[s.rangeCard, s.idiomChip, active && tone && { borderColor: tone.ink, backgroundColor: tone.tint }]}>
-                  {tone && <View style={[s.rangeMark, { backgroundColor: tone.accent }]} />}
-                  <Text style={[s.rangeLabel, active && tone && { color: tone.ink }]}>{label}</Text>
-                </Pressable>;
-              })}
-            </View>
-          </View>}
+          <QuizRangePicker value={selectedRange} onToggle={id => {
+            haptic();
+            setSelectedRange(previous => toggleRange(previous, id));
+          }} />
         </View>
 
         {/* ── 문제 수 ───────────────────────────── */}
@@ -211,15 +169,7 @@ export default function HomeScreen() {
         {/* ── 시작 버튼 ─────────────────────────── */}
         <View style={s.startWrap}>
           {!extraCards && !unsupported && (
-            <Pressable accessibilityRole="switch" accessibilityState={{ checked: recallFirst }}
-              accessibilityLabel="선지 가리기" onPress={() => setRecallFirst(value => !value)}
-              style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 48 }}>
-              <Text style={{ flex: 1, color: colors.foreground, fontWeight: "600" }}>선지 가리기</Text>
-              <View style={{ width: 42, padding: 3, borderRadius: 14, backgroundColor: recallFirst ? colors.primary : colors.muted,
-                alignItems: recallFirst ? "flex-end" : "flex-start" }}>
-                <View style={{ backgroundColor: "white", width: 19, height: 19, borderRadius: 10 }} />
-              </View>
-            </Pressable>
+            <RecallSwitch recallFirst={recallFirst} onToggle={() => setRecallFirst(value => !value)} />
           )}
           <Pressable
             accessibilityRole="button"
@@ -440,52 +390,6 @@ const styles = (colors: ReturnType<typeof useColors>) =>
       color: colors.primary as string,
     },
     // ── 범위 그리드
-    idiomSection: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border as string, gap: 8 },
-    idiomChip: { minWidth: 60, paddingLeft: 14, justifyContent: "center" },
-    rangeGrid: {
-      flexDirection: "row",
-      flexWrap: "wrap",
-      gap: 8,
-    },
-    rangeCard: {
-      minWidth: 80,
-      minHeight: MIN_TOUCH_TARGET,
-      backgroundColor: colors.card as string,
-      borderWidth: 1.5,
-      borderColor: colors.border as string,
-      borderRadius: 10,
-      paddingHorizontal: 10,
-      paddingVertical: 9,
-      alignItems: "center",
-      position: "relative",
-      overflow: "hidden",
-    },
-    rangeCardActive: {
-      borderColor: (colors.primary as string) + "80",
-      backgroundColor: (colors.primary as string) + "15",
-    },
-    rangeMark: {
-      position: "absolute",
-      top: 10, bottom: 10, left: 5, width: 3, borderRadius: 2,
-    },
-    rangeLabel: {
-      fontSize: 13,
-      fontWeight: "700",
-      color: colors.muted as string,
-      letterSpacing: 0.3,
-    },
-    rangeLabelActive: {
-      color: colors.primary as string,
-    },
-    rangeCheckDot: {
-      position: "absolute",
-      top: 4,
-      right: 4,
-      width: 5,
-      height: 5,
-      borderRadius: 3,
-      backgroundColor: colors.primary as string,
-    },
     // ── 문제 수
     countRow: {
       flexDirection: "row",

@@ -88,7 +88,7 @@ it('continues the exact scope after unreadable records without saving, migrating
   const ctx = {
     ...setters, printedSection: undefined, practiceOnlyRef: { current: false }, isMovingRef: { current: false }, sessionCompletedRef: { current: false },
     questionViewStatesRef: { current: new Map() }, sessionIdRef: { current: '' }, failureStage: '', cancelled: false,
-    wordbookScope: JSON.stringify(selectedScope), requestKey: 'same-request', mode: 'flashcard', count: 2,
+    wordbookScope: JSON.stringify(selectedScope), wordbookRequest: selectedScope, requestKey: 'same-request', mode: 'flashcard', count: 2,
     params: {}, isLogicSkill, isPassageRelation, parseCompressedReview, useMemo: (factory: () => unknown) => factory(),
     rangeStart: 1, rangeEnd: 2, rangeId: 'book-idioms', choiceLang: 'korean', itemNums: [], reviewKeys: ['book-target:exact'],
     parseWordbookPracticeRequest: JSON.parse,

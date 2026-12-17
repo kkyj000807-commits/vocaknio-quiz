@@ -42,7 +42,7 @@ function load(relative) {
       // Supplied book chunks remain on each card; these lexical fixtures have no canonical concept mapping.
       VOCAB_META: { concepts: [] },
       getSynonymDetails: () => [], getSynonymSourceGroups: () => [], getAdditionalHeadwordMeanings: () => ['obsolete alternate meaning'], normalizeWord: word => word.trim().toLowerCase(),
-      WORDBOOK_RANGES: [], VOCAB: [], VOCAB_HEADWORD_COUNT: 1, getRangeItems: () => [] },
+      RANGES: [], IDIOM_QUIZ_RANGES: [], WORDBOOK_RANGES: [], VOCAB: [], VOCAB_HEADWORD_COUNT: 1, getRangeItems: () => [] },
     'react-native-reanimated': { __esModule: true, default: { View: host('div') }, FadeIn: motionBuilder,
       FadeOut: motionBuilder, LinearTransition: motionBuilder, Easing: { cubic: x => x, out: fn => fn, inOut: fn => fn }, ReduceMotion: { System: 'system' },
       useSharedValue: value => ({ value }), useAnimatedStyle: fn => fn(), withTiming: value => value, interpolate: () => 1, Extrapolation: { CLAMP: 'clamp' } },

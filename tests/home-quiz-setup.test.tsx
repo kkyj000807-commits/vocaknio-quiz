@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_QUIZ_MODE, IDIOM_QUIZ_RANGES, QUIZ_MODES, RANGES, STUDY_QUIZ_MODES } from "@/lib/vocab";
 import { LOGIC_SKILL_IDS } from "@/lib/sentence-completion";
 import { chapterTone } from "@/lib/chapter-colors";
+import * as quizRanges from "@/lib/quiz-ranges";
 import { buildWordbookPracticeHref, parseWordbookPracticeRequest, type WordbookPracticeScope } from "@/lib/wordbook-practice";
 
 // Exercise the actual setup component without mounting native modules, loading
@@ -53,11 +54,13 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     "@/hooks/use-study-vocab": { useStudyVocab: () => localContent ? [{ localBook: true }] : [] },
     "@/constants/brand": { PRODUCT_NAME: "FINETUNE", PRODUCT_PHILOSOPHY: "Study" },
     "@/lib/store": { loadQuizSettings: load, saveQuizSettings: save },
-    "@/lib/wordbook-practice": { buildWordbookPracticeHref },
+    "@/lib/quiz-ranges": quizRanges,
+    "@/lib/wordbook-practice": { buildWordbookPracticeHref, getWordbookPracticeItems: () => [] },
     "@/hooks/use-wordbook-practice": { useWordbookPractice: () => ({ counts: wordbook?.counts ?? Object.fromEntries(QUIZ_MODES.map(mode => [mode.id, wordbook?.availableCount ?? 0])) }) },
     "@/assets/images/finetune-home-v2.png": "image-fixture",
   };
-  const source = fs.readFileSync(new URL(wordbook ? "../components/wordbook-practice.tsx" : "../app/(tabs)/index.tsx", import.meta.url), "utf8");
+  const compile = (file: string) => {
+  const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, { compilerOptions: {
     module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
   } }).outputText;
@@ -66,6 +69,10 @@ function renderSetup(localContent = false, wordbook?: { scope: WordbookPracticeS
     if (!(name in dependencies)) throw new Error(`Unexpected setup dependency: ${name}`);
     return dependencies[name];
   } });
+  return exports;
+  };
+  dependencies["@/components/quiz-range-picker"] = compile("../components/quiz-range-picker.tsx");
+  const exports = compile(wordbook ? "../components/wordbook-practice.tsx" : "../app/(tabs)/index.tsx");
   const render = () => { cursor = 0; buttons.length = 0; return renderToStaticMarkup(wordbook
     ? React.createElement(exports.WordbookPractice!, wordbook) : React.createElement(exports.default!)); };
   const html = render();
@@ -100,23 +107,43 @@ describe("study setup starts with Korean meaning and keeps other modes available
     expect(html).not.toContain('3초 인출');
     expect(buttons.find(button => button.label.includes('정확한 뜻 4택'))?.selected).toBe(true);
   });
-  it("opens idiom units only under idioms and never carries them over to other ranges", () => {
+  it("allows each idiom unit alone, mixed and explicitly removed", () => {
     const v = renderSetup();
     const tap = (label: string) => { v.buttons.filter(b => b.label === label).at(-1)!.press(); v.render(); };
     expect(v.html).not.toContain("숙어 단원");
     tap("숙어+관용어구");
     for (const r of IDIOM_QUIZ_RANGES.slice(0, -1)) {
+      tap("전체"); // the last 전체 is the idiom group reset
       tap(r.label);
       tap("문제 풀기→");
       expect(v.push.mock.calls.at(-1)![0].params.rangeId).toBe(r.id);
     }
+    tap("전체");
     tap("추가 숙어");
     tap("뜻 가리고 복습→");
     expect(decodeURIComponent(v.push.mock.calls.at(-1)![0])).toContain('"concept":"추가 숙어"');
     tap(RANGES.find(r => r.id === "v301")!.label);
+    expect(v.render()).toContain("숙어 단원");
+    tap("숙어+관용어구");
     expect(v.render()).not.toContain("숙어 단원");
     tap("문제 풀기→");
     expect(v.push.mock.calls.at(-1)![0].params.rangeId).toBe("v301");
+  });
+  it("toggles multiple ranges, resets on last removal and canonicalizes mixed links", () => {
+    const v = renderSetup();
+    const tap = (id: string) => {
+      const label = RANGES.find(r => r.id === id)?.label ?? IDIOM_QUIZ_RANGES.find(r => r.id === id)?.label ?? id;
+      v.buttons.find(b => b.label === label)!.press(); v.render();
+    };
+    const start = () => { tap("문제 풀기→"); return v.push.mock.calls.at(-1)![0].params.rangeId; };
+    tap("v601"); tap("v501"); tap("idioms"); tap("idioms-301"); tap("idioms-101");
+    expect(start()).toBe("mix:v501,v601,idioms-101,idioms-301");
+    tap("idioms-301"); tap("idioms-101");
+    expect(start()).toBe("mix:v501,v601,idioms-all");
+    tap("idioms"); tap("v601"); expect(start()).toBe("v501");
+    tap("v501"); expect(start()).toBe("all");
+    tap("final-002"); tap("final-001"); expect(start()).toBe("mix:final-001,final-002");
+    tap("all"); expect(start()).toBe("all");
   });
   it("keeps meaning as default and puts both contextual synonym modes first", () => {
     expect(STUDY_QUIZ_MODES.map(mode => mode.id)).toEqual([
@@ -223,6 +250,15 @@ describe('wordbook section practice setup', () => {
   const scope: WordbookPracticeScope = { rangeId: RANGES.find(range => range.group === 'V301')!.id,
     concept: '선택 개념', query: 'selected', bookmarksOnly: true, includeMastered: false };
   const setup = (availableCount = 250) => renderSetup(true, { scope, label: 'V301', availableCount, hasLocalContent: true });
+  it('keeps search, bookmarks, counts and recall in the private fragment when combining ranges', () => {
+    const v = setup();
+    const tap = (label: string) => { v.buttons.find(b => b.label.startsWith(label))!.press(); v.render(); };
+    tap('이 범위 학습'); tap('V501'); tap('20개'); tap('선지 가리기'); tap('학습 시작');
+    const url = new URL(v.push.mock.calls[0][0], 'https://fixture.invalid');
+    expect(url.search).toBe('');
+    expect(parseWordbookPracticeRequest(decodeURIComponent(url.hash.slice(1)).slice('wordbook:'.length)))
+      .toEqual({ ...scope, concept: '', rangeId: 'mix:v301,v501', count: 20, mode: 'kor-choice', recallFirst: true });
+  });
   it('keeps the panel open but never starts practice on stale search rows', () => {
     const fixture = { scope, label: 'V301', availableCount: 30, hasLocalContent: true, searchPending: true };
     const view = renderSetup(true, fixture);

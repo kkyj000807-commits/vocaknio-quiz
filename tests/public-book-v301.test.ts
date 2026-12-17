@@ -109,6 +109,21 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
   expect(new Set(getQuizCandidateItems(idiomOptions).map(e => e.num))).toEqual(union);
   expect(getQuizCandidateItems({ ...idiomOptions, rangeId: 'idioms-999' })).toEqual([]);
   expect(getQuizCandidateItems({ ...idiomOptions, rangeId: 'idioms-601', itemNums: [978] })).toEqual([]);
+  const mixed = { ...idiomOptions, rangeId: 'mix:v501,v601,idioms-501,idioms-301,final-001,final-002' };
+  const expected = new Set(mixed.rangeId.slice(4).split(',').flatMap(rangeId =>
+    getQuizCandidateItems({ ...idiomOptions, rangeId }).map(item => item.num)));
+  const combinedPool = getQuizCandidateItems(mixed);
+  expect(combinedPool).toHaveLength(expected.size);
+  expect(new Set(combinedPool.map(item => item.num))).toEqual(expected);
+  const picked = combinedPool.slice(-8).map(item => item.num);
+  const drawn = buildQuizQuestions({ ...mixed, itemNums: [...picked, -1], preserveItemOrder: true });
+  expect(drawn.map(q => q.item.num)).toEqual(picked);
+  for (const rangeId of ['mix:', 'mix:v501,all', 'mix:v301,invalid', 'mix:idioms-101,idioms-all']) {
+    expect(getQuizCandidateItems({ ...mixed, rangeId })).toEqual([]);
+  }
+  const both = getWordbookPracticeItems({ rangeId: 'mix:final-001,final-002', query: '', concept: '',
+    includeMastered: false, bookmarksOnly: false }, new Set(), null);
+  expect(both.length).toBe(1884);
 
   // Reuse the verified registry. The card must use the original, current
   // question and answer, not a second synonym/answer ledger.

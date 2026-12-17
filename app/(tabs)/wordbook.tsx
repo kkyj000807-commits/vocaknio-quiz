@@ -934,7 +934,8 @@ export default function WordbookScreen() {
         </Text>
       </View>
       {storageIssue && <Text style={{ color: colors.muted, paddingHorizontal: STUDY_PAGE_GUTTER, paddingBottom: 12 }}>학습은 계속할 수 있어요. 기존 기록은 보호됩니다.</Text>}
-      {!showMastered && <WordbookPractice scope={practiceScope} label={getRangeChipLabel(activeRange)} items={practiceItems} learningState={learningState}
+      {!showMastered && <WordbookPractice key={JSON.stringify([practiceScope.rangeId, concept])} bookmarks={bookmarkFilter}
+        scope={practiceScope} label={getRangeChipLabel(activeRange)} items={practiceItems} learningState={learningState}
         hasLocalContent={hasLocalContent} searchPending={searchPending} />}
     </>
   );

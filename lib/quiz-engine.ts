@@ -40,6 +40,7 @@ import {
 } from "@/lib/canonical-learning";
 import { getSentenceCompletion, isCurrentSentenceCompletion, isLogicSkill, isPassageRelation, sentenceCompletionKey, type LogicSkill, type PassageRelation, type SentenceCompletionQuestion } from "@/lib/sentence-completion";
 import { printedQuizPool } from "@/lib/quiz-book-reference";
+import { rangeOptions } from "@/lib/quiz-ranges";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
 
 export type ChoiceLang = "korean" | "english";
@@ -525,6 +526,16 @@ function withinRange(pool: VocabItem[], nums?: readonly number[]) {
 }
 
 function resolvePool(options: BuildQuizOptions): VocabItem[] {
+  if (options.rangeId?.startsWith("mix:")) {
+    const { parts, appendix, extraCards } = rangeOptions(options.rangeId);
+    if (!parts.length || options.mode === "sentence-completion" || extraCards ||
+        (appendix && (options.mode !== "kor-choice" || options.choiceLang === "english"))) return [];
+    const union = new Map<number, VocabItem>();
+    for (const rangeId of parts) {
+      for (const item of resolvePool({ ...options, rangeId, itemNums: undefined })) union.set(item.num, item);
+    }
+    return withinRange([...union.values()], options.itemNums);
+  }
   if (options.rangeId?.startsWith("final-")) {
     const range = RANGES.find(r => r.id === options.rangeId);
     if (!range || (options.mode !== "kor-choice" && options.mode !== "flashcard") || options.choiceLang === "english") return [];

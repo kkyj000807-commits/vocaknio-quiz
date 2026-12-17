@@ -1,4 +1,6 @@
 import { bookStudyDetails } from '@/lib/book-edition';
+import { rangeParts } from '@/lib/quiz-ranges';
+import { IDIOM_QUIZ_RANGES } from '@/lib/vocab';
 import { selectBookOrderedItems } from '@/lib/integrated-wordbook';
 import { getIdiomBookRevisionCount } from '@/lib/idiom-book-order';
 import { excludeFullyMasteredItems, getQuizLearningTargets } from '@/lib/canonical-learning';
@@ -82,15 +84,15 @@ export type WordbookPracticeScope = {
   includeLegacy?: boolean;
 };
 
-export function buildWordbookPracticeHref(scope: WordbookPracticeScope, mode: QuizMode, count: number) {
+export function buildWordbookPracticeHref(scope: WordbookPracticeScope, mode: QuizMode, count: number, recallFirst = false) {
   // Expo Router exposes the URL fragment as params['#']. Fragments remain on
   // the device: a reload must not send private search/concept text to Pages.
   // Keep the entire request together: Expo can serialize a query after the hash
   // on reload, corrupting a mixed query/fragment request.
-  return `/quiz#${encodeURIComponent(`wordbook:${JSON.stringify({ ...scope, mode, count })}`)}`;
+  return `/quiz#${encodeURIComponent(`wordbook:${JSON.stringify({ ...scope, mode, count, ...(recallFirst ? { recallFirst: true } : {}) })}`)}`;
 }
 
-export function parseWordbookPracticeRequest(encoded: string): WordbookPracticeScope & { mode: QuizMode; count: number } {
+export function parseWordbookPracticeRequest(encoded: string): WordbookPracticeScope & { mode: QuizMode; count: number; recallFirst?: boolean } {
   const scope = parseWordbookPracticeScope(encoded);
   const value = JSON.parse(encoded);
   // The menu excludes these two modes, but already-saved practice URLs still decode.
@@ -99,14 +101,14 @@ export function parseWordbookPracticeRequest(encoded: string): WordbookPracticeS
     || !Number.isInteger(value.count) || value.count < 1 || value.count > 30) {
     throw new Error('Invalid wordbook study options');
   }
-  return { ...scope, mode: value.mode, count: value.count };
+  return { ...scope, mode: value.mode, count: value.count, ...(value.recallFirst === true ? { recallFirst: true } : {}) };
 }
 
 export function parseWordbookPracticeScope(encoded: string): WordbookPracticeScope {
   const value: unknown = JSON.parse(encoded);
   if (!value || typeof value !== 'object') throw new Error('Invalid wordbook selection');
   const scope = value as Partial<WordbookPracticeScope>;
-  if (typeof scope.rangeId !== 'string' || !WORDBOOK_RANGES.some(range => range.id === scope.rangeId)
+  if (typeof scope.rangeId !== 'string' || (!WORDBOOK_RANGES.some(range => range.id === scope.rangeId) && !rangeParts(scope.rangeId).length)
     || typeof scope.concept !== 'string' || typeof scope.query !== 'string'
     || typeof scope.bookmarksOnly !== 'boolean' || typeof scope.includeMastered !== 'boolean'
     || (scope.includeLegacy !== undefined && typeof scope.includeLegacy !== 'boolean')) {
@@ -158,6 +160,18 @@ function matchesPracticeQuery(item: VocabItem, query: string) {
 
 /** Shared by the list and quiz. Empty/invalid selections must never become all. */
 export function getWordbookPracticeItems(scope: WordbookPracticeScope, bookmarks: ReadonlySet<number>, learningState: SenseLearningState | null) {
+  if (scope.rangeId.startsWith('mix:') || scope.rangeId.startsWith('idioms-')) {
+    const parts = rangeParts(scope.rangeId);
+    if (!parts.length) throw new Error('Invalid quiz ranges');
+    const union = new Map<number, VocabItem>();
+    for (const id of parts) {
+      const unit = IDIOM_QUIZ_RANGES.find(u => u.id === id);
+      const selection = unit ? { ...scope, rangeId: 'idioms', concept: id === 'idioms-all' ? '' : unit.label }
+        : { ...scope, rangeId: id };
+      for (const row of getWordbookPracticeItems(selection, bookmarks, learningState)) union.set(row.num, row);
+    }
+    return [...union.values()];
+  }
   const range = WORDBOOK_RANGES.find(range => range.id === scope.rangeId);
   if (!range) throw new Error('Unknown wordbook section');
   const ordered = getOrderedRange(range, !!scope.includeLegacy, scope.bookmarksOnly);
