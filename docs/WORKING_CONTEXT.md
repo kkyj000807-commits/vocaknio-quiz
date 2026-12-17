@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 02:04:47 KST · A L34 전용 문맥 해설 운영 확인
+
+- 잠금 19472/39794. 기준 dc9f00433b851ca2a811d67f50e38c0edaa312f7. data/context-swaps.json·tests/public-book-v301.test.ts. 검수표 output/dec18-L34-dispositions.json. V501 270/1395, V601 276/1654, APPENDIX 001 293/800, 002 364/1439. 각각 9개 추가, 총 1061 ID·1203 연결, 남은 고유 ID 3872. 다음 검토 study-05531·study-08509·final-word:850000288·850010234, 보류 목록 유지. 채점·원뜻·배열·기록 불변.
+- node scripts/run-tests.mjs tests/public-book-v301.test.ts 최초 exit 1(clemency 기존 예문과 중복), 새 문맥으로 변경 후 exit 0. git diff --check, pnpm exec eslint tests/public-book-v301.test.ts, node scripts/verify-project.mjs(1040 통과/1 skip), pnpm security:audit(0건), node scripts/build-production-web.mjs output/dec18-L34-web·감사 및 output/dec18-L34-pages.cjs approved exit 0.
+- 8a778dfba9dbd755367816f3abeb378f7c70850a → Pages a53d2dfa522061a417688828b1fed5ef4b4f38a2. [Actions](https://github.com/kkyj000807-commits/vocaknio-quiz/actions/runs/50108827767) 성공, clean 1.0/1.29, 운영 자산 9개 일치. 로컬·운영 Chromium 360px 각 36카드 정의·직역·의역·세 표현·해석·판별·가림, 로컬 3화면 V301 20문항 응답 복원·회전 통과. 실기기·마스터 동기화·전체 의미 검수 미확인.
+
 ### 2026-12-18 01:48:22 KST · FT-GP1 기본 회독 운영 확인
 
 - 기준 16cedd924634c1cf3c275af58711df069a95324b, 잠금 23360/27882. lib/grammar-reading.ts · components/grammar-recall.tsx · tests/grammar-recall.test.ts. GP 001~004 강의 근거 8시점, 독립 요약·메모 분리·인출 대조 후 공개. 005~120 근거 대기. 기기 실측 미확인.
