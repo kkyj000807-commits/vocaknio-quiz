@@ -6444,6 +6444,1051 @@
       "definition": "providing support for a main activity",
       "literal": "주된 활동을 뒤에서 뒷받침하는",
       "natural": "본래 일을 돕는 보조적인"
+    },
+    {
+      "id": "study-05221",
+      "section": "V501",
+      "word": "ammunition",
+      "gloss": "탄환",
+      "pos": "n",
+      "prefix": "The inventory lists twelve rifles but ",
+      "target": "no ammunition",
+      "suffix": " for them.",
+      "swaps": [
+        "no rounds",
+        "no cartridges"
+      ],
+      "ko": "목록에는 소총 열두 자루가 적혀 있지만 거기에 쓸 탄약은 없다.",
+      "why": "twelve는 총의 수다. 탄약을 통틀어 말하는 ammunition은 셀 수 없지만 탄환을 한 발씩 세면 a round, two rounds라고 한다. 목록에 없다는 말과 실제로 없다는 말도 구분한다.",
+      "definition": "a supply of rounds for a gun",
+      "literal": "총에 쓰는 탄환의 비축분",
+      "natural": "총에 쓸 탄약"
+    },
+    {
+      "id": "study-05222",
+      "section": "V501",
+      "word": "ammo",
+      "gloss": "탄환",
+      "pos": "n",
+      "prefix": "In the film, the guard asks ",
+      "target": "how much ammo is left",
+      "suffix": ".",
+      "swaps": [
+        "how much ammunition remains",
+        "how many rounds are left"
+      ],
+      "ko": "영화에서 경비원은 탄약이 얼마나 남았는지 묻는다.",
+      "why": "ammo는 ammunition의 구어형이다. 둘 다 양을 물을 때 how much를 쓴다. 개수로 바꾸려면 how many rounds are left처럼 의문 표현과 동사를 함께 바꾼다.",
+      "definition": "an informal term for ammunition",
+      "literal": "탄약을 격식 없이 이르는 말",
+      "natural": "탄약을 줄여 부르는 말"
+    },
+    {
+      "id": "study-05242",
+      "section": "V501",
+      "word": "apocalypse",
+      "gloss": "사회적 대변동; 계시; 요한묵시록; 대참사",
+      "pos": "n",
+      "prefix": "Reviewers expected ",
+      "target": "an apocalypse",
+      "suffix": " in the final chapter, but the city survived intact.",
+      "swaps": [
+        "a devastating catastrophe",
+        "a disaster of epic proportions"
+      ],
+      "ko": "평론가들은 마지막 장에서 대재앙이 벌어질 것으로 예상했지만 도시는 온전히 살아남았다.",
+      "why": "expected의 목적어는 평론가가 내다본 사건이다. but 뒤에 실제 결말이 나온다. 대재앙이 도시를 파괴했다는 식으로 예상을 결과로 바꾸지 않는다.",
+      "definition": "a disaster that brings destruction on an enormous scale",
+      "literal": "막대한 규모의 파괴를 가져오는 재앙",
+      "natural": "세상이 무너질 듯한 대재앙"
+    },
+    {
+      "id": "study-05273",
+      "section": "V501",
+      "word": "auspice",
+      "gloss": "후원 / 전조, 길조",
+      "pos": "n",
+      "prefix": "The talks were held ",
+      "target": "under the auspices of",
+      "suffix": " a neutral foundation.",
+      "swaps": [
+        "with the support of",
+        "under the sponsorship of"
+      ],
+      "ko": "회담은 중립적인 재단의 후원 아래 열렸다.",
+      "why": "후원의 뜻은 보통 복수형을 써서 under the auspices of로 묶는다. 재단은 회담을 도운 쪽이다. 비용 전부를 냈다거나 합의 내용을 정했다는 뜻까지는 아니다.",
+      "definition": "support or protection given by a person or organization",
+      "literal": "사람이나 기관이 제공하는 지원이나 보호",
+      "natural": "어떤 기관이 뒤에서 밀어 주는 후원"
+    },
+    {
+      "id": "study-05280",
+      "section": "V501",
+      "word": "arms race",
+      "gloss": "군비 경쟁",
+      "pos": "n",
+      "prefix": "Both countries cut military spending to avoid ",
+      "target": "an arms race",
+      "suffix": ".",
+      "swaps": [
+        "a competitive military buildup",
+        "a race to expand their arsenals"
+      ],
+      "ko": "두 나라는 군비 경쟁을 피하려고 군사비를 줄였다.",
+      "why": "경쟁하려고 지출을 늘린 게 아니라 경쟁을 막으려고 줄였다. to avoid는 목표다. military buildup만으로는 서로 상대를 의식하며 경쟁한다는 뜻이 빠진다.",
+      "definition": "competition to build up military forces in response to rivals",
+      "literal": "상대에 대응해 군사력을 키우는 경쟁",
+      "natural": "서로 뒤지지 않으려고 벌이는 군비 경쟁"
+    },
+    {
+      "id": "study-05286",
+      "section": "V501",
+      "word": "autocrat",
+      "gloss": "독재자",
+      "pos": "n",
+      "prefix": "The council could advise ",
+      "target": "the autocrat",
+      "suffix": " but could not overturn a single decision.",
+      "swaps": [
+        "the absolute ruler",
+        "the ruler with unchecked power"
+      ],
+      "ko": "의회는 독재자에게 조언할 수는 있었지만 결정 하나도 뒤집을 수 없었다.",
+      "why": "조언할 권한과 결정을 무효로 할 권한은 다르다. 의회가 있다는 사실만으로 통치자의 권력이 견제된다고 볼 수 없다.",
+      "definition": "a ruler who holds power without effective limits from others",
+      "literal": "다른 사람의 실질적인 견제를 받지 않고 권력을 쥔 통치자",
+      "natural": "혼자 결정권을 쥔 독재자"
+    },
+    {
+      "id": "study-05287",
+      "section": "V501",
+      "word": "dictator",
+      "gloss": "독재자",
+      "pos": "n",
+      "prefix": "The novel follows a journalist who defies ",
+      "target": "a dictator",
+      "suffix": " despite threats of exile.",
+      "swaps": [
+        "an autocratic ruler",
+        "a leader with absolute power"
+      ],
+      "ko": "이 소설은 추방 위협에도 독재자에게 맞서는 기자를 따라간다.",
+      "why": "who는 journalist를 받는다. 맞서는 사람은 기자이고 dictator는 그 대상이다. despite 뒤의 위협이 실제 추방으로 이어졌는지는 알 수 없다.",
+      "definition": "a leader who controls a country without having to share political power",
+      "literal": "정치 권력을 나누지 않고 나라를 지배하는 지도자",
+      "natural": "국가 권력을 독점한 독재자"
+    },
+    {
+      "id": "study-05288",
+      "section": "V501",
+      "word": "despot",
+      "gloss": "독재자; 절대 군주; 폭군",
+      "pos": "n",
+      "prefix": "Once praised as a reformer, the king was later condemned as ",
+      "target": "a despot",
+      "suffix": " for silencing his critics.",
+      "swaps": [
+        "a tyrant",
+        "an oppressive ruler"
+      ],
+      "ko": "한때 개혁가로 칭송받던 왕은 비판자들의 입을 막아 훗날 폭군으로 비난받았다.",
+      "why": "같은 왕을 두고 once와 later의 평가가 갈린다. 여기서는 통치권의 크기뿐 아니라 silencing his critics에 드러난 권력 남용이 비난의 근거다.",
+      "definition": "a ruler who wields absolute power, often cruelly",
+      "literal": "절대 권력을 흔히 잔혹하게 휘두르는 통치자",
+      "natural": "권력을 제멋대로 휘두르는 폭군"
+    },
+    {
+      "id": "study-05289",
+      "section": "V501",
+      "word": "avail",
+      "gloss": "소용; 쓸모 / 도움이 되다, 쓸모가 있다; 이익, 효용",
+      "pos": "n",
+      "prefix": "We appealed twice, but ",
+      "target": "to no avail",
+      "suffix": ".",
+      "swaps": [
+        "without success",
+        "in vain"
+      ],
+      "ko": "우리는 두 차례 이의를 제기했지만 아무 소용이 없었다.",
+      "why": "시도는 두 번 있었다. no가 부정하는 것은 시도 자체가 아니라 그 성과다. of little avail이면 효과가 미미했다는 말로 강도가 달라진다.",
+      "definition": "usefulness in achieving a desired result",
+      "literal": "원하는 결과를 얻는 데 보탬이 되는 정도",
+      "natural": "도움이나 쓸모"
+    },
+    {
+      "id": "study-05290",
+      "section": "V501",
+      "word": "avalanche",
+      "gloss": "눈사태 / 눈사태(=massive snow); (우편물·질문 등의) 쇄도; (우편물·질문 등이) 쇄도하다",
+      "pos": "n",
+      "prefix": "The announcement triggered ",
+      "target": "an avalanche of",
+      "suffix": " complaints within an hour.",
+      "swaps": [
+        "a flood of",
+        "a deluge of"
+      ],
+      "ko": "발표가 나자 한 시간도 안 돼 항의가 쏟아졌다.",
+      "why": "of 뒤가 눈이 아니라 complaints라서 비유다. avalanche는 항의의 내용이 격렬했다기보다 짧은 시간에 밀려든 양이 엄청났다는 점을 강조한다.",
+      "definition": "a sudden overwhelming quantity of things arriving together",
+      "literal": "한꺼번에 밀려드는 감당하기 힘든 양",
+      "natural": "눈사태처럼 쏟아지는 것들"
+    },
+    {
+      "id": "study-05292",
+      "section": "V501",
+      "word": "mudslide",
+      "gloss": "진흙 사태",
+      "pos": "n",
+      "prefix": "After the storm, ",
+      "target": "a mudslide",
+      "suffix": " blocked the only road into town.",
+      "swaps": [
+        "a slide of wet earth",
+        "a rush of mud down the slope"
+      ],
+      "ko": "폭풍이 지나간 뒤 진흙 사태가 마을로 들어가는 유일한 도로를 막았다.",
+      "why": "길을 막은 주체는 폭풍이 아니라 흘러내린 진흙이다. after는 시간 순서를 알려 준다. avalanche와 달리 이 단어에는 흘러내린 물질이 mud라고 명시돼 있다.",
+      "definition": "a mass of wet earth moving rapidly down a slope",
+      "literal": "비탈 아래로 빠르게 이동하는 젖은 흙더미",
+      "natural": "진흙이 비탈을 따라 무너져 내리는 사태"
+    },
+    {
+      "id": "study-05296",
+      "section": "V501",
+      "word": "backbiting",
+      "gloss": "험담",
+      "pos": "n",
+      "prefix": "The director welcomed open disagreement but discouraged ",
+      "target": "backbiting",
+      "suffix": " among colleagues.",
+      "swaps": [
+        "malicious gossip",
+        "criticism behind people’s backs"
+      ],
+      "ko": "책임자는 공개적인 이견은 반겼지만 동료들 사이의 뒷담화는 하지 말라고 했다.",
+      "why": "공개적으로 반대하는 것과 당사자 뒤에서 헐뜯는 것을 대조한다. gossip은 가벼운 소문일 수도 있어 malicious를 붙여 악의까지 살린다.",
+      "definition": "unkind talk about someone who is absent",
+      "literal": "자리에 없는 사람을 두고 하는 악의적인 말",
+      "natural": "당사자 몰래 하는 뒷담화"
+    },
+    {
+      "id": "study-05304",
+      "section": "V501",
+      "word": "ballyhoo",
+      "gloss": "과대선전(하다); 큰 소동",
+      "pos": "n",
+      "prefix": "Despite all the ",
+      "target": "ballyhoo",
+      "suffix": " surrounding the launch, few people bought the device.",
+      "swaps": [
+        "hype",
+        "promotional fanfare"
+      ],
+      "ko": "출시를 앞뒤로 홍보는 요란했지만 제품을 산 사람은 드물었다.",
+      "why": "Despite가 홍보의 크기와 구매자의 수를 대비한다. few는 거의 없었다는 말이지 한 명도 없었다는 뜻은 아니다. publicity보다 ballyhoo에 못마땅한 어감이 더 담긴다.",
+      "definition": "loud and excessive excitement or publicity",
+      "literal": "요란하고 지나친 흥분이나 홍보",
+      "natural": "떠들썩하게 벌이는 과장 홍보"
+    },
+    {
+      "id": "study-05305",
+      "section": "V501",
+      "word": "baloney",
+      "gloss": "헛소리",
+      "pos": "n",
+      "prefix": "The editor dismissed the rumor as ",
+      "target": "baloney",
+      "suffix": " but offered no evidence.",
+      "swaps": [
+        "nonsense",
+        "utter rubbish"
+      ],
+      "ko": "편집자는 그 소문을 헛소리로 일축했지만 근거는 제시하지 않았다.",
+      "why": "dismiss A as B에서는 B가 판단을 내리는 사람의 평가다. 편집자가 믿지 않는다는 사실과 소문이 거짓으로 입증됐다는 결론은 다르다.",
+      "definition": "an informal way to dismiss a claim as nonsense",
+      "literal": "어떤 주장을 터무니없다고 일축하는 구어 표현",
+      "natural": "말도 안 되는 소리"
+    },
+    {
+      "id": "study-08249",
+      "section": "V601",
+      "word": "agronomics",
+      "gloss": "농업경영학; 작물학",
+      "pos": "n",
+      "prefix": "A seminar on ",
+      "target": "agronomics",
+      "suffix": " examined how soil quality affects crop yields.",
+      "swaps": [
+        "crop and soil science",
+        "the science of growing crops"
+      ],
+      "ko": "작물학 세미나에서는 토양의 질이 작물 수확량에 어떤 영향을 주는지 살폈다.",
+      "why": "soil quality가 영향을 주는 쪽이고 crop yields가 영향을 받는 쪽이다. 여기서는 농장의 수입과 지출을 계산하는 경영 문제가 아니라 재배 조건을 연구한다.",
+      "definition": "the study of crop production and the management of soil",
+      "literal": "작물 생산과 토양 관리에 관한 연구",
+      "natural": "흙을 관리하고 작물을 기르는 원리를 연구하는 학문"
+    },
+    {
+      "id": "study-08302",
+      "section": "V601",
+      "word": "arroyo",
+      "gloss": "작은 협곡",
+      "pos": "n",
+      "prefix": "The trail crosses ",
+      "target": "an arroyo",
+      "suffix": " that fills with water after heavy rain.",
+      "swaps": [
+        "a normally dry streambed",
+        "a narrow, usually dry channel"
+      ],
+      "ko": "등산로는 큰비가 내리면 물이 차는 마른 골짜기를 가로지른다.",
+      "why": "that fills의 주어는 trail이 아니라 arroyo다. 평소에는 말라 있고 비가 온 뒤에는 물이 차므로 두 설명은 모순되지 않는다.",
+      "definition": "a narrow channel that is usually dry but carries water after rain",
+      "literal": "평소에는 말라 있다가 비가 오면 물이 흐르는 좁은 골짜기",
+      "natural": "비가 올 때 물길이 되는 마른 골짜기"
+    },
+    {
+      "id": "study-08321",
+      "section": "V601",
+      "word": "aureole",
+      "gloss": "후광",
+      "pos": "n",
+      "prefix": "In the portrait, ",
+      "target": "an aureole",
+      "suffix": " surrounds the child’s head.",
+      "swaps": [
+        "a halo",
+        "a ring of light"
+      ],
+      "ko": "초상화에서 아이의 머리 둘레에 후광이 그려져 있다.",
+      "why": "surrounds의 주어는 빛의 고리이고 목적어는 아이의 머리다. 빛이 머리 주변에 있다는 묘사이지 아이가 직접 빛을 낸다는 설명은 아니다.",
+      "definition": "a bright ring of light around a person or object",
+      "literal": "사람이나 사물 둘레의 밝은 빛의 고리",
+      "natural": "머리 둘레 등에 비치는 후광"
+    },
+    {
+      "id": "study-08324",
+      "section": "V601",
+      "word": "avant-garde",
+      "gloss": "전위(前衛)(의); 전위적인 (예술가들)",
+      "pos": "adj",
+      "prefix": "Once dismissed as too ",
+      "target": "avant-garde",
+      "suffix": ", the play is now a classroom classic.",
+      "swaps": [
+        "experimental",
+        "unconventional"
+      ],
+      "ko": "한때 지나치게 실험적이라고 외면받던 그 연극이 지금은 교실에서 읽히는 고전이 됐다.",
+      "why": "too는 당시 사람들이 내린 부정적 평가다. unconventional은 관습에서 벗어남을, avant-garde는 새 형식을 앞서 시도한다는 점까지 드러낸다. 작품이 바뀌었다는 말은 없다.",
+      "definition": "breaking with familiar artistic conventions to try new forms",
+      "literal": "익숙한 예술 관습을 깨고 새로운 형식을 시도하는",
+      "natural": "기존 틀을 벗어나 실험하는 전위적인"
+    },
+    {
+      "id": "study-08325",
+      "section": "V601",
+      "word": "avatar",
+      "gloss": "화신",
+      "pos": "n",
+      "prefix": "To her supporters, the judge was ",
+      "target": "an avatar of",
+      "suffix": " impartiality.",
+      "swaps": [
+        "an embodiment of",
+        "the personification of"
+      ],
+      "ko": "지지자들의 눈에 그 판사는 공정함의 화신이었다.",
+      "why": "of 뒤의 impartiality가 그 사람이 보여 준다고 여겨지는 성질이다. To her supporters로 평가 주체가 한정된다. 온라인에서 쓰는 분신 캐릭터를 가리키지 않는다.",
+      "definition": "a person who embodies an idea or quality",
+      "literal": "어떤 생각이나 성질을 몸소 드러내는 사람",
+      "natural": "추상적인 가치를 사람으로 옮겨 놓은 듯한 화신"
+    },
+    {
+      "id": "study-08327",
+      "section": "V601",
+      "word": "aviator",
+      "gloss": "비행가",
+      "pos": "n",
+      "prefix": "The memoir was written by ",
+      "target": "an aviator",
+      "suffix": ", not by the engineer who designed the plane.",
+      "swaps": [
+        "a pilot",
+        "someone who flew planes"
+      ],
+      "ko": "회고록은 비행기를 설계한 기술자가 아니라 비행사가 썼다.",
+      "why": "was written by 뒤에서 글쓴이를 찾는다. who designed의 선행사는 engineer다. 비행기를 모는 역할과 설계하는 역할을 바꿔 읽지 않는다.",
+      "definition": "a person who flies an aircraft",
+      "literal": "항공기를 조종하는 사람",
+      "natural": "비행사"
+    },
+    {
+      "id": "study-08329",
+      "section": "V601",
+      "word": "avuncular",
+      "gloss": "아저씨의; 숙부(삼촌) 같은; 자상한",
+      "pos": "adj",
+      "prefix": "The professor’s ",
+      "target": "avuncular manner",
+      "suffix": " put nervous students at ease.",
+      "swaps": [
+        "kindly manner",
+        "warm, uncle-like manner"
+      ],
+      "ko": "교수의 자상한 태도 덕분에 긴장한 학생들이 마음을 놓았다.",
+      "why": "put A at ease에서 A는 마음이 편해진 학생들이다. kindly는 친절함을, avuncular는 연장자가 친근하게 보살피는 느낌을 더한다. 실제 친척이라는 말은 아니다.",
+      "definition": "warm and kindly in the manner of a caring uncle",
+      "literal": "자상한 삼촌처럼 따뜻하고 친절한",
+      "natural": "삼촌같이 푸근하게 챙겨 주는"
+    },
+    {
+      "id": "study-08330",
+      "section": "V601",
+      "word": "awl",
+      "gloss": "송곳",
+      "pos": "n",
+      "prefix": "The bookbinder used ",
+      "target": "an awl",
+      "suffix": " to pierce the covers before stitching them together.",
+      "swaps": [
+        "a pointed piercing tool",
+        "a tool for punching small holes"
+      ],
+      "ko": "제본공은 표지들을 꿰매기 전에 송곳으로 구멍을 뚫었다.",
+      "why": "used A to B는 A가 도구, B가 그 용도다. 구멍을 내는 단계가 먼저이고 실로 꿰매는 단계는 나중이다. 송곳을 바늘로 오해하지 않는다.",
+      "definition": "a pointed hand tool used to make small holes",
+      "literal": "작은 구멍을 내는 데 쓰는 끝이 뾰족한 손도구",
+      "natural": "작은 구멍을 뚫는 송곳"
+    },
+    {
+      "id": "study-08331",
+      "section": "V601",
+      "word": "azure",
+      "gloss": "하늘빛(의) / 푸른 하늘; 하늘빛의(=sky-blue)",
+      "pos": "adj",
+      "prefix": "The painter gave the sea ",
+      "target": "an azure",
+      "suffix": " hue despite the gray sky.",
+      "swaps": [
+        "a sky-blue",
+        "a clear blue"
+      ],
+      "ko": "화가는 잿빛 하늘과 달리 바다에는 맑은 하늘빛을 입혔다.",
+      "why": "azure가 꾸미는 말은 hue이고 그 빛깔을 입은 대상은 sea다. 하늘색이라는 색 이름 때문에 그림 속 하늘까지 맑고 파랗다고 읽으면 gray와 어긋난다.",
+      "definition": "blue like a clear daytime sky",
+      "literal": "맑은 낮 하늘처럼 푸른",
+      "natural": "하늘빛으로 파란"
+    },
+    {
+      "id": "study-08334",
+      "section": "V601",
+      "word": "banister",
+      "gloss": "계단의 난간",
+      "pos": "n",
+      "prefix": "She gripped ",
+      "target": "the banister",
+      "suffix": " as she descended the stairs.",
+      "swaps": [
+        "the handrail",
+        "the rail beside the stairs"
+      ],
+      "ko": "그녀는 계단을 내려가면서 난간을 꽉 잡았다.",
+      "why": "gripped가 손으로 붙잡은 물건을, descended가 움직인 방향을 알려 준다. handrail은 다른 장소의 손잡이도 가리킬 수 있지만 여기서는 stairs로 장소가 정해진다.",
+      "definition": "the rail along the side of a staircase",
+      "literal": "계단의 옆을 따라 놓인 난간",
+      "natural": "계단에서 손으로 잡는 난간"
+    },
+    {
+      "id": "study-08335",
+      "section": "V601",
+      "word": "banquet",
+      "gloss": "진수성찬; 연회",
+      "pos": "n",
+      "prefix": "The city hosted ",
+      "target": "a banquet",
+      "suffix": " in honor of the visiting musicians.",
+      "swaps": [
+        "a formal dinner",
+        "a celebratory feast"
+      ],
+      "ko": "시는 방문한 음악가들을 기리기 위해 연회를 열었다.",
+      "why": "주최자는 the city이고 in honor of 뒤는 예우를 받은 음악가들이다. feast는 푸짐한 상차림을, formal dinner는 행사의 격식을 부각한다.",
+      "definition": "a large formal meal held for a special occasion",
+      "literal": "특별한 일을 기념해 여는 큰 공식 식사",
+      "natural": "특별한 날에 여는 성대한 연회"
+    },
+    {
+      "id": "study-08338",
+      "section": "V601",
+      "word": "barge",
+      "gloss": "바닥이 평평한 짐배; 바지선; (바닥이 편편한) 짐배",
+      "pos": "n",
+      "prefix": "A tug pulled ",
+      "target": "a barge",
+      "suffix": " loaded with grain along the canal.",
+      "swaps": [
+        "a flat-bottomed cargo boat",
+        "a freight boat"
+      ],
+      "ko": "예인선이 곡물을 실은 바지선을 끌고 운하를 따라갔다.",
+      "why": "끄는 쪽은 tug이고 끌려가는 배가 barge다. loaded with grain은 바로 앞의 바지선을 꾸민다. freight boat만 쓰면 바닥이 평평하다는 특징은 빠진다.",
+      "definition": "a flat-bottomed boat used to transport goods",
+      "literal": "짐을 나르는 데 쓰는 바닥이 평평한 배",
+      "natural": "강이나 운하에서 짐을 싣고 다니는 바지선"
+    },
+    {
+      "id": "study-08343",
+      "section": "V601",
+      "word": "bazaar",
+      "gloss": "시장; 자선 바자 행사; (중동 지역의) 시장; 시장거리; 자선시장; 바자회",
+      "pos": "n",
+      "prefix": "Parents donated toys for ",
+      "target": "a charity bazaar",
+      "suffix": " to support the school library.",
+      "swaps": [
+        "a fundraising sale",
+        "a charity sale"
+      ],
+      "ko": "학부모들은 학교 도서관을 돕기 위해 열리는 자선 바자회에 장난감을 기증했다.",
+      "why": "기증한 물건은 장난감이고 모금의 수혜자는 도서관이다. charity와 to support가 있어 상설 시장이나 시장 거리가 아니라 모금 행사로 뜻이 좁혀진다.",
+      "definition": "a sale of donated goods to raise money for a cause",
+      "literal": "특정 목적에 쓸 돈을 모으려고 기증품을 파는 행사",
+      "natural": "기금을 모으는 자선 바자회"
+    },
+    {
+      "id": "study-08344",
+      "section": "V601",
+      "word": "beacon",
+      "gloss": "등대; 신호",
+      "pos": "n",
+      "prefix": "The crew steered toward ",
+      "target": "the beacon",
+      "suffix": " marking the harbor entrance.",
+      "swaps": [
+        "the guiding light",
+        "the signal light"
+      ],
+      "ko": "선원들은 항구 입구를 표시하는 불빛 쪽으로 배를 몰았다.",
+      "why": "marking이 설명하는 것은 불빛의 역할이다. toward는 이동 방향이지 도착을 뜻하지 않는다. 등대는 그 빛을 보내는 시설일 수 있지만 모든 beacon이 등대인 것은 아니다.",
+      "definition": "a light used as a signal to help people find their way",
+      "literal": "길을 찾도록 신호로 쓰는 불빛",
+      "natural": "길을 안내하는 불빛"
+    },
+    {
+      "id": "final-word:850000028",
+      "section": "APPENDIX",
+      "word": "allure",
+      "gloss": "매혹하다",
+      "pos": "v",
+      "prefix": "The prospect of independence ",
+      "target": "allured",
+      "suffix": " many young workers, but few quit their jobs.",
+      "swaps": [
+        "attracted",
+        "enticed"
+      ],
+      "ko": "독립할 수 있다는 기대에 많은 젊은 직장인이 마음이 끌렸지만 실제로 일을 그만둔 사람은 드물었다.",
+      "why": "매력의 원천은 prospect이고 마음이 끌린 사람은 workers다. attracted는 관심을 끌고 enticed는 행동하고 싶은 유혹까지 느끼게 한다. but 뒤가 관심과 실제 행동을 갈라 놓는다.",
+      "definition": "to draw someone toward something by making it seem attractive",
+      "literal": "무언가가 매력적으로 느껴지게 해 사람을 끌어당기다",
+      "natural": "매력으로 마음을 끌다"
+    },
+    {
+      "id": "final-word:850000049",
+      "section": "APPENDIX",
+      "word": "apothegm",
+      "gloss": "경구",
+      "pos": "n",
+      "prefix": "The lecturer summed up the lesson in ",
+      "target": "an apothegm",
+      "suffix": ": “A tidy chart can hide a messy truth.”",
+      "swaps": [
+        "a pithy saying",
+        "a concise maxim"
+      ],
+      "ko": "강사는 “깔끔한 도표가 복잡한 진실을 감출 수 있다”라는 짧은 경구로 강의를 정리했다.",
+      "why": "콜론 뒤가 실제 경구다. 짧은 문장에 일반적인 깨달음을 담았다는 점이 중요하다. can이 있으므로 모든 도표가 사실을 왜곡한다는 말은 아니다.",
+      "definition": "a brief pointed saying that captures a general insight",
+      "literal": "보편적인 통찰을 담은 짧고 날카로운 말",
+      "natural": "핵심을 짧게 찌르는 경구"
+    },
+    {
+      "id": "final-word:850000051",
+      "section": "APPENDIX",
+      "word": "appellation",
+      "gloss": "명칭",
+      "pos": "n",
+      "prefix": "The village acquired ",
+      "target": "the appellation",
+      "suffix": " “Little Venice” because of its canals.",
+      "swaps": [
+        "the name",
+        "the nickname"
+      ],
+      "ko": "그 마을은 운하 덕분에 ‘작은 베네치아’라는 이름을 얻었다.",
+      "why": "acquired의 목적어는 이름이고 because of 뒤는 이름이 붙은 이유다. nickname은 별칭으로 범위를 좁힌다. 공식 지명이 바뀌었다고 단정할 근거는 없다.",
+      "definition": "a name or title used to refer to someone or something",
+      "literal": "사람이나 사물을 가리킬 때 쓰는 이름이나 칭호",
+      "natural": "대상을 일컫는 명칭"
+    },
+    {
+      "id": "final-word:850000056",
+      "section": "APPENDIX",
+      "word": "apropos",
+      "gloss": "적절한",
+      "pos": "adj",
+      "prefix": "Her warning about hidden costs proved ",
+      "target": "apropos",
+      "suffix": " when the final bill arrived.",
+      "swaps": [
+        "particularly apt",
+        "well suited to the situation"
+      ],
+      "ko": "최종 청구서가 도착하자 숨은 비용을 경고했던 그녀의 말이 상황에 꼭 맞았음이 드러났다.",
+      "why": "proved 뒤에서 경고의 적절성을 평가한다. apropos of the bill처럼 of와 함께 화제를 꺼낼 때는 ‘청구서 얘기가 나와서 말인데’로 풀린다.",
+      "definition": "especially suitable in the present circumstances",
+      "literal": "지금 처한 상황에 특히 잘 맞는",
+      "natural": "때와 상황에 꼭 알맞은"
+    },
+    {
+      "id": "final-word:850000062",
+      "section": "APPENDIX",
+      "word": "arrest",
+      "gloss": "체포하다; 저지하다",
+      "pos": "v",
+      "prefix": "The subsidy ",
+      "target": "arrested the decline in enrollment",
+      "suffix": " but did not bring back former students.",
+      "swaps": [
+        "halted the fall in enrollment",
+        "stopped enrollment from falling further"
+      ],
+      "ko": "지원금 덕분에 등록자 수가 더 줄지는 않았지만 떠난 학생들이 돌아오지는 않았다.",
+      "why": "목적어는 사람이 아니라 decline이다. 감소를 멈추는 것과 이전 수준까지 되돌리는 것은 다르다. slowed라면 여전히 감소 중일 수 있어 halted와 바꿔 쓰기 어렵다.",
+      "definition": "to bring an ongoing process to a halt",
+      "literal": "진행 중인 과정을 멈추게 하다",
+      "natural": "더 이어지지 않게 저지하다"
+    },
+    {
+      "id": "final-word:850000066",
+      "section": "APPENDIX",
+      "word": "asperity",
+      "gloss": "거친 태도",
+      "pos": "n",
+      "prefix": "She answered ",
+      "target": "with asperity",
+      "suffix": ", though her words were formally polite.",
+      "swaps": [
+        "sharply",
+        "in a harsh tone"
+      ],
+      "ko": "말 자체는 예의를 갖췄지만 그녀는 쏘아붙이듯 대답했다.",
+      "why": "with asperity는 대답한 방식을 꾸민다. though 뒤는 고른 단어가 공손했다는 말이다. 표현과 어조는 별개라 둘이 동시에 성립한다.",
+      "definition": "harshness in the way someone speaks or behaves",
+      "literal": "누군가 말하거나 행동하는 방식의 거침",
+      "natural": "말투나 태도에 묻어나는 날카로움"
+    },
+    {
+      "id": "final-word:850000070",
+      "section": "APPENDIX",
+      "word": "astringent",
+      "gloss": "떫은",
+      "pos": "adj",
+      "prefix": "The unripe fruit was so ",
+      "target": "astringent",
+      "suffix": " that my mouth puckered.",
+      "swaps": [
+        "mouth-puckering",
+        "drying on the palate"
+      ],
+      "ko": "덜 익은 과일이 어찌나 떫던지 입안이 오그라들었다.",
+      "why": "so A that B에서 B는 맛을 느낀 결과다. 단순히 bitter라면 쓴맛만, sour라면 신맛만 남는다. 여기서는 입안이 조이는 느낌이 결정적이다.",
+      "definition": "leaving a dry, puckering sensation in the mouth",
+      "literal": "입안이 마르고 오그라드는 느낌을 남기는",
+      "natural": "입안이 뻣뻣해지는 떫은맛의"
+    },
+    {
+      "id": "final-word:850000074",
+      "section": "APPENDIX",
+      "word": "audacious",
+      "gloss": "대담한",
+      "pos": "adj",
+      "prefix": "For a newcomer, challenging the champion was ",
+      "target": "an audacious",
+      "suffix": " move.",
+      "swaps": [
+        "a bold",
+        "a daring"
+      ],
+      "ko": "신인이 챔피언에게 도전한 건 대담한 행동이었다.",
+      "why": "신인이 강자를 상대한다는 위험이 핵심이다. 대담했다고 해서 승리했다는 뜻은 아니다. reckless로 바꾸면 무모했다는 비판이 추가된다.",
+      "definition": "willing to take a striking risk or challenge convention",
+      "literal": "두드러진 위험을 감수하거나 관습에 맞서는",
+      "natural": "위험을 무릅쓸 만큼 대담한"
+    },
+    {
+      "id": "final-word:850000075",
+      "section": "APPENDIX",
+      "word": "austere",
+      "gloss": "엄격한",
+      "pos": "adj",
+      "prefix": "The school imposed ",
+      "target": "an austere routine",
+      "suffix": " that allowed almost no leisure.",
+      "swaps": [
+        "a strict daily regimen",
+        "a rigid schedule with little room for pleasure"
+      ],
+      "ko": "그 학교는 여가를 거의 허용하지 않는 엄격한 일과를 학생들에게 부과했다.",
+      "why": "학교가 정한 생활 방식이므로 개인이 스스로 택한 금욕과 구별한다. strict는 규율에, austere는 안락함까지 덜어 낸다는 점에 무게가 있다.",
+      "definition": "imposing strict limits on comfort and pleasure",
+      "literal": "편안함과 즐거움에 엄격한 제한을 두는",
+      "natural": "생활의 즐거움을 엄격히 제한하는"
+    },
+    {
+      "id": "final-word:850000076",
+      "section": "APPENDIX",
+      "word": "autonomous",
+      "gloss": "자율적인",
+      "pos": "adj",
+      "prefix": "The branches receive central funding but remain ",
+      "target": "autonomous",
+      "suffix": " in hiring.",
+      "swaps": [
+        "self-governing",
+        "independent"
+      ],
+      "ko": "각 지부는 본부에서 자금을 받지만 채용은 자율적으로 결정한다.",
+      "why": "in hiring이 자율성의 범위다. 자금 출처와 채용 권한은 다르므로 본부의 지원을 받는다는 사실만으로 채용까지 본부가 한다고 볼 수 없다.",
+      "definition": "able to make decisions without another body directing them",
+      "literal": "다른 기관의 지시 없이 결정을 내릴 수 있는",
+      "natural": "스스로 결정할 권한이 있는"
+    },
+    {
+      "id": "final-word:850000077",
+      "section": "APPENDIX",
+      "word": "avarice",
+      "gloss": "탐욕",
+      "pos": "n",
+      "prefix": "The narrator attributes the betrayal to ",
+      "target": "avarice",
+      "suffix": ", not to financial need.",
+      "swaps": [
+        "greed for money",
+        "an insatiable desire for wealth"
+      ],
+      "ko": "화자는 배신의 원인을 생활고가 아니라 재물에 대한 탐욕에서 찾는다.",
+      "why": "attribute A to B는 A의 원인을 B로 돌린다. 돈이 부족해서가 아니라 더 갖고 싶어서라는 것이 화자의 해석이다. wealth는 가진 재산이고 avarice는 가지려는 욕심이다.",
+      "definition": "an excessive desire to acquire wealth",
+      "literal": "재물을 쌓으려는 지나친 욕망",
+      "natural": "돈을 더 가지려는 끝없는 탐욕"
+    },
+    {
+      "id": "final-word:850000078",
+      "section": "APPENDIX",
+      "word": "aver",
+      "gloss": "단언하다",
+      "pos": "v",
+      "prefix": "The witness ",
+      "target": "averred",
+      "suffix": " that the door was locked, although the footage was inconclusive.",
+      "swaps": [
+        "asserted",
+        "declared"
+      ],
+      "ko": "영상만으로는 판단하기 어려웠지만 증인은 문이 잠겨 있었다고 단언했다.",
+      "why": "averred는 증인이 얼마나 단호하게 말했는지를 알려 준다. proved로 바꾸면 사실이 입증됐다는 결론까지 더해진다. inconclusive는 반대 사실이 증명됐다는 뜻도 아니다.",
+      "definition": "to state firmly that something is true",
+      "literal": "어떤 일이 참이라고 단호하게 말하다",
+      "natural": "사실이라고 단언하다"
+    },
+    {
+      "id": "final-word:850000079",
+      "section": "APPENDIX",
+      "word": "avocation",
+      "gloss": "취미",
+      "pos": "n",
+      "prefix": "For the surgeon, composing music remained ",
+      "target": "an avocation",
+      "suffix": " rather than a profession.",
+      "swaps": [
+        "a hobby",
+        "a spare-time pursuit"
+      ],
+      "ko": "그 외과 의사에게 작곡은 직업이 아니라 여전히 취미였다.",
+      "why": "rather than이 작곡의 지위를 가른다. 취미라는 사실은 작곡 실력이 낮다거나 작품을 발표하지 않았다는 뜻이 아니다. occupation은 직업, avocation은 본업 밖에서 즐기는 활동이다.",
+      "definition": "an activity pursued for enjoyment outside one’s main occupation",
+      "literal": "본업 이외에 즐거움을 위해 하는 활동",
+      "natural": "일과 별개로 즐기는 취미"
+    },
+    {
+      "id": "final-word:850000080",
+      "section": "APPENDIX",
+      "word": "avuncular",
+      "gloss": "삼촌 같은",
+      "pos": "adj",
+      "prefix": "His ",
+      "target": "avuncular",
+      "suffix": " tone made the advice sound less like an order.",
+      "swaps": [
+        "warm and kindly",
+        "uncle-like"
+      ],
+      "ko": "삼촌처럼 다정한 그의 말투 덕분에 조언이 명령처럼 들리는 느낌이 덜했다.",
+      "why": "평가하는 대상은 tone이다. less like는 명령 같은 느낌이 줄었다는 비교다. 조언 내용 자체가 변했다거나 그가 듣는 사람의 삼촌이라는 뜻은 아니다.",
+      "definition": "showing the friendly concern of a kindly uncle",
+      "literal": "다정한 삼촌같이 친근한 관심을 보이는",
+      "natural": "삼촌처럼 살갑게 대하는"
+    },
+    {
+      "id": "final-word:850000081",
+      "section": "APPENDIX",
+      "word": "axiomatic",
+      "gloss": "자명한",
+      "pos": "adj",
+      "prefix": "What once seemed ",
+      "target": "axiomatic",
+      "suffix": " is now open to debate.",
+      "swaps": [
+        "self-evident",
+        "beyond question"
+      ],
+      "ko": "한때 자명해 보였던 것이 지금은 논쟁의 대상이 됐다.",
+      "why": "once와 now가 판단 시점을 가른다. seemed는 당시 사람들의 인식이다. 논쟁이 시작됐다고 해서 그 명제가 거짓으로 판명된 것은 아니다.",
+      "definition": "treated as true without requiring further proof",
+      "literal": "추가 증명이 필요 없는 참으로 받아들여지는",
+      "natural": "증명할 필요도 없이 당연시되는"
+    },
+    {
+      "id": "final-word:850010026",
+      "section": "APPENDIX",
+      "word": "accouter",
+      "gloss": "장비를 갖추다",
+      "pos": "v",
+      "prefix": "The guide ",
+      "target": "accoutered the hikers with",
+      "suffix": " waterproof gear before the trek.",
+      "swaps": [
+        "equipped the hikers with",
+        "outfitted the hikers with"
+      ],
+      "ko": "안내인은 산행 전에 등산객들에게 방수 장비를 갖춰 주었다.",
+      "why": "accouter A with B에서 A는 장비를 받는 사람, B는 지급한 물건이다. 장비를 준 주체는 guide다. 등산객들이 안내인에게 장비를 건넨 것이 아니다.",
+      "definition": "to provide someone with gear for a particular purpose",
+      "literal": "특정 목적에 필요한 장비를 누군가에게 제공하다",
+      "natural": "필요한 장비를 갖춰 주다"
+    },
+    {
+      "id": "final-word:850010044",
+      "section": "APPENDIX",
+      "word": "adjuration",
+      "gloss": "엄숙한 간청",
+      "pos": "n",
+      "prefix": "The judge ended with ",
+      "target": "an adjuration",
+      "suffix": " to put prejudice aside.",
+      "swaps": [
+        "a solemn plea",
+        "an earnest appeal"
+      ],
+      "ko": "판사는 편견을 내려놓으라는 엄숙한 당부로 말을 맺었다.",
+      "why": "to 이하가 당부의 내용이다. 말하는 사람이 판사라고 해서 호소가 곧 법적 명령이 되는 건 아니다. order는 따를 의무까지 부각한다.",
+      "definition": "a solemn appeal urging someone to act",
+      "literal": "누군가에게 행동을 촉구하는 엄숙한 호소",
+      "natural": "간절하고 엄숙한 당부"
+    },
+    {
+      "id": "final-word:850010047",
+      "section": "APPENDIX",
+      "word": "adventitious",
+      "gloss": "우연히 생긴",
+      "pos": "adj",
+      "prefix": "The discovery was ",
+      "target": "adventitious",
+      "suffix": ": a mislabeled sample had led the team to it.",
+      "swaps": [
+        "accidental",
+        "unplanned"
+      ],
+      "ko": "발견은 우연이었다. 표본에 잘못 붙인 이름표가 연구진을 그 발견으로 이끌었다.",
+      "why": "잘못 붙은 표지가 계획 밖의 계기다. 우연이라는 말은 발견 경위에 붙는다. 발견이 틀렸다거나 유익했다는 평가는 들어 있지 않다.",
+      "definition": "arising by chance rather than by design",
+      "literal": "계획에 의하지 않고 우연히 생기는",
+      "natural": "뜻하지 않게 생긴"
+    },
+    {
+      "id": "final-word:850010073",
+      "section": "APPENDIX",
+      "word": "amphitheater",
+      "gloss": "원형 극장",
+      "pos": "n",
+      "prefix": "The troupe performed in ",
+      "target": "an open-air amphitheater",
+      "suffix": " with spectators on all sides.",
+      "swaps": [
+        "an outdoor arena with tiered seats",
+        "an outdoor theater in the round"
+      ],
+      "ko": "극단은 사방을 관객이 둘러싼 야외 원형 극장에서 공연했다.",
+      "why": "on all sides는 관객의 배치를, open-air는 지붕이 없는 환경을 말한다. 야외라는 정보만으로는 무대를 둘러싼 구조를 설명하지 못한다.",
+      "definition": "a performance space with rising rows of seats around a central area",
+      "literal": "중앙 공간 둘레로 좌석이 계단식으로 높아지는 공연장",
+      "natural": "가운데 무대를 둘러앉는 원형 극장"
+    },
+    {
+      "id": "final-word:850010081",
+      "section": "APPENDIX",
+      "word": "animadversion",
+      "gloss": "비난",
+      "pos": "n",
+      "prefix": "The editor cut ",
+      "target": "a harsh animadversion",
+      "suffix": " on the author's motives but kept the factual corrections.",
+      "swaps": [
+        "a pointed criticism",
+        "a scathing comment"
+      ],
+      "ko": "편집자는 저자의 동기를 매섭게 비난한 대목은 덜어 내고 사실관계를 바로잡은 부분은 남겼다.",
+      "why": "on 뒤의 motives가 비판 대상이다. 지운 것은 동기를 공격한 말이지 사실 오류를 지적한 내용 전부가 아니다. observation만으로는 비난의 어조가 빠진다.",
+      "definition": "a remark expressing sharp disapproval",
+      "literal": "강한 못마땅함을 드러내는 발언",
+      "natural": "날 선 비판 한마디"
+    },
+    {
+      "id": "final-word:850010085",
+      "section": "APPENDIX",
+      "word": "annotate",
+      "gloss": "주석을 달다",
+      "pos": "v",
+      "prefix": "To explain obsolete terms, the editor ",
+      "target": "annotated the letters",
+      "suffix": " without changing a word.",
+      "swaps": [
+        "added notes to the letters",
+        "supplied glosses for the letters"
+      ],
+      "ko": "편집자는 옛말을 설명하려고 편지 원문을 한 글자도 바꾸지 않고 주석을 달았다.",
+      "why": "without changing이 원문 보존을 못 박는다. 낡은 표현을 새 표현으로 바꾸는 현대화가 아니라 원래 표현 옆에 풀이를 더한 것이다.",
+      "definition": "to add explanatory notes to a text",
+      "literal": "글에 설명을 위한 메모를 덧붙이다",
+      "natural": "원문에 주석을 달다"
+    },
+    {
+      "id": "final-word:850010088",
+      "section": "APPENDIX",
+      "word": "anoint",
+      "gloss": "임명하다",
+      "pos": "v",
+      "prefix": "The founder ",
+      "target": "anointed Lee as",
+      "suffix": " her successor, but the board had yet to vote.",
+      "swaps": [
+        "designated Lee as",
+        "named Lee as"
+      ],
+      "ko": "창업자는 이 씨를 후계자로 지목했지만 이사회 표결은 아직 남아 있었다.",
+      "why": "지목한 사람은 창업자이고 표결할 주체는 이사회다. as 뒤에는 맡길 역할이 온다. 지목을 이사회의 최종 인준으로 읽으면 절차를 한 단계 앞당긴다.",
+      "definition": "to select and publicly endorse someone for a role",
+      "literal": "어떤 역할을 맡을 사람을 골라 공개적으로 지지하다",
+      "natural": "후임 등으로 공식 지목하다"
+    },
+    {
+      "id": "final-word:850010089",
+      "section": "APPENDIX",
+      "word": "anonymity",
+      "gloss": "익명성",
+      "pos": "n",
+      "prefix": "The witness agreed to speak ",
+      "target": "on condition of anonymity",
+      "suffix": ".",
+      "swaps": [
+        "provided the witness's name and identity remained confidential",
+        "only if the witness's identity was kept secret"
+      ],
+      "ko": "증인은 신원을 밝히지 않는 조건으로 발언에 동의했다.",
+      "why": "비공개 대상은 발언자의 신원이다. 발언 내용까지 보도할 수 없다는 뜻은 아니다. on condition of는 이 조건이 충족되어야 말하겠다는 뜻이다.",
+      "definition": "the state of not having one's identity disclosed",
+      "literal": "자신의 신원이 드러나지 않는 상태",
+      "natural": "누구인지 밝혀지지 않는 익명성"
+    },
+    {
+      "id": "final-word:850010090",
+      "section": "APPENDIX",
+      "word": "antagonistic",
+      "gloss": "적대적인",
+      "pos": "adj",
+      "prefix": "Once friendly, the two groups became ",
+      "target": "openly antagonistic toward",
+      "suffix": " each other, trading insults in public.",
+      "swaps": [
+        "openly hostile to",
+        "visibly hostile toward"
+      ],
+      "ko": "한때 우호적이던 두 집단은 공개적으로 모욕을 주고받을 만큼 서로에게 노골적인 적대감을 드러냈다.",
+      "why": "each other는 적대감이 양쪽으로 향함을 보여 준다. 단순히 의견이 갈린다는 말보다 강하다. 공개적인 모욕이 그 강도를 뒷받침한다.",
+      "definition": "showing hostility or active opposition",
+      "literal": "적의나 적극적인 반대를 보이는",
+      "natural": "적대감을 드러내는"
+    },
+    {
+      "id": "final-word:850010091",
+      "section": "APPENDIX",
+      "word": "antecede",
+      "gloss": "선행하다",
+      "pos": "v",
+      "prefix": "The first complaints ",
+      "target": "anteceded",
+      "suffix": " the policy change by six months.",
+      "swaps": [
+        "preceded",
+        "came before"
+      ],
+      "ko": "첫 민원은 정책이 바뀌기 여섯 달 전에 들어왔다.",
+      "why": "주어인 민원이 먼저이고 목적어인 정책 변경이 나중이다. by six months는 두 시점의 간격이다. 민원 때문에 정책을 바꿨다는 인과는 별도 근거가 필요하다.",
+      "definition": "to occur earlier in time than something else",
+      "literal": "다른 일보다 시간상 먼저 일어나다",
+      "natural": "시간상 앞서다"
+    },
+    {
+      "id": "final-word:850010094",
+      "section": "APPENDIX",
+      "word": "anthropomorphic",
+      "gloss": "의인화된",
+      "pos": "adj",
+      "prefix": "The fable features ",
+      "target": "anthropomorphic animals",
+      "suffix": " that hold elections and debate laws.",
+      "swaps": [
+        "personified animals",
+        "animals with human traits"
+      ],
+      "ko": "그 우화에는 선거를 치르고 법을 두고 토론하는 의인화된 동물들이 나온다.",
+      "why": "동물이 사람의 사회적 행동을 한다는 점이 단서다. 사람이 동물처럼 행동하는 반대 방향이 아니다. 우화 속 설정이지 실제 생태에 대한 주장이 아니다.",
+      "definition": "portraying something nonhuman as having human traits",
+      "literal": "사람이 아닌 것을 인간의 특성을 지닌 것으로 그리는",
+      "natural": "사람처럼 행동하도록 의인화한"
+    },
+    {
+      "id": "final-word:850010095",
+      "section": "APPENDIX",
+      "word": "anticlimax",
+      "gloss": "맥 빠지는 결말",
+      "pos": "n",
+      "prefix": "After months of suspense, the abrupt ending felt like ",
+      "target": "an anticlimax",
+      "suffix": ".",
+      "swaps": [
+        "a letdown",
+        "a disappointing finish"
+      ],
+      "ko": "몇 달 동안 긴장하며 기다렸는데 갑자기 끝나 버려 맥이 빠졌다.",
+      "why": "앞서 커진 기대와 실제 결말의 낙차가 핵심이다. abrupt는 갑작스럽다는 말이라 그것만으로 실망까지 뜻하지는 않는다.",
+      "definition": "a disappointing letdown after mounting expectations",
+      "literal": "기대가 높아진 뒤 찾아오는 실망스러운 허탈감",
+      "natural": "잔뜩 기대했다가 맥이 빠지는 결말"
     }
   ]
 }
