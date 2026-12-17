@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 06:05 KST · A L38 누적 문맥 해설 후보 112개 · BLOCKED
+
+- 기준 61345f146e36359ee1dfc62283d75222935e7357, 잠금 35156/87186. 운영 193fca823f7b6606bb4f966b77d052561dccdb2c / Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d 유지. V501·V601·APPENDIX 001/002 각 10개 추가. L36·L37 포함 누적본만 사용: output/dec18-L38-candidate.json (SHA256 5bfe3c6f69a6938e2e4d48c4a8a18b89bec3deee56d7cedd43993f5126df77ed), output/dec18-L38-dispositions.json.
+- node --max-old-space-size=768 --import tsx output/dec18-L38-preview.cjs exit 0: 기존 L37 보존, 프로세스 내 OEWN 112개 뜻 ID·품사 대조, getContextSwap 예상 306/312/329/400, 고유 1205·남은 3728, 예문 3615 중복 없음. 운영 고유 1093·남은 3840. 앱·정답·기록 미변경.
+- 자원 검사 exit 2: 1383 MiB physical / 15158.8515625 MiB commit. 둘 다 3072 MiB 이상이면 해시·기준·소유권 대조 후 L38만 data/context-swaps.json에 추가, tests/public-book-v301.test.ts 수 갱신 → 영향·전체·보안·새 빌드/감사·격리 화면·배포/운영 확인. 미실시. 다음 검토: study-05579·study-08610·final-word:850000344·final-word:850010356.
+
 ### 2026-12-18 04:55 KST · A L37 누적 문맥 해설 후보 72개 · BLOCKED
 
 - 기준 2f55a25811deca2769a1445edd71d4a4974240ec, 잠금 30760/27782. 운영 193fca823f7b6606bb4f966b77d052561dccdb2c / Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d 유지. V501·V601·APPENDIX 001/002 각 8개 추가. **L36 40개 포함 누적본만 사용**: output/dec18-L37-candidate.json (SHA256 2bd2ccbda16cec90766e19fc2bb5396ce6f6a1a7f69532c9b72f1504e773f51b), output/dec18-L37-dispositions.json.
