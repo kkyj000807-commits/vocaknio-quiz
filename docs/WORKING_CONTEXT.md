@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 22:24 KST · A L45 DEPLOYED / L46 별도 후보
+
+- 잠금 PID 32952 세션 38074. 7094bc9 → f139937c4916060604e3e1d7a8f764ad6b3ed94b → Pages ebff55dde03cc95590c7bc4313d2563706930e29, Actions 50304107241 성공. data/context-swaps.json·tests/public-book-v301.test.ts 및 기존 A 상태 문서. 416개 반영, florid·expedience·disservice·compliant·condescend 보정. 과거 후보 재추가 금지. 원뜻·채점·기록 불변. V501/V601/001/002 382/1395 388/1654 405/800 476/1439; 1509/4933 unique; 3424 remaining.
+- git diff --check, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, pnpm security:audit(0건), node scripts/verify-project.mjs(1040 PASS, 1 skip), output/dec18-L45-pages.cjs approved(새 빌드/감사 포함) exit 0. 운영 clean 1.0/1.29, 자산 9개 일치. 360px 44개 각 로컬·공개, 격리 V301 응답·업데이트 복원 3종 및 회전 PASS. 실제 기기·마스터 DB 동기화 미확인.
+- L46 candidate only: output/dec18-L46-{candidate,dispositions}.json. node --max-old-space-size=480 --import tsx output/dec18-L41-preview.cjs 46 exit 0, 12 additional projected 1521/4933. Recheck eligibility, integrate only against exact L45 data blob, test, release. Next review study-05753 / study-08727 / final-word:850000527 / final-word:850010479; retain holds.
+
 ### 2026-12-18 13:59 KST · A L45 재개 점검 · BLOCKED
 
 - 7094bc9 (HEAD~11 = 운영 193fca8), 잠금 PID 37576/세션 59696. git diff --check, 실제 로컬 JSON = 기준 + L45 416개 1회 및 getContextSwap 카드 대조(node --max-old-space-size=480 --import tsx -e) exit 0. V501 382/1395, V601 388/1654, 001 405/800, 002 476/1439. 고유 1509/4933, 미연결 3424. 기존 선별 큐 유지, study-08233 학술원/회원 뜻 불일치는 연결 제외.

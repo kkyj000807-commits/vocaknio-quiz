@@ -28674,6 +28674,234 @@
       "definition": "to waste time instead of getting on with a task",
       "literal": "할 일을 진행하는 대신 시간을 허비하다",
       "natural": "꾸물거리며 시간을 보내다"
+    },
+    {
+      "id": "study-05749",
+      "section": "V501",
+      "word": "grand",
+      "gloss": "[속어·단복수 같음] 천 달러 / [속어][단・복수 같음] 천달러 grand jury : 대배심 (중죄에 관해 재판회부 여부를 결정하며 비공개를 원칙으로 / 웅장한, 당당한; 인상적인, 저명한; 상류 사회의",
+      "pos": "adj",
+      "prefix": "The station’s ",
+      "target": "grand",
+      "suffix": " entrance towered over the square, its marble columns rising six stories.",
+      "swaps": [
+        "imposing",
+        "monumental"
+      ],
+      "ko": "역의 웅장한 입구가 광장 위로 우뚝 솟아 있었고 대리석 기둥은 6층 높이까지 뻗어 있었다.",
+      "why": "towered over와 six stories가 규모를 보여 준다. imposing은 보는 사람을 압도하는 인상, monumental은 기념비처럼 거대한 규모를 살린다. 여기서는 entrance를 꾸미는 형용사라서 금액 단위가 아니다.",
+      "definition": "impressive because of great size or scale",
+      "literal": "크기나 규모가 대단해 강한 인상을 주는",
+      "natural": "규모가 크고 웅장한"
+    },
+    {
+      "id": "study-05752",
+      "section": "V501",
+      "word": "gubernatorial",
+      "gloss": "주지사의",
+      "pos": "adj",
+      "prefix": "The state legislature passed the bill and sent it on for ",
+      "target": "gubernatorial",
+      "suffix": " approval.",
+      "swaps": [
+        "the governor’s",
+        "the state governor’s"
+      ],
+      "ko": "주 의회는 법안을 통과시킨 뒤 주지사의 승인을 받기 위해 법안을 넘겼다.",
+      "why": "통과시킨 쪽은 의회, 승인을 요청받은 쪽은 주지사다. the governor’s는 승인권자를 소유격으로 드러내고 state를 넣으면 관할 단위도 명시한다. for approval은 목적이지 승인이 났다는 뜻은 아니다.",
+      "definition": "connected with a governor or the office of governor",
+      "literal": "주지사 또는 그 직책과 관련된",
+      "natural": "주지사의 직무나 권한에 관한"
+    },
+    {
+      "id": "study-05757",
+      "section": "V501",
+      "word": "go-slow",
+      "gloss": "태업",
+      "pos": "n",
+      "prefix": "To protest the pay cut, the union organized a ",
+      "target": "go-slow",
+      "suffix": ": workers stayed at their posts but deliberately assembled fewer units per hour.",
+      "swaps": [
+        "work slowdown",
+        "deliberate slowdown in production"
+      ],
+      "ko": "노조는 임금 삭감에 항의해 태업을 벌였다. 노동자들은 자리를 지키되 시간당 조립 수량을 일부러 줄였다.",
+      "why": "stayed at their posts는 계속 일했다는 단서다. work slowdown은 속도가 느려진 현상에, deliberate slowdown in production은 생산 속도를 일부러 낮췄다는 점에 초점을 둔다. 주문 감소로 저절로 일어난 둔화가 아니다.",
+      "definition": "a protest in which workers deliberately work more slowly without stopping altogether",
+      "literal": "일을 완전히 멈추지 않고 일부러 더 느리게 일하는 항의 행동",
+      "natural": "일터에 남아 작업 속도를 의도적으로 늦추는 태업"
+    },
+    {
+      "id": "study-08724",
+      "section": "V601",
+      "word": "educe",
+      "gloss": "(잠재력 등을) 끌어내다",
+      "pos": "v",
+      "prefix": "The music teacher used improvisation to ",
+      "target": "educe",
+      "suffix": " a talent for melody that her quietest pupil had never shown in class.",
+      "swaps": [
+        "draw out",
+        "bring out"
+      ],
+      "ko": "음악 교사는 가장 말수가 적은 제자가 수업에서 한 번도 드러내지 않았던 선율 감각을 끌어내려고 즉흥 연주를 활용했다.",
+      "why": "끌어내는 주체는 교사이고 재능을 지닌 사람은 제자다. draw out은 능력을 유도해 끌어내는 과정에, bring out은 그 능력이 드러나게 하는 데 초점을 둔다. never shown은 보여 준 적이 없다는 말이지 재능이 없었다는 뜻이 아니다.",
+      "definition": "to draw out an ability or quality that is present but not yet apparent",
+      "literal": "이미 있지만 아직 뚜렷이 보이지 않는 능력이나 자질을 끌어내다",
+      "natural": "숨어 있던 재능이나 자질이 드러나게 하다"
+    },
+    {
+      "id": "study-08725",
+      "section": "V601",
+      "word": "effigy",
+      "gloss": "(풍자, 조롱 목적으로 만든) 인물 인형 / (나무·돌로 만든) 상, 인형",
+      "pos": "n",
+      "prefix": "The protesters carried a life-size straw ",
+      "target": "effigy",
+      "suffix": " of the minister through the streets before setting it on fire.",
+      "swaps": [
+        "figure",
+        "likeness"
+      ],
+      "ko": "시위대는 장관의 모습을 본뜬 실물 크기의 짚 인형을 들고 거리를 행진한 뒤 그 인형에 불을 붙였다.",
+      "why": "of the minister는 누구를 본떴는지, straw는 재료가 무엇인지 알려 준다. figure는 사람 모양의 물체를, likeness는 실제 인물과 닮게 만든 모습을 강조한다. it은 장관이 아니라 인형이다.",
+      "definition": "a model of a person, often used to express opposition to that person",
+      "literal": "어떤 사람에 대한 반대를 나타내는 데 흔히 쓰이는 그 사람의 모형",
+      "natural": "특정 인물을 본떠 만든 인형이나 모형"
+    },
+    {
+      "id": "study-08726",
+      "section": "V601",
+      "word": "egotism",
+      "gloss": "자기중심벽; 자기 과잉 / 자기중심주의, 자만(=self-conceit)",
+      "pos": "n",
+      "prefix": "His ",
+      "target": "egotism",
+      "suffix": " showed whenever he described the team’s discoveries as his own and barely mentioned his colleagues.",
+      "swaps": [
+        "self-centeredness",
+        "inflated sense of his own importance"
+      ],
+      "ko": "팀이 발견한 것을 자기 혼자 이룬 성과처럼 이야기하며 동료들은 거의 언급하지 않을 때마다 그의 자만이 드러났다.",
+      "why": "the team’s와 his own이 실제 주체와 그가 내세운 주체를 가른다. self-centeredness는 자신에게만 관심을 쏟는 태도, inflated sense of his own importance는 제 중요성을 부풀리는 자만에 가깝다. 단순한 자신감으로는 동료의 기여를 지운 행동이 설명되지 않는다.",
+      "definition": "an exaggerated belief in one's own importance",
+      "literal": "자신의 중요성에 대한 과장된 믿음",
+      "natural": "자신을 지나치게 대단하게 여기는 자만"
+    },
+    {
+      "id": "final-word:850000528",
+      "section": "APPENDIX",
+      "word": "odyssey",
+      "gloss": "긴 모험 여행",
+      "pos": "n",
+      "prefix": "What began as a weekend sailing trip turned into a six-month ",
+      "target": "odyssey",
+      "suffix": " involving two shipwrecks and a rescue at sea.",
+      "swaps": [
+        "adventure",
+        "journey full of unexpected turns"
+      ],
+      "ko": "주말에 잠깐 배를 타러 나섰다가 두 번이나 난파를 겪고 바다에서 구조되는 등 여섯 달에 걸친 모험을 하게 됐다.",
+      "why": "weekend와 six-month의 대비가 기간을, 두 차례의 난파와 구조가 우여곡절을 보여 준다. adventure는 모험에, journey full of unexpected turns는 예상 밖의 사건이 이어진 여정에 초점을 둔다. 단순히 이동 거리가 멀다는 뜻이 아니다.",
+      "definition": "a long journey marked by adventures or difficulties",
+      "literal": "모험이나 어려움이 두드러지는 긴 여행",
+      "natural": "온갖 우여곡절을 겪는 긴 모험 여행"
+    },
+    {
+      "id": "final-word:850000529",
+      "section": "APPENDIX",
+      "word": "officious",
+      "gloss": "참견하기 좋아하는",
+      "pos": "adj",
+      "prefix": "An ",
+      "target": "officious",
+      "suffix": " guest kept telling the hosts where to seat people, though no one had asked for his advice.",
+      "swaps": [
+        "intrusive",
+        "overbearing"
+      ],
+      "ko": "아무도 조언을 구하지 않았는데 참견하기 좋아하는 손님 한 명이 주최자들에게 사람들을 어디에 앉히라고 자꾸 지시했다.",
+      "why": "정작 자리를 정할 사람은 hosts인데 guest가 지시한다. intrusive는 남의 일에 끼어드는 점, overbearing은 자기 뜻을 강하게 밀어붙이는 태도를 강조한다. official처럼 정식 권한이 있다는 뜻이 아니다.",
+      "definition": "too eager to interfere in other people’s affairs or give unwanted advice",
+      "literal": "남의 일에 끼어들거나 원치 않는 조언을 하는 데 지나치게 열성적인",
+      "natural": "나서서 이래라저래라 참견하기 좋아하는"
+    },
+    {
+      "id": "final-word:850000530",
+      "section": "APPENDIX",
+      "word": "olfactory",
+      "gloss": "후각의",
+      "pos": "adj",
+      "prefix": "The bats located ripe fruit by following ",
+      "target": "olfactory",
+      "suffix": " cues even when they could not see its color.",
+      "swaps": [
+        "scent-based",
+        "odor-related"
+      ],
+      "ko": "박쥐들은 과일의 색이 보이지 않을 때도 냄새를 단서로 익은 과일을 찾아냈다.",
+      "why": "cues는 과일을 찾는 단서이고, 색이 보이지 않았다는 말이 시각과 후각을 대비시킨다. scent-based는 냄새를 단서로 삼았음을, odor-related는 그 단서가 냄새와 관련됨을 나타낸다. 냄새가 좋거나 나쁘다는 평가는 없다.",
+      "definition": "connected with the ability to smell",
+      "literal": "냄새를 맡는 능력과 관련된",
+      "natural": "후각의"
+    },
+    {
+      "id": "final-word:850010478",
+      "section": "APPENDIX",
+      "word": "debacle",
+      "gloss": "대실패",
+      "pos": "n",
+      "prefix": "The defending champions’ season ended in a ",
+      "target": "debacle",
+      "suffix": ": they lost the final 8–0.",
+      "swaps": [
+        "crushing defeat",
+        "humiliating loss"
+      ],
+      "ko": "지난 대회 우승팀은 결승전에서 8 대 0으로 참패하며 시즌을 마쳤다.",
+      "why": "콜론 뒤의 8 대 0이 실패의 정도를 보여 준다. crushing defeat는 압도적인 점수 차에, humiliating loss는 우승팀이 당한 치욕에 초점을 둔다. 단순히 결승에서 졌다는 말보다 강하다.",
+      "definition": "a disastrous failure or an overwhelming defeat",
+      "literal": "참담한 실패 또는 압도적인 패배",
+      "natural": "일이 완전히 틀어진 대실패, 경기에서의 참패"
+    },
+    {
+      "id": "final-word:850010480",
+      "section": "APPENDIX",
+      "word": "debilitate",
+      "gloss": "쇠약하게 하다",
+      "pos": "v",
+      "prefix": "A prolonged fever can ",
+      "target": "debilitate",
+      "suffix": " even a trained athlete, making it hard to climb a single flight of stairs.",
+      "swaps": [
+        "weaken",
+        "sap the strength of"
+      ],
+      "ko": "열이 오래 지속되면 훈련된 운동선수조차 계단 한 층을 오르기 힘들 만큼 쇠약해질 수 있다.",
+      "why": "열이 힘을 빼앗는 원인이고 운동선수는 그 영향을 받는 대상이다. weaken은 약해지는 변화를, sap the strength of는 기력이 빠지는 과정을 강조한다. can이 있으므로 반드시 그렇게 된다는 말은 아니다.",
+      "definition": "to make someone weak or less able to function",
+      "literal": "누군가를 약하게 하거나 활동 능력을 떨어뜨리다",
+      "natural": "기력을 떨어뜨려 몸을 쇠약하게 하다"
+    },
+    {
+      "id": "final-word:850010481",
+      "section": "APPENDIX",
+      "word": "debunk",
+      "gloss": "허구임을 밝히다",
+      "pos": "v",
+      "prefix": "The historians used a dated record of a grain shipment across the border to ",
+      "target": "debunk",
+      "suffix": " the myth that no goods had crossed it that year.",
+      "swaps": [
+        "disprove",
+        "expose the falsity of"
+      ],
+      "ko": "역사가들은 날짜가 적힌 곡물의 국경 통과 기록을 근거로 그해 국경을 넘은 물품이 전혀 없었다는 통념이 허구임을 밝혔다.",
+      "why": "no goods는 단 한 건도 없었다는 주장이다. 곡물 한 건만 확인돼도 이 주장은 무너진다. disprove는 틀렸음을 입증하는 데, expose the falsity of는 사실로 믿던 이야기의 허구성을 드러내는 데 초점을 둔다. 단지 의문을 제기한 것보다 강하다.",
+      "definition": "to show that a widely accepted belief or claim is false",
+      "literal": "널리 받아들여진 믿음이나 주장이 거짓임을 보이다",
+      "natural": "사람들이 사실로 믿던 이야기의 허구를 밝혀내다"
     }
   ]
 }
