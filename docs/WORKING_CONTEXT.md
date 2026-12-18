@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-19 00:37:21 KST · A L47 DEPLOYED / L48 preview only
+
+- PID/session 29188/35765, 3f89f8fea73c615863fefd0a9c9c348f678d02f9 → 47bbcd32e2ca78b50141c02c4a1415135b7affb3 → Pages 8f8f6395f5269c4d4ac26f5452744190be6757ac, Actions 50328292188 success. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md. V501 V601 APPENDIX 001/002: 7 new contextual lessons + 10 explanatory contrasts only. No answer, storage or textbook edits. 386/1395 392/1654 410/800 482/1439; unique 1528/4933, remaining 3405.
+- exit 0: git diff --check; prior plus candidate equality; node scripts/run-tests.mjs tests/public-book-v301.test.ts; pnpm exec eslint tests/public-book-v301.test.ts; pnpm security:audit (0); node scripts/verify-project.mjs (1040 pass 1 skipped); node --max-old-space-size=480 --import tsx output/dec19-L48-preview.cjs 48 (first exit 1 undercounted 2 shared IDs, cross-check registry + explicit ID assertion, exit 0, 4608 distinct sentences); node output/dec18-L47-pages.cjs 47bbcd32e2ca78b50141c02c4a1415135b7affb3 3f89f8fea73c615863fefd0a9c9c348f678d02f9 76129d56828b4787c1035ce557f70bc9f56b0a6a output/dec18-L47-web approved 29188 incl production build + audit, V301 3 Chromium viewports upgrade and tablet rotation, 17 cards each local/public at 360 px, release and 9 assets. https://kkyj000807-commits.github.io/vocaknio-quiz/ 1.0/1.29 sourceDirty=false builtAt=2026-12-18T15:31:17.922Z. NOT_VERIFIED: physical Safari/Samsung, SSOT, L48 production.
+- L48 local-only output/dec19-L48-{candidate,dispositions}.json; sha256 8a82db8bfa357987d0b782f16c90f12daa155afcb68d95e8768e123d6177f466 base 1b88d1b27e84c159779ddf9e70e25d50f4fc1562. 8 unique, 10 links (2/2/2/4 incl shared 850000136 + 850000178); projected 1536/4933. Review study-05759 / study-08733 / final-word:850000139 / final-word:850010099, retain source holds.
+
 ### 2026-12-18 23:34:53 KST · A L46 DEPLOYED / L47 preview only
 
 - PID/session 11676/26345, f139937 → 3f89f8fea73c615863fefd0a9c9c348f678d02f9 → Pages 76129d56828b4787c1035ce557f70bc9f56b0a6a, Actions 50316614233 success. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md. V501 / V601 / APPENDIX 001 / 002 study-only +3 each, no change to learner data or scoring. 385/1395 391/1654 408/800 479/1439; 1521/4933 unique, 3412 without dedicated card.

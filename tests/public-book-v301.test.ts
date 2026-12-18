@@ -28,12 +28,17 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
 
   const linked = new Set<string>();
   const examples = new Set<string>();
-  for (const [rangeId, count] of [['v501',386], ['v601',392], ['final-001',410], ['final-002',482]] as const) {
+  for (const [rangeId, count] of [['v501',388], ['v601',394], ['final-001',412], ['final-002',486]] as const) {
     const scope = { rangeId, concept: '', bookmarksOnly: false, includeMastered: false, query: '' };
     const cards = getWordbookPracticeItems(scope, new Set(), null);
     const lessons = cards.filter(item => getContextSwap(item));
     console.log('Context links', rangeId, lessons.length, '/', cards.length);
     assert.equal(lessons.length, count);
+    if (rangeId === 'final-001' || rangeId === 'final-002') {
+      for (const id of ['final-word:850000136', 'final-word:850000178']) {
+        assert.equal(lessons.filter(item => getContextSwap(item)?.id === id).length, 1);
+      }
+    }
     for (const card of lessons) {
       const row = getContextSwap(card)!;
       assert.equal(row.gloss, card.k);

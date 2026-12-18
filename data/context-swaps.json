@@ -29035,6 +29035,158 @@
       "definition": "a deterioration in moral standards",
       "literal": "도덕적 기준이 나빠지는 현상",
       "natural": "도덕적 타락과 퇴폐"
+    },
+    {
+      "id": "study-05758",
+      "section": "V501",
+      "word": "slowdown",
+      "gloss": "경기침체; 태업(怠業)",
+      "pos": "n",
+      "prefix": "Workers staged a ",
+      "target": "slowdown",
+      "suffix": " at the plant, assembling five units an hour instead of ten while staying on the job.",
+      "swaps": [
+        "deliberate reduction in output",
+        "protest by working more slowly"
+      ],
+      "ko": "노동자들은 공장에서 일을 멈추지 않고 시간당 열 개 만들던 것을 다섯 개만 만들며 태업을 벌였다.",
+      "why": "staged와 staying on the job을 함께 보자. deliberate reduction in output은 생산량을 일부러 줄인 결과를, protest by working more slowly는 작업 속도를 늦춰 항의한 방식을 가리킨다. 일을 계속했으므로 전면 파업이 아니며 경제 전반의 침체를 말하지도 않는다.",
+      "definition": "a protest in which employees deliberately work more slowly than usual",
+      "literal": "노동자들이 평소보다 의도적으로 더 느리게 일하는 항의 행동",
+      "natural": "작업 속도를 일부러 늦추는 태업"
+    },
+    {
+      "id": "study-05761",
+      "section": "V501",
+      "word": "greenback",
+      "gloss": "미국 달러 지폐 / 〈미·속어〉 달러지폐",
+      "pos": "n",
+      "prefix": "The cashier held the ",
+      "target": "greenback",
+      "suffix": " up to the light to check its watermark.",
+      "swaps": [
+        "dollar bill",
+        "US banknote"
+      ],
+      "ko": "계산원은 숨겨진 무늬를 확인하려고 미국 달러 지폐를 빛에 비춰 봤다.",
+      "why": "held ... up to the light가 손에 쥘 수 있는 물건임을 보여 준다. dollar bill은 일상적인 표현이고 US banknote는 어떤 나라의 지폐인지 명시한다. 이 문장에서는 환율 기사에 나오는 달러화의 가치나 동전을 가리키지 않는다.",
+      "definition": "an informal name for a US banknote",
+      "literal": "미국 지폐를 부르는 비격식 명칭",
+      "natural": "미국 달러 지폐를 일상적으로 이르는 말"
+    },
+    {
+      "id": "study-08731",
+      "section": "V601",
+      "word": "ellipse",
+      "gloss": "타원 / 타원궤도",
+      "pos": "n",
+      "prefix": "The planet traces ",
+      "target": "an ellipse",
+      "suffix": " around its star, moving closer to it and then farther away.",
+      "swaps": [
+        "an elliptical orbit",
+        "an oval path"
+      ],
+      "ko": "행성은 별에 가까워졌다가 다시 멀어지며 그 별 주위를 타원 궤도로 돈다.",
+      "why": "traces의 목적어는 행성이 그리는 경로다. an elliptical orbit은 궤도의 모양을 정확하게 나타낸다. an oval path는 생김새를 쉽게 풀어 쓴 말로, 타원처럼 보이는 모든 곡선이 수학적 타원인 것은 아니다.",
+      "definition": "a closed curve on which the sum of the distances to two fixed points is constant",
+      "literal": "두 고정점까지의 거리의 합이 일정한 닫힌 곡선",
+      "natural": "두 초점까지의 거리의 합이 어느 점에서나 같은 타원"
+    },
+    {
+      "id": "study-08732",
+      "section": "V601",
+      "word": "ellipsis",
+      "gloss": "생략 / 생략부호",
+      "pos": "n",
+      "prefix": "“Mia chose tea and Luis coffee” illustrates ",
+      "target": "ellipsis",
+      "suffix": " in the second clause.",
+      "swaps": [
+        "the omission of a repeated verb",
+        "the use of a shortened construction"
+      ],
+      "ko": "‘미아는 차를, 루이스는 커피를 골랐다’는 두 번째 절에서 동사가 생략된 예다.",
+      "why": "Luis [chose] coffee로 복원한다. the omission of a repeated verb는 무엇이 빠졌는지, the use of a shortened construction은 그 결과 문장이 짧아졌다는 점을 말한다. chose만 두 절에 공유되고 선택하는 사람과 음료는 각각 다르다. 점 세 개를 가리키는 용법도 아니다.",
+      "definition": "the omission of words that a reader can supply from the surrounding text",
+      "literal": "독자가 주변 글에서 복원할 수 있는 낱말의 생략",
+      "natural": "앞뒤 문맥으로 알 수 있는 말을 되풀이하지 않고 빼는 것"
+    },
+    {
+      "id": "final-word:850000136",
+      "section": "APPENDIX",
+      "word": "clairvoyant",
+      "gloss": "투시력이 있는",
+      "pos": "adj",
+      "prefix": "The performer claimed to be ",
+      "target": "clairvoyant",
+      "suffix": ", yet failed to name the object inside a sealed box.",
+      "swaps": [
+        "psychic",
+        "able to perceive hidden objects"
+      ],
+      "ko": "그 공연자는 투시력이 있다고 주장했지만 밀봉된 상자 안에 든 물건이 무엇인지 맞히지 못했다.",
+      "why": "claimed가 능력을 주장한 사람과 서술자를 가른다. psychic은 초감각적 능력 전반을, able to perceive hidden objects는 여기서 시험한 구체적인 능력을 말한다. 맞히지 못한 것은 미래가 아니라 이미 상자 안에 있는 물건이다.",
+      "definition": "supposedly able to perceive things beyond the ordinary senses",
+      "literal": "보통의 감각을 넘어서는 것을 알아차릴 수 있다고 여겨지는",
+      "natural": "눈으로 볼 수 없는 것까지 알아본다고 하는"
+    },
+    {
+      "id": "final-word:850000178",
+      "section": "APPENDIX",
+      "word": "cornucopia",
+      "gloss": "풍요의 상징",
+      "pos": "n",
+      "prefix": "On the harvest medal, a ",
+      "target": "cornucopia",
+      "suffix": " spills grapes and wheat across the rim.",
+      "swaps": [
+        "horn of plenty",
+        "horn symbolizing abundance"
+      ],
+      "ko": "수확 기념 메달에는 풍요의 뿔에서 포도와 밀이 가장자리를 따라 쏟아지는 모습이 새겨져 있다.",
+      "why": "포도와 밀이 쏟아지는 도상이 단서다. horn of plenty는 같은 상징의 이름이고 horn symbolizing abundance는 뿔이 나타내는 의미를 풀어 쓴 말이다. 이 문장에서는 단순히 수량이 많다는 뜻을 넘어 구체적인 모양이 있다.",
+      "definition": "a horn overflowing with produce that represents abundance",
+      "literal": "풍요를 나타내며 농산물이 넘치는 뿔",
+      "natural": "과일과 곡식이 가득 담긴 풍요의 뿔"
+    },
+    {
+      "id": "final-word:850010086",
+      "section": "APPENDIX",
+      "word": "annuity",
+      "gloss": "연금",
+      "pos": "n",
+      "prefix": "Lena rejected a lump sum and chose ",
+      "target": "an annuity",
+      "suffix": ", with a payment due each month for twenty years.",
+      "swaps": [
+        "a stream of regular payments",
+        "a monthly income"
+      ],
+      "ko": "레나는 목돈을 한 번에 받는 대신 20년간 매달 돈을 받는 연금을 택했다.",
+      "why": "rejected와 chose가 일시금과 정기 지급을 대비한다. a stream of regular payments는 돈이 여러 번 들어오는 구조를, a monthly income은 이 계약의 지급 간격을 보여 준다. annuity 자체만으로 매달 또는 평생 지급된다고 단정할 수는 없다.",
+      "definition": "a series of regular payments made in return for an investment",
+      "literal": "투자한 대가로 받는 일련의 정기 지급금",
+      "natural": "목돈을 맡기고 일정한 간격으로 나누어 받는 돈"
+    },
+    {
+      "id": "final-word:850010096",
+      "section": "APPENDIX",
+      "word": "antidote",
+      "gloss": "해독제",
+      "pos": "n",
+      "prefix": "The novel turns on a search for ",
+      "target": "an antidote to the poison",
+      "suffix": ", not for the person who administered it.",
+      "swaps": [
+        "a remedy for the effects of the poison",
+        "a substance that counteracts the poison"
+      ],
+      "ko": "이 소설의 중심은 독을 쓴 사람을 찾는 일이 아니라 그 독의 해독제를 찾는 일이다.",
+      "why": "not for 뒤는 찾는 대상에서 제외된다. a remedy for the effects of the poison은 독이 끼친 피해를 치료한다는 뜻이고 a substance that counteracts the poison은 독에 맞서는 작용을 강조한다. 범인을 찾아냈다는 결론은 낼 수 없다.",
+      "definition": "a substance that counteracts the effects of a poison",
+      "literal": "독이 일으키는 효과를 상쇄하는 물질",
+      "natural": "독이 몸에 미치는 해를 줄이거나 막는 약"
     }
   ]
 }
