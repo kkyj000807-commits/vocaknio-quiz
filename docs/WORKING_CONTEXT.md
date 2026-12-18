@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 11:06 KST · A L43 누적 문맥 해설 후보 336개 · BLOCKED
+
+- 기준 a914fd33497248dba26a45eac6c98a7ba4fd4745, 잠금 24488/17929. 운영 193fca823f7b6606bb4f966b77d052561dccdb2c / Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d 유지. V501·V601·APPENDIX 001/002 각 12개 추가. L36~L42 포함 누적본만 사용: output/dec18-L43-candidate.json (SHA256 f8d099f11c8128f2d2c48e63a5e50c00ea166d8180ffbf44cf4031ec4d98f73c), output/dec18-L43-dispositions.json.
+- node --max-old-space-size=480 --import tsx output/dec18-L41-preview.cjs 43 exit 0: 기존 L42 해시·288개 보존, 프로세스 내 OEWN 336개 뜻 ID·품사 대조, getContextSwap 예상 362/368/385/456, 고유 1429·남은 3504, 예문 4287 중복 없음. 운영 고유 1093·남은 3840. 앱·정답·기록 미변경.
+- 자원 검사 exit 2: 1389 MiB physical / 11088.99609375 MiB commit. 둘 다 3072 MiB 이상이면 해시·기준·소유권 대조 후 L43만 data/context-swaps.json에 추가, tests/public-book-v301.test.ts 수 갱신 → 영향·전체·보안·새 빌드/감사·격리 화면·배포/운영 확인. 미실시. 다음 검토: study-05701·study-08690·final-word:850000473·final-word:850010434. L41-preview.cjs에 묶음 번호를 전달해 재사용.
+
 ### 2026-12-18 10:06 KST · A L42 누적 문맥 해설 후보 288개 · BLOCKED
 
 - 기준 855ce5876ae1c9cf03589c804281d132921486db, 잠금 19900/33012. 운영 193fca823f7b6606bb4f966b77d052561dccdb2c / Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d 유지. V501·V601·APPENDIX 001/002 각 12개 추가. L36~L41 포함 누적본만 사용: output/dec18-L42-candidate.json (SHA256 c1e0aedbd8f0c197e02c92188cc5c304a387df56d5e1e14282c432bd6965c4e1), output/dec18-L42-dispositions.json.
