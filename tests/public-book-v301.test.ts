@@ -28,14 +28,14 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
 
   const linked = new Set<string>();
   const examples = new Set<string>();
-  for (const [rangeId, count] of [['v501',388], ['v601',394], ['final-001',412], ['final-002',486]] as const) {
+  for (const [rangeId, count] of [['v501',393], ['v601',399], ['final-001',418], ['final-002',494]] as const) {
     const scope = { rangeId, concept: '', bookmarksOnly: false, includeMastered: false, query: '' };
     const cards = getWordbookPracticeItems(scope, new Set(), null);
     const lessons = cards.filter(item => getContextSwap(item));
     console.log('Context links', rangeId, lessons.length, '/', cards.length);
     assert.equal(lessons.length, count);
     if (rangeId === 'final-001' || rangeId === 'final-002') {
-      for (const id of ['final-word:850000136', 'final-word:850000178']) {
+      for (const id of ['final-word:850000136', 'final-word:850000178', 'final-word:850000537', 'final-word:850000539', 'final-word:850000547']) {
         assert.equal(lessons.filter(item => getContextSwap(item)?.id === id).length, 1);
       }
     }
@@ -53,6 +53,11 @@ it('preserves the complete ordered registry and restores 20 actual V301 synonym 
     }
   }
   assert.equal(linked.size, swaps.rows.length);
+  for (const row of swaps.rows.filter(row => row.why.startsWith('“') && row.why.includes('”\n'))) {
+    const [clue, reading] = row.why.split('”\n');
+    assert.ok((row.prefix + row.target + row.suffix).includes(clue.slice(1)), row.id);
+    assert.match(reading, /[가-힣]/);
+  }
   assert.equal(examples.size, linked.size * 3);
 
   const combined = new Set<number>();

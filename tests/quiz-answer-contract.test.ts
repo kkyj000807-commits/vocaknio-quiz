@@ -84,11 +84,14 @@ describe("underlined contextual synonym questions", () => {
   it("does not inflate coverage with repeated rows or fall back to a non-substitutable answer", () => {
     const options = { mode: "syn-context" as const, count: 200, rangeId: "all", allowMeaningFallback: true };
     const questions = buildQuizQuestions(options);
-    expect(questions).toHaveLength(4 + CONTEXT_DRILLS.length);
+    expect(questions).toHaveLength(Math.min(options.count, 4 + CONTEXT_DRILLS.length));
+    expect(buildQuizQuestions({ ...options, count: 201 })).toEqual([]);
     expect(new Set(questions.map(q => q.item.w)).size).toBe(questions.length);
     expect(buildQuizQuestions({ ...options, count: 100 })).toHaveLength(Math.min(100, questions.length));
     const excluded = SENSE_QUESTIONS.find(entry => entry.id === "all-but.except.v1")!;
-    const allBut = questions.find(q => q.item.w === "all but")!;
+    // The pool now exceeds the session limit, so target this sense explicitly.
+    const [allBut] = buildQuizQuestions({ ...options, count: 1, learningTargetKeys: [canonicalSenseKey(
+      SENSE_QUESTIONS.find(entry => entry.id === "all-but.almost.v1")!.senseId)] });
     expect(getQuizLearningTargets(allBut.item, options.mode)).toEqual([{ key: getQuestionLearningTargetKey(allBut) }]);
     expect(getQuizLearningTargets(allBut.item, "kor-choice").map(target => target.key)).toContain(canonicalSenseKey(excluded.senseId));
     expect(buildQuizQuestions({ ...options, learningTargetKeys: [canonicalSenseKey(excluded.senseId)] })).toEqual([]);

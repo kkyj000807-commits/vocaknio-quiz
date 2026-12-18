@@ -16,11 +16,31 @@ import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, t
   writeExamPick, writeExamRevisit, readExamSummary } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
-import {writePrivateExamContent} from '@/lib/local-book-file';
+import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
+import {loadExamPack} from '@/lib/official-exam-images';
 
 const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
 beforeEach(()=>disk.clear());
+
+it('keeps a vocabulary-only import separate and retains previous review targets', async () => {
+  const vocab = {...set,kind:'vocabulary' as const};
+  const raw = JSON.stringify({sets:[vocab]});
+  const digest = Uint8Array.from(Buffer.from('cf1d64107b7afe0850f2f095ab7a0045a35120acae22b99092b83eab88b85ffa', 'hex')).buffer;
+  vi.stubGlobal('crypto', {subtle:{digest:async()=>digest}});
+  try {
+    await importExamPack(raw);
+    expect(writePrivateExamContent).toHaveBeenCalledWith(raw, true);
+    vi.mocked(readPrivateExamContent).mockImplementation(async only => only ? raw : JSON.stringify({sets:[vocab,set]}));
+    expect((await loadExamPack(true))?.sets).toEqual([vocab]);
+    expect((await loadExamPack())?.sets).toEqual([vocab,set]);
+    expect(disk.size).toBe(0);
+  } finally {
+    vi.mocked(readPrivateExamContent).mockReset();
+    vi.mocked(writePrivateExamContent).mockClear();
+    vi.unstubAllGlobals();
+  }
+});
 
 it('records each source question and review mark separately and restores only the selected set',async()=>{
   const vocab = {...set,kind:'vocabulary' as const};

@@ -30,6 +30,11 @@ export function ContextSwapExample({ lesson }: { lesson: ContextSwap }) {
       <PronunciationButton key={phrase} text={sentence} compact />
     </View>
     <KoreanReveal label="해석·표현 차이">
+      {choice !== 0 && (
+        <Text style={{ color: colors.foreground, fontSize: 16, lineHeight: 23 }}>
+          원문 · {lesson.prefix}{lesson.target}{lesson.suffix}
+        </Text>
+      )}
       <Text style={{ color: colors.foreground, lineHeight: 22 }}>{lesson.ko}</Text>
       <Text style={{ color: colors.muted, lineHeight: 22 }}>{lesson.why}</Text>
     </KoreanReveal>

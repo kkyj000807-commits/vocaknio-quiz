@@ -91,6 +91,13 @@ export default function HomeScreen() {
         {/* ── 문제 풀이 방식 ─────────────────────── */}
         <View style={s.section}>
           <Text style={s.sectionTitle}>학습 방식</Text>
+          {Platform.OS === 'web' && (
+            <Pressable accessibilityRole="button" style={[s.modeCard, { flexBasis: 'auto', flexGrow: 0, minHeight: 48, marginBottom: 8 }]}
+              onPress={() => router.push({ pathname: '/quiz', params: { mode: 'sentence-completion', examTab: 'synonyms' } })}>
+              <Text style={s.modeTitle}>기출 동의어</Text>
+              <Text style={s.modeDesc}>학교·연도별</Text>
+            </Pressable>
+          )}
           <View style={s.modeGrid}>
             {STUDY_QUIZ_MODES.map((mode) => {
               const active = selectedMode === mode.id;

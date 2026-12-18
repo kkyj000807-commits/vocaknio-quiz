@@ -25,26 +25,27 @@ function ExamButton({ label, action, selected = false, disabled = false, childre
   </Pressable>;
 }
 
-export function OfficialLogicPractice() {
+export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?: boolean } = {}) {
   const c = useColors(), router = useRouter();
   const [target, setTarget] = useExamReviewTarget();
-  const [school, setSchool] = useState(target?.school ?? preferredSchools[0]);
+  const [school, setSchool] = useState(target?.school ?? (synonymsOnly ? '건국대' : preferredSchools[0]));
   const [year, setYear] = useState(target?.year ?? 2026);
   const [kind, setKind] = useState<ExamKind>(target?.kind ?? 'vocabulary');
   const [form, setForm] = useState(target?.form ?? '');
-  const [sets, setSets] = useState<ScannedExamSet[]>([]);
+  const [packSets, setSets] = useState<ScannedExamSet[]>([]);
+  const sets = synonymsOnly ? packSets.filter(set => set.kind === 'vocabulary') : packSets;
   const [busy, setBusy] = useState(Platform.OS === 'web');
   const [notice, setNotice] = useState('');
   const mounted = useRef(false);
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     mounted.current = true;
-    if (Platform.OS === 'web') void loadExamPack()
+    if (Platform.OS === 'web') void loadExamPack(synonymsOnly)
       .then(pack=>{ if (mounted.current && pack) setSets(pack.sets); })
       .catch(()=>{ if (mounted.current) setNotice('이 기기에 저장된 기출을 열지 못했습니다. 아래에서 다시 불러올 수 있습니다.'); })
       .finally(()=>{ if (mounted.current) setBusy(false); });
     return () => { mounted.current = false; };
-  }, []);
+  }, [synonymsOnly]);
   const chooseFile = async (file: File) => {
     setBusy(true); setNotice('');
     try {
@@ -74,19 +75,20 @@ export function OfficialLogicPractice() {
   const selected = target ? matches.length === 1 ? matches[0] : undefined : forms.find(set => set.form === form) ?? forms[0];
   return <ScreenContainer containerClassName="bg-background">
     <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
-      <Text accessibilityRole="header" style={{fontSize:24,fontWeight:'700',color:c.foreground}}>대학 기출</Text>
+      <Text accessibilityRole="header" style={{fontSize:24,fontWeight:'700',color:c.foreground}}>{synonymsOnly ? '기출 동의어' : '대학 기출'}</Text>
+      {Platform.OS === 'web' && !busy && <>
+        <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={e=>{
+          const file = e.currentTarget.files?.[0]; e.currentTarget.value = '';
+          if (file) void chooseFile(file);
+        }} />
+        {sets.length > 0 && <ExamButton label="기출 자료 갱신" action={()=>fileInput.current?.click()} />}
+      </>}
       {!sets.length && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}
       {busy ? <Text accessibilityLiveRegion="polite" style={{color:c.muted}}>기출을 불러오는 중입니다.</Text> : !sets.length ? <>
         <Text style={{color:c.foreground}}>{Platform.OS === 'web'
-          ? '이 브라우저에는 기출이 없습니다. FINETUNE 기출 자료(.json)를 불러오면 학교별 어휘·논리 문제를 풀 수 있습니다.'
+          ? synonymsOnly ? '개인 기출 자료(.json)를 한 번 선택하세요. 이 브라우저에만 저장합니다.' : '이 브라우저에는 기출이 없습니다. FINETUNE 기출 자료(.json)를 불러오면 학교별 어휘·논리 문제를 풀 수 있습니다.'
           : '기출 원본은 FINETUNE 웹에서 열 수 있습니다.'}</Text>
-        {Platform.OS === 'web' && <>
-          <input ref={fileInput} type="file" accept=".json,application/json" aria-label="개인 기출 원본 파일" hidden onChange={e=>{
-              const file = e.currentTarget.files?.[0]; e.currentTarget.value = '';
-              if (file) void chooseFile(file);
-            }} />
-          <ExamButton label="기출 불러오기" action={()=>fileInput.current?.click()} />
-        </>}
+        {Platform.OS === 'web' && <ExamButton label="기출 불러오기" action={()=>fileInput.current?.click()} />}
       </> : target && !selected ? <>
         <Text style={{color:c.foreground}}>이 기출 자료에서 요청한 원문을 확인하지 못했습니다. 다른 문항으로 대체하지 않았습니다.</Text>
         <ExamButton label="기출 목록 보기" action={() => setTarget(undefined)} />
@@ -95,8 +97,8 @@ export function OfficialLogicPractice() {
           action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</View>
         <View style={row}>{years.map(y => <ExamButton key={y} label={`${y}학년도`} selected={y === selectedYear}
           action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</View>
-        <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
-          selected={value === selectedKind} action={() => { setTarget(undefined); setKind(value); setForm(''); }} />)}</View>
+        {!synonymsOnly && <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
+          selected={value === selectedKind} action={() => { setTarget(undefined); setKind(value); setForm(''); }} />)}</View>}
         {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={JSON.stringify([examSetId(set), set.form])}
           label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => { setTarget(undefined); setForm(set.form); }} />)}</View>}
         {selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
@@ -195,8 +197,9 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
     </View>
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
       <View style={row}>{list.map((item,i)=><ExamButton key={item.number} label={`${item.number}번`} selected={i===position}
-        disabled={busy} action={()=>change(i)}>{item.number}{progress.picks[item.number] !== undefined ? ' ✓' : ''}</ExamButton>)}</View>
-      <Text style={{color:c.foreground,fontWeight:'700'}}>{q.number}번</Text>
+        disabled={busy} action={()=>change(i)}>{item.practice ? (item.number >= 200 ? '예상 ' : '변형 ') + item.number % 100 : item.number}{progress.picks[item.number] !== undefined ? ' ✓' : ''}</ExamButton>)}</View>
+      <Text style={{color:c.foreground,fontWeight:'700'}}>{q.origin ?? (q.number + '번 · 기출 원문')}</Text>
+      {set.kind === 'vocabulary' && <Text style={{color:c.foreground}}>{q.task ?? '밑줄과 문맥상 뜻이 가장 가까운 표현은?'}</Text>}
       <Image key={q.number} accessibilityLabel={`${q.number}번 기출 지문과 선지 원본`} source={{uri:`data:image/jpeg;base64,${q.jpeg}`}}
         onLoad={() => { if (loaded !== q.number) { clock.reset(); setLoaded(q.number); setImageError(false); } }}
         onError={() => { setLoaded(undefined); setImageError(true); }}
@@ -206,7 +209,7 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
         <ExamButton key={label} label={`${label} 선택`} selected={pick===i+1} disabled={busy || loaded !== q.number || pick!==undefined} action={()=>{void choose(i+1);}}>{label}</ExamButton>)}</View>
       {pick!==undefined && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>
         {q.answer===undefined ? `선택 ${set.choices[pick-1]} · 공식 정답 미확인` :
-          `${q.answer===pick ? '정답' : '오답'} · 공식 정답 ${set.choices[q.answer-1]}`}
+          `${q.answer===pick ? '정답' : '오답'} · ${q.practice ? '연습 정답' : '공식 정답'} ${set.choices[q.answer-1]}`}
       </Text>}
       <View style={row}>
         <ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
@@ -214,6 +217,14 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
         {pick!==undefined && <ExamButton label="다시 풀기" disabled={busy} action={()=>{ attempt.current = null; clock.reset(); setRetry('revealed'); }} />}
         <ExamButton label={progress.revisit[q.number]?'표시 해제':'다시 볼 문제 표시'} disabled={busy} action={()=>{void toggleMark();}} />
       </View>
+      {pick !== undefined && q.guide && <View style={{gap:8}}>
+        {!q.answer && (q.guide.comparison || q.guide.suggested) && <Text style={{color:c.primary,fontWeight:'700'}}>
+          {q.guide.comparison ? '대조표' : '풀이안'} · {set.choices[(q.guide.comparison ?? q.guide.suggested!) - 1]} · 점수 제외
+        </Text>}
+        {[q.guide.word, q.guide.ko, q.guide.why].map((line,i) => line ?
+          <Text key={i} style={{color:c.foreground,lineHeight:24}}>{line}</Text> : null)}
+        {q.guide.choices?.map((choice,i) => <Text key={i} style={{color:c.foreground}}>{set.choices[i]} {choice}</Text>)}
+      </View>}
       {pick !== undefined && <ExamSenseReview key={q.number} target={{ school:set.school, year:set.year, form:set.form, kind:set.kind,
         sourceSha256:set.sourceSha256, number:q.number, dueAt:progress.due[q.number] ?? null }} />}
       {pick !== undefined && writable && <ExamButton label="기출 통계·재확인" action={() => router.replace('/stats')} />}

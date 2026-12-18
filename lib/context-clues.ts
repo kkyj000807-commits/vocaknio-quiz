@@ -75,6 +75,12 @@ export function reviewedCardPair(entryId: string): readonly [string, string] | u
 // Original Korean readings of evidence in authored drills. Never part of
 // a saved question, answer key, or book-to-sense association.
 const readings = new Map<string, string>([
+  ['ctx-season26-indigenous-v1', '선원들이 소나무를 들여왔다'],
+  ['ctx-season26-invective-v1', '겁쟁이이자 사기꾼'],
+  ['ctx-season26-feasible-v1', '기존 인력과 장비'],
+  ['ctx-season26-disingenuous-v1', '소설에서 감탄한 점이 전혀 없었다'],
+  ['ctx-season26-stringent-v1', '점검을 단 한 번만 건너뛰어도'],
+  ['ctx-season26-intransigent-v1', '조항 하나도 바꾸기를 거부했다'],
   ...reviewedPairs.values(),
   ['ctx-v101-irate-v1', '그의 사임을 요구했다'],
   ['ctx-v101-abolish-v1', '단지 1년간 중단하는 것이 아니라'],

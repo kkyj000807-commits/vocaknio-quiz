@@ -6,14 +6,19 @@ import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytic
 import { withExamHistory } from '@/lib/store';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
-export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number };
+export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
+  origin?: string; task?: string; practice?: boolean;
+  guide?: { comparison?: number; suggested?: number; word?: string; ko?: string; why?: string; choices?: string[] } };
 export type ScannedExamSet = { school: string; year: number; kind: ExamKind; form: string;
   choices: string; sourceSha256: string; questions: ExamQuestionImage[] };
 type ExamPack = { sets: ScannedExamSet[] };
 export const EXAM_FILE_MAX_BYTES = 24 * 1024 ** 2;
 // This digest identifies the verified private artifact. The artifact itself
 // must not be committed, bundled, fetched, or sent to a server.
-const PRIVATE_EXAM_SHA256 = '0ac30e833da2b68d40ee00d202b273a4b754c6ab05ddb93917963eef8da2b023';
+const PRIVATE_EXAM_SHA256 = new Set([
+  '0ac30e833da2b68d40ee00d202b273a4b754c6ab05ddb93917963eef8da2b023',
+  'cf1d64107b7afe0850f2f095ab7a0045a35120acae22b99092b83eab88b85ffa',
+]);
 
 async function verifyExamPack(raw: string): Promise<ExamPack> {
   if (raw.length > EXAM_FILE_MAX_BYTES || !globalThis.crypto?.subtle) throw new Error('Exam verification unavailable');
@@ -21,18 +26,26 @@ async function verifyExamPack(raw: string): Promise<ExamPack> {
   if (bytes.byteLength > EXAM_FILE_MAX_BYTES) throw new Error('Exam file too large');
   const hash = Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes)))
     .map(value => value.toString(16).padStart(2, '0')).join('');
-  if (hash !== PRIVATE_EXAM_SHA256) throw new Error('Exam file checksum mismatch');
+  if (!PRIVATE_EXAM_SHA256.has(hash)) throw new Error('Exam file checksum mismatch');
   return JSON.parse(raw) as ExamPack;
 }
 
-export async function loadExamPack() {
+export async function loadExamPack(vocabularyOnly = false) {
+  const vocab = await readPrivateExamContent(true);
+  if (vocabularyOnly && vocab) return verifyExamPack(vocab);
   const raw = await readPrivateExamContent();
-  return raw === undefined ? null : verifyExamPack(raw);
+  if (!vocab) return raw === undefined ? null : verifyExamPack(raw);
+  const pack = await verifyExamPack(vocab);
+  if (!raw) return pack;
+  const legacy = await verifyExamPack(raw);
+  const ids = new Set(pack.sets.map(examSetId));
+  return { sets: [...pack.sets, ...legacy.sets.filter(s => !ids.has(examSetId(s)))] };
 }
 export async function importExamPack(raw: string) {
   const pack = await verifyExamPack(raw);
   try {
-    await writePrivateExamContent(raw);
+    if (pack.sets.length && pack.sets.every(s => s.kind === 'vocabulary')) await writePrivateExamContent(raw, true);
+    else await writePrivateExamContent(raw);
     return { pack, persisted: true };
   } catch {
     // The checked original is usable even if this browser cannot retain it.

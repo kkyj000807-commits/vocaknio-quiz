@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-19 01:34:25 KST · A L48 DEPLOYED / L49 preview only
+
+- PID/session 22088/26126, 47bbcd32e2ca78b50141c02c4a1415135b7affb3 → 048743b7e1f9d76c22a1e727f98059e9b3ae7aa6 → Pages b3f1c1ac2c6d3fc5e21eb06e6b8fcc2045c412ac, Actions 50339298261 success. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md. V501 V601 APPENDIX 001/002: +8 originals, 10 links incl shared clairvoyant and cornucopia. No answer, storage or textbook edits. 388/1395 394/1654 412/800 486/1439; unique 1536/4933, remaining 3397.
+- exit 0: git diff --check; prior plus candidate equality; node scripts/run-tests.mjs tests/public-book-v301.test.ts; pnpm exec eslint tests/public-book-v301.test.ts; pnpm security:audit (0); node scripts/verify-project.mjs (1040 pass 1 skipped); node --max-old-space-size=480 --import tsx output/dec19-L49-preview.cjs 49 (21 OEWN IDs, 4671 distinct sentences); node output/dec19-L48-pages.cjs 048743b7e1f9d76c22a1e727f98059e9b3ae7aa6 47bbcd32e2ca78b50141c02c4a1415135b7affb3 8f8f6395f5269c4d4ac26f5452744190be6757ac output/dec19-L48-web approved 22088 incl production build + audit, V301 3 Chromium viewports upgrade and tablet rotation, 10 links each local/public at 360 px, plain release and 9 assets. https://kkyj000807-commits.github.io/vocaknio-quiz/ 1.0/1.29 sourceDirty=false builtAt=2026-12-18T16:28:50.586Z. NOT_VERIFIED: physical Safari/Samsung, SSOT, L49 production.
+- L49 local-only output/dec19-L49-{candidate,dispositions}.json; sha256 31e57d0789f92efded0fa07c76f4acb011c5aeb01a08633ddbc2a9038a1a686d base 8bb95f1a668db8d46bfc468e270684f6a557707a; 21 unique, 24 links 5/5/6/8 incl 850000537/539/547, projected 1557/4933. Review study-05767 / study-08734 / final-word:850000540 / final-word:850010493, retain holds.
+
 ### 2026-12-19 00:37:21 KST · A L47 DEPLOYED / L48 preview only
 
 - PID/session 29188/35765, 3f89f8fea73c615863fefd0a9c9c348f678d02f9 → 47bbcd32e2ca78b50141c02c4a1415135b7affb3 → Pages 8f8f6395f5269c4d4ac26f5452744190be6757ac, Actions 50328292188 success. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md. V501 V601 APPENDIX 001/002: 7 new contextual lessons + 10 explanatory contrasts only. No answer, storage or textbook edits. 386/1395 392/1654 410/800 482/1439; unique 1528/4933, remaining 3405.

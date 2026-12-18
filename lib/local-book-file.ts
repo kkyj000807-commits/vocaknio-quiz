@@ -145,13 +145,15 @@ export async function writeRevisedBookContent(raw: string) {
 }
 
 const PRIVATE_EXAM_KEY = 'verified-private-exam-images:2024-2026:v1';
+const VOCABULARY_EXAM_KEY = 'verified-private-vocabulary:2022-2026:v1';
 /** A navigation hint only. Opening a paper still requires full hash verification. */
 export async function hasPrivateExamContent() {
-  return (await contentTransaction('exists', undefined, PRIVATE_EXAM_KEY)) === PRIVATE_EXAM_KEY;
+  return (await contentTransaction('exists', undefined, VOCABULARY_EXAM_KEY)) === VOCABULARY_EXAM_KEY ||
+    (await contentTransaction('exists', undefined, PRIVATE_EXAM_KEY)) === PRIVATE_EXAM_KEY;
 }
-export function readPrivateExamContent() {
-  return contentTransaction('readonly', undefined, PRIVATE_EXAM_KEY);
+export function readPrivateExamContent(vocabularyOnly = false) {
+  return contentTransaction('readonly', undefined, vocabularyOnly ? VOCABULARY_EXAM_KEY : PRIVATE_EXAM_KEY);
 }
-export async function writePrivateExamContent(raw: string) {
-  await contentTransaction('readwrite', raw, PRIVATE_EXAM_KEY);
+export async function writePrivateExamContent(raw: string, vocabularyOnly = false) {
+  await contentTransaction('readwrite', raw, vocabularyOnly ? VOCABULARY_EXAM_KEY : PRIVATE_EXAM_KEY);
 }

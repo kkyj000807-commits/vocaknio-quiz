@@ -140,7 +140,7 @@ function getTouchPoint(event: GestureResponderEvent, useChangedTouch = false) {
 }
 
 export default function QuizScreen() {
-  const params = useLocalSearchParams<{mode?: string; logicPractice?: string; logicSkill?: string; logicRelation?: string; '#'?: string}>();
+  const params = useLocalSearchParams<{mode?: string; examTab?: string; logicPractice?: string; logicSkill?: string; logicRelation?: string; '#'?: string}>();
   const scope = params['#'];
   let mode = params.mode;
   if (scope?.startsWith('wordbook:')) {
@@ -149,7 +149,7 @@ export default function QuizScreen() {
   // Keep original-source exam links separate from old authored-logic URLs.
   // The latter no longer allocate questions or modify an existing session.
   const logicPracticeRequested = params.logicPractice !== undefined || params.logicSkill !== undefined || params.logicRelation !== undefined;
-  if (mode === "sentence-completion") return logicPracticeRequested ? <ArchivedLogicPractice /> : <OfficialLogicPractice />;
+  if (mode === "sentence-completion") return logicPracticeRequested ? <ArchivedLogicPractice /> : <OfficialLogicPractice synonymsOnly={params.examTab === 'synonyms'} />;
   return <VocabularyQuizScreen />;
 }
 

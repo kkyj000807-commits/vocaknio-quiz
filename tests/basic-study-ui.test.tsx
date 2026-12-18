@@ -71,13 +71,18 @@ it("pairs each authored clue with its reading and speech only after grading", ()
   const entries = [...CONTEXT_DRILLS, ...SENSE_QUESTIONS.filter(q =>
     ["capricious.unpredictable-mood.v1", "blind-alley.fruitless-course.v1", "all-but.almost.v1",
       "sanction.authorize.v1", "sanction.penalize.v1"].includes(q.id))];
-  expect(new Set(entries.map(q => q.id)).size).toBe(188);
+  expect(new Set(entries.map(q => q.id)).size).toBe(194);
+  expect(entries.map(q => q.origin).filter(Boolean).sort()).toEqual([
+    "건대 기출 변형 · 2026", "중대 예상 문제", "중대 기출 변형 · 2026", "시사 변형", "시사 변형", "GRE 유형 변형",
+  ].sort());
   for (const sense of entries) {
     const ko = contextClueKo(sense)!;
     expect(ko, sense.id).toMatch(/[가-힣]/);
     const prompt = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym placement="prompt" />);
     expect(prompt).not.toContain(ko);
     expect(prompt).not.toContain("영어 단서");
+    expect(prompt).toContain(sense.origin ?? "자체 예상 문제");
+    expect(prompt).not.toContain(sense.reviewNote);
     const feedback = renderToStaticMarkup(<ProblemSenseContext sense={sense} contextSynonym answered placement="details" />);
     expect(feedback).toContain(ko);
     expect(feedback).toContain('aria-label="영어 단서"');

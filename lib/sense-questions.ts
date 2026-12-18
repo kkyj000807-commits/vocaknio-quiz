@@ -17,6 +17,7 @@ export const senseQuestionSchema = z.object({
   })).length(4),
   sources: z.array(z.object({ publisher: nonempty, url: z.url(), note: nonempty })),
   reviewedAt: nonempty, reviewer: nonempty, reviewNote: nonempty,
+  origin: nonempty.optional(),
   contextBinding: z.object({ meaning: nonempty, conceptId: z.string(), group: nonempty }).optional(),
   relation: z.object({
     reviewId: nonempty, targetWord: nonempty, targetSenseId: nonempty,

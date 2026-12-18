@@ -188,7 +188,11 @@ describe("study setup starts with Korean meaning and keeps other modes available
     view.buttons.find(button => button.label === '문제 풀기→')!.press();
     expect(view.push.mock.calls[0][0].params.mode).toBe(id);
   });
-  it('does not display exam entry or any exam file prompts', () => {
+  it('opens the dedicated synonym tab without applying range filters or showing import prompts', () => {
+    const view = renderSetup();
+    view.buttons.find(b => b.label.startsWith('기출 동의어'))!.press();
+    expect(view.push).toHaveBeenCalledWith({ pathname: '/quiz', params: { mode: 'sentence-completion', examTab: 'synonyms' } });
+    expect(view.save).not.toHaveBeenCalled();
     const { html, buttons } = renderSetup(true);
     expect(html).not.toMatch(/대학 기출|기출 열기|기출 자료가 필요/);
     expect(buttons.some(button => button.label === '문제 풀기→')).toBe(true);
