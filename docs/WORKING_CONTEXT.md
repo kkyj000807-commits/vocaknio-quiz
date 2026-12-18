@@ -1,5 +1,16 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 13:59 KST · A L45 재개 점검 · BLOCKED
+
+- 7094bc9 (HEAD~11 = 운영 193fca8), 잠금 PID 37576/세션 59696. git diff --check, 실제 로컬 JSON = 기준 + L45 416개 1회 및 getContextSwap 카드 대조(node --max-old-space-size=480 --import tsx -e) exit 0. V501 382/1395, V601 388/1654, 001 405/800, 002 476/1439. 고유 1509/4933, 미연결 3424. 기존 선별 큐 유지, study-08233 학술원/회원 뜻 불일치는 연결 제외.
+- 물리/commit 2746/11855 MiB, 진입 조건 exit 75. 13:39 변경본 보존, 이번에는 체크포인트만 갱신. 양쪽 3072 MiB 이상 시 아래 L45 검증·배포 순서 재개. 운영 변경 없음.
+
+### 2026-12-18 13:39 KST · L45 로컬 적용, 배포 BLOCKED
+
+- 잠금 21920/58111, HEAD 7094bc9be76d681de261237f361e4d30629518f9. 아래 L45 후보 416개를 data/context-swaps.json에 이미 반영(1093→1509), tests/public-book-v301.test.ts 수 갱신. 중복 추가 금지. 두 파일과 이 체크포인트 미커밋. 운영 193fca8 / Pages 64363bd 유지, 채점·개인 기록 미변경.
+- git diff --check, 기존 1093 보존·후보 416 일치, node scripts/run-tests.mjs tests/public-book-v301.test.ts, pnpm exec eslint tests/public-book-v301.test.ts, pnpm security:audit exit 0. 단일 작업자 node scripts/verify-project.mjs 타입검사 직전 2958/12587 MiB로 exit 75, 자원 대기 exit 75. 13:38 1510/11643 MiB. 전체 검사·빌드·산출물 감사·실화면·배포 미수행.
+- 다음: 정상 잠금·물리/commit 각 3072 MiB 이상, SHA·작업 소유 확인 → 전체 검사 → 깨끗한 후보(문서 포함) → output/dec18-L45-pages.cjs의 HEAD~12·운영 SHA 재확인 및 새 빌드·감사·격리 화면 후 기존 Pages만 배포/검증.
+
 ### 2026-12-18 13:02 KST · A L45 누적 문맥 해설 후보 416개 · BLOCKED
 
 - 기준 88ca4ece3931a12336676529bf07fa73fce6366b, 잠금 34584/67484. 운영 193fca823f7b6606bb4f966b77d052561dccdb2c / Pages 64363bda9b26c21f7c1f351f0b239a870242dc0d 유지. V501·V601·APPENDIX 001/002 각 10개 추가. L36~L44 포함 누적본만 사용: output/dec18-L45-candidate.json (SHA256 8782e20f80f20642424dc4c3427de93b4975d7fe7ad1473901464b4f5e2e0abe), output/dec18-L45-dispositions.json.
