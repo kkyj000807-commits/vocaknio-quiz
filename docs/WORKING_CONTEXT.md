@@ -1,5 +1,11 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-18 23:34:53 KST · A L46 DEPLOYED / L47 preview only
+
+- PID/session 11676/26345, f139937 → 3f89f8fea73c615863fefd0a9c9c348f678d02f9 → Pages 76129d56828b4787c1035ce557f70bc9f56b0a6a, Actions 50316614233 success. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md. V501 / V601 / APPENDIX 001 / 002 study-only +3 each, no change to learner data or scoring. 385/1395 391/1654 408/800 479/1439; 1521/4933 unique, 3412 without dedicated card.
+- exit 0: node --max-old-space-size=480 --import tsx output/dec18-L41-preview.cjs 46; git diff --check; prior plus candidate equality; node scripts/run-tests.mjs tests/public-book-v301.test.ts; pnpm exec eslint tests/public-book-v301.test.ts; pnpm security:audit (0); node scripts/verify-project.mjs (1040 pass 1 skipped); node output/dec18-L46-pages.cjs 3f89f8fea73c615863fefd0a9c9c348f678d02f9 f139937c4916060604e3e1d7a8f764ad6b3ed94b ebff55dde03cc95590c7bc4313d2563706930e29 output/dec18-L46-web approved 11676 incl build-production-web, audit-production-output, V301 3 Chromium viewport upgrade restoration + tablet rotation; 360px local/live all 12 and 9 assets matched; node --max-old-space-size=480 --import tsx output/dec18-L47-preview.cjs 47 (7 candidate, not live); editorial ID, before, word, both swaps checks (10 candidates only). https://kkyj000807-commits.github.io/vocaknio-quiz/ 1.0/1.29 sourceDirty=false builtAt=2026-12-18T14:29:17.608Z. NOT_VERIFIED: physical Safari/Samsung; SSOT sync; L47 production.
+- L47 output/dec18-L47-{candidate,dispositions,editorial}.json, base blob 887f216e1a2c3823922aeae6bca2e643cfe0911a; 7 new projected 1528/4933 + 10 why revisions require review. Next check study-05758/05759, after study-08727, 850000527 hold, after 850000535 / 850010483. No scored synonym promotion.
+
 ### 2026-12-18 22:24 KST · A L45 DEPLOYED / L46 별도 후보
 
 - 잠금 PID 32952 세션 38074. 7094bc9 → f139937c4916060604e3e1d7a8f764ad6b3ed94b → Pages ebff55dde03cc95590c7bc4313d2563706930e29, Actions 50304107241 성공. data/context-swaps.json·tests/public-book-v301.test.ts 및 기존 A 상태 문서. 416개 반영, florid·expedience·disservice·compliant·condescend 보정. 과거 후보 재추가 금지. 원뜻·채점·기록 불변. V501/V601/001/002 382/1395 388/1654 405/800 476/1439; 1509/4933 unique; 3424 remaining.
