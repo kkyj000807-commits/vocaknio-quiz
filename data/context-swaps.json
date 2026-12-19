@@ -38022,6 +38022,1640 @@
       "definition": "deep-seated ill will or an unfriendly attitude",
       "literal": "깊게 자리 잡은 악감정이나 비우호적 태도",
       "natural": "적대감"
+    },
+    {
+      "id": "study-05921",
+      "section": "V501",
+      "word": "low",
+      "gloss": "바닥시세; 저점",
+      "pos": "n",
+      "prefix": "The price reached a new ",
+      "target": "low",
+      "suffix": " in the spring before recovering later in the year.",
+      "swaps": [
+        "minimum",
+        "bottom"
+      ],
+      "ko": "가격은 봄에 새로운 저점을 기록한 뒤 그해 후반에 회복했다.",
+      "why": "“price reached”\nminimum은 관찰 범위의 최솟값, bottom은 바닥이라는 비유적 표현이다. low는 이전 수준에 비해 낮은 시세나 지점이다. 이후에 더 낮아지지 않는다고 보장하지 않는다.",
+      "definition": "a low level reached by something",
+      "literal": "무언가가 도달한 낮은 수준",
+      "natural": "저점"
+    },
+    {
+      "id": "study-05922",
+      "section": "V501",
+      "word": "low-down",
+      "gloss": "실정; 내막",
+      "pos": "n",
+      "prefix": "The reporter asked her colleague for the ",
+      "target": "low-down",
+      "suffix": " on why the meeting had been cancelled.",
+      "swaps": [
+        "inside information",
+        "full story"
+      ],
+      "ko": "기자는 회의가 취소된 이유의 내막을 동료에게 물었다.",
+      "why": "“why the meeting had been cancelled”\ninside information은 내부 정보, full story는 사건의 전모를 의미한다. low-down은 저속하다는 형용사 뜻과 달리 여기서는 실제 내막을 알려 달라는 비격식 명사다.",
+      "definition": "inside information about what is really happening",
+      "literal": "실제로 무슨 일이 일어나는지에 대한 내부 정보",
+      "natural": "내막; 실정"
+    },
+    {
+      "id": "study-05925",
+      "section": "V501",
+      "word": "machismo",
+      "gloss": "남성다움",
+      "pos": "n",
+      "prefix": "The coach criticized the player’s ",
+      "target": "machismo",
+      "suffix": " when he refused help simply to appear tough.",
+      "swaps": [
+        "macho posturing",
+        "exaggerated toughness"
+      ],
+      "ko": "선수가 강해 보이려고 도움을 거부하자 코치는 과장된 남성다움을 비판했다.",
+      "why": "“simply to appear tough”\nmacho posturing은 강한 남성인 체함, exaggerated toughness는 강인함을 과장함이다. machismo는 대개 지나친 남성성의 과시에 대한 비판적 표현이다.",
+      "definition": "exaggerated display of masculinity or toughness",
+      "literal": "남성다움이나 강인함을 과장해 드러내는 태도",
+      "natural": "과장된 남성다움"
+    },
+    {
+      "id": "study-05926",
+      "section": "V501",
+      "word": "magnitude",
+      "gloss": "강도 / 1. 크기, 양, 규모(=size, dimensions); 거대함 2. 중요함, 중대성(=importance) 3. (지진의) 진도",
+      "pos": "n",
+      "prefix": "The researchers underestimated the ",
+      "target": "magnitude",
+      "suffix": " of the problem because they studied only a narrow sample.",
+      "swaps": [
+        "scale",
+        "extent"
+      ],
+      "ko": "연구진은 좁은 표본만 조사한 탓에 문제 규모를 과소평가했다.",
+      "why": "“only a narrow sample”\nscale은 전체 규모, extent는 미치는 범위나 정도에 초점을 둔다. magnitude는 크기·규모 일반을 뜻한다. 중요성이나 지진의 규모를 뜻하는 별도 용법도 있다.",
+      "definition": "the relative size or extent of something",
+      "literal": "무엇의 상대적인 크기나 범위",
+      "natural": "규모; 정도"
+    },
+    {
+      "id": "study-05927",
+      "section": "V501",
+      "word": "mandate",
+      "gloss": "(투표에 의해) 위임된 권한; (공식의) 명령 / (통치권한을) 위임; 위임하다 / (정치적) 위임, 명령; 명령하다",
+      "pos": "n",
+      "prefix": "The newly elected council claimed the ",
+      "target": "mandate",
+      "suffix": " from voters to pursue the reforms it had promised.",
+      "swaps": [
+        "commission",
+        "authorization"
+      ],
+      "ko": "새로 선출된 의회는 약속한 개혁을 추진하라는 유권자의 위임을 받았다고 주장했다.",
+      "why": "“from voters”\ncommission은 맡겨진 임무나 권한, authorization은 공식적 허가이다. mandate는 여기서 선거를 통한 정치적 위임을 뜻하며 claimed는 당사자의 주장이다.",
+      "definition": "authority or a commission granted through an election",
+      "literal": "선거를 통해 부여된 권한이나 위임",
+      "natural": "선거를 통해 위임된 권한"
+    },
+    {
+      "id": "study-05928",
+      "section": "V501",
+      "word": "marginalize",
+      "gloss": "무시하다; 소외시키다",
+      "pos": "v",
+      "prefix": "The report warned that excluding local residents from decisions could ",
+      "target": "marginalize",
+      "suffix": " them further.",
+      "swaps": [
+        "sideline",
+        "disempower"
+      ],
+      "ko": "보고서는 주민들을 의사결정에서 배제하면 더욱 소외될 수 있다고 경고했다.",
+      "why": "“excluding local residents from decisions”\nsideline은 참여의 중심에서 밀어냄, disempower는 권한이나 영향력을 잃게 함이다. marginalize는 사회적 중심에서 배제되어 영향력이 낮아지는 것을 강조한다.",
+      "definition": "to push a person or group to the margins of social influence",
+      "literal": "사람이나 집단을 사회적 영향력의 주변으로 밀어내다",
+      "natural": "소외시키다"
+    },
+    {
+      "id": "study-05929",
+      "section": "V501",
+      "word": "martial law",
+      "gloss": "계엄령",
+      "pos": "n",
+      "prefix": "In the fictional crisis, ",
+      "target": "martial law",
+      "suffix": " replaced the ordinary civilian administration for a limited period.",
+      "swaps": [
+        "military rule",
+        "emergency military authority"
+      ],
+      "ko": "가상의 위기에서 계엄이 제한된 기간 동안 통상의 민간 행정을 대체했다.",
+      "why": "“ordinary civilian administration”\nmilitary rule은 군의 통치 일반, emergency military authority는 비상시의 군 권한을 설명한다. martial law의 구체적 권한과 발동 절차는 법제에 따라 달라진다.",
+      "definition": "military authority imposed over civilian affairs during an exceptional crisis",
+      "literal": "예외적 위기 때 민간 사무에 적용되는 군의 통치 권한",
+      "natural": "계엄령"
+    },
+    {
+      "id": "study-05930",
+      "section": "V501",
+      "word": "pogrom",
+      "gloss": "대량학살; (특히 유태인에 대한) 대학살; (소수 민족)학살; 유대인 학살",
+      "pos": "n",
+      "prefix": "The historian examined accounts of the ",
+      "target": "pogrom",
+      "suffix": " in which a targeted minority community was attacked.",
+      "swaps": [
+        "organized persecution",
+        "mass attack"
+      ],
+      "ko": "역사가는 특정 소수 공동체가 공격당한 조직적 폭력 박해의 기록을 조사했다.",
+      "why": "“targeted minority community”\norganized persecution은 조직적 박해, mass attack은 대규모 공격 자체를 뜻한다. pogrom은 역사적으로 특히 유대인을 대상으로 한 조직적 폭력·박해를 가리키며 모든 경우에 학살이 있었다고 단정할 수는 없다.",
+      "definition": "organized violent persecution of a targeted ethnic or religious community",
+      "literal": "특정 민족이나 종교 공동체에 대한 조직적 폭력 박해",
+      "natural": "집단적 폭력 박해"
+    },
+    {
+      "id": "study-05931",
+      "section": "V501",
+      "word": "mausoleum",
+      "gloss": "큰 무덤; 능(陵); (왕족 등의) 큰 무덤",
+      "pos": "n",
+      "prefix": "Visitors admired the marble ",
+      "target": "mausoleum",
+      "suffix": " built to house the royal tomb.",
+      "swaps": [
+        "burial chamber",
+        "memorial tomb"
+      ],
+      "ko": "방문객들은 왕실 무덤을 모시기 위해 지은 대리석 영묘를 감상했다.",
+      "why": "“royal tomb”\nburial chamber는 매장실 자체, memorial tomb은 기념용 묘를 가리킨다. mausoleum은 대개 지상에 세운 큰 묘당 구조를 말한다.",
+      "definition": "a large building or chamber containing a tomb",
+      "literal": "무덤을 포함한 큰 건물이나 방",
+      "natural": "큰 무덤; 영묘"
+    },
+    {
+      "id": "study-05932",
+      "section": "V501",
+      "word": "mayhem",
+      "gloss": "신체 상해; 대혼란; 신체 상해 297. 샅샅이 뒤지다 / 신체 상해; (고의의) 파괴, 무차별 폭력 / 신체상해, 무차별 폭력; <구어> 대혼란",
+      "pos": "n",
+      "prefix": "The unexpected power outage caused ",
+      "target": "mayhem",
+      "suffix": " as hundreds of guests tried to leave the venue simultaneously.",
+      "swaps": [
+        "chaos",
+        "commotion"
+      ],
+      "ko": "갑작스러운 정전으로 수백 명의 손님이 동시에 행사장을 나가려 하면서 대혼란이 벌어졌다.",
+      "why": "“hundreds of guests tried to leave”\nchaos는 질서가 무너진 상태, commotion은 소란과 움직임을 강조한다. mayhem은 격렬한 소동을 뜻하며 법률상 신체 상해라는 별도 뜻과 구분한다.",
+      "definition": "violent disorder or extreme commotion",
+      "literal": "폭력적인 무질서 또는 극심한 소동",
+      "natural": "대혼란"
+    },
+    {
+      "id": "study-05933",
+      "section": "V501",
+      "word": "meltdown",
+      "gloss": "붕괴",
+      "pos": "n",
+      "prefix": "The company faced a financial ",
+      "target": "meltdown",
+      "suffix": " when its creditors simultaneously demanded repayment.",
+      "swaps": [
+        "collapse",
+        "crisis"
+      ],
+      "ko": "채권자들이 동시에 상환을 요구하자 회사는 금융 붕괴의 위기에 직면했다.",
+      "why": "“simultaneously demanded repayment”\ncollapse는 기능·구조의 붕괴, crisis는 심각한 위기 일반이다. meltdown은 급속하고 파국적인 붕괴를 비유적으로 표현한다. 원자로 노심 용융이라는 문자적 뜻도 있다.",
+      "definition": "a sudden disastrous breakdown of a system or situation",
+      "literal": "체계나 상황의 갑작스럽고 파국적인 붕괴",
+      "natural": "붕괴"
+    },
+    {
+      "id": "study-05934",
+      "section": "V501",
+      "word": "meteorology",
+      "gloss": "기상학 / 기상",
+      "pos": "n",
+      "prefix": "Students of ",
+      "target": "meteorology",
+      "suffix": " analyzed changes in pressure, temperature and winds.",
+      "swaps": [
+        "atmospheric science",
+        "weather science"
+      ],
+      "ko": "기상학 학생들은 기압, 기온, 바람의 변화를 분석했다.",
+      "why": "“pressure, temperature and winds”\natmospheric science는 대기과학 전반, weather science는 기상 연구를 풀어 쓴 표현이다. meteorology는 특히 기상 현상과 그 예측을 다룬다.",
+      "definition": "the scientific study of atmospheric processes and weather",
+      "literal": "대기 현상과 기상을 연구하는 과학",
+      "natural": "기상학"
+    },
+    {
+      "id": "study-05937",
+      "section": "V501",
+      "word": "materiel",
+      "gloss": "군수품; 자재",
+      "pos": "n",
+      "prefix": "The historical inventory lists the ",
+      "target": "materiel",
+      "suffix": " transported to the military base.",
+      "swaps": [
+        "military supplies",
+        "military equipment"
+      ],
+      "ko": "역사적 목록에는 군사 기지로 운송된 군수품이 기재되어 있다.",
+      "why": "“military base”\nmilitary supplies는 보급품, military equipment는 장비에 중점을 둔다. materiel은 이 둘을 아우르는 군수 자재로 material의 일반적인 재료 뜻과 구별한다.",
+      "definition": "military equipment and supplies",
+      "literal": "군대가 사용하는 장비와 보급품",
+      "natural": "군수품"
+    },
+    {
+      "id": "study-05943",
+      "section": "V501",
+      "word": "militiaman",
+      "gloss": "시민군",
+      "pos": "n",
+      "prefix": "The fictional memoir follows a ",
+      "target": "militiaman",
+      "suffix": " serving temporarily during a local emergency.",
+      "swaps": [
+        "militia member",
+        "citizen soldier"
+      ],
+      "ko": "가상의 회고록은 지역 비상사태 때 일시적으로 복무하는 민병대원을 따라간다.",
+      "why": "“serving temporarily”\nmilitia member는 민병 조직 구성원이라는 정확한 설명, citizen soldier는 시민 출신 복무자를 넓게 가리킨다. militiaman은 정규군과 구분되는 민병대원이다.",
+      "definition": "a member of a militia rather than a regular standing army",
+      "literal": "정규 상비군이 아닌 민병 조직의 구성원",
+      "natural": "민병대원"
+    },
+    {
+      "id": "study-05944",
+      "section": "V501",
+      "word": "mistrial",
+      "gloss": "무효로 된 재판",
+      "pos": "n",
+      "prefix": "In the hypothetical case, a ",
+      "target": "mistrial",
+      "suffix": " was declared after the jury failed to reach a valid verdict.",
+      "swaps": [
+        "nullified trial",
+        "trial without a valid verdict"
+      ],
+      "ko": "가상 사례에서 배심원이 유효한 평결에 도달하지 못한 뒤 무효 재판이 선언되었다.",
+      "why": "“failed to reach a valid verdict”\nnullified trial과 trial without a valid verdict는 결과가 무효가 되거나 성립하지 않은 재판이라는 설명이다. mistrial은 무죄 평결과 같지 않으며 실제 후속 절차는 관할 법마다 다르다.",
+      "definition": "a trial that is declared invalid or ends without a valid result",
+      "literal": "무효로 판정되거나 유효한 결론 없이 끝난 재판",
+      "natural": "무효 재판"
+    },
+    {
+      "id": "study-05946",
+      "section": "V501",
+      "word": "mortuary",
+      "gloss": "병원 영안실; 영안실 / 시체 안치소; 죽음의",
+      "pos": "n",
+      "prefix": "The hospital’s ",
+      "target": "mortuary",
+      "suffix": " provided a private place for the deceased before the funeral arrangements.",
+      "swaps": [
+        "morgue",
+        "body storage facility"
+      ],
+      "ko": "병원 영안실은 장례 절차 전 고인을 안치할 별도 공간을 제공했다.",
+      "why": "“before the funeral arrangements”\nmorgue는 시신 안치실, body storage facility는 기능을 직접 설명한 말이다. mortuary는 병원 영안실이나 장례 관련 시설을 뜻한다.",
+      "definition": "a building or room where bodies are kept before burial or cremation",
+      "literal": "매장이나 화장 전에 시신을 안치하는 건물이나 방",
+      "natural": "영안실"
+    },
+    {
+      "id": "study-05947",
+      "section": "V501",
+      "word": "funeral home",
+      "gloss": "장의사; 장례식장",
+      "pos": "n",
+      "prefix": "The memorial service was held at a local ",
+      "target": "funeral home",
+      "suffix": " where friends could pay their respects.",
+      "swaps": [
+        "funeral parlor",
+        "undertaker’s premises"
+      ],
+      "ko": "추모 행사는 친구들이 조의를 표할 수 있는 지역 장례식장에서 열렸다.",
+      "why": "“pay their respects”\nfuneral parlor는 같은 유형의 장례 시설, undertaker’s premises는 장의업자의 시설이라는 설명이다. funeral home은 장소이며 장의사라는 사람 그 자체가 아니다.",
+      "definition": "a facility where funeral services and visits to the deceased are arranged",
+      "literal": "장례 절차와 고인에 대한 조문을 마련하는 시설",
+      "natural": "장례식장"
+    },
+    {
+      "id": "study-05948",
+      "section": "V501",
+      "word": "funeral parlor",
+      "gloss": "장의사; 장례식장",
+      "pos": "n",
+      "prefix": "The family gathered at the ",
+      "target": "funeral parlor",
+      "suffix": " to discuss arrangements for the memorial.",
+      "swaps": [
+        "funeral home",
+        "funeral establishment"
+      ],
+      "ko": "가족은 추모 행사 준비를 논의하기 위해 장례식장에 모였다.",
+      "why": "“arrangements for the memorial”\nfuneral home은 같은 시설을 가리키며 funeral establishment는 장례업 시설이라는 격식 있는 표현이다. funeral parlor는 장의사 개인이 아니라 시설이다.",
+      "definition": "a place where funerals are arranged and mourners may visit",
+      "literal": "장례를 준비하고 조문객이 방문하는 장소",
+      "natural": "장례식장"
+    },
+    {
+      "id": "study-05951",
+      "section": "V501",
+      "word": "nerve gas",
+      "gloss": "신경가스",
+      "pos": "n",
+      "prefix": "The history exhibit explained why ",
+      "target": "nerve gas",
+      "suffix": " was classified as a chemical weapon affecting the nervous system.",
+      "swaps": [
+        "nerve agent",
+        "neurotoxic chemical agent"
+      ],
+      "ko": "역사 전시에서는 신경가스가 신경계에 영향을 주는 화학무기로 분류되는 이유를 설명했다.",
+      "why": "“affecting the nervous system”\nnerve agent는 신경계 작용제라는 보다 넓은 전문 표현, neurotoxic chemical agent는 신경 독성을 가진 화학 작용제 일반이다. 신경가스는 그중에서도 신경계 기능을 심각하게 교란하는 물질을 가리킨다.",
+      "definition": "a toxic chemical agent that disrupts the nervous system",
+      "literal": "신경계 기능을 교란하는 독성 화학 작용제",
+      "natural": "신경가스"
+    },
+    {
+      "id": "study-08863",
+      "section": "V601",
+      "word": "full-bodied",
+      "gloss": "술이 잘 익은; 뚱뚱한; 중요한",
+      "pos": "adj",
+      "prefix": "The tasting panel preferred the ",
+      "target": "full-bodied",
+      "suffix": " coffee with its rich, lingering flavor.",
+      "swaps": [
+        "rich",
+        "robust"
+      ],
+      "ko": "시음단은 풍부하고 오래 남는 풍미의 묵직한 커피를 선호했다.",
+      "why": "“rich, lingering flavor”\nrich는 풍미의 풍부함, robust는 강하고 뚜렷한 풍미를 강조한다. full-bodied는 술이나 커피의 전체적인 질감과 풍미가 묵직하다는 뜻이다.",
+      "definition": "having a rich and substantial flavor",
+      "literal": "풍부하고 묵직한 풍미를 지닌",
+      "natural": "풍미가 깊은"
+    },
+    {
+      "id": "study-08864",
+      "section": "V601",
+      "word": "fulmination",
+      "gloss": "폭발; 호통; 맹렬한 비난",
+      "pos": "n",
+      "prefix": "The editorial contained a ",
+      "target": "fulmination",
+      "suffix": " against the committee’s repeated abuses of power.",
+      "swaps": [
+        "tirade",
+        "denunciation"
+      ],
+      "ko": "사설에는 위원회의 반복된 권력 남용에 대한 맹렬한 비난이 실렸다.",
+      "why": "“repeated abuses of power”\ntirade는 길고 격렬한 비난, denunciation은 공개 규탄을 강조한다. fulmination은 호통치듯 격렬한 언어 공격이다.",
+      "definition": "a forceful angry verbal attack",
+      "literal": "말로 하는 격렬하고 분노에 찬 공격",
+      "natural": "맹렬한 비난"
+    },
+    {
+      "id": "study-08865",
+      "section": "V601",
+      "word": "funereal",
+      "gloss": "장례식의; 구슬픈; 음산한",
+      "pos": "adj",
+      "prefix": "The composer used slow, ",
+      "target": "funereal",
+      "suffix": " music to underscore the scene of collective mourning.",
+      "swaps": [
+        "mournful",
+        "somber"
+      ],
+      "ko": "작곡가는 집단적인 애도 장면을 강조하기 위해 느리고 구슬픈 음악을 사용했다.",
+      "why": "“collective mourning”\nmournful은 슬픔이 드러나는 상태, somber는 어둡고 엄숙한 분위기다. funereal은 장례를 연상시키는 음울한 느낌을 나타낸다.",
+      "definition": "resembling the solemn gloom of a funeral",
+      "literal": "장례의 엄숙하고 침울한 분위기를 닮은",
+      "natural": "음산한; 구슬픈"
+    },
+    {
+      "id": "study-08866",
+      "section": "V601",
+      "word": "fusillade",
+      "gloss": "연속사격; 계속 쏟아지는 질문공세",
+      "pos": "n",
+      "prefix": "The veteran’s historical account mentions a sudden ",
+      "target": "fusillade",
+      "suffix": " that interrupted the silence.",
+      "swaps": [
+        "volley",
+        "burst of gunfire"
+      ],
+      "ko": "참전자의 역사적 기록에는 적막을 깨뜨린 갑작스러운 연속 사격이 언급된다.",
+      "why": "“interrupted the silence”\nvolley는 여러 총성이 한꺼번에 터지는 일, burst of gunfire는 일련의 사격을 풀어 쓴 말이다. fusillade는 비유적으로 질문·비난이 연달아 쏟아지는 상황에도 쓰인다.",
+      "definition": "a rapid burst of many shots",
+      "literal": "여러 발의 사격이 빠르게 터지는 것",
+      "natural": "연속 사격"
+    },
+    {
+      "id": "study-08867",
+      "section": "V601",
+      "word": "fuss",
+      "gloss": "야단법석 떨다/떠는 사람; 법석을 떨다; 안달하다; 호들갑; 야단법석",
+      "pos": "v",
+      "prefix": "Please do not ",
+      "target": "fuss",
+      "suffix": " over the minor scratch; the object can still be used normally.",
+      "swaps": [
+        "fret",
+        "worry excessively"
+      ],
+      "ko": "작은 흠집 때문에 호들갑 떨지 마세요. 물건은 여전히 정상적으로 사용할 수 있습니다.",
+      "why": "“minor scratch”\nfret은 불필요하게 걱정하는 뜻이고 worry excessively는 지나친 걱정을 풀어 쓴다. fuss over는 사소한 일에 과도한 주의를 기울이거나 안달하는 뜻이다.",
+      "definition": "to worry or make an unnecessary commotion about something",
+      "literal": "무엇을 두고 불필요하게 걱정하거나 소란을 피우다",
+      "natural": "호들갑 떨다; 안달하다"
+    },
+    {
+      "id": "study-08868",
+      "section": "V601",
+      "word": "gad",
+      "gloss": "나다니다; 돌아다니다; 쏘다니다",
+      "pos": "v",
+      "prefix": "On their day off, the travelers liked to ",
+      "target": "gad",
+      "suffix": " about the old town with no fixed itinerary.",
+      "swaps": [
+        "wander",
+        "roam"
+      ],
+      "ko": "쉬는 날 여행자들은 정해진 일정 없이 옛 시가지를 쏘다니기를 좋아했다.",
+      "why": "“no fixed itinerary”\nwander는 목적지 없이 돌아다님, roam은 여기저기 넓게 돌아다님이다. gad about은 즐거움을 찾아 자주 쏘다닌다는 구어 표현이다.",
+      "definition": "to wander about for pleasure without a definite purpose",
+      "literal": "뚜렷한 목적 없이 즐기려고 이리저리 돌아다니다",
+      "natural": "쏘다니다"
+    },
+    {
+      "id": "study-08869",
+      "section": "V601",
+      "word": "gadget",
+      "gloss": "작은 기계장치; 설비구조; 간단한 기계장치; (작고 유용한) 도구; 간단한 기계장치(=gizmo); 솜씨 있게 만든 유용한 작은 기계나 도구",
+      "pos": "n",
+      "prefix": "The cook used a clever ",
+      "target": "gadget",
+      "suffix": " to peel and slice fruit in one operation.",
+      "swaps": [
+        "device",
+        "tool"
+      ],
+      "ko": "요리사는 한 번에 과일을 벗기고 써는 영리한 작은 도구를 사용했다.",
+      "why": "“peel and slice fruit”\ndevice는 장치 일반, tool은 작업에 이용하는 도구이다. gadget은 작고 특수 기능을 갖춘 유용한 장치라는 뜻이다.",
+      "definition": "a useful small device for a particular task",
+      "literal": "특정 일을 위한 유용한 작은 장치",
+      "natural": "작은 기계 도구"
+    },
+    {
+      "id": "study-08870",
+      "section": "V601",
+      "word": "gaggle",
+      "gloss": "거위 떼; 시끄러운 여자들; 꽥꽥 우는 소리; 여자들 무리",
+      "pos": "n",
+      "prefix": "A ",
+      "target": "gaggle",
+      "suffix": " of geese gathered at the edge of the village pond.",
+      "swaps": [
+        "flock",
+        "group"
+      ],
+      "ko": "거위 떼가 마을 연못 가장자리에 모였다.",
+      "why": "“of geese”\nflock은 새의 무리, group은 집단 일반이다. gaggle은 거위 떼의 집합 명칭이며 사람들의 시끄러운 무리에 비유적으로 쓰기도 한다.",
+      "definition": "a group or flock of geese",
+      "literal": "거위들의 무리",
+      "natural": "거위 떼"
+    },
+    {
+      "id": "study-08871",
+      "section": "V601",
+      "word": "gait",
+      "gloss": "걸음걸이; 보조",
+      "pos": "n",
+      "prefix": "The detective recognized the figure by his distinctive ",
+      "target": "gait",
+      "suffix": " even though his face was hidden.",
+      "swaps": [
+        "walk",
+        "way of walking"
+      ],
+      "ko": "형사는 얼굴이 가려져 있었는데도 독특한 걸음걸이로 그 인물을 알아보았다.",
+      "why": "“his face was hidden”\nwalk는 걷는 동작이나 방식, way of walking은 걸음 방식이라는 설명이다. gait는 걸을 때의 자세·리듬·움직임을 아우른다.",
+      "definition": "the distinctive way a person walks",
+      "literal": "사람이 걷는 특유의 방식",
+      "natural": "걸음걸이"
+    },
+    {
+      "id": "study-08872",
+      "section": "V601",
+      "word": "galleon",
+      "gloss": "갤리언선; 대형 범선",
+      "pos": "n",
+      "prefix": "The maritime museum displayed a model of a ",
+      "target": "galleon",
+      "suffix": " with towering masts and large square sails.",
+      "swaps": [
+        "large sailing ship",
+        "historic sailing vessel"
+      ],
+      "ko": "해양 박물관은 높은 돛대와 큰 사각돛을 단 갤리언선 모형을 전시했다.",
+      "why": "“large square sails”\nlarge sailing ship과 historic sailing vessel은 범주적 설명이다. galleon은 특정한 역사적 대형 범선 유형이며 모든 범선과 동의어가 아니다.",
+      "definition": "a large historical sailing ship with multiple masts",
+      "literal": "여러 돛대를 갖춘 역사적인 대형 범선",
+      "natural": "갤리언선"
+    },
+    {
+      "id": "study-08873",
+      "section": "V601",
+      "word": "galley",
+      "gloss": "배나 비행기의 주방",
+      "pos": "n",
+      "prefix": "The crew prepared the evening meal in the ship’s ",
+      "target": "galley",
+      "suffix": " before serving it on deck.",
+      "swaps": [
+        "kitchen",
+        "cooking area"
+      ],
+      "ko": "승무원들은 갑판에서 저녁을 내기 전에 선박 주방에서 음식을 준비했다.",
+      "why": "“prepared the evening meal”\nkitchen은 주방 일반, cooking area는 조리 공간을 뜻한다. galley는 선박 또는 비행기에 마련된 주방의 명칭이다.",
+      "definition": "the kitchen area on a ship",
+      "literal": "배에서 음식을 마련하는 공간",
+      "natural": "선박의 주방"
+    },
+    {
+      "id": "study-08874",
+      "section": "V601",
+      "word": "gamely",
+      "gloss": "용감하게",
+      "pos": "adv",
+      "prefix": "Although he was tired, the runner ",
+      "target": "gamely",
+      "suffix": " continued to the finish line.",
+      "swaps": [
+        "bravely",
+        "determinedly"
+      ],
+      "ko": "지쳤음에도 달리기 선수는 굴하지 않고 결승선까지 계속 달렸다.",
+      "why": "“Although he was tired”\nbravely는 용감하게, determinedly는 단호한 의지를 갖고라는 뜻이다. gamely는 어려움에도 기꺼이 힘을 내어 계속하는 태도다.",
+      "definition": "bravely and with a willing spirit despite difficulty",
+      "literal": "어려움에도 용감하고 기꺼이 임하는 방식으로",
+      "natural": "용감하게; 굴하지 않고"
+    },
+    {
+      "id": "study-08876",
+      "section": "V601",
+      "word": "gargoyle",
+      "gloss": "(건물의) 괴물상; 흉한 사람",
+      "pos": "n",
+      "prefix": "Rainwater poured from the stone ",
+      "target": "gargoyle",
+      "suffix": " attached high on the cathedral wall.",
+      "swaps": [
+        "carved waterspout",
+        "ornamental spout"
+      ],
+      "ko": "성당 벽 높은 곳에 설치된 돌 괴물상에서 빗물이 쏟아졌다.",
+      "why": "“Rainwater poured”\ncarved waterspout은 조각된 물배출구, ornamental spout은 장식적 배출구를 뜻한다. gargoyle는 일반 장식상과 달리 원래 물받이 기능을 가진 조각상이다.",
+      "definition": "a carved figure on a building that serves as a rainwater spout",
+      "literal": "빗물을 내보내는 홈통 끝에 조각한 인물이나 동물상",
+      "natural": "건물의 괴물형 물받이 조각상"
+    },
+    {
+      "id": "study-08877",
+      "section": "V601",
+      "word": "gastronomy",
+      "gloss": "미식법; 요리학; 식도락; 요리법(=recipe); 미식학(=gourmandism)",
+      "pos": "n",
+      "prefix": "The festival celebrated regional ",
+      "target": "gastronomy",
+      "suffix": " through tastings and demonstrations of traditional cooking.",
+      "swaps": [
+        "culinary culture",
+        "culinary traditions"
+      ],
+      "ko": "축제는 시식과 전통 요리 시연을 통해 지역 미식 문화를 기념했다.",
+      "why": "“tastings and demonstrations of traditional cooking”\nculinary culture는 지역 요리 문화 전반, culinary traditions는 이어져 온 조리와 식문화 관행이다. gastronomy는 좋은 음식을 고르고 준비하여 즐기는 미식과 그 관행을 아우른다.",
+      "definition": "the art and practice of choosing, preparing and appreciating good food",
+      "literal": "좋은 음식을 고르고 준비하여 즐기는 기예와 관행",
+      "natural": "미식학; 미식법"
+    },
+    {
+      "id": "study-08878",
+      "section": "V601",
+      "word": "gaucheness",
+      "gloss": "솜씨(눈치, 버릇이)없음",
+      "pos": "n",
+      "prefix": "His social ",
+      "target": "gaucheness",
+      "suffix": " became apparent when he interrupted the formal introductions with an inappropriate joke.",
+      "swaps": [
+        "awkwardness",
+        "tactlessness"
+      ],
+      "ko": "그가 부적절한 농담으로 공식적인 소개를 끊었을 때 사회적 서투름이 드러났다.",
+      "why": "“inappropriate joke”\nawkwardness는 서투르고 어색한 태도 일반, tactlessness는 상황에 맞는 배려와 눈치의 부족이다. gaucheness는 특히 사회적 세련미 부족을 뜻한다.",
+      "definition": "social awkwardness or lack of tact and refinement",
+      "literal": "사회적 서투름 또는 눈치와 세련미의 부족",
+      "natural": "눈치 없음; 세련되지 못함"
+    },
+    {
+      "id": "study-08879",
+      "section": "V601",
+      "word": "gaucherie",
+      "gloss": "솜씨가 없음",
+      "pos": "n",
+      "prefix": "His unfortunate ",
+      "target": "gaucherie",
+      "suffix": " embarrassed the guests when he announced a private matter in public.",
+      "swaps": [
+        "blunder",
+        "faux pas"
+      ],
+      "ko": "그의 눈치 없는 실수는 개인적인 일을 공개적으로 발표했을 때 손님들을 당황하게 했다.",
+      "why": "“announced a private matter in public”\nblunder는 큰 실수 일반, faux pas는 사회 관습에 어긋나는 실수다. gaucherie는 세련되거나 적절하지 못한 말과 행동이다.",
+      "definition": "an awkward or tactless social act",
+      "literal": "사회적으로 어색하거나 눈치 없는 행동",
+      "natural": "서투르고 눈치 없는 행동"
+    },
+    {
+      "id": "study-08880",
+      "section": "V601",
+      "word": "gavel",
+      "gloss": "(판사 등이 쓰는) 의사봉 / (의장이 쓰는) 의사봉; 의장을 맡다, 개회하다",
+      "pos": "n",
+      "prefix": "The chairperson struck the ",
+      "target": "gavel",
+      "suffix": " to call the meeting to order.",
+      "swaps": [
+        "meeting mallet",
+        "chair’s mallet"
+      ],
+      "ko": "의장은 회의 질서를 잡으려고 의사봉을 두드렸다.",
+      "why": "“call the meeting to order”\nmeeting mallet과 chair’s mallet은 회의 진행용 작은 망치를 풀어 쓴 표현이다. gavel은 특히 의사 진행·재판 등에서 사용하는 의사봉이다.",
+      "definition": "a small mallet used by a chairperson or judge",
+      "literal": "의장이나 판사가 쓰는 작은 망치",
+      "natural": "의사봉"
+    },
+    {
+      "id": "study-08881",
+      "section": "V601",
+      "word": "genealogy",
+      "gloss": "가계; 혈통; 족보(학); 계보 / 가계도; 족보",
+      "pos": "n",
+      "prefix": "Her interest in ",
+      "target": "genealogy",
+      "suffix": " led her to search old birth and marriage records.",
+      "swaps": [
+        "family history",
+        "ancestry research"
+      ],
+      "ko": "가계에 대한 관심으로 그녀는 오래된 출생·혼인 기록을 찾아보게 됐다.",
+      "why": "“birth and marriage records”\nfamily history는 가족의 역사, ancestry research는 조상을 추적하는 연구이다. genealogy는 혈통과 가계를 체계적으로 조사하는 학문·활동이다.",
+      "definition": "the study of family descent and ancestry",
+      "literal": "가족의 조상과 혈통을 연구하는 것",
+      "natural": "족보학; 가계 조사"
+    },
+    {
+      "id": "study-08882",
+      "section": "V601",
+      "word": "genteel",
+      "gloss": "고상한; 품위 있는; 고상한 체하는",
+      "pos": "adj",
+      "prefix": "The novel describes a ",
+      "target": "genteel",
+      "suffix": " household where graceful manners were valued above wealth.",
+      "swaps": [
+        "refined",
+        "cultivated"
+      ],
+      "ko": "소설은 부보다 세련된 예절이 중시되는 품위 있는 가정을 묘사한다.",
+      "why": "“graceful manners”\nrefined는 세련된 취향이나 태도, cultivated는 교육과 교양이 있는 상태다. genteel은 예의와 품위를 강조하며 때로 겉치레를 비꼬는 데 쓰인다.",
+      "definition": "showing refined taste and polite manners",
+      "literal": "세련된 취향과 예의 바른 태도를 보이는",
+      "natural": "품위 있는; 고상한"
+    },
+    {
+      "id": "study-08883",
+      "section": "V601",
+      "word": "gentry",
+      "gloss": "신사계급; 패거리",
+      "pos": "n",
+      "prefix": "The historian studied the landed ",
+      "target": "gentry",
+      "suffix": " who owned much of the countryside in the period.",
+      "swaps": [
+        "upper class",
+        "social elite"
+      ],
+      "ko": "역사가는 당시 지방의 상당 부분을 소유한 지주 상류계층을 연구했다.",
+      "why": "“owned much of the countryside”\nupper class는 상층 계급, social elite는 사회의 특권적·유력한 집단이다. landed gentry는 전통적인 토지 소유 상류계층을 가리키며 모든 엘리트와 같지는 않다.",
+      "definition": "a traditionally privileged or high-ranking social group",
+      "literal": "전통적으로 특권이나 높은 지위를 지닌 사회 집단",
+      "natural": "신사계급; 상류층"
+    },
+    {
+      "id": "study-08884",
+      "section": "V601",
+      "word": "genuflect",
+      "gloss": "기도 중에 경건히 무릎을 꿇다",
+      "pos": "v",
+      "prefix": "The worshippers paused to ",
+      "target": "genuflect",
+      "suffix": " before entering the sacred area.",
+      "swaps": [
+        "kneel",
+        "bend the knee"
+      ],
+      "ko": "신도들은 신성한 장소에 들어가기 전에 경건하게 무릎을 꿇기 위해 멈췄다.",
+      "why": "“sacred area”\nkneel은 무릎 꿇는 일반 행동, bend the knee는 무릎을 굽혀 경의를 보인다는 표현이다. genuflect는 특히 종교적인 경배 행동을 가리킨다.",
+      "definition": "to bend one knee or kneel in an act of reverence",
+      "literal": "경의를 나타내려고 무릎을 굽히거나 꿇다",
+      "natural": "경건히 무릎을 꿇다"
+    },
+    {
+      "id": "study-08885",
+      "section": "V601",
+      "word": "germinate",
+      "gloss": "싹트다; 발아하다 / 싹이 트다[시작, 성장] / 1. 싹이 트다, 발아시키다 2. (생각·감정이) 싹트다; 성장하기 시작하다",
+      "pos": "v",
+      "prefix": "With sufficient moisture and warmth, the seeds will ",
+      "target": "germinate",
+      "suffix": " in the soil.",
+      "swaps": [
+        "sprout",
+        "begin to grow"
+      ],
+      "ko": "충분한 수분과 온기가 있으면 씨앗이 흙 속에서 발아할 것이다.",
+      "why": "“seeds”\nsprout은 싹을 틔우는 모습, begin to grow는 성장의 시작을 넓게 뜻한다. germinate는 발아라는 생물학적 과정이며 생각이 싹트는 비유도 있다.",
+      "definition": "to begin growing from a seed",
+      "literal": "씨앗에서 성장을 시작하다",
+      "natural": "발아하다; 싹트다"
+    },
+    {
+      "id": "study-08886",
+      "section": "V601",
+      "word": "gerontocracy",
+      "gloss": "노인지배; 노인정치",
+      "pos": "n",
+      "prefix": "The political theorist used the term ",
+      "target": "gerontocracy",
+      "suffix": " for a fictional state where political authority was reserved for the oldest leaders.",
+      "swaps": [
+        "rule by the elderly",
+        "government by elders"
+      ],
+      "ko": "정치 이론가는 정치적 권한이 가장 나이 많은 지도자들에게만 주어진 가상 국가를 노인 지배 정치 체제로 묘사했다.",
+      "why": "“oldest leaders”\nrule by the elderly와 government by elders는 연장자 집단의 지배라는 뜻을 풀어 쓴다. gerontocracy는 연장자의 사회적 영향력 일반이 아니라 정치적 지배 체제이다.",
+      "definition": "a political system dominated by older people",
+      "literal": "연령이 높은 사람들에게 지배되는 정치 체제",
+      "natural": "노인 지배 정치"
+    },
+    {
+      "id": "final-word:850000670",
+      "section": "APPENDIX",
+      "word": "secrete",
+      "gloss": "분비하다; 숨기다",
+      "pos": "v",
+      "prefix": "The text explains how certain glands ",
+      "target": "secrete",
+      "suffix": " substances into the surrounding tissue.",
+      "swaps": [
+        "release",
+        "produce and discharge"
+      ],
+      "ko": "교재는 특정 샘이 주변 조직으로 물질을 분비하는 과정을 설명한다.",
+      "why": "“glands”\nrelease는 방출의 일반 표현, produce and discharge는 생성 후 배출한다는 설명이다. secrete는 생리적 분비를 뜻하며 무언가를 몰래 숨기다는 별도 용법과 구별한다.",
+      "definition": "to produce and release a substance from a cell or gland",
+      "literal": "세포나 샘에서 물질을 만들어 내보내다",
+      "natural": "분비하다"
+    },
+    {
+      "id": "final-word:850000671",
+      "section": "APPENDIX",
+      "word": "sedition",
+      "gloss": "선동, 반란 교사(敎唆)",
+      "pos": "n",
+      "prefix": "The historical novel portrays a trial in which the crown accused a speaker of ",
+      "target": "sedition",
+      "suffix": " for allegedly inciting rebellion.",
+      "swaps": [
+        "incitement to rebellion",
+        "seditious agitation"
+      ],
+      "ko": "역사소설은 왕실이 한 연설자를 반란을 부추겼다는 혐의로 고발한 재판을 묘사한다.",
+      "why": "“allegedly inciting rebellion”\nincitement to rebellion은 반란을 부추김, seditious agitation은 반란 선동이라는 설명이다. sedition은 특정 법적 범주가 될 수 있으므로 단순 비판과 같지 않고 실제 구성요건은 관할 법마다 다르다.",
+      "definition": "incitement to resistance or rebellion against lawful authority",
+      "literal": "합법적 권위에 대한 저항이나 반란을 부추기는 행위",
+      "natural": "반란 선동"
+    },
+    {
+      "id": "final-word:850000672",
+      "section": "APPENDIX",
+      "word": "sedulous",
+      "gloss": "부지런한",
+      "pos": "adj",
+      "prefix": "The archivist’s ",
+      "target": "sedulous",
+      "suffix": " work recovered details missed by earlier researchers.",
+      "swaps": [
+        "diligent",
+        "assiduous"
+      ],
+      "ko": "기록 연구자의 근면한 작업은 이전 연구자가 놓친 세부 사항을 복원했다.",
+      "why": "“details missed”\ndiligent는 꾸준히 열심히 함, assiduous는 세심하게 집중하여 계속 노력함이다. sedulous는 쉽게 포기하지 않고 정성을 기울이는 문어적 표현이다.",
+      "definition": "showing carefully sustained effort",
+      "literal": "주의 깊고 지속적인 노력을 보이는",
+      "natural": "부지런한; 근면한"
+    },
+    {
+      "id": "final-word:850000673",
+      "section": "APPENDIX",
+      "word": "seismic",
+      "gloss": "지진의",
+      "pos": "adj",
+      "prefix": "The observatory recorded ",
+      "target": "seismic",
+      "suffix": " signals generated by movement beneath the surface.",
+      "swaps": [
+        "earthquake-related",
+        "ground-vibration"
+      ],
+      "ko": "관측소는 지표 아래의 움직임이 만들어 낸 지진 신호를 기록했다.",
+      "why": "“movement beneath the surface”\nearthquake-related는 지진과 관련된, ground-vibration은 지면 진동에 관한 설명이다. seismic은 지진·탄성파에 관한 말로 비유적으로 매우 큰 변화에도 사용한다.",
+      "definition": "relating to or caused by earthquakes or ground vibrations",
+      "literal": "지진이나 지면 진동과 관련되거나 그에 의해 생긴",
+      "natural": "지진의"
+    },
+    {
+      "id": "final-word:850000674",
+      "section": "APPENDIX",
+      "word": "sensual",
+      "gloss": "관능적인, 육체적 쾌락의",
+      "pos": "adj",
+      "prefix": "The novelist portrayed the character’s ",
+      "target": "sensual",
+      "suffix": " delight in rich food and physical comfort.",
+      "swaps": [
+        "sensory",
+        "bodily"
+      ],
+      "ko": "소설가는 풍성한 음식과 신체적 편안함에서 느끼는 인물의 관능적 즐거움을 묘사했다.",
+      "why": "“rich food and physical comfort”\nsensory는 감각에 관련된 넓은 표현, bodily는 신체에 관련된 뜻이다. sensual은 육체적 즐거움을 추구하거나 관능적이라는 의미가 있으며 반드시 성적인 문맥만 가리키지는 않는다.",
+      "definition": "relating to strong physical pleasures or bodily appetites",
+      "literal": "강한 육체적 쾌락이나 신체적 욕구에 관련된",
+      "natural": "관능적인; 육체적 감각의"
+    },
+    {
+      "id": "final-word:850000675",
+      "section": "APPENDIX",
+      "word": "sensuous",
+      "gloss": "감각을 만족시키는, 심미적인",
+      "pos": "adj",
+      "prefix": "The poet dwelt on the ",
+      "target": "sensuous",
+      "suffix": " beauty of the garden’s colors and fragrances.",
+      "swaps": [
+        "sensory",
+        "sensorially pleasing"
+      ],
+      "ko": "시인은 정원의 색채와 향기가 주는 감각적인 아름다움을 음미했다.",
+      "why": "“colors and fragrances”\nsensory는 감각 경험 자체, sensorially pleasing은 감각을 즐겁게 하는 특성을 풀어 쓴다. sensuous는 심미적인 감각적 즐거움에 초점을 두고 sensual의 육체적 쾌락 강조와 구별된다.",
+      "definition": "giving or taking pleasure in beauty experienced through the senses",
+      "literal": "감각으로 경험하는 아름다움에서 즐거움을 느끼거나 주는",
+      "natural": "감각을 만족시키는; 심미적인"
+    },
+    {
+      "id": "final-word:850000676",
+      "section": "APPENDIX",
+      "word": "sentient",
+      "gloss": "지각이 있는",
+      "pos": "adj",
+      "prefix": "The philosopher asked whether the imagined machine could count as a ",
+      "target": "sentient",
+      "suffix": " being capable of feeling pain.",
+      "swaps": [
+        "feeling",
+        "conscious"
+      ],
+      "ko": "철학자는 가상의 기계가 고통을 느낄 수 있는 지각 있는 존재에 해당하는지 물었다.",
+      "why": "“capable of feeling pain”\nfeeling은 감정을 느끼는 능력, conscious는 의식이 있는 상태이다. sentient는 자극·감각을 경험할 수 있다는 능력을 강조하며 높은 이성적 지능까지 주장하지 않는다.",
+      "definition": "capable of feeling or conscious experience",
+      "literal": "느끼거나 의식적으로 경험할 수 있는",
+      "natural": "지각이 있는"
+    },
+    {
+      "id": "final-word:850000677",
+      "section": "APPENDIX",
+      "word": "servile",
+      "gloss": "비굴한",
+      "pos": "adj",
+      "prefix": "The official’s ",
+      "target": "servile",
+      "suffix": " behavior toward his superior included agreeing with every opinion to gain favor.",
+      "swaps": [
+        "submissive",
+        "fawning"
+      ],
+      "ko": "그 관리의 비굴한 상사 대우에는 환심을 사려고 모든 의견에 동조하는 행동이 포함되었다.",
+      "why": "“to gain favor”\nsubmissive는 복종하는 태도, fawning은 환심을 사려 아첨하는 태도이다. servile에는 자존심 없이 지나치게 순종한다는 비판이 담긴다.",
+      "definition": "excessively submissive or eager to flatter an authority",
+      "literal": "권위자에게 지나치게 순종하거나 아첨하려는",
+      "natural": "비굴한"
+    },
+    {
+      "id": "final-word:850000678",
+      "section": "APPENDIX",
+      "word": "sextant",
+      "gloss": "육분의",
+      "pos": "n",
+      "prefix": "The exhibition displayed a brass ",
+      "target": "sextant",
+      "suffix": " once used by navigators to measure the angle of a star above the horizon.",
+      "swaps": [
+        "navigation instrument",
+        "angle-measuring instrument"
+      ],
+      "ko": "전시는 항해자들이 수평선 위 별의 각도를 측정하는 데 쓰던 황동 육분의를 전시했다.",
+      "why": "“angle of a star above the horizon”\nnavigation instrument는 항해 기구 일반, angle-measuring instrument는 각도 측정 기능을 설명한다. sextant는 특정 각도 측정 기구를 가리킨다.",
+      "definition": "an instrument used to measure angular distances, especially in navigation",
+      "literal": "특히 항해에서 각도 거리를 측정하는 기구",
+      "natural": "육분의"
+    },
+    {
+      "id": "final-word:850000679",
+      "section": "APPENDIX",
+      "word": "shard",
+      "gloss": "파편",
+      "pos": "n",
+      "prefix": "The archaeologist discovered a ",
+      "target": "shard",
+      "suffix": " of glazed pottery at the excavation site.",
+      "swaps": [
+        "fragment",
+        "piece"
+      ],
+      "ko": "고고학자는 발굴지에서 유약을 바른 도자기의 파편을 발견했다.",
+      "why": "“of glazed pottery”\nfragment는 전체에서 떨어져 나온 조각, piece는 부분이나 물건을 넓게 뜻한다. shard는 유리나 도자기처럼 잘 깨지는 물질의 파편이다.",
+      "definition": "a sharp or broken fragment of brittle material",
+      "literal": "부서지기 쉬운 물질의 부서진 조각",
+      "natural": "파편"
+    },
+    {
+      "id": "final-word:850000680",
+      "section": "APPENDIX",
+      "word": "sidereal",
+      "gloss": "항성의",
+      "pos": "adj",
+      "prefix": "The astronomy lesson introduced ",
+      "target": "sidereal",
+      "suffix": " observations based on the positions of distant stars.",
+      "swaps": [
+        "stellar",
+        "star-related"
+      ],
+      "ko": "천문학 수업은 먼 항성의 위치에 기반한 항성 관측을 소개했다.",
+      "why": "“positions of distant stars”\nstellar는 항성과 관련된 표현, star-related는 별에 관한 뜻을 풀어 쓴다. sidereal은 특히 별을 기준으로 하는 천문학적 측정에서 사용된다.",
+      "definition": "relating to distant stars or constellations",
+      "literal": "멀리 있는 항성이나 별자리에 관한",
+      "natural": "항성의"
+    },
+    {
+      "id": "final-word:850000681",
+      "section": "APPENDIX",
+      "word": "simian",
+      "gloss": "원숭이의",
+      "pos": "adj",
+      "prefix": "The biologist examined ",
+      "target": "simian",
+      "suffix": " facial structures in studies of nonhuman primates.",
+      "swaps": [
+        "ape-like",
+        "primate-related"
+      ],
+      "ko": "생물학자는 비인간 영장류 연구에서 원숭이·유인원의 얼굴 구조를 조사했다.",
+      "why": "“nonhuman primates”\nape-like는 유인원과 닮았다는 뜻, primate-related는 영장류와 관련된 더 넓은 범주이다. simian은 주로 원숭이·유인원에 관련된 표현이다.",
+      "definition": "relating to or resembling monkeys or apes",
+      "literal": "원숭이나 유인원과 관련되거나 닮은",
+      "natural": "원숭이의; 원숭이 같은"
+    },
+    {
+      "id": "final-word:850000682",
+      "section": "APPENDIX",
+      "word": "simile",
+      "gloss": "직유",
+      "pos": "n",
+      "prefix": "The teacher explained the ",
+      "target": "simile",
+      "suffix": " “as quiet as a mouse” by pointing out its comparison of two different things.",
+      "swaps": [
+        "figurative comparison",
+        "explicit comparison"
+      ],
+      "ko": "교사는 서로 다른 두 대상을 비교한다는 점을 지적해 “쥐처럼 조용한”이라는 직유를 설명했다.",
+      "why": "“comparison of two different things”\nfigurative comparison은 비유적 비교 일반, explicit comparison은 명시적으로 비교한다는 설명이다. simile은 like나 as 등을 써 유사성을 드러내는 직유다.",
+      "definition": "a comparison that explicitly uses words such as like or as",
+      "literal": "like나 as 등을 써서 유사성을 명시하는 비교 표현",
+      "natural": "직유"
+    },
+    {
+      "id": "final-word:850000683",
+      "section": "APPENDIX",
+      "word": "sinecure",
+      "gloss": "한직(일 없이 돈만 받는 직위)",
+      "pos": "n",
+      "prefix": "The newspaper criticized the appointment as a ",
+      "target": "sinecure",
+      "suffix": " because it paid a generous salary while requiring almost no work.",
+      "swaps": [
+        "cushy post",
+        "nominal position"
+      ],
+      "ko": "신문은 거의 일이 없는데 넉넉한 급여를 주는 임명을 한직이라고 비판했다.",
+      "why": "“requiring almost no work”\ncushy post는 편하고 수월한 직위라는 구어, nominal position은 명목상의 직위이다. sinecure는 보수와 실제 업무의 불균형을 강조한다.",
+      "definition": "a paid position with few or no real duties",
+      "literal": "실제 업무가 거의 없거나 없는 유급 직위",
+      "natural": "한직"
+    },
+    {
+      "id": "final-word:850000684",
+      "section": "APPENDIX",
+      "word": "singular",
+      "gloss": "비범한, 유일한",
+      "pos": "adj",
+      "prefix": "The researcher displayed ",
+      "target": "singular",
+      "suffix": " ingenuity by solving the problem with very limited materials.",
+      "swaps": [
+        "remarkable",
+        "exceptional"
+      ],
+      "ko": "연구자는 매우 제한된 재료로 문제를 해결하여 비범한 독창성을 보여 주었다.",
+      "why": "“very limited materials”\nremarkable은 주목할 만함, exceptional은 일반적 수준을 벗어난 특성을 의미한다. singular는 여기서 문법상 단수나 하나뿐이라는 뜻이 아니라 두드러지게 이례적이라는 뜻이다.",
+      "definition": "unusually striking or remarkable",
+      "literal": "이례적으로 눈에 띄거나 주목할 만한",
+      "natural": "비범한; 이례적인"
+    },
+    {
+      "id": "final-word:850000685",
+      "section": "APPENDIX",
+      "word": "sinuous",
+      "gloss": "구불구불한",
+      "pos": "adj",
+      "prefix": "The river followed a ",
+      "target": "sinuous",
+      "suffix": " course through the narrow valley.",
+      "swaps": [
+        "winding",
+        "meandering"
+      ],
+      "ko": "강은 좁은 계곡 사이로 구불구불 흐르는 경로를 따라갔다.",
+      "why": "“through the narrow valley”\nwinding은 여러 번 굽는 모습, meandering은 완만하게 구불거리며 나아가는 형태를 강조한다. sinuous는 연속적으로 유연하게 휘어진 모양이다.",
+      "definition": "curving repeatedly from side to side",
+      "literal": "이리저리 여러 번 굽이치는",
+      "natural": "구불구불한"
+    },
+    {
+      "id": "final-word:850000686",
+      "section": "APPENDIX",
+      "word": "skeptic",
+      "gloss": "회의론자",
+      "pos": "n",
+      "prefix": "A ",
+      "target": "skeptic",
+      "suffix": " asked for independent evidence before accepting the extraordinary claim.",
+      "swaps": [
+        "doubter",
+        "questioner"
+      ],
+      "ko": "회의론자는 놀라운 주장을 받아들이기 전에 독립적 증거를 요구했다.",
+      "why": "“before accepting the extraordinary claim”\ndoubter는 의심하는 사람, questioner는 질문을 제기하는 사람이라는 넓은 표현이다. skeptic은 특히 근거를 요구하며 판단을 유보하는 성향이다.",
+      "definition": "a person who questions accepted claims instead of readily believing them",
+      "literal": "널리 받아들여진 주장을 곧이곧대로 믿지 않고 의문을 제기하는 사람",
+      "natural": "회의론자"
+    },
+    {
+      "id": "final-word:850000687",
+      "section": "APPENDIX",
+      "word": "sobriety",
+      "gloss": "절제",
+      "pos": "n",
+      "prefix": "The critic praised the designer’s ",
+      "target": "sobriety",
+      "suffix": " in rejecting flashy decoration and needless ornament.",
+      "swaps": [
+        "restraint",
+        "moderation"
+      ],
+      "ko": "평론가는 현란한 장식과 불필요한 꾸밈을 배제한 디자이너의 절제를 칭찬했다.",
+      "why": "“rejecting flashy decoration”\nrestraint는 스스로 억제함, moderation은 지나치지 않는 정도를 의미한다. sobriety는 여기서 음주하지 않는 상태가 아니라 절제되고 진지한 태도다.",
+      "definition": "the quality of avoiding excess",
+      "literal": "지나침을 피하는 성질",
+      "natural": "절제"
+    },
+    {
+      "id": "final-word:850000688",
+      "section": "APPENDIX",
+      "word": "sodden",
+      "gloss": "흠뻑 젖은",
+      "pos": "adj",
+      "prefix": "The hikers hung their ",
+      "target": "sodden",
+      "suffix": " jackets by the fire after walking through the heavy rain.",
+      "swaps": [
+        "soaked",
+        "waterlogged"
+      ],
+      "ko": "등산객들은 폭우 속을 걸은 뒤 흠뻑 젖은 재킷을 불 옆에 걸었다.",
+      "why": "“heavy rain”\nsoaked는 흠뻑 젖음, waterlogged는 물을 많이 흡수해 무거워진 상태를 강조한다. sodden은 속까지 흠뻑 젖은 상태를 나타낸다.",
+      "definition": "completely soaked with water",
+      "literal": "물에 완전히 흠뻑 젖은",
+      "natural": "흠뻑 젖은"
+    },
+    {
+      "id": "final-word:850000689",
+      "section": "APPENDIX",
+      "word": "solicitous",
+      "gloss": "세심하게 염려하는",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "solicitous",
+      "suffix": " host checked repeatedly whether the elderly guests needed anything.",
+      "swaps": [
+        "attentive",
+        "considerate"
+      ],
+      "ko": "세심한 주인은 나이 든 손님에게 필요한 것이 있는지 반복해서 확인했다.",
+      "why": "“checked repeatedly”\nattentive는 주의를 기울이는 태도, considerate는 타인의 필요나 감정을 배려함이다. solicitous는 상대를 많이 염려하고 챙기는 적극적인 관심을 나타낸다.",
+      "definition": "showing close attention and concern for another person",
+      "literal": "다른 사람을 세심하게 살피고 염려하는",
+      "natural": "세심하게 염려하는"
+    },
+    {
+      "id": "final-word:850000690",
+      "section": "APPENDIX",
+      "word": "soliloquy",
+      "gloss": "독백",
+      "pos": "n",
+      "prefix": "In the final scene, the actor delivered a ",
+      "target": "soliloquy",
+      "suffix": " revealing thoughts that the other characters could not hear.",
+      "swaps": [
+        "dramatic monologue",
+        "speech to oneself"
+      ],
+      "ko": "마지막 장면에서 배우는 다른 인물들이 듣지 못하는 생각을 드러내는 독백을 했다.",
+      "why": "“other characters could not hear”\ndramatic monologue는 극적 독백 일반, speech to oneself는 스스로에게 하는 말이라는 설명이다. soliloquy는 내적 생각을 관객에게 들려주는 극적 관습을 특히 뜻한다.",
+      "definition": "a speech in drama in which a character reveals private thoughts aloud",
+      "literal": "극 중 인물이 내면의 생각을 소리 내어 밝히는 말",
+      "natural": "독백"
+    },
+    {
+      "id": "final-word:850000691",
+      "section": "APPENDIX",
+      "word": "solvent",
+      "gloss": "지불 능력이 있는; 용매",
+      "pos": "adj",
+      "prefix": "The report judged the company ",
+      "target": "solvent",
+      "suffix": " because it could meet all its financial obligations.",
+      "swaps": [
+        "financially sound",
+        "able to pay its debts"
+      ],
+      "ko": "보고서는 회사가 모든 재정적 의무를 이행할 수 있어 지불 능력이 있다고 판단했다.",
+      "why": "“meet all its financial obligations”\nfinancially sound는 재정 상태가 건전하다는 더 넓은 표현, able to pay its debts는 채무 지급 능력을 직접 나타낸다. solvent는 지급 불능인 insolvent와 대비되며 화학 용매라는 명사 뜻은 별개다.",
+      "definition": "able to meet financial obligations",
+      "literal": "재정적 의무를 이행할 수 있는",
+      "natural": "지불 능력이 있는"
+    },
+    {
+      "id": "final-word:850000692",
+      "section": "APPENDIX",
+      "word": "somatic",
+      "gloss": "신체의",
+      "pos": "adj",
+      "prefix": "The article distinguished ",
+      "target": "somatic",
+      "suffix": " sensations such as muscle tension from abstract thoughts.",
+      "swaps": [
+        "bodily",
+        "physical"
+      ],
+      "ko": "글은 근육 긴장 같은 신체 감각과 추상적 생각을 구별했다.",
+      "why": "“muscle tension”\nbodily는 몸에 관한 일반 표현, physical은 물리·신체적 성질을 넓게 뜻한다. somatic은 정신적 측면과 대비되는 신체적 측면을 나타내며 의학적 진단을 확정하지 않는다.",
+      "definition": "relating to the physical body rather than the mind",
+      "literal": "정신이 아니라 육체에 관한",
+      "natural": "신체의"
+    },
+    {
+      "id": "final-word:850000693",
+      "section": "APPENDIX",
+      "word": "soporific",
+      "gloss": "졸리게 하는",
+      "pos": "adj",
+      "prefix": "The lecturer’s monotonous voice had a ",
+      "target": "soporific",
+      "suffix": " effect on the tired students.",
+      "swaps": [
+        "sleep-inducing",
+        "drowsiness-inducing"
+      ],
+      "ko": "강사의 단조로운 목소리는 피곤한 학생들을 졸리게 했다.",
+      "why": "“monotonous voice”\nsleep-inducing은 수면 유발, drowsiness-inducing은 졸음 유발을 명시한다. soporific은 잠이 오게 하는 효과를 표현하며 실제 약물이나 지루한 연설에 모두 쓰인다.",
+      "definition": "causing sleepiness or sleep",
+      "literal": "졸음이나 잠을 유발하는",
+      "natural": "졸리게 하는"
+    },
+    {
+      "id": "final-word:850010663",
+      "section": "APPENDIX",
+      "word": "hubbub",
+      "gloss": "소란",
+      "pos": "n",
+      "prefix": "The librarian closed the door to escape the ",
+      "target": "hubbub",
+      "suffix": " of the busy hallway.",
+      "swaps": [
+        "din",
+        "commotion"
+      ],
+      "ko": "사서는 붐비는 복도의 소란을 피하려 문을 닫았다.",
+      "why": "“busy hallway”\ndin은 크고 불쾌한 소음, commotion은 소음과 부산한 움직임을 아우른다. hubbub은 여러 소리가 뒤섞인 시끄러운 분위기를 뜻한다.",
+      "definition": "loud and confused noise from many people or sources",
+      "literal": "여러 사람이나 곳에서 나는 크고 뒤섞인 소리",
+      "natural": "소란"
+    },
+    {
+      "id": "final-word:850010664",
+      "section": "APPENDIX",
+      "word": "hue",
+      "gloss": "색조",
+      "pos": "n",
+      "prefix": "The artist mixed a small amount of blue into the paint to create a cooler ",
+      "target": "hue",
+      "suffix": ".",
+      "swaps": [
+        "tone",
+        "shade"
+      ],
+      "ko": "화가는 더 차가운 색조를 만들려고 물감에 소량의 파랑을 섞었다.",
+      "why": "“cooler”\ntone은 색이나 명암의 전체 분위기, shade는 색이 변한 정도나 어두운 변형을 가리키기도 한다. hue는 특히 빨강·파랑 등 색 자체의 종류를 뜻한다.",
+      "definition": "a particular quality or shade of color",
+      "literal": "색깔의 특정 성질이나 색조",
+      "natural": "색조"
+    },
+    {
+      "id": "final-word:850010665",
+      "section": "APPENDIX",
+      "word": "humdrum",
+      "gloss": "단조로운",
+      "pos": "adj",
+      "prefix": "She sought a new challenge after years of ",
+      "target": "humdrum",
+      "suffix": " routine at the office.",
+      "swaps": [
+        "monotonous",
+        "mundane"
+      ],
+      "ko": "그녀는 사무실에서 수년간 단조로운 일상을 보낸 후 새로운 도전을 찾았다.",
+      "why": "“new challenge”\nmonotonous는 반복성과 변화의 부족, mundane은 일상적이고 특별하지 않음을 뜻한다. humdrum은 반복되는 일에 느끼는 지루함을 강조한다.",
+      "definition": "tediously repetitive or lacking variety",
+      "literal": "지루하게 반복되거나 다양성이 부족한",
+      "natural": "단조로운"
+    },
+    {
+      "id": "final-word:850010667",
+      "section": "APPENDIX",
+      "word": "humus",
+      "gloss": "부식토",
+      "pos": "n",
+      "prefix": "The forest floor was rich in ",
+      "target": "humus",
+      "suffix": " formed from decaying leaves.",
+      "swaps": [
+        "organic soil matter",
+        "decomposed plant matter"
+      ],
+      "ko": "숲 바닥에는 썩어 가는 잎에서 생긴 부식질이 풍부했다.",
+      "why": "“formed from decaying leaves”\norganic soil matter는 토양의 유기물 전반, decomposed plant matter는 분해된 식물성 물질을 가리킨다. humus는 분해된 유기물이 형성한 토양 성분이다. hummus 음식과 구별한다.",
+      "definition": "partially decomposed organic material in soil",
+      "literal": "토양 속에서 부분적으로 분해된 유기 물질",
+      "natural": "부식토; 부식질"
+    },
+    {
+      "id": "final-word:850010668",
+      "section": "APPENDIX",
+      "word": "hurtle",
+      "gloss": "돌진하다",
+      "pos": "v",
+      "prefix": "The loose cart began to ",
+      "target": "hurtle",
+      "suffix": " down the steep hill before coming to a stop.",
+      "swaps": [
+        "rush",
+        "race"
+      ],
+      "ko": "풀려난 수레는 멈추기 전 가파른 언덕을 빠르게 내달리기 시작했다.",
+      "why": "“down the steep hill”\nrush는 급히 움직임, race는 매우 빠른 이동을 강조한다. hurtle은 통제하기 어려울 만큼 빠르고 힘차게 움직이는 느낌이다.",
+      "definition": "to rush forward at great speed, often with force or noise",
+      "literal": "힘이나 소리를 동반하며 매우 빠르게 앞으로 움직이다",
+      "natural": "돌진하다"
+    },
+    {
+      "id": "final-word:850010669",
+      "section": "APPENDIX",
+      "word": "husbandry",
+      "gloss": "농업·축산",
+      "pos": "n",
+      "prefix": "The museum’s rural exhibit described traditional ",
+      "target": "husbandry",
+      "suffix": " including crop rotation and livestock care.",
+      "swaps": [
+        "farming",
+        "agricultural practice"
+      ],
+      "ko": "박물관의 농촌 전시는 돌려짓기와 가축 관리를 포함한 전통 농축산업을 설명했다.",
+      "why": "“crop rotation and livestock care”\nfarming은 농업 활동 전반, agricultural practice는 농업 관행을 뜻한다. husbandry는 토지 경작과 가축 사육의 관리에 초점을 둔다.",
+      "definition": "the cultivation of land or raising of livestock",
+      "literal": "토지를 경작하거나 가축을 기르는 활동",
+      "natural": "농업; 축산"
+    },
+    {
+      "id": "final-word:850010670",
+      "section": "APPENDIX",
+      "word": "hydrophobia",
+      "gloss": "물 공포증",
+      "pos": "n",
+      "prefix": "The fictional character’s ",
+      "target": "hydrophobia",
+      "suffix": " made even approaching the edge of a pool frightening.",
+      "swaps": [
+        "fear of water",
+        "aquaphobia"
+      ],
+      "ko": "가상 인물은 물에 대한 공포 때문에 수영장 가장자리에 다가가는 것조차 두려웠다.",
+      "why": "“approaching the edge of a pool”\nfear of water는 두려움이라는 넓은 표현, aquaphobia는 물 공포증을 가리킨다. hydrophobia에는 광견병과 관련된 별도 의학 용법도 있어 단어만으로 실제 상태를 진단할 수 없다.",
+      "definition": "an intense or morbid fear of water",
+      "literal": "물에 대한 극심하거나 병적인 공포",
+      "natural": "물 공포증"
+    },
+    {
+      "id": "final-word:850000381",
+      "section": "APPENDIX",
+      "word": "hyperbole",
+      "gloss": "과장법",
+      "pos": "n",
+      "prefix": "Calling the small delay a disaster was ",
+      "target": "hyperbole",
+      "suffix": " intended to express frustration.",
+      "swaps": [
+        "exaggeration",
+        "overstatement"
+      ],
+      "ko": "작은 지연을 재앙이라고 부른 것은 불만을 표현하려는 과장법이었다.",
+      "why": "“small delay a disaster”\nexaggeration은 실제보다 확대함, overstatement는 정도를 지나치게 말하는 것이다. hyperbole는 강조를 위해 문자 그대로 믿을 수 없을 만큼 과장하는 수사법이다.",
+      "definition": "deliberate extravagant exaggeration for emphasis",
+      "literal": "강조를 위한 의도적으로 극단적인 과장",
+      "natural": "과장법"
+    },
+    {
+      "id": "final-word:850010673",
+      "section": "APPENDIX",
+      "word": "hypocritical",
+      "gloss": "위선적인",
+      "pos": "adj",
+      "prefix": "The residents called the company’s promises ",
+      "target": "hypocritical",
+      "suffix": " because its actions consistently contradicted them.",
+      "swaps": [
+        "insincere",
+        "two-faced"
+      ],
+      "ko": "주민들은 회사가 행동으로 약속을 계속 어겼기 때문에 그 약속이 위선적이라고 비난했다.",
+      "why": "“actions consistently contradicted”\ninsincere는 진실하지 않음, two-faced는 앞뒤가 다른 태도를 비판한다. hypocritical은 주장하는 가치와 실제 행동의 불일치를 특히 강조한다.",
+      "definition": "claiming virtues or feelings that one does not truly have or practice",
+      "literal": "실제로 지니거나 실천하지 않는 미덕이나 감정을 주장하는",
+      "natural": "위선적인"
+    },
+    {
+      "id": "final-word:850010674",
+      "section": "APPENDIX",
+      "word": "ichthyology",
+      "gloss": "어류학",
+      "pos": "n",
+      "prefix": "The exhibit on ",
+      "target": "ichthyology",
+      "suffix": " featured different freshwater and marine fish species.",
+      "swaps": [
+        "fish science",
+        "the study of fishes"
+      ],
+      "ko": "어류학 전시는 여러 민물고기와 바닷물고기 종을 다루었다.",
+      "why": "“freshwater and marine fish species”\nfish science와 the study of fishes는 물고기에 대한 연구를 풀어 쓴다. ichthyology는 어류를 다루는 동물학의 전문 분야이다.",
+      "definition": "the branch of biology that studies fish",
+      "literal": "물고기를 연구하는 생물학 분야",
+      "natural": "어류학"
+    },
+    {
+      "id": "final-word:850000382",
+      "section": "APPENDIX",
+      "word": "iconoclastic",
+      "gloss": "인습을 타파하는",
+      "pos": "adj",
+      "prefix": "Her ",
+      "target": "iconoclastic",
+      "suffix": " essays questioned traditions that earlier critics had accepted without challenge.",
+      "swaps": [
+        "unconventional",
+        "tradition-challenging"
+      ],
+      "ko": "그녀의 인습 타파적 수필은 이전 비평가들이 의문 없이 따르던 전통을 문제 삼았다.",
+      "why": "“accepted without challenge”\nunconventional은 관습적 방식에서 벗어남, tradition-challenging은 전통에 도전함을 명시한다. iconoclastic은 확립된 신념이나 제도를 적극적으로 비판하는 뜻이다.",
+      "definition": "challenging established beliefs or institutions",
+      "literal": "굳어진 믿음이나 제도에 도전하는",
+      "natural": "인습을 타파하는"
+    },
+    {
+      "id": "final-word:850010677",
+      "section": "APPENDIX",
+      "word": "idiosyncratic",
+      "gloss": "특이한",
+      "pos": "adj",
+      "prefix": "The lecturer used an ",
+      "target": "idiosyncratic",
+      "suffix": " system of symbols that no other instructor had adopted.",
+      "swaps": [
+        "individualistic",
+        "unusual"
+      ],
+      "ko": "강사는 다른 강사가 아무도 채택하지 않은 자신만의 독특한 기호 체계를 사용했다.",
+      "why": "“no other instructor had adopted”\nindividualistic은 개인의 스타일과 독립성을 강조하고 unusual은 일반적이지 않음을 나타낸다. idiosyncratic은 특히 특정 개인에게 고유한 특성이라는 뜻이다.",
+      "definition": "peculiar to a particular individual",
+      "literal": "특정 개인에게 독특한",
+      "natural": "독특한; 개인 특유의"
+    },
+    {
+      "id": "final-word:850000384",
+      "section": "APPENDIX",
+      "word": "idolatry",
+      "gloss": "우상 숭배",
+      "pos": "n",
+      "prefix": "The historian examined debates about ",
+      "target": "idolatry",
+      "suffix": " and the use of sacred images in worship.",
+      "swaps": [
+        "idol worship",
+        "image worship"
+      ],
+      "ko": "역사가는 예배에서의 신성한 형상 사용과 우상 숭배에 관한 논쟁을 연구했다.",
+      "why": "“sacred images in worship”\nidol worship은 우상 숭배, image worship은 형상을 대상으로 하는 숭배를 뜻한다. idolatry는 종교적·비유적 용법이 있으며 여러 종교의 관습에 대해 함부로 평가하는 표현으로 사용하지 않는다.",
+      "definition": "worship directed toward physical idols or images as divine objects",
+      "literal": "물리적 우상이나 형상을 신성한 존재로 숭배하는 행위",
+      "natural": "우상 숭배"
+    },
+    {
+      "id": "final-word:850010679",
+      "section": "APPENDIX",
+      "word": "ignoble",
+      "gloss": "비열한",
+      "pos": "adj",
+      "prefix": "The officials chose to condemn the ",
+      "target": "ignoble",
+      "suffix": " act of blaming an innocent assistant for their own error.",
+      "swaps": [
+        "dishonorable",
+        "base"
+      ],
+      "ko": "관리들은 자신들의 잘못을 무고한 조수에게 돌린 비열한 행위를 규탄하기로 했다.",
+      "why": "“blaming an innocent assistant”\ndishonorable은 명예롭지 않은 도덕적 태도, base는 매우 천하고 비열한 동기이다. ignoble은 고귀한 행동이나 인격에 반대되는 격식 있는 평가다.",
+      "definition": "morally base or lacking honorable character",
+      "literal": "도덕적으로 낮고 명예로운 품성이 부족한",
+      "natural": "비열한"
+    },
+    {
+      "id": "final-word:850010680",
+      "section": "APPENDIX",
+      "word": "illimitable",
+      "gloss": "무한한",
+      "pos": "adj",
+      "prefix": "The novel depicts an imagined universe with ",
+      "target": "illimitable",
+      "suffix": " space extending in every direction.",
+      "swaps": [
+        "boundless",
+        "limitless"
+      ],
+      "ko": "소설은 모든 방향으로 끝없이 확장되는 무한한 공간의 가상 우주를 묘사한다.",
+      "why": "“extending in every direction”\nboundless는 경계가 없음, limitless는 제한이 없음을 뜻한다. illimitable은 제한하기 어려운 정도를 넘어 한계가 없다는 문어적 표현이다.",
+      "definition": "having no limit in amount or extent",
+      "literal": "양이나 범위에 한계가 없는",
+      "natural": "무한한"
+    },
+    {
+      "id": "final-word:850010682",
+      "section": "APPENDIX",
+      "word": "imbecility",
+      "gloss": "어리석음",
+      "pos": "n",
+      "prefix": "The narrator mocked the ",
+      "target": "imbecility",
+      "suffix": " of making a costly purchase without checking the price.",
+      "swaps": [
+        "folly",
+        "foolishness"
+      ],
+      "ko": "화자는 가격을 확인하지 않고 값비싼 구매를 한 어리석음을 비판했다.",
+      "why": "“without checking the price”\nfolly는 어리석은 판단이나 행동, foolishness는 어리석음 자체를 뜻한다. imbecility는 모욕적이고 강한 비난을 담을 수 있으며 사람의 장애나 인격을 지칭하는 표현으로 사용하지 않는다.",
+      "definition": "a very foolish mistake or act",
+      "literal": "매우 어리석은 실수나 행동",
+      "natural": "어리석음; 어리석은 실수"
+    },
+    {
+      "id": "final-word:850000386",
+      "section": "APPENDIX",
+      "word": "imbroglio",
+      "gloss": "복잡한 곤경",
+      "pos": "n",
+      "prefix": "The poorly managed negotiations turned into a diplomatic ",
+      "target": "imbroglio",
+      "suffix": " involving several competing interests.",
+      "swaps": [
+        "tangle",
+        "quagmire"
+      ],
+      "ko": "부실하게 관리된 협상은 여러 이해관계가 얽힌 외교적 곤경으로 변했다.",
+      "why": "“several competing interests”\ntangle은 복잡하게 얽힌 상태, quagmire는 빠져나오기 힘든 곤경이다. imbroglio는 여러 당사자의 관계나 사건이 복잡하게 꼬인 상황을 가리킨다.",
+      "definition": "an intricate and confusing disagreement or difficult situation",
+      "literal": "복잡하게 얽혀 혼란스러운 분쟁이나 곤경",
+      "natural": "복잡한 곤경"
+    },
+    {
+      "id": "final-word:850010684",
+      "section": "APPENDIX",
+      "word": "imminent",
+      "gloss": "임박한",
+      "pos": "adj",
+      "prefix": "With the deadline ",
+      "target": "imminent",
+      "suffix": ", the editors sent the final proofs to the printer.",
+      "swaps": [
+        "approaching",
+        "near"
+      ],
+      "ko": "마감이 임박하자 편집진은 최종 교정쇄를 인쇄소로 보냈다.",
+      "why": "“deadline”\napproaching은 가까워지고 있음, near는 시간적으로 가까운 상태이다. imminent는 발생하기 직전이라는 시간적 임박성을 강조하며 중요성을 뜻하는 eminent와 다르다.",
+      "definition": "expected to happen very soon",
+      "literal": "아주 곧 발생할 것으로 예상되는",
+      "natural": "임박한"
+    },
+    {
+      "id": "final-word:850000387",
+      "section": "APPENDIX",
+      "word": "immutable",
+      "gloss": "불변의",
+      "pos": "adj",
+      "prefix": "The software treated the original identifier as ",
+      "target": "immutable",
+      "suffix": " so no edit could overwrite it.",
+      "swaps": [
+        "unchangeable",
+        "fixed"
+      ],
+      "ko": "소프트웨어는 원래 식별자를 불변으로 취급하여 편집으로 덮어쓸 수 없게 했다.",
+      "why": "“no edit could overwrite”\nunchangeable은 바꿀 수 없음, fixed는 특정 값으로 고정된 상태이다. immutable은 단지 일정 기간 그대로라는 뜻이 아니라 변경될 수 없음을 강조한다.",
+      "definition": "incapable of being altered or changed",
+      "literal": "변경하거나 바꿀 수 없는",
+      "natural": "불변의"
+    },
+    {
+      "id": "final-word:850010686",
+      "section": "APPENDIX",
+      "word": "impair",
+      "gloss": "손상시키다",
+      "pos": "v",
+      "prefix": "Constant interruptions can ",
+      "target": "impair",
+      "suffix": " a person’s ability to concentrate on complex work.",
+      "swaps": [
+        "weaken",
+        "undermine"
+      ],
+      "ko": "지속적인 방해는 복잡한 일을 집중하여 처리하는 능력을 저해할 수 있다.",
+      "why": "“ability to concentrate”\nweaken은 능력을 약화함, undermine은 점진적으로 기반이나 효과를 훼손함을 뜻한다. impair는 기능이나 능력을 저하시킨다는 뜻이며 반드시 완전히 없애는 것은 아니다.",
+      "definition": "to make something worse or less effective",
+      "literal": "무엇을 더 나쁘거나 덜 효과적으로 만들다",
+      "natural": "손상시키다; 저해하다"
     }
   ]
 }
