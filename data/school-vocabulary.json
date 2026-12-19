@@ -6894,6 +6894,422 @@
             "changes · 변화 — 시간을 두고 상태나 선호가 다른 방향으로 옮겨가는 것을 뜻한다."
           ]
         }
+      },
+      {
+        "number": 48,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 1번",
+        "text": {
+          "before": "The law allows courts to ",
+          "focus": "incarcerate",
+          "after": " offenders for up to three years rather than release them immediately.",
+          "options": [
+            "pardon",
+            "compensate",
+            "imprison",
+            "interrogate"
+          ]
+        },
+        "guide": {
+          "word": "incarcerate → imprison · 투옥하다",
+          "ko": "그 법은 법원이 범죄자를 즉시 석방하는 대신 최장 3년간 투옥할 수 있게 한다.",
+          "why": "근거: rather than release them immediately — 기간을 두고 자유를 박탈하여 감옥에 수감한다.",
+          "choices": [
+            "pardon · 사면하다 — 형벌을 면제한다",
+            "compensate · 보상하다 — 손실을 메우는 행위다",
+            "imprison · 투옥하다 — 기간을 두고 자유를 박탈하여 감옥에 수감한다.",
+            "interrogate · 심문하다 — 질문하는 절차이고 수감 자체가 아니다"
+          ]
+        }
+      },
+      {
+        "number": 49,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 2번",
+        "text": {
+          "before": "Political ",
+          "focus": "pundits",
+          "after": " on the panel analyzed the election results, drawing on years of reporting experience.",
+          "options": [
+            "spectators",
+            "commentators",
+            "nominees",
+            "censors"
+          ]
+        },
+        "guide": {
+          "word": "pundits → commentators · 전문 논평가들",
+          "ko": "패널의 정치 전문 논평가들은 다년간의 취재 경험을 바탕으로 선거 결과를 분석했다.",
+          "why": "근거: analyzed the election results — 특정 분야에 관한 전문적인 의견을 발표하는 사람들이다.",
+          "choices": [
+            "spectators · 관람객들 — 전문 분석·논평 역할이 아니다",
+            "commentators · 전문 논평가들 — 특정 분야에 관한 전문적인 의견을 발표하는 사람들이다.",
+            "nominees · 후보자들 — 지명된 사람이라는 뜻이다",
+            "censors · 검열관들 — 정보를 통제하는 역할이다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 3번",
+        "text": {
+          "before": "He added, ",
+          "focus": "incidentally",
+          "after": ", that the museum had a small café before returning to the main exhibition.",
+          "options": [
+            "by the way",
+            "consequently",
+            "conversely",
+            "ultimately"
+          ]
+        },
+        "guide": {
+          "word": "incidentally → by the way · 덧붙이자면",
+          "ko": "그는 본 전시로 돌아가기 전에 박물관에 작은 카페가 있다고 덧붙였다.",
+          "why": "근거: returning to the main exhibition — 본론에서 잠시 벗어난 부가 정보를 도입한다.",
+          "choices": [
+            "by the way · 덧붙이자면 — 본론에서 잠시 벗어난 부가 정보를 도입한다.",
+            "consequently · 따라서 — 인과적 결과를 도입한다",
+            "conversely · 역으로 — 대조 관계를 요구한다",
+            "ultimately · 궁극적으로 — 최종 결론이나 귀결을 나타낸다"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 4번",
+        "text": {
+          "before": "Years of rigid training left the routine so ",
+          "focus": "ingrained",
+          "after": " that she followed it without conscious effort.",
+          "options": [
+            "temporarily suspended",
+            "newly invented",
+            "openly disputed",
+            "deeply embedded"
+          ]
+        },
+        "guide": {
+          "word": "ingrained → deeply embedded · 깊이 자리 잡은",
+          "ko": "수년간의 엄격한 훈련으로 습관이 깊이 자리 잡아 그녀는 의식적인 노력 없이도 따랐다.",
+          "why": "근거: without conscious effort — 반복으로 습관이 마음이나 행동에 단단히 박힌 상태다.",
+          "choices": [
+            "temporarily suspended · 일시 중단된 — 습관이 지속된다",
+            "newly invented · 새로 고안된 — 오랜 형성 과정과 다르다",
+            "openly disputed · 공개적으로 논쟁되는 — 내면화 여부와 무관하다",
+            "deeply embedded · 깊이 자리 잡은 — 반복으로 습관이 마음이나 행동에 단단히 박힌 상태다."
+          ]
+        }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 5번",
+        "text": {
+          "before": "The two laboratories agreed on ",
+          "focus": "mutual",
+          "after": " recognition of their certificates, with each accepting the other's.",
+          "options": [
+            "unilateral",
+            "compulsory",
+            "reciprocal",
+            "provisional"
+          ]
+        },
+        "guide": {
+          "word": "mutual → reciprocal · 상호적인",
+          "ko": "두 연구소는 상대의 증명서를 각각 인정하는 상호 인증에 합의했다.",
+          "why": "근거: each accepting the other's — 한쪽만이 아니라 양쪽이 상대를 인정한다.",
+          "choices": [
+            "unilateral · 일방적인 — 양쪽 모두 인정한다",
+            "compulsory · 의무적인 — 강제 여부가 아니라 방향이다",
+            "reciprocal · 상호적인 — 한쪽만이 아니라 양쪽이 상대를 인정한다.",
+            "provisional · 잠정적인 — 기간이나 확정 여부와 무관하다"
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 6번",
+        "text": {
+          "before": "Despite her engineering credentials, she was assigned ",
+          "focus": "menial",
+          "after": " tasks such as washing cups and emptying bins.",
+          "options": [
+            "prestigious",
+            "lowly",
+            "hazardous",
+            "innovative"
+          ]
+        },
+        "guide": {
+          "word": "menial → lowly · 하찮은·지위가 낮은",
+          "ko": "공학 자격이 있는데도 그녀는 컵을 씻고 쓰레기통을 비우는 등 하찮은 일을 맡았다.",
+          "why": "근거: Despite her engineering credentials — 요구하는 기술이나 지위가 낮다는 뜻이지 모든 육체 노동을 가리키지는 않는다.",
+          "choices": [
+            "prestigious · 위신 있는 — 낮은 직무 지위와 반대다",
+            "lowly · 하찮은·지위가 낮은 — 요구하는 기술이나 지위가 낮다는 뜻이지 모든 육체 노동을 가리키지는 않는다.",
+            "hazardous · 위험한 — 위험 여부는 핵심이 아니다",
+            "innovative · 혁신적인 — 새로운 발상과 무관하다"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 7번",
+        "text": {
+          "before": "The counselor’s calm explanation ",
+          "focus": "assuaged",
+          "after": " the child’s fears before the operation.",
+          "options": [
+            "alleviated",
+            "aggravated",
+            "concealed",
+            "anticipated"
+          ]
+        },
+        "guide": {
+          "word": "assuaged → alleviated · 완화했다",
+          "ko": "상담자의 차분한 설명은 수술 전 아이의 두려움을 완화했다.",
+          "why": "근거: the child’s fears — 불편한 감정의 강도를 낮추며 완전히 제거할 필요는 없다.",
+          "choices": [
+            "alleviated · 완화했다 — 불편한 감정의 강도를 낮추며 완전히 제거할 필요는 없다.",
+            "aggravated · 악화했다 — 감정의 강도를 높이는 반대 방향이다",
+            "concealed · 숨겼다 — 표현을 감출 뿐 감소시키지는 않는다",
+            "anticipated · 예상했다 — 미리 예상하는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 8번",
+        "text": {
+          "before": "The editor removed several ",
+          "focus": "derogatory",
+          "after": " remarks about the author because they demeaned her instead of evaluating the work.",
+          "options": [
+            "complimentary",
+            "impartial",
+            "ambiguous",
+            "disparaging"
+          ]
+        },
+        "guide": {
+          "word": "derogatory → disparaging · 비하하는",
+          "ko": "편집자는 작품 평가 대신 저자를 깎아내리는 비하 발언 몇 가지를 삭제했다.",
+          "why": "근거: demeaned her — 대상을 낮춰 평가하는 발언이다.",
+          "choices": [
+            "complimentary · 칭찬하는 — 깎아내리는 것과 반대다",
+            "impartial · 공정한 — 비하와 달리 중립적 판단이다",
+            "ambiguous · 모호한 — 비하 여부와 명확성은 다르다",
+            "disparaging · 비하하는 — 대상을 낮춰 평가하는 발언이다."
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 9번",
+        "text": {
+          "before": "The fund avoided ",
+          "focus": "speculative",
+          "after": " investments that promised fast profits but could lose their entire value.",
+          "options": [
+            "guaranteed",
+            "charitable",
+            "high-risk",
+            "liquid"
+          ]
+        },
+        "guide": {
+          "word": "speculative → high-risk · 위험 부담이 큰",
+          "ko": "그 펀드는 빠른 수익을 약속하지만 가치 전부를 잃을 수도 있는 투기적 투자를 피했다.",
+          "why": "근거: could lose their entire value — 금융 문맥에서 불확실한 이익을 노리는 위험 부담을 뜻한다.",
+          "choices": [
+            "guaranteed · 보장된 — 손실 가능성과 충돌한다",
+            "charitable · 자선의 — 수익을 노리는 투자와 목적이 다르다",
+            "high-risk · 위험 부담이 큰 — 금융 문맥에서 불확실한 이익을 노리는 위험 부담을 뜻한다.",
+            "liquid · 현금화하기 쉬운 — 현금화 가능성과 손실 위험은 별개다"
+          ]
+        }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2022 10번",
+        "text": {
+          "before": "Rather than console his defeated rival, he spent the evening ",
+          "focus": "gloating over",
+          "after": " her public humiliation.",
+          "options": [
+            "expressing sympathy for",
+            "taking malicious pleasure in",
+            "apologizing for",
+            "investigating"
+          ]
+        },
+        "guide": {
+          "word": "gloating over → taking malicious pleasure in · 고소해하며 즐기는",
+          "ko": "그는 패배한 경쟁자를 위로하는 대신 그녀의 공개적 망신을 고소해하며 저녁을 보냈다.",
+          "why": "근거: Rather than console — 타인의 불행이나 자신의 우위를 과시하며 만족한다.",
+          "choices": [
+            "expressing sympathy for · 동정을 표하는 — 위로 대신 남의 불행을 즐겼다",
+            "taking malicious pleasure in · 고소해하며 즐기는 — 타인의 불행이나 자신의 우위를 과시하며 만족한다.",
+            "apologizing for · 사과하는 — 미안해하는 태도와 다르다",
+            "investigating · 조사하는 — 사건을 알아내는 과정이지 감정이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 58,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2026 8번",
+        "text": {
+          "before": "The narrow walkway was ",
+          "focus": "flanked",
+          "after": " by tall hedges on both sides.",
+          "options": [
+            "bordered",
+            "concealed",
+            "replaced",
+            "severed"
+          ]
+        },
+        "guide": {
+          "word": "flanked → bordered · 양옆으로 둘러싸인",
+          "ko": "좁은 보행로 양쪽에 높은 생울타리가 늘어서 있었다.",
+          "why": "근거: on both sides — 어떤 물체의 옆을 다른 것이 차지한다는 공간 관계다.",
+          "choices": [
+            "bordered · 양옆으로 둘러싸인 — 어떤 물체의 옆을 다른 것이 차지한다는 공간 관계다.",
+            "concealed · 감춰진 — 양옆의 울타리만으로 길이 숨겨진 것은 아니다",
+            "replaced · 대체된 — 길은 그대로 있다",
+            "severed · 절단된 — 공간이 잘린다는 뜻이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 59,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2026 9번",
+        "text": {
+          "before": "The apprentices were ",
+          "focus": "chafing",
+          "after": " at the endless restrictions and demanded more freedom.",
+          "options": [
+            "rejoicing",
+            "complying",
+            "marveling",
+            "bristling"
+          ]
+        },
+        "guide": {
+          "word": "chafing → bristling · 불쾌해하며 반발하는",
+          "ko": "견습생들은 끝없는 제약에 불쾌해하며 더 많은 자유를 요구했다.",
+          "why": "근거: demanded more freedom — 제약 때문에 짜증이 나고 참기 힘든 상태를 나타낸다.",
+          "choices": [
+            "rejoicing · 기뻐하는 — 제약을 반기는 태도와 다르다",
+            "complying · 순응하는 — 불쾌함 자체를 뜻하지 않는다",
+            "marveling · 감탄하는 — 놀라움이나 감탄과 다르다",
+            "bristling · 불쾌해하며 반발하는 — 제약 때문에 짜증이 나고 참기 힘든 상태를 나타낸다."
+          ]
+        }
+      },
+      {
+        "number": 60,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2026 10번",
+        "text": {
+          "before": "Repeated ",
+          "focus": "squabbles",
+          "after": " over whose turn it was to clean disrupted the otherwise quiet household.",
+          "options": [
+            "formal accords",
+            "friendly reunions",
+            "petty quarrels",
+            "urgent warnings"
+          ]
+        },
+        "guide": {
+          "word": "squabbles → petty quarrels · 사소한 말다툼",
+          "ko": "누가 청소할 차례인지에 관한 거듭된 사소한 말다툼이 평소 조용하던 집안을 어지럽혔다.",
+          "why": "근거: whose turn it was to clean — 크지 않은 사안을 두고 다투는 상황이다.",
+          "choices": [
+            "formal accords · 공식 합의 — 갈등을 해결한 합의와 다르다",
+            "friendly reunions · 반가운 재회 — 서로 다투는 일이 아니다",
+            "petty quarrels · 사소한 말다툼 — 크지 않은 사안을 두고 다투는 상황이다.",
+            "urgent warnings · 긴급 경고 — 위험을 알리는 말이다"
+          ]
+        }
       }
     ]
   },
@@ -8802,6 +9218,38 @@
             "reassuring · 안심시키는 — 섬뜩함과 반대다"
           ]
         }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "한양대 기출 어휘 변형 · 2022 3번",
+        "text": {
+          "before": "To meet the deadline, the committee adopted an ",
+          "focus": "expedient",
+          "after": " solution, even though it was not ideal in the long run.",
+          "options": [
+            "impractical",
+            "permanent",
+            "costly",
+            "effective"
+          ]
+        },
+        "guide": {
+          "word": "expedient → effective · 당장 효과적인",
+          "ko": "기한을 맞추려고 위원회는 장기적으로 이상적이지 않더라도 당장 효과적인 해결책을 채택했다.",
+          "why": "근거: not ideal in the long run — 현재 목적 달성에 편리하거나 유리한, 때로는 원칙보다 실용성을 우선한 선택이다.",
+          "choices": [
+            "impractical · 비현실적인 — 당장 목적 달성에 유리한 뜻과 반대다",
+            "permanent · 영구적인 — 지속 기간을 보장하지 않는다",
+            "costly · 비용이 많이 드는 — 비용 자체가 의미의 핵심이 아니다",
+            "effective · 당장 효과적인 — 현재 목적 달성에 편리하거나 유리한, 때로는 원칙보다 실용성을 우선한 선택이다."
+          ]
+        }
       }
     ]
   },
@@ -10272,6 +10720,262 @@
             "hostile · 적대적인 — 부적절한 농담이라는 핵심과 별개다"
           ]
         }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2022 7번",
+        "text": {
+          "before": "Her ",
+          "focus": "tenacity",
+          "after": " was evident when she continued testing new treatments after twelve failures.",
+          "options": [
+            "perseverance",
+            "indecision",
+            "resentment",
+            "generosity"
+          ]
+        },
+        "guide": {
+          "word": "tenacity → perseverance · 끈기",
+          "ko": "열두 번 실패한 뒤에도 새로운 치료법을 시험한 데서 그녀의 끈기가 드러났다.",
+          "why": "근거: after twelve failures — 어려움에도 행동을 포기하지 않는 지속적인 의지이다.",
+          "choices": [
+            "perseverance · 끈기 — 어려움에도 행동을 포기하지 않는 지속적인 의지이다.",
+            "indecision · 우유부단함 — 실패 뒤에도 명확히 계속한다",
+            "resentment · 분개 — 불쾌한 감정과 지속 의지는 별개다",
+            "generosity · 관대함 — 남에게 베푸는 특성이다"
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2022 8번",
+        "text": {
+          "before": "The commander delayed the ",
+          "focus": "deployment",
+          "after": " of reserve troops to the border until transport was available.",
+          "options": [
+            "withdrawal",
+            "recruitment",
+            "dismissal",
+            "dispatch"
+          ]
+        },
+        "guide": {
+          "word": "deployment → dispatch · 파견·배치",
+          "ko": "지휘관은 수송 수단이 마련될 때까지 예비 병력의 국경 배치를 미뤘다.",
+          "why": "근거: to the border — 병력을 특정 장소로 보내 임무를 수행하게 한다.",
+          "choices": [
+            "withdrawal · 철수 — 병력을 목표 장소에서 빼내는 반대 방향이다",
+            "recruitment · 모집 — 인력을 새로 선발하는 일이다",
+            "dismissal · 해임 — 직무에서 내보내는 뜻이다",
+            "dispatch · 파견·배치 — 병력을 특정 장소로 보내 임무를 수행하게 한다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2022 9번",
+        "text": {
+          "before": "The prospect of addressing a thousand strangers seemed ",
+          "focus": "daunting",
+          "after": " to the inexperienced speaker.",
+          "options": [
+            "reassuring",
+            "mundane",
+            "intimidating",
+            "profitable"
+          ]
+        },
+        "guide": {
+          "word": "daunting → intimidating · 위압적이고 겁나는",
+          "ko": "낯선 천 명 앞에서 연설한다는 생각은 경험이 적은 발표자에게 겁나게 느껴졌다.",
+          "why": "근거: inexperienced speaker — 어렵거나 커 보이는 일이 자신감을 낮추고 두려움을 느끼게 한다.",
+          "choices": [
+            "reassuring · 안심시키는 — 불안을 낮추는 반대 의미다",
+            "mundane · 평범한 — 일상의 흔함을 뜻한다",
+            "intimidating · 위압적이고 겁나는 — 어렵거나 커 보이는 일이 자신감을 낮추고 두려움을 느끼게 한다.",
+            "profitable · 수익성 있는 — 경제적 이익과 관련된다"
+          ]
+        }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2022 10번",
+        "text": {
+          "before": "The cyclists faced a ",
+          "focus": "grueling",
+          "after": " climb lasting six hours in extreme heat.",
+          "options": [
+            "restorative",
+            "exhausting",
+            "leisurely",
+            "scenic"
+          ]
+        },
+        "guide": {
+          "word": "grueling → exhausting · 진을 빼는",
+          "ko": "자전거 선수들은 극심한 더위 속에서 여섯 시간 이어지는 고된 오르막길에 맞닥뜨렸다.",
+          "why": "근거: six hours in extreme heat — 오랫동안 큰 노력과 체력을 요구해 지치게 한다.",
+          "choices": [
+            "restorative · 회복시키는 — 체력 소모와 반대다",
+            "exhausting · 진을 빼는 — 오랫동안 큰 노력과 체력을 요구해 지치게 한다.",
+            "leisurely · 느긋한 — 큰 노력 없이 여유로운 상태다",
+            "scenic · 경치 좋은 — 경관과 체력 소모는 별개다"
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2023 7번",
+        "text": {
+          "before": "Doctors confirmed that the infant’s hearing impairment was ",
+          "focus": "congenital",
+          "after": " rather than acquired after an infection.",
+          "options": [
+            "present at birth",
+            "temporary",
+            "infectious",
+            "voluntary"
+          ]
+        },
+        "guide": {
+          "word": "congenital → present at birth · 선천적인",
+          "ko": "의사들은 아기의 청력 손상이 감염 후에 얻어진 것이 아니라 선천적이라고 확인했다.",
+          "why": "근거: rather than acquired after an infection — 태어날 때부터 있는 상태로 반드시 유전이라는 뜻까지 포함하지 않는다.",
+          "choices": [
+            "present at birth · 선천적인 — 태어날 때부터 있는 상태로 반드시 유전이라는 뜻까지 포함하지 않는다.",
+            "temporary · 일시적인 — 지속 기간에 관한 말이다",
+            "infectious · 전염성의 — 전파 가능성에 관한 말이다",
+            "voluntary · 자발적인 — 선택에 따른 상태가 아니다"
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2023 8번",
+        "text": {
+          "before": "The curator chose a single photograph ",
+          "focus": "encapsulating",
+          "after": " the exhibition’s central message about isolation.",
+          "options": [
+            "refuting",
+            "obscuring",
+            "anticipating",
+            "capturing"
+          ]
+        },
+        "guide": {
+          "word": "encapsulating → capturing · 핵심을 담아내는",
+          "ko": "큐레이터는 고립에 대한 전시의 핵심 메시지를 담아내는 사진 한 장을 골랐다.",
+          "why": "근거: central message — 여러 내용의 핵심을 좁은 형식에 담아 표현한다.",
+          "choices": [
+            "refuting · 반박하는 — 핵심을 반대로 주장하는 것이 아니다",
+            "obscuring · 흐리는 — 핵심을 감추는 것과 다르다",
+            "anticipating · 예상하는 — 앞으로 나타날 것을 미리 생각한다",
+            "capturing · 핵심을 담아내는 — 여러 내용의 핵심을 좁은 형식에 담아 표현한다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2023 9번",
+        "text": {
+          "before": "They could barely afford one concert ticket, ",
+          "focus": "never mind",
+          "after": " enough tickets for the entire club.",
+          "options": [
+            "along with",
+            "not counting",
+            "let alone",
+            "regardless of"
+          ]
+        },
+        "guide": {
+          "word": "never mind → let alone · 하물며·~은커녕",
+          "ko": "그들은 공연 표 한 장 살 돈도 빠듯했으니 동아리 전체의 표는 말할 것도 없었다.",
+          "why": "근거: barely afford one — 더 쉬운 경우조차 어렵다면 더 큰 비용이 드는 경우는 더 어렵다는 척도 관계다.",
+          "choices": [
+            "along with · ~와 함께 — 동반하는 뜻이며 비용 척도를 나타내지 않는다",
+            "not counting · ~을 제외하고 — 계산에서 제외하는 말이지 불가능의 강조가 아니다",
+            "let alone · 하물며·~은커녕 — 더 쉬운 경우조차 어렵다면 더 큰 비용이 드는 경우는 더 어렵다는 척도 관계다.",
+            "regardless of · ~와 상관없이 — 조건을 무시하는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "숭실대 기출 어휘 변형 · 2023 10번",
+        "text": {
+          "before": "The engineers sought a ",
+          "focus": "viable",
+          "after": " design that could operate reliably within the limited budget.",
+          "options": [
+            "ornamental",
+            "workable",
+            "irreversible",
+            "obsolete"
+          ]
+        },
+        "guide": {
+          "word": "viable → workable · 실현 가능한",
+          "ko": "기술자들은 제한된 예산 안에서 안정적으로 작동할 수 있는 실현 가능한 설계를 찾았다.",
+          "why": "근거: could operate reliably — 실제로 작동하거나 성공할 가능성이 충분하다.",
+          "choices": [
+            "ornamental · 장식적인 — 미적 기능과 관계된다",
+            "workable · 실현 가능한 — 실제로 작동하거나 성공할 가능성이 충분하다.",
+            "irreversible · 돌이킬 수 없는 — 되돌림 가능성과 실현 가능성은 다르다",
+            "obsolete · 구식의 — 시대에 뒤진 상태다"
+          ]
+        }
       }
     ]
   },
@@ -10588,6 +11292,198 @@
             "flexible · 유연한 — 결정을 바꾸지 않는다",
             "uncertain · 불확실한 — 태도가 확고하다",
             "indifferent · 무관심한 — 규칙 유지에 적극적이다"
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2022 1번",
+        "text": {
+          "before": "The claim that a bicycle could reach the moon without an engine was ",
+          "focus": "preposterous",
+          "after": " even to young children.",
+          "options": [
+            "plausible",
+            "ambiguous",
+            "mundane",
+            "absurd"
+          ]
+        },
+        "guide": {
+          "word": "preposterous → absurd · 터무니없는",
+          "ko": "엔진 없이 자전거로 달에 갈 수 있다는 주장은 어린아이에게조차 터무니없었다.",
+          "why": "근거: without an engine — 상식과 이치에 너무 맞지 않아 웃음이 날 정도이다.",
+          "choices": [
+            "plausible · 그럴듯한 — 터무니없는 주장과 반대다",
+            "ambiguous · 모호한 — 뜻은 명확하지만 불합리하다",
+            "mundane · 일상적인 — 평범함과 불합리는 다르다",
+            "absurd · 터무니없는 — 상식과 이치에 너무 맞지 않아 웃음이 날 정도이다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2022 2번",
+        "text": {
+          "before": "The investigative report ",
+          "focus": "excoriated",
+          "after": " officials for ignoring repeated warnings about the unsafe bridge.",
+          "options": [
+            "commended",
+            "acquitted",
+            "denounced",
+            "consulted"
+          ]
+        },
+        "guide": {
+          "word": "excoriated → denounced · 맹렬히 비난했다",
+          "ko": "탐사 보도는 위험한 다리에 대한 거듭된 경고를 무시한 관리들을 맹렬히 비난했다.",
+          "why": "근거: for ignoring repeated warnings — 심각한 잘못을 강하게 꾸짖거나 비난한다.",
+          "choices": [
+            "commended · 칭찬했다 — 비판과 반대다",
+            "acquitted · 무죄를 선고했다 — 법적 무죄 판단과 비판은 별개다",
+            "denounced · 맹렬히 비난했다 — 심각한 잘못을 강하게 꾸짖거나 비난한다.",
+            "consulted · 상의했다 — 의견을 묻는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2022 3번",
+        "text": {
+          "before": "The chair asked participants to make only ",
+          "focus": "pertinent",
+          "after": " comments that addressed the agenda.",
+          "options": [
+            "irrelevant",
+            "relevant",
+            "redundant",
+            "confidential"
+          ]
+        },
+        "guide": {
+          "word": "pertinent → relevant · 관련 있는",
+          "ko": "의장은 참가자들에게 의제와 관련된 발언만 해 달라고 했다.",
+          "why": "근거: addressed the agenda — 논의 중인 대상과 직접 관련되고 적절하다는 뜻이다.",
+          "choices": [
+            "irrelevant · 무관한 — 의제와 관계없다는 반대 의미다",
+            "relevant · 관련 있는 — 논의 중인 대상과 직접 관련되고 적절하다는 뜻이다.",
+            "redundant · 불필요하게 중복된 — 반복 여부는 관련 여부와 별개다",
+            "confidential · 기밀의 — 공개 여부와 의제 관련성은 다르다"
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2023 1번",
+        "text": {
+          "before": "The village’s fortunes were ",
+          "focus": "inextricably",
+          "after": " linked to the river: neither could be understood in isolation.",
+          "options": [
+            "inseparably",
+            "temporarily",
+            "loosely",
+            "accidentally"
+          ]
+        },
+        "guide": {
+          "word": "inextricably → inseparably · 불가분하게",
+          "ko": "그 마을의 운명은 강과 불가분하게 연결되어 어느 쪽도 따로 이해할 수 없었다.",
+          "why": "근거: neither could be understood in isolation — 서로의 얽힘이 강해 분리할 수 없음을 나타낸다.",
+          "choices": [
+            "inseparably · 불가분하게 — 서로의 얽힘이 강해 분리할 수 없음을 나타낸다.",
+            "temporarily · 일시적으로 — 기간이 아니라 분리 불가능성이 핵심이다",
+            "loosely · 느슨하게 — 강하게 얽힌 것과 반대다",
+            "accidentally · 우연히 — 연결 원인과 분리 가능성은 별개다"
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2023 2번",
+        "text": {
+          "before": "A deep ",
+          "focus": "malaise",
+          "after": " spread among employees who felt uneasy about the company’s uncertain future.",
+          "options": [
+            "elation",
+            "hostility",
+            "apathy",
+            "unease"
+          ]
+        },
+        "guide": {
+          "word": "malaise → unease · 불안감·막연한 불편감",
+          "ko": "회사의 불확실한 미래를 걱정하는 직원들 사이에 깊은 불안감이 퍼졌다.",
+          "why": "근거: felt uneasy — 원인을 명확히 짚기 어려운 불안하거나 불만스러운 상태다.",
+          "choices": [
+            "elation · 의기양양함 — 불편한 감정과 반대다",
+            "hostility · 적대감 — 특정 대상을 향한 공격적 감정이다",
+            "apathy · 무관심 — 미래를 걱정하는 불안과 다르다",
+            "unease · 불안감·막연한 불편감 — 원인을 명확히 짚기 어려운 불안하거나 불만스러운 상태다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "명지대 기출 어휘 변형 · 2023 3번",
+        "text": {
+          "before": "Residents endured ",
+          "focus": "squalid",
+          "after": " living conditions in rooms filled with sewage and rotting rubbish.",
+          "options": [
+            "pristine",
+            "spacious",
+            "filthy",
+            "secluded"
+          ]
+        },
+        "guide": {
+          "word": "squalid → filthy · 몹시 불결한",
+          "ko": "주민들은 하수와 썩은 쓰레기로 가득한 방에서 몹시 불결한 생활 환경을 견뎠다.",
+          "why": "근거: sewage and rotting rubbish — 물리적 환경의 극심한 불결함·누추함을 뜻한다.",
+          "choices": [
+            "pristine · 티 없이 깨끗한 — 불결함과 반대다",
+            "spacious · 넓은 — 공간 크기와 위생은 별개다",
+            "filthy · 몹시 불결한 — 물리적 환경의 극심한 불결함·누추함을 뜻한다.",
+            "secluded · 외딴 — 위치에 관한 뜻이다"
           ]
         }
       }
