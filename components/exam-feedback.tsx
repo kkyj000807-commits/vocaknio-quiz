@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useColors } from '@/hooks/use-colors';
-import { readExamSummary, type ExamSummary, type ExamTarget } from '@/lib/official-exam-images';
+import { readExamSummary, isSchoolVocabularyTarget, type ExamSummary, type ExamTarget } from '@/lib/official-exam-images';
 import { hasPrivateExamContent } from '@/lib/local-book-file';
 import { ExamSenseReview } from '@/components/exam-sense-review';
 
@@ -50,9 +50,10 @@ export function ExamFeedback({ view }: { view: 'stats' | 'wrong' | 'result' }) {
   }, [view]));
 
   const start = (target?: ExamTarget) => {
-    if (!installed) return;
+    if (!installed && !(target && isSchoolVocabularyTarget(target))) return;
     requested = target;
-    router.push({ pathname: '/quiz', params: { mode: 'sentence-completion' } });
+    router.push({ pathname: '/quiz', params: { mode: 'sentence-completion',
+      ...(target && isSchoolVocabularyTarget(target) ? { examTab:'synonyms' } : {}) } });
   };
   const action = { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8,
     borderRadius: 10, borderWidth: 1, borderColor: colors.border } as const;
@@ -71,31 +72,33 @@ export function ExamFeedback({ view }: { view: 'stats' | 'wrong' | 'result' }) {
   add(wrong, '오답 다시 풀기');
   add(pending, '정답 미확인');
   add(scheduled, '예정 전 다시 풀기');
+  const accessibleRows = [...rows].filter(([, {target}]) => installed || isSchoolVocabularyTarget(target));
   if (view !== 'stats' && !rows.size) return null;
   const next = scheduled[0]?.dueAt;
   const nextText = next ? new Date(next).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
   return <View style={{ marginHorizontal: view === 'wrong' ? 0 : 16, marginBottom: 16, padding: 12, gap: 7,
     borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
-    <Text style={{ color: colors.foreground, fontWeight: '700', fontSize: 16 }}>개인 기출{summary.total ? ' · 현재 오답 ' + wrong.length + '문항' : ''}</Text>
+    <Text style={{ color: colors.foreground, fontWeight: '700', fontSize: 16 }}>기출·예상 학습{summary.total ? ' · 현재 오답 ' + wrong.length + '문항' : ''}</Text>
     {view === 'stats' && summary.total > 0 && <>
       <Text style={note}>기록 시작 이후 전체 {summary.total}회 · 공식 정답 미확인 {summary.unknown}회 제외</Text>
       <Text style={{ color: colors.foreground, lineHeight: 22 }}>첫 풀이 {score(summary.first)}{'\n'}예정 후 무힌트 재확인 {score(summary.delayed)}{'\n'}그 밖의 재풀이 {score(summary.retry)}</Text>
       <Text style={note}>정답 수 / 채점한 응답 수 · 같은 원문을 다시 푼 결과로, 다른 문맥의 성과는 아닙니다.</Text>
     </>}
     {scheduled.length > 0 && <Text style={note}>재확인 예정 {scheduled.length}문항{nextText ? ' · 다음 ' + nextText : ''} · 미리 풀면 일반 재풀이로 기록됩니다.</Text>}
-    {installed ? <>
-      {[...rows].slice(0, limit).map(([key, { target, label }]) =>
+    {accessibleRows.length > 0 || installed ? <>
+      {accessibleRows.slice(0, limit).map(([key, { target, label }]) =>
         <Pressable key={key} accessibilityRole="button" onPress={() => start(target)} style={action}>
           <Text style={{ color: colors.primary, fontWeight: '700' }}>{label} ›</Text>
           <Text style={note}>{questionLabel(target)}</Text>
         </Pressable>)}
-      {rows.size > limit && <Pressable accessibilityRole="button" onPress={() => setLimit(value => value + 8)} style={action}>
-        <Text style={{ color: colors.foreground }}>다른 문항 보기 · {rows.size - limit}개 남음</Text>
+      {accessibleRows.length > limit && <Pressable accessibilityRole="button" onPress={() => setLimit(value => value + 8)} style={action}>
+        <Text style={{ color: colors.foreground }}>다른 문항 보기 · {accessibleRows.length - limit}개 남음</Text>
       </Pressable>}
-      {view === 'stats' && <Pressable accessibilityRole="button" onPress={() => start()} style={action}>
+      {view === 'stats' && installed && <Pressable accessibilityRole="button" onPress={() => start()} style={action}>
         <Text style={{ color: colors.primary }}>이 기기의 기출 열기 ›</Text>
       </Pressable>}
-    </> : <Text style={note}>원문은 기출 파일이 저장된 브라우저에서 다시 풀 수 있습니다.</Text>}
+    </> : null}
+    {rows.size > accessibleRows.length && <Text style={note}>저장된 기출 원문은 해당 자료가 있는 브라우저에서 다시 풀 수 있습니다.</Text>}
     {wrong.length > 0 && <ExamSenseReview targets={wrong} />}
   </View>;
 }

@@ -4,13 +4,26 @@ import { findExamItem, summarizeExams, updateExamItem, type ExamHistory, type Ex
   type ExamKind, type ExamSubmission } from '@/lib/exam-attempts';
 import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytics';
 import { withExamHistory } from '@/lib/store';
+import schoolVocabulary from '@/data/school-vocabulary.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
   origin?: string; task?: string; practice?: boolean;
+  text?: { before: string; focus: string; after: string; options: string[] };
   guide?: { comparison?: number; suggested?: number; word?: string; ko?: string; why?: string; choices?: string[] } };
 export type ScannedExamSet = { school: string; year: number; kind: ExamKind; form: string;
   choices: string; sourceSha256: string; questions: ExamQuestionImage[] };
+// Public authored sentences, never the private exam pack. Preserve these
+// source IDs and question numbers when adding lessons to an existing set.
+export const SCHOOL_VOCABULARY_SETS: ScannedExamSet[] = schoolVocabulary.map(set => ({ ...set, kind:'vocabulary' }));
+export function availableExamSets(privateSets: ScannedExamSet[], directVocabulary: boolean) {
+  return directVocabulary ? [...SCHOOL_VOCABULARY_SETS, ...privateSets.filter(set => set.kind === 'vocabulary')] : privateSets;
+}
+export function isSchoolVocabularyTarget(target: ExamIdentity) {
+  return SCHOOL_VOCABULARY_SETS.some(set => set.sourceSha256 === target.sourceSha256 &&
+    set.school === target.school && set.year === target.year && set.form === target.form &&
+    set.kind === target.kind && set.questions.some(q => q.number === target.number));
+}
 type ExamPack = { sets: ScannedExamSet[] };
 export const EXAM_FILE_MAX_BYTES = 24 * 1024 ** 2;
 // This digest identifies the verified private artifact. The artifact itself

@@ -13,7 +13,8 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 }}));
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
-  writeExamPick, writeExamRevisit, readExamSummary } from '@/lib/official-exam-images';
+  writeExamPick, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
+  SCHOOL_VOCABULARY_SETS } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
@@ -22,6 +23,46 @@ import {loadExamPack} from '@/lib/official-exam-images';
 const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
 beforeEach(()=>disk.clear());
+
+it('opens playable school vocabulary on a fresh browser, not an import gate', () => {
+  const publicSets = availableExamSets([],true);
+  expect(publicSets).toBeDefined();
+  expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대']));
+  expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(53);
+  for (const s of publicSets) {
+    expect(s.kind).toBe('vocabulary');
+    expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
+    for (const q of s.questions) {
+      expect(q.practice).toBe(true);
+      expect(q.jpeg).toBe('');
+      expect(q.origin).toMatch(/변형|예상|유형 연습/);
+      expect(q.text?.focus.trim()).toBeTruthy();
+      expect(q.text?.options).toHaveLength(4);
+      expect(new Set(q.text?.options).size).toBe(4);
+      expect(q.answer).toBeGreaterThanOrEqual(1);
+      expect(q.answer).toBeLessThanOrEqual(4);
+      expect(q.guide?.choices).toHaveLength(4);
+      expect(q.guide?.word).toContain(q.text!.options[q.answer!-1]);
+      expect(isSchoolVocabularyTarget({...s,number:q.number})).toBe(true);
+    }
+  }
+  const privateVocab = {...set,kind:'vocabulary' as const};
+  expect(availableExamSets([set,privateVocab],true)).toEqual([...SCHOOL_VOCABULARY_SETS,privateVocab]);
+  expect(availableExamSets([set,privateVocab],false)).toEqual([set,privateVocab]);
+  expect(isSchoolVocabularyTarget({...privateVocab,number:15})).toBe(false);
+});
+
+it('restores authored vocabulary answers through the existing journal without merging original exam IDs', async () => {
+  const authored = SCHOOL_VOCABULARY_SETS[0], q = authored.questions[0];
+  await writeExamPick(authored,q.number,q.answer!,{id:'school-first',expectedRevision:0,revealed:false});
+  expect((await readExamProgress(authored)).picks[q.number]).toBe(q.answer);
+  expect(await readExamProgress(set)).toEqual(emptyExamProgress());
+  expect((await readExamSummary()).total).toBe(1);
+  const target = {...authored,number:q.number};
+  expect(isSchoolVocabularyTarget(target)).toBe(true);
+  expect(isSchoolVocabularyTarget({...target,sourceSha256:set.sourceSha256})).toBe(false);
+});
 
 it('keeps a vocabulary-only import separate and retains previous review targets', async () => {
   const vocab = {...set,kind:'vocabulary' as const};

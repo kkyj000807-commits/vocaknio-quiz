@@ -1,0 +1,1778 @@
+[
+  {
+    "school": "건국대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "196dc6c08e3fb01b9cc124953c4883a8c7d617d199a8ca2e94a042295893cb0c",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2026 (1번 어휘)",
+        "text": {
+          "before": "The camera captured a ",
+          "focus": "solitary",
+          "after": " wolf crossing the frozen lake; the rest of the pack had stayed in the forest.",
+          "options": [
+            "wounded",
+            "lone",
+            "timid",
+            "ferocious"
+          ]
+        },
+        "guide": {
+          "word": "solitary → lone 홀로 있는",
+          "ko": "카메라에 얼어붙은 호수를 홀로 건너는 늑대 한 마리가 찍혔다. 나머지 무리는 숲에 남아 있었다.",
+          "why": "근거: the rest of the pack — 나머지가 숲에 남았으니 이 늑대는 무리와 떨어져 있다. 외로움을 느꼈는지는 알 수 없다.",
+          "choices": [
+            "wounded 다친 — 다쳤다는 단서는 없다.",
+            "lone 홀로 있는 — 나머지 무리가 숲에 남아 늑대 한 마리만 건넌다.",
+            "timid 소심한 — 무리에서 떨어져 있다는 사실만으로 겁이 많다고 할 수 없다.",
+            "ferocious 사나운 — 사나운지 판단할 단서가 없다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2026 (2번 어휘)",
+        "text": {
+          "before": "Against the black rock, even a single white feather was ",
+          "focus": "conspicuous",
+          "after": " from a distance.",
+          "options": [
+            "fragile",
+            "noticeable",
+            "invisible",
+            "rare"
+          ]
+        },
+        "guide": {
+          "word": "conspicuous → noticeable 눈에 띄는",
+          "ko": "검은 바위를 배경으로 하니 흰 깃털 하나도 멀리서 눈에 띄었다.",
+          "why": "근거: Against the black rock — 검은 배경과 흰 깃털의 대비가 가시성을 높인다. 깃털 자체가 희귀하다는 말은 아니다.",
+          "choices": [
+            "fragile 부서지기 쉬운 — 부서지는 성질은 언급되지 않았다.",
+            "noticeable 눈에 띄는 — 대비 때문에 먼 거리에서도 보였다.",
+            "invisible 보이지 않는 — 멀리서도 보이므로 반대다.",
+            "rare 희귀한 — 보이는 정도와 개체 수는 다르다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2026 (3번 어휘)",
+        "text": {
+          "before": "The board met ",
+          "focus": "covertly",
+          "after": ", leaving the meeting off the calendar and admitting reporters only after the vote.",
+          "options": [
+            "regularly",
+            "publicly",
+            "briefly",
+            "secretly"
+          ]
+        },
+        "guide": {
+          "word": "covertly → secretly 은밀하게",
+          "ko": "이사회는 일정을 공개하지 않고 투표가 끝나고서야 기자들을 들이며 비밀리에 회의를 열었다.",
+          "why": "근거: only after the vote — 기자들이 들어온 시점과 회의를 진행한 방식은 다르다. 일정에서도 뺀 점이 비공개를 뒷받침한다.",
+          "choices": [
+            "regularly 정기적으로 — 반복 주기는 알 수 없다.",
+            "publicly 공개적으로 — 사전 비공개와 반대다.",
+            "briefly 짧게 — 투표 전후는 알려져도 길이는 모른다.",
+            "secretly 은밀하게 — 일정을 공개하지 않고 취재도 제한했다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2026 (4번 어휘)",
+        "text": {
+          "before": "Of the two trees, only the oak is ",
+          "focus": "indigenous",
+          "after": " to the island; sailors introduced the pine in 1840.",
+          "options": [
+            "foreign",
+            "harmful",
+            "native",
+            "essential"
+          ]
+        },
+        "guide": {
+          "word": "indigenous → native 토착의",
+          "ko": "두 나무 가운데 참나무만 섬의 자생종이다. 소나무는 1840년에 선원들이 들여왔다.",
+          "why": "근거: sailors introduced the pine — 외부에서 들여온 소나무와 자생하는 참나무를 대비한다. 원산지라는 말은 그곳에만 산다는 뜻이 아니다.",
+          "choices": [
+            "foreign 외래의 — 외래종은 소나무다.",
+            "harmful 해로운 — 해로움은 평가하지 않았다.",
+            "native 토착의 — 다른 곳에서 들여온 종과 대조된다.",
+            "essential 필수적인 — 섬에 반드시 필요한지와 원산지는 별개다."
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2026 (5번 어휘)",
+        "text": {
+          "before": "The interns had only a ",
+          "focus": "rudimentary",
+          "after": " grasp of statistics: they could compute a mean but could not interpret a confidence interval.",
+          "options": [
+            "mistaken",
+            "basic",
+            "instinctive",
+            "thorough"
+          ]
+        },
+        "guide": {
+          "word": "rudimentary → basic 초보적인",
+          "ko": "인턴들은 통계를 기초 수준으로만 알았다. 평균은 구해도 신뢰 구간을 해석하지 못했다.",
+          "why": "근거: could compute a mean but could not — 콜론 뒤에서 가능한 일과 불가능한 일을 나누어 수준을 제한한다. 아예 모른다는 뜻도 아니다.",
+          "choices": [
+            "mistaken 잘못된 — 못 하는 것과 잘못 알고 있는 것은 다르다.",
+            "basic 초보적인 — 평균 계산까지 할 수 있는 기초 수준이다.",
+            "instinctive 본능적인 — 본능적으로 알게 됐다는 근거가 없다.",
+            "thorough 철저한 — 신뢰 구간을 해석하지 못한다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2025 (1번 어휘)",
+        "text": {
+          "before": "During a decade of steady growth, the single quarter of falling sales was an ",
+          "focus": "aberration",
+          "after": ", not the start of a decline.",
+          "options": [
+            "milestone",
+            "routine",
+            "anomaly",
+            "forecast"
+          ]
+        },
+        "guide": {
+          "word": "aberration → anomaly 이례적인 일",
+          "ko": "꾸준히 성장한 10년 중 매출이 떨어진 한 분기는 예외였지 하락의 시작은 아니었다.",
+          "why": "근거: single quarter — 10년의 추세와 한 분기의 예외를 비교한다. 하락 폭이 얼마나 컸는지는 모른다.",
+          "choices": [
+            "milestone 이정표 — 성취나 중요한 단계로 평가하지 않았다.",
+            "routine 일과 — 반복되는 일과 단 한 번의 예외는 반대다.",
+            "anomaly 이례적인 일 — 10년의 흐름을 벗어난 단 한 번이다.",
+            "forecast 예측 — 실제로 발생한 일이지 예측이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2025 (2번 어휘)",
+        "text": {
+          "before": "The treatment ",
+          "focus": "eradicated",
+          "after": " the parasite: repeated tests found no surviving organisms.",
+          "options": [
+            "eliminated",
+            "nourished",
+            "detected",
+            "preserved"
+          ]
+        },
+        "guide": {
+          "word": "eradicated → eliminated 제거했다",
+          "ko": "치료로 기생충이 완전히 사라졌다. 거듭 검사해도 살아남은 개체가 없었다.",
+          "why": "근거: no surviving organisms — 개체가 줄어든 정도가 아니라 남아 있는 개체가 없다는 결론이다. 성장만 억제한 것과 구분한다.",
+          "choices": [
+            "eliminated 제거했다 — 남은 개체가 없을 만큼 없앴다.",
+            "nourished 영양을 공급했다 — 살리는 것이 아니라 없앴다.",
+            "detected 검출했다 — 검출 여부를 확인한 수단은 뒤의 검사다.",
+            "preserved 보존했다 — 생존 개체가 하나도 없는 결과와 반대다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2025 (3번 어휘)",
+        "text": {
+          "before": "I cannot tell you ",
+          "focus": "offhand",
+          "after": " how many claims were rejected, but I can check the files this afternoon.",
+          "options": [
+            "on the spot",
+            "at length",
+            "in private",
+            "by mistake"
+          ]
+        },
+        "guide": {
+          "word": "offhand → on the spot 즉석에서",
+          "ko": "몇 건이 기각됐는지 즉석에서 말할 수는 없지만 오후에 서류를 확인할 수 있다.",
+          "why": "근거: check the files this afternoon — 자료를 찾아보기 전과 후를 대비한다. 여기서는 성의 없는 태도가 아니라 준비 없이 바로 답하는 상황이다.",
+          "choices": [
+            "on the spot 즉석에서 — 보고서를 미리 보지 않고 지금 말하는 상황이다.",
+            "at length 장황하게 — 설명의 길이를 묻지 않는다.",
+            "in private 사적으로 — 공개 여부는 관계없다.",
+            "by mistake 실수로 — 틀린 수치를 말한 것이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2025 (4번 어휘)",
+        "text": {
+          "before": "Digital tickets began to ",
+          "focus": "supplant",
+          "after": " paper ones; within a year the station had stopped printing tickets altogether.",
+          "options": [
+            "duplicate",
+            "preserve",
+            "replace",
+            "supplement"
+          ]
+        },
+        "guide": {
+          "word": "supplant → replace 대체하다",
+          "ko": "디지털 승차권이 종이 승차권을 대체하기 시작했고 1년 안에 역은 인쇄를 완전히 중단했다.",
+          "why": "근거: stopped printing tickets altogether — 주어인 디지털 표가 들어오고 목적어인 종이 표가 사라진다. 두 종류가 계속 병존하는 보완 관계가 아니다.",
+          "choices": [
+            "duplicate 복제하다 — 같은 표를 복사한 것이 아니라 형식을 바꿨다.",
+            "preserve 보존하다 — 인쇄 중단과 반대다.",
+            "replace 대체하다 — 디지털 표가 종이 표의 자리를 차지했다.",
+            "supplement 보완하다 — 보완이면 기존 표도 계속 쓰는 관계다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 (1번 어휘)",
+        "text": {
+          "before": "The signed letter was an ",
+          "focus": "endorsement",
+          "after": " of the proposal, urging every member to vote in favor.",
+          "options": [
+            "statement of opposition",
+            "request for delay",
+            "expression of support",
+            "summary of costs"
+          ]
+        },
+        "guide": {
+          "word": "endorsement → expression of support 지지 표명",
+          "ko": "서명한 편지는 제안에 대한 지지 표명이었고 모든 회원에게 찬성표를 던지라고 촉구했다.",
+          "why": "근거: vote in favor — 투표를 촉구하는 방향이 찬성이다. 편지를 쓴 사람이 안건을 법적으로 확정했다는 뜻은 아니다.",
+          "choices": [
+            "statement of opposition 반대 표명 — 찬성표를 권한 것과 정반대다.",
+            "request for delay 연기 요청 — 표결 연기를 원하지 않았다.",
+            "expression of support 지지 표명 — 찬성을 촉구하는 지지 의사다.",
+            "summary of costs 비용 요약 — 비용을 언급하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 33번",
+        "text": {
+          "before": "Although users complain about the narrow stairs, the actual fire hazard is often ",
+          "focus": "ignored",
+          "after": " in safety reviews; several reports fail even to mention the blocked secondary exit.",
+          "options": [
+            "overlooked",
+            "highlighted",
+            "removed",
+            "measured"
+          ]
+        },
+        "guide": {
+          "word": "ignored → overlooked · 간과되는",
+          "ko": "사용자들이 좁은 계단에 대해 불평하지만 실제 화재 위험은 안전 검토에서 흔히 간과된다. 몇몇 보고서는 막힌 보조 출구를 언급조차 하지 않는다.",
+          "why": "근거: fail even to mention — 중요성 자체를 부정하는 것이 아니라 중요한 사실을 검토에서 빠뜨린다.",
+          "choices": [
+            "overlooked · 간과되는 — 보고서가 언급조차 하지 않는다.",
+            "highlighted · 강조되는 — 위험을 부각했다는 내용과 반대다.",
+            "removed · 제거되는 — 출구를 막은 장애물을 없앴다는 근거가 없다.",
+            "measured · 측정되는 — 위험을 수치화했다는 내용은 없다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번",
+        "text": {
+          "before": "The account of the dispute was ",
+          "focus": "one-sided",
+          "after": ": it presented the employer's claims in detail but omitted the workers' responses.",
+          "options": [
+            "anonymous",
+            "biased",
+            "balanced",
+            "chronological"
+          ]
+        },
+        "guide": {
+          "word": "one-sided → biased · 편향된",
+          "ko": "분쟁에 대한 설명은 편향되어 있었다. 고용주의 주장만 자세히 제시하고 근로자의 답변은 빠뜨렸다.",
+          "why": "근거: omitted the workers' responses — 한쪽 관점에 치우친 서술이다. 한쪽 주장이 반드시 거짓이라는 뜻은 아니다.",
+          "choices": [
+            "anonymous · 익명의 — 작성자의 신원과 관련 없다.",
+            "biased · 편향된 — 양쪽이 아닌 한쪽의 입장만 담았다.",
+            "balanced · 균형 잡힌 — 다른 쪽의 입장을 누락했다.",
+            "chronological · 시간순의 — 사건의 배열 순서를 판단하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번",
+        "text": {
+          "before": "Independent ",
+          "focus": "scrutiny",
+          "after": " of the spending plan revealed expenses that its authors had failed to disclose.",
+          "options": [
+            "postponement",
+            "automatic approval",
+            "publicity",
+            "close examination"
+          ]
+        },
+        "guide": {
+          "word": "scrutiny → close examination · 면밀한 검토",
+          "ko": "지출 계획을 독립적으로 면밀히 검토하자 작성자들이 공개하지 않았던 비용이 드러났다.",
+          "why": "근거: revealed expenses — 세부를 살펴 숨겨진 문제를 찾아낸 검토다. 비판이나 승인이 반드시 뒤따르는 것은 아니다.",
+          "choices": [
+            "postponement · 연기 — 계획을 미뤘다는 말이 없다.",
+            "automatic approval · 자동 승인 — 비용의 확인과 승인 여부는 별개다.",
+            "publicity · 홍보 — 알리는 행동이 아니라 계획을 조사하는 행동이다.",
+            "close examination · 면밀한 검토 — 검토한 결과 누락된 비용이 발견됐다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "경희대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "1c2e24c8d7e236b09cab59693f9753e24967cea17850c8bc5aba8873526e1ddd",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 (3번 어휘)",
+        "text": {
+          "before": "Despite three years of stable prices, the market turned ",
+          "focus": "volatile",
+          "after": " in May: prices soared on Monday, collapsed on Tuesday and doubled by Friday.",
+          "options": [
+            "predictable",
+            "stagnant",
+            "unstable",
+            "profitable"
+          ]
+        },
+        "guide": {
+          "word": "volatile → unstable 불안정한",
+          "ko": "3년 동안 물가가 안정적이었지만 5월 시장은 급변했다. 월요일 급등했다가 화요일 폭락했고 금요일까지 두 배가 되었다.",
+          "why": "근거: soared on Monday, collapsed on Tuesday — 콜론 뒤의 방향 전환이 핵심이다. 오르기만 한 것이 아니다.",
+          "choices": [
+            "predictable 예측 가능한 — 주기나 예측의 근거가 없다.",
+            "stagnant 정체된 — 정체라면 급격한 움직임이 없다.",
+            "unstable 불안정한 — 짧은 기간에 등락이 거듭된다.",
+            "profitable 수익성 있는 — 매매 시점과 수익이 주어지지 않았다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 24번",
+        "text": {
+          "before": "The board approved the revised plan, ",
+          "focus": "notwithstanding",
+          "after": " objections from two of its members.",
+          "options": [
+            "because of",
+            "despite",
+            "in exchange for",
+            "prior to"
+          ]
+        },
+        "guide": {
+          "word": "notwithstanding → despite · ~에도 불구하고",
+          "ko": "이사회는 구성원 두 명의 반대에도 불구하고 수정안을 승인했다.",
+          "why": "근거: approved ... objections — 반대가 존재하지만 승인이라는 결론은 유지된다. 양보는 반대 의견이 해결됐다는 뜻이 아니다.",
+          "choices": [
+            "because of · ~때문에 — 반대가 승인 원인이라고 변경한다.",
+            "despite · ~에도 불구하고 — 반대에도 승인이 이뤄졌다.",
+            "in exchange for · ~의 대가로 — 교환 관계가 없다.",
+            "prior to · ~보다 앞서 — 시간 순서는 양보 관계의 뜻이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 38번",
+        "text": {
+          "before": "The abrupt loss of half the colony's food supply ",
+          "focus": "bodes",
+          "after": " ill for the young birds' survival this winter.",
+          "options": [
+            "documents",
+            "precludes",
+            "portends",
+            "ensures"
+          ]
+        },
+        "guide": {
+          "word": "bodes → portends · 예고하다",
+          "ko": "무리의 먹이 공급 절반이 갑자기 사라진 것은 어린 새들이 올겨울 살아남는 데 불길한 징조다.",
+          "why": "근거: food supply ... ill for — 나쁜 결과의 징조를 말하며 사망이 이미 일어났다는 뜻은 아니다.",
+          "choices": [
+            "documents · 기록하다 — 이미 발생한 결과의 기록이 아니다.",
+            "precludes · 불가능하게 하다 — 생존이 확실히 불가능하다고 단정하지 않는다.",
+            "portends · 예고하다 — 현재의 감소가 미래의 위험을 시사한다.",
+            "ensures · 보장하다 — 생존 보장은 ill의 방향과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 38번",
+        "text": {
+          "before": "As repairs became more frequent and parts grew more expensive, the residents faced ",
+          "focus": "mounting",
+          "after": " maintenance costs.",
+          "options": [
+            "refundable",
+            "falling",
+            "rising",
+            "fixed"
+          ]
+        },
+        "guide": {
+          "word": "mounting → rising · 늘어나는",
+          "ko": "수리가 더 잦아지고 부품이 비싸지면서 주민들은 늘어나는 유지비를 감당해야 했다.",
+          "why": "근거: more frequent ... more expensive — 비용의 절대액보다 증가 추세를 뜻한다.",
+          "choices": [
+            "refundable · 환급 가능한 — 환불 조건은 언급되지 않았다.",
+            "falling · 줄어드는 — 제시한 비용 방향과 반대다.",
+            "rising · 늘어나는 — 수리 빈도와 부품비가 올라 비용이 증가한다.",
+            "fixed · 고정된 — 비용이 변화하고 있다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "가천대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "4bed9353950db165e27212b220c1df9cb2156210d50579e8509af6a8f7a932b2",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2024 (2번 어휘)",
+        "text": {
+          "before": "The architect wanted the emergency exits to be ",
+          "focus": "conspicuous",
+          "after": ", so she painted them orange against the otherwise gray walls.",
+          "options": [
+            "easy to spot",
+            "wide enough",
+            "hidden from view",
+            "permanently locked"
+          ]
+        },
+        "guide": {
+          "word": "conspicuous → easy to spot 발견하기 쉬운",
+          "ko": "건축가는 비상구가 눈에 잘 띄게 하려고 회색 일색의 벽과 대비되는 주황색을 칠했다.",
+          "why": "근거: orange against the otherwise gray walls — so 뒤의 색 대비로 앞의 목적을 복원한다. 문을 넓히거나 위치를 바꾼 것은 아니다.",
+          "choices": [
+            "easy to spot 발견하기 쉬운 — 대비가 위치 파악을 돕는다.",
+            "wide enough 충분히 넓은 — 폭은 바뀌지 않았다.",
+            "hidden from view 시야에서 감춰진 — 대비의 목적과 반대다.",
+            "permanently locked 영구 잠긴 — 색과 잠금 상태는 별개다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 37번",
+        "text": {
+          "before": "After the new irrigation system was installed, crop yields showed a ",
+          "focus": "marked",
+          "after": " increase, rising from two tons per hectare to nearly four.",
+          "options": [
+            "temporary",
+            "anticipated",
+            "negligible",
+            "pronounced"
+          ]
+        },
+        "guide": {
+          "word": "marked → pronounced · 두드러진",
+          "ko": "새 관개 시설을 설치한 후 작물 수확량은 헥타르당 2톤에서 거의 4톤으로 늘어 눈에 띄는 증가를 보였다.",
+          "why": "근거: two tons ... nearly four — 증가의 두드러진 크기를 나타낸다. 증가가 계획되었다는 뜻은 아니다.",
+          "choices": [
+            "temporary · 일시적인 — 증가가 얼마나 지속되는지는 알 수 없다.",
+            "anticipated · 예상된 — 예측 여부는 제시되지 않았다.",
+            "negligible · 무시할 만큼 작은 — 증가 폭과 상충한다.",
+            "pronounced · 두드러진 — 거의 두 배에 달하는 증가의 크기다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 40번",
+        "text": {
+          "before": "The prototype failed the first pressure test. ",
+          "focus": "Still",
+          "after": ", its designer found the result encouraging because the revised seal had held for much longer.",
+          "options": [
+            "Previously",
+            "Similarly",
+            "Therefore",
+            "Nevertheless"
+          ]
+        },
+        "guide": {
+          "word": "Still → Nevertheless · 그럼에도",
+          "ko": "시제품은 첫 압력 시험에 실패했다. 그럼에도 설계자는 수정한 밀봉 부품이 훨씬 오래 버틴 결과에 고무되었다.",
+          "why": "근거: failed ... encouraging — 실패했는데도 긍정적 평가가 나오는 양보다. 시간의 지속을 묻지 않는다.",
+          "choices": [
+            "Previously · 이전에 — 시점을 지정하는 표현이 아니다.",
+            "Similarly · 마찬가지로 — 같은 방향의 평가가 아니다.",
+            "Therefore · 그러므로 — 실패 자체가 긍정 평가의 원인이라고 바꾼다.",
+            "Nevertheless · 그럼에도 — 실패와 고무적 평가 사이의 대조다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 40번",
+        "text": {
+          "before": "Although the instrument was available to both teams, the second team could not ",
+          "focus": "replicate",
+          "after": " the first team's results; each trial produced a different reading.",
+          "options": [
+            "discard",
+            "publish",
+            "reproduce",
+            "justify"
+          ]
+        },
+        "guide": {
+          "word": "replicate → reproduce · 재현하다",
+          "ko": "두 팀이 같은 장비를 이용할 수 있었지만 둘째 팀은 첫째 팀의 결과를 재현하지 못했다. 실험할 때마다 다른 수치가 나왔다.",
+          "why": "근거: a different reading — 다시 시험하여 같은 결과를 얻는 것이 재현의 핵심이다. 결과의 공개나 삭제가 아니다.",
+          "choices": [
+            "discard · 버리다 — 결과를 폐기한다는 행동이 아니다.",
+            "publish · 발표하다 — 연구 결과 공개와 재현은 별개다.",
+            "reproduce · 재현하다 — 실험에서 동일한 결과를 얻는다는 뜻이다.",
+            "justify · 정당화하다 — 결과가 타당함을 논증한다는 뜻이 아니다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "중앙대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "9b1016a2bde6aa0a20e9f1153400cb38bdc17136d8bc2258c2043b34a19867fb",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "중앙대 예상 · 자체 제작",
+        "text": {
+          "before": "The new director ordered everyone to wear a badge. One ",
+          "focus": "recalcitrant",
+          "after": " employee repeatedly refused, even after a formal warning.",
+          "options": [
+            "inexperienced",
+            "absent",
+            "obedient",
+            "defiant"
+          ]
+        },
+        "guide": {
+          "word": "recalcitrant → defiant 반항적인",
+          "ko": "새 책임자는 전 직원에게 명찰을 착용하라고 지시했다. 한 직원은 공식 경고를 받고도 거듭 지시를 거부했다.",
+          "why": "근거: repeatedly refused — 명령을 이해하지 못한 게 아니라 경고 뒤에도 따르지 않았다. 권위에 맞서는 태도가 핵심이다.",
+          "choices": [
+            "inexperienced 경험이 부족한 — 경력이나 숙련도에 관한 내용은 없다.",
+            "absent 결근한 — 명령을 거부했지 출근 여부는 알 수 없다.",
+            "obedient 순종적인 — 순종했다면 지시대로 명찰을 달았어야 한다.",
+            "defiant 반항적인 — 지시를 받고도 버티는 태도다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "중앙대 예상 · 자체 제작",
+        "text": {
+          "before": "The foundation was unusually ",
+          "focus": "lavish",
+          "after": " in its support: it offered every finalist a full scholarship and a living allowance.",
+          "options": [
+            "selective",
+            "secretive",
+            "generous",
+            "stingy"
+          ]
+        },
+        "guide": {
+          "word": "lavish → generous 후한",
+          "ko": "재단은 이례적으로 후하게 지원했다. 결선 참가자 전원에게 전액 장학금과 생활비까지 제안했다.",
+          "why": "근거: every finalist a full scholarship — 지원 대상이 전원인데다 등록금에 생활비도 얹었다. 돈을 낭비했다는 비난 없이 지원의 후한 정도를 말한다.",
+          "choices": [
+            "selective 선별적인 — 결선 참가자를 다시 추려 일부에게만 준 것이 아니다.",
+            "secretive 비밀스러운 — 지원의 공개 여부를 말하지 않는다.",
+            "generous 후한 — 주는 쪽이 넉넉히 베푼다는 뜻이다.",
+            "stingy 인색한 — 전액 장학금에 생활비까지 주는 방향과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "중앙대 예상 · 자체 제작",
+        "text": {
+          "before": "Asked for evidence against her rival, the candidate offered nothing but ",
+          "focus": "invective",
+          "after": ": she called him a coward and a fraud without addressing his argument.",
+          "options": [
+            "an apology",
+            "praise",
+            "statistics",
+            "verbal abuse"
+          ]
+        },
+        "guide": {
+          "word": "invective → verbal abuse 욕설과 비난",
+          "ko": "경쟁자에게 불리한 증거를 요구받은 후보는 인신공격만 쏟아냈다. 상대 주장에는 답하지 않은 채 그를 겁쟁이이자 사기꾼이라고 불렀다.",
+          "why": "근거: a coward and a fraud — 콜론 뒤는 앞말의 구체적 예다. 주장을 반박하는 대신 상대를 깎아내리는 말을 한다.",
+          "choices": [
+            "an apology 사과 — 잘못을 인정하지 않고 상대를 공격했다.",
+            "praise 칭찬 — 두 호칭 모두 부정적이다.",
+            "statistics 통계 — 수치 자료는 제시하지 않았다.",
+            "verbal abuse 욕설과 비난 — 사람을 겨냥한 모욕적 발언이다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "중앙대 예상 · 자체 제작",
+        "text": {
+          "before": "Cutting bus service would ",
+          "focus": "aggravate",
+          "after": " congestion, not relieve it: more commuters would drive to work.",
+          "options": [
+            "ease",
+            "measure",
+            "worsen",
+            "conceal"
+          ]
+        },
+        "guide": {
+          "word": "aggravate → worsen 악화시키다",
+          "ko": "버스 운행을 줄이면 교통 체증이 완화되기는커녕 더 심해질 것이다. 더 많은 통근자가 자가용으로 출근할 것이기 때문이다.",
+          "why": "근거: not relieve it — it은 교통 체증이다. 승용차가 늘어 같은 길이 더 막히므로 사람을 짜증 나게 한다는 뜻이 아니다.",
+          "choices": [
+            "ease 완화하다 — not relieve가 바로 이 방향을 부정한다.",
+            "measure 측정하다 — 운행 감축의 효과를 말하지 조사하는 것이 아니다.",
+            "worsen 악화시키다 — 혼잡의 정도가 커진다.",
+            "conceal 감추다 — 체증이 눈에 보이느냐가 아니라 심해지느냐를 묻는다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "단국대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "22fbc19bd4185c3ce57b62b976dc03a5b51355348553bdd74da2421d9ac40a9e",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2026 (1번 어휘)",
+        "text": {
+          "before": "The recovery plan calls for ",
+          "focus": "indigenous",
+          "after": " grasses, not imported varieties, so the nursery collects seeds from plants native to this valley.",
+          "options": [
+            "recently imported",
+            "locally native",
+            "rapidly spreading",
+            "nearly extinct"
+          ]
+        },
+        "guide": {
+          "word": "indigenous → locally native 이 지역에 자생하는",
+          "ko": "복원안은 수입종이 아닌 자생 풀을 요구해 묘목장은 이 계곡에 자생하는 식물에서 씨를 모은다.",
+          "why": "근거: native to this valley — 뒤의 native가 앞말을 풀어 쓴다. 희귀성이나 생육 속도는 관련이 없다.",
+          "choices": [
+            "recently imported 최근 수입된 — not imported가 직접 배제한다.",
+            "locally native 이 지역에 자생하는 — 외래종과 대비된다.",
+            "rapidly spreading 급속히 퍼지는 — 번식 속도는 주어지지 않았다.",
+            "nearly extinct 거의 멸종한 — 복원 사업 자체가 멸종 위기를 입증하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 기출 어휘 변형 · 2024 (4번 어휘)",
+        "text": {
+          "before": "The rescue team had only ",
+          "focus": "rudimentary",
+          "after": " equipment: a rope and a hand-drawn map, but no radio or satellite receiver.",
+          "options": [
+            "basic",
+            "borrowed",
+            "sophisticated",
+            "malfunctioning"
+          ]
+        },
+        "guide": {
+          "word": "rudimentary → basic 기초적인",
+          "ko": "구조대의 장비는 밧줄과 손으로 그린 지도뿐인 기초적인 수준이었고 무전기나 위성 수신기는 없었다.",
+          "why": "근거: a rope and a hand-drawn map — 무엇이 있고 없는지 나열해 장비의 수준을 보여 준다. 구조대원의 기술까지 부족하다고 단정할 수 없다.",
+          "choices": [
+            "basic 기초적인 — 단순한 도구로 한정된다.",
+            "borrowed 빌린 — 소유 관계를 밝히지 않았다.",
+            "sophisticated 정교한 — 첨단 통신 장비가 없다.",
+            "malfunctioning 고장 난 — 없는 것과 고장 난 것은 다르다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "홍익대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "ee3713c5d6a5367a7ba5faf69b8b30f0b2fa9968e499576607a649404d45f3f8",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "홍익대 기출 어휘 변형 · 2025 (2번 어휘)",
+        "text": {
+          "before": "The editorial ",
+          "focus": "insinuated",
+          "after": " that the minister had favored a relative, yet never made the accusation outright.",
+          "options": [
+            "implied",
+            "declared openly",
+            "proved",
+            "denied"
+          ]
+        },
+        "guide": {
+          "word": "insinuated → implied 암시했다",
+          "ko": "사설은 장관이 친척을 밀어 주었다고 넌지시 암시했지만 대놓고 비난하지는 않았다.",
+          "why": "근거: never made the accusation outright — 직접 말하지 않은 것과 전혀 시사하지 않은 것을 구분한다. 암시했다고 실제 특혜가 입증되지는 않는다.",
+          "choices": [
+            "implied 암시했다 — 간접적으로 의혹을 제기했다.",
+            "declared openly 공개적으로 단언했다 — never … outright와 정면으로 충돌한다.",
+            "proved 입증했다 — 증거 제시가 아니라 표현 방식이 쟁점이다.",
+            "denied 부인했다 — 의혹을 배제하는 방향이 아니다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "한양대",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "a8dc241cc33aab47ed68bfdeeee819ae977ea40633331c7eb3fc2a3da92c56a2",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "한양대 기출 어휘 변형 · 2026 (4번 어휘)",
+        "text": {
+          "before": "The curator was ",
+          "focus": "circumspect",
+          "after": " about naming the painter. Rather than risk a false attribution, she waited for a second laboratory to examine the pigments.",
+          "options": [
+            "reckless",
+            "indifferent",
+            "certain",
+            "cautious"
+          ]
+        },
+        "guide": {
+          "word": "circumspect → cautious 신중한",
+          "ko": "큐레이터는 화가를 특정하는 데 신중했다. 작가를 잘못 지목할 위험을 피하기 위해 두 번째 연구소의 안료 검사를 기다렸다.",
+          "why": "근거: Rather than risk a false attribution — 검사 대기는 판단 실수를 줄이기 위한 조치다. 증거가 충분하다고 확신했다는 뜻이 아니다.",
+          "choices": [
+            "reckless 무모한 — 위험을 피한 행동과 반대다.",
+            "indifferent 무관심한 — 정확성을 위해 추가 검사 결과를 기다렸다.",
+            "certain 확신하는 — 잘못된 귀속을 우려해 판단을 미뤘다.",
+            "cautious 신중한 — 교차 확인 전까지 판단을 보류했다."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "school": "공통 예상",
+    "year": 2027,
+    "kind": "vocabulary",
+    "form": "예상·변형",
+    "choices": "①②③④",
+    "sourceSha256": "f3c7b34612384453f245c4ec7542109ecd8ea1ced023a3259ccfa0c71376acd9",
+    "questions": [
+      {
+        "number": 1,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "November broke a temperature record. Yet one exceptionally hot month does not ",
+          "focus": "establish",
+          "after": " that a long-term threshold has been crossed; that judgment requires a multi-year average.",
+          "options": [
+            "presuppose",
+            "prove",
+            "refute",
+            "disguise"
+          ]
+        },
+        "guide": {
+          "word": "establish → prove 입증하다",
+          "ko": "11월에 기온 기록이 깨졌다. 그러나 한 달의 이례적인 더위만으로 장기 기준을 넘었다고 입증할 수는 없다. 여러 해의 평균이 필요하다.",
+          "why": "근거: requires a multi-year average — 한 달의 기록은 증거의 일부일 뿐 장기 결론의 증명은 아니다. does not은 밑줄 밖이다.",
+          "choices": [
+            "presuppose 전제하다 — 장기 초과는 검증할 결론이지 미리 깔아 둔 가정이 아니다.",
+            "prove 입증하다 — 장기 결론을 확정하려면 더 긴 관측이 필요하다.",
+            "refute 반박하다 — 온도가 높다는 기록을 장기 상승의 반증으로 쓰지 않았다.",
+            "disguise 감추다 — 초과 사실을 감추는 문제가 아니라 입증 자료의 충분성 문제다."
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "When a weather station moves uphill, its readings may fall even if the region warms. Analysts ",
+          "focus": "adjust",
+          "after": " the record for the move rather than treating the drop as evidence of cooling.",
+          "options": [
+            "discard",
+            "duplicate",
+            "publish",
+            "correct"
+          ]
+        },
+        "guide": {
+          "word": "adjust → correct 보정하다",
+          "ko": "관측소를 높은 곳으로 옮기면 지역이 따뜻해져도 측정치는 떨어질 수 있다. 분석가는 이를 냉각의 증거로 보는 대신 이전의 영향을 반영해 기록을 보정한다.",
+          "why": "근거: for the move — 장소가 바뀐 효과와 실제 기후 변화를 분리한다. for는 무엇을 고려해 손보는지를 나타낸다.",
+          "choices": [
+            "discard 폐기하다 — 자료를 버리면 이전 효과를 반영해 쓸 수 없다.",
+            "duplicate 복제하다 — 복사하면 측정 조건의 차이가 그대로 남는다.",
+            "publish 발표하다 — 발표 여부가 아니라 수치 처리 방식이다.",
+            "correct 보정하다 — 고도 변화의 영향을 기록에서 바로잡는다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "Although the two teams used different baselines, their estimates began to ",
+          "focus": "converge",
+          "after": " once both recalculated the change relative to the same period. The final gap was negligible.",
+          "options": [
+            "rise sharply",
+            "draw closer",
+            "drift apart",
+            "change sign"
+          ]
+        },
+        "guide": {
+          "word": "converge → draw closer 가까워지다",
+          "ko": "두 연구진은 서로 다른 기준을 썼지만 같은 기간을 기준으로 변화를 다시 계산하자 추정치가 서로 가까워지기 시작했다. 마지막 차이는 미미했다.",
+          "why": "근거: The final gap was negligible — 두 값 자체가 커졌는지가 아니라 두 값 사이의 간격을 묻는다.",
+          "choices": [
+            "rise sharply 급등하다 — 둘의 거리만 주어졌고 상승 여부는 없다.",
+            "draw closer 가까워지다 — 최종 차이가 작다는 결과와 맞는다.",
+            "drift apart 멀어지다 — 차이가 벌어지는 반대 방향이다.",
+            "change sign 부호가 바뀌다 — 양수와 음수의 전환은 언급되지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The satellite’s first images were a ",
+          "focus": "preliminary",
+          "after": " check on its instruments, not a final assessment of their accuracy. Calibration would take months.",
+          "options": [
+            "initial",
+            "unnecessary",
+            "annual",
+            "conclusive"
+          ]
+        },
+        "guide": {
+          "word": "preliminary → initial 초기의",
+          "ko": "위성의 첫 영상은 관측 장비를 처음 점검하는 자료였지 정확도에 대한 최종 평가가 아니었다. 보정에는 몇 달이 걸릴 예정이었다.",
+          "why": "근거: not a final assessment — 첫 영상의 역할을 뒤의 장기 보정과 구분한다. 초기라는 말만으로 결과가 부정확하다는 뜻은 아니다.",
+          "choices": [
+            "initial 초기의 — 후속 보정이 남은 첫 단계다.",
+            "unnecessary 불필요한 — 최종 판단이 아니라는 말은 쓸모없다는 말이 아니다.",
+            "annual 연례의 — 매년 반복된다는 정보는 없다.",
+            "conclusive 결정적인 — 최종 평가가 아니라는 말과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "A cloud bank ",
+          "focus": "obscured",
+          "after": " the coastline in the optical image. Once the sky cleared, the same camera could trace every inlet.",
+          "options": [
+            "concealed",
+            "eroded",
+            "outlined",
+            "extended"
+          ]
+        },
+        "guide": {
+          "word": "obscured → concealed 가렸다",
+          "ko": "구름층이 광학 영상에서 해안선을 가렸다. 하늘이 개자 같은 카메라로 모든 작은 만의 윤곽을 볼 수 있었다.",
+          "why": "근거: the same camera — 장비가 바뀌지 않았는데 구름이 걷히자 보였다. 영향을 받은 것은 해안선의 가시성이다.",
+          "choices": [
+            "concealed 가렸다 — 구름이 시야를 막았다.",
+            "eroded 침식했다 — 하늘이 갠다고 침식된 땅이 복구되지는 않는다.",
+            "outlined 윤곽을 그렸다 — 윤곽은 구름이 사라진 뒤에 드러났다.",
+            "extended 연장했다 — 해안 길이의 변화가 아니다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "A single bright patch in a satellite image is ",
+          "focus": "ambiguous",
+          "after": ": it could be a cloud or sunlight reflected off water. A second sensor is needed to tell the two apart.",
+          "options": [
+            "certain to disappear",
+            "open to different interpretations",
+            "impossible to detect",
+            "clearly defective"
+          ]
+        },
+        "guide": {
+          "word": "ambiguous → open to different interpretations 여러 해석이 가능한",
+          "ko": "위성 영상의 밝은 점 하나만으로는 판단이 모호하다. 구름일 수도, 수면에 반사된 햇빛일 수도 있다. 둘을 구분하려면 다른 센서가 필요하다.",
+          "why": "근거: a cloud or sunlight — 두 해석이 가능하다는 말과 두 해석이 모두 거짓이라는 말은 다르다.",
+          "choices": [
+            "certain to disappear 반드시 사라질 — 미래를 예측하지 않았다.",
+            "open to different interpretations 여러 해석이 가능한 — 두 원인이 모두 열려 있다.",
+            "impossible to detect 감지할 수 없는 — 밝은 점은 이미 감지됐다.",
+            "clearly defective 명백히 결함이 있는 — 영상의 밝은 점만으로 장비 결함을 판단할 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "Wind farms can be built faster than transmission lines. In this region, the ",
+          "focus": "bottleneck",
+          "after": " is not generating power but getting it to consumers: completed turbines stand idle for lack of a grid connection.",
+          "options": [
+            "limiting factor",
+            "competitive advantage",
+            "financial reward",
+            "surplus capacity"
+          ]
+        },
+        "guide": {
+          "word": "bottleneck → limiting factor 제약 요인",
+          "ko": "풍력 단지는 송전선보다 빨리 지을 수 있다. 이 지역의 병목은 발전이 아니라 소비자에게 전기를 보내는 데 있다. 완공된 터빈도 전력망 연결이 없어 멈춰 있다.",
+          "why": "근거: stand idle for lack of a grid connection — not A but B의 B가 원인이다. 생산 능력이 있어도 전달 단계가 전체를 늦춘다.",
+          "choices": [
+            "limiting factor 제약 요인 — 연결 지연이 가동을 막는다.",
+            "competitive advantage 경쟁 우위 — 가동을 막는 요인을 이점으로 뒤집었다.",
+            "financial reward 금전적 보상 — 수익 지급에 관한 이야기가 아니다.",
+            "surplus capacity 여유 용량 — 여유 용량은 제약의 결과이지 송전의 걸림돌이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The agency ",
+          "focus": "revised",
+          "after": " its forecast upward after several projects won approval. It now expects more capacity to come online than it had predicted in June.",
+          "options": [
+            "withdrew",
+            "confirmed",
+            "concealed",
+            "adjusted"
+          ]
+        },
+        "guide": {
+          "word": "revised → adjusted 조정했다",
+          "ko": "여러 사업이 승인되자 기관은 전망을 상향 수정했다. 6월에 예측한 것보다 많은 설비가 가동될 것으로 본다.",
+          "why": "근거: more capacity — 수정한 대상은 실제 발전량이 아니라 미래 예상치다. upward가 방향을 준다.",
+          "choices": [
+            "withdrew 철회했다 — 새 예상치를 제시했으므로 전망을 거둔 게 아니다.",
+            "confirmed 재확인했다 — 기존 수치와 달라졌다.",
+            "concealed 숨겼다 — 전망의 공개 여부가 아닌 값의 변화다.",
+            "adjusted 조정했다 — 전망 수치를 새로 고쳤다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "Batteries can ",
+          "focus": "offset",
+          "after": " a brief drop in wind generation by releasing stored electricity. They cannot, however, make the wind blow more steadily.",
+          "options": [
+            "forecast",
+            "compensate for",
+            "intensify",
+            "trigger"
+          ]
+        },
+        "guide": {
+          "word": "offset → compensate for 보충하다",
+          "ko": "배터리는 저장한 전기를 내보내 풍력 발전의 일시적 감소분을 메울 수 있다. 다만 바람 자체를 더 일정하게 불게 할 수는 없다.",
+          "why": "근거: by releasing stored electricity — 부족분을 다른 공급원으로 메우는 것이지 발전 감소 자체를 막는 것은 아니다.",
+          "choices": [
+            "forecast 예측하다 — 방전은 예측이 아닌 대응이다.",
+            "compensate for 보충하다 — 감소분만큼 전기를 더 공급한다.",
+            "intensify 심화하다 — 전기를 더해 부족을 완화한다.",
+            "trigger 유발하다 — 전력 감소가 먼저이고 방전이 대응이다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The engineers shifted computing jobs to the night to ",
+          "focus": "curb",
+          "after": " peak demand. Total daily electricity use stayed the same, but the highest hourly load fell.",
+          "options": [
+            "increase",
+            "eliminate",
+            "reduce",
+            "measure"
+          ]
+        },
+        "guide": {
+          "word": "curb → reduce 줄이다",
+          "ko": "기술진은 최대 수요를 억제하려고 연산 작업을 밤으로 옮겼다. 하루 전력 사용량은 같았지만 시간당 최고 부하는 낮아졌다.",
+          "why": "근거: the highest hourly load fell — 총량과 최댓값은 다른 지표다. 줄어든 대상은 peak demand다.",
+          "choices": [
+            "increase 늘리다 — fell과 반대다.",
+            "eliminate 없애다 — 낮아졌다는 말은 0이 됐다는 말이 아니다.",
+            "reduce 줄이다 — 부하의 최고점이 낮아졌다.",
+            "measure 측정하다 — 시간을 옮긴 목적은 부하를 바꾸는 것이다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "A data center’s annual use was modest, but its hourly demand was ",
+          "focus": "erratic",
+          "after": ": it doubled without warning, plunged minutes later, then surged again.",
+          "options": [
+            "negligible",
+            "constant",
+            "seasonal",
+            "unpredictable"
+          ]
+        },
+        "guide": {
+          "word": "erratic → unpredictable 예측하기 힘든",
+          "ko": "데이터센터의 연간 사용량은 크지 않았지만 시간대별 수요는 종잡을 수 없었다. 갑자기 두 배가 되더니 몇 분 후 급락했다가 다시 치솟았다.",
+          "why": "근거: without warning — 규모가 작다는 modest와 변동이 불규칙하다는 erratic은 서로 다른 축이다.",
+          "choices": [
+            "negligible 무시할 정도로 작은 — 연간 규모를 시간대별 양상에 잘못 적용했다.",
+            "constant 일정한 — 급등락과 모순된다.",
+            "seasonal 계절에 따른 — 분 단위 변화이지 계절 주기가 아니다.",
+            "unpredictable 예측하기 힘든 — 방향과 시기를 짐작하기 어렵다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "During an outage, the battery could ",
+          "focus": "sustain",
+          "after": " normal operations for an hour. After that, a generator would have to take over.",
+          "options": [
+            "automate",
+            "maintain",
+            "speed up",
+            "shut down"
+          ]
+        },
+        "guide": {
+          "word": "sustain → maintain 유지하다",
+          "ko": "정전 중에도 배터리로 한 시간은 정상 운영을 유지할 수 있다. 그 뒤에는 발전기가 바통을 받아야 한다.",
+          "why": "근거: for an hour — sustain의 목적어는 normal operations다. 정상 상태를 유지한다는 뜻이지 처리 속도가 빨라진다는 뜻이 아니다.",
+          "choices": [
+            "automate 자동화하다 — 전력 공급 방식이 바뀌어도 작업이 자동화됐다는 말은 없다.",
+            "maintain 유지하다 — 전원이 나가도 한 시간 동안 같은 작업이 이어진다.",
+            "speed up 가속하다 — 처리 속도에 대한 증거가 없다.",
+            "shut down 정지시키다 — 전력 유지와 반대다."
+          ]
+        }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "New observations ",
+          "focus": "ruled out",
+          "after": " a collision with the Moon. The asteroid would pass nearby, but its path would not intersect the lunar surface.",
+          "options": [
+            "postponed",
+            "confirmed",
+            "excluded",
+            "caused"
+          ]
+        },
+        "guide": {
+          "word": "ruled out → excluded 배제했다",
+          "ko": "새 관측으로 달과 충돌할 가능성이 배제됐다. 소행성은 가까이 지나가겠지만 이동 경로가 달 표면과 닿지는 않는다.",
+          "why": "근거: would not intersect — 가까이 간다는 사실과 부딪힌다는 결론은 다르다. 달라진 것은 예측이지 천체의 경로가 아니다.",
+          "choices": [
+            "postponed 연기했다 — 추후 충돌이 예정됐다는 말이 없다.",
+            "confirmed 확인했다 — 충돌하지 않는다는 결론과 반대다.",
+            "excluded 배제했다 — 궤도가 만나지 않는다.",
+            "caused 일으켰다 — 관측은 충돌을 일으키지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The new measurements ",
+          "focus": "refined",
+          "after": " the orbital estimate. Instead of a broad range of possible paths, the team could now specify a narrow corridor.",
+          "options": [
+            "made more precise",
+            "made less reliable",
+            "left unchanged",
+            "discarded"
+          ]
+        },
+        "guide": {
+          "word": "refined → made more precise 더 정밀하게 했다",
+          "ko": "새 측정은 궤도 추정치를 더 정밀하게 만들었다. 연구진은 넓은 범위의 후보 경로 대신 좁은 통과 구역을 제시할 수 있었다.",
+          "why": "근거: a narrow corridor — 넓은 범위가 좁아졌으므로 불확실성이 줄었다. 천체가 직접 방향을 틀었다는 말이 아니다.",
+          "choices": [
+            "made more precise 더 정밀하게 했다 — 추정 범위를 좁혔다.",
+            "made less reliable 신뢰성을 떨어뜨렸다 — 정밀도가 개선됐고 신뢰도 하락 근거는 없다.",
+            "left unchanged 그대로 두었다 — 범위가 달라졌다.",
+            "discarded 폐기했다 — 더 구체적인 추정치를 냈다."
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The object was too ",
+          "focus": "faint",
+          "after": " for the ground telescope to detect. A more sensitive instrument, however, picked up its weak light.",
+          "options": [
+            "dazzling",
+            "dim",
+            "swift",
+            "massive"
+          ]
+        },
+        "guide": {
+          "word": "faint → dim 어두운",
+          "ko": "천체가 너무 희미해 지상 망원경으로 감지할 수 없었다. 더 민감한 장비는 그 약한 빛을 포착했다.",
+          "why": "근거: weak light — too … to는 첫 장비의 한계를 설명한다. 천체 자체가 없다는 결론은 금물이다.",
+          "choices": [
+            "dazzling 눈부신 — 약한 빛과 반대다.",
+            "dim 어두운 — 빛의 약한 세기를 말한다.",
+            "swift 빠른 — 이동 속도는 언급되지 않았다.",
+            "massive 거대한 — 질량이나 크기는 알 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The delegates ",
+          "focus": "adjourned",
+          "after": " the talks without adopting a treaty, agreeing to meet again after consulting their governments.",
+          "options": [
+            "resumed",
+            "accelerated",
+            "suspended",
+            "abandoned for good"
+          ]
+        },
+        "guide": {
+          "word": "adjourned → suspended 잠시 중단했다",
+          "ko": "대표단은 조약을 채택하지 못한 채 협상을 중단하고 각국 정부와 협의한 뒤 다시 만나기로 했다.",
+          "why": "근거: meet again — 이번 회의를 끝낸 것과 협상 자체를 영원히 포기한 것을 구별한다.",
+          "choices": [
+            "resumed 재개했다 — 재개는 추후 일정이다.",
+            "accelerated 가속했다 — 속도를 높인 것이 아니라 멈췄다.",
+            "suspended 잠시 중단했다 — 재개할 여지를 남겼다.",
+            "abandoned for good 영구히 포기했다 — 다시 만나기로 했다."
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "The parties agreed that waste was a problem but ",
+          "focus": "diverged",
+          "after": " on the remedy: one sought a production cap, the other rejected any such limit.",
+          "options": [
+            "agreed",
+            "voted unanimously",
+            "remained silent",
+            "differed"
+          ]
+        },
+        "guide": {
+          "word": "diverged → differed 의견이 갈렸다",
+          "ko": "당사자들은 폐기물이 문제라는 데 동의했으나 해법에는 이견이 있었다. 한쪽은 생산 상한을 원했고 다른 쪽은 이를 거부했다.",
+          "why": "근거: on the remedy — but 앞은 문제 인식, 뒤는 해결책이다. 서로 다른 쟁점을 놓고 말하므로 모순이 아니다.",
+          "choices": [
+            "agreed 합의했다 — 해법이 아니라 문제 인식에만 해당한다.",
+            "voted unanimously 만장일치로 표결했다 — 입장이 다르고 표결도 언급되지 않았다.",
+            "remained silent 침묵했다 — 양쪽 견해가 명시됐다.",
+            "differed 의견이 갈렸다 — 상한에 찬성과 반대로 갈렸다."
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "시사형 예상 · 자체 제작",
+        "text": {
+          "before": "Small firms would be ",
+          "focus": "exempt from",
+          "after": " the reporting rule. They would have no duty to file, although they could still do so voluntarily.",
+          "options": [
+            "not bound by",
+            "forbidden to follow",
+            "required to obey",
+            "responsible for enforcing"
+          ]
+        },
+        "guide": {
+          "word": "exempt from → not bound by 구속받지 않는",
+          "ko": "소기업은 보고 규정의 적용에서 제외된다. 제출 의무는 없지만 원하면 여전히 제출할 수 있다.",
+          "why": "근거: no duty to file — 의무가 사라진 것이지 제출 자체가 금지된 것이 아니다. 의무·허용·금지를 구별한다.",
+          "choices": [
+            "not bound by 구속받지 않는 — 의무가 없으므로 제출 여부를 선택한다.",
+            "forbidden to follow 따르는 것이 금지된 — 자발적 제출은 가능하다.",
+            "required to obey 준수해야 하는 — 의무가 없다는 명시적 단서와 반대다.",
+            "responsible for enforcing 집행 책임이 있는 — 규칙을 집행하는 쪽이 아니라 적용받는 쪽이다."
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "Critics heard a familiar melody and dismissed the score as ",
+          "focus": "derivative",
+          "after": ". Yet the composer had turned a dance tune into a lament by altering its rhythm and harmony. Borrowing material, the reviewer argues, need not entail borrowing its function.",
+          "options": [
+            "innovative",
+            "inaudible",
+            "unfinished",
+            "unoriginal"
+          ]
+        },
+        "guide": {
+          "word": "derivative → unoriginal 독창성 없는",
+          "ko": "비평가들은 익숙한 선율을 듣고 곡을 독창성 없는 모방으로 치부했다. 하지만 작곡가는 리듬과 화성을 바꿔 춤곡을 애가로 만들었다. 소재를 빌려도 그 기능까지 빌리는 것은 아니라는 게 평자의 주장이다.",
+          "why": "근거: dismissed the score — 비평가의 부정적 평가와 평자의 반론을 구분한다. 모방이라는 말은 앞의 비평가에게 귀속된다.",
+          "choices": [
+            "innovative 혁신적인 — 뒤의 반론과 어울릴 수 있지만 최초 비판이 아니다.",
+            "inaudible 들리지 않는 — 선율을 들었다.",
+            "unfinished 미완성인 — 완성 여부가 쟁점이 아니다.",
+            "unoriginal 독창성 없는 — 기존 선율을 빌렸다고 폄하했다."
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "A manuscript’s many corrections might seem to betray indecision. The archivist, however, calls them ",
+          "focus": "deliberate",
+          "after": ": each change brings the wording closer to a rule the poet had explicitly set out in a letter.",
+          "options": [
+            "slow",
+            "intentional",
+            "illegible",
+            "accidental"
+          ]
+        },
+        "guide": {
+          "word": "deliberate → intentional 의도적인",
+          "ko": "원고의 수많은 수정은 결단력 부족을 드러내는 듯하다. 그러나 기록 연구자는 이를 의도적인 수정으로 본다. 시인이 편지에서 밝힌 규칙에 문구가 점차 가까워지기 때문이다.",
+          "why": "근거: each change brings the wording closer — 콜론 뒤에 판단 근거가 온다. 규칙을 향한 일관성은 의도를 보여 주지만 수정 속도는 말하지 않는다.",
+          "choices": [
+            "slow 느린 — deliberate의 다른 뜻이나 소요 시간은 모른다.",
+            "intentional 의도적인 — 미리 밝힌 원칙을 따른다.",
+            "illegible 판독 불가능한 — 수정 방향을 읽어 냈다.",
+            "accidental 우연한 — 계속 같은 기준으로 수렴한다."
+          ]
+        }
+      },
+      {
+        "number": 21,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "Although the historian accepts the dates in the diary, she ",
+          "focus": "disputes",
+          "after": " its account of the strike. Payroll records show that the workers had already left before the meeting the diarist says prompted their departure.",
+          "options": [
+            "endorses",
+            "disregards",
+            "translates",
+            "challenges"
+          ]
+        },
+        "guide": {
+          "word": "disputes → challenges 반박한다",
+          "ko": "역사가는 일기의 날짜는 인정하나 파업 경위에 대한 서술에는 이의를 제기한다. 일기에는 회의가 이탈을 촉발했다고 쓰였지만 급여 기록상 노동자들은 회의 전 이미 떠났다.",
+          "why": "근거: already left before the meeting — 날짜를 인정해도 원인 설명까지 받아들이는 것은 아니다. 결과보다 늦은 회의는 그 이탈의 계기가 될 수 없다.",
+          "choices": [
+            "endorses 지지한다 — 동의 대상은 날짜뿐이다.",
+            "disregards 무시한다 — 그 주장을 검토하고 반증했으니 무시한 것이 아니다.",
+            "translates 번역한다 — 언어를 바꾸는 작업이 아니다.",
+            "challenges 반박한다 — 시간 순서로 인과 설명을 반박한다."
+          ]
+        }
+      },
+      {
+        "number": 22,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "A study found that children who borrowed more books read faster. Its authors were ",
+          "focus": "circumspect",
+          "after": " about causation: faster readers, they noted, might simply be more inclined to borrow books.",
+          "options": [
+            "cautious",
+            "dogmatic",
+            "indifferent",
+            "confused"
+          ]
+        },
+        "guide": {
+          "word": "circumspect → cautious 신중한",
+          "ko": "책을 많이 빌리는 아동이 더 빨리 읽었다. 연구진은 인과관계를 조심스럽게 다뤘다. 원래 빨리 읽는 아이가 더 자주 빌리는 것일 수도 있기 때문이다.",
+          "why": "근거: might simply be more inclined — 대출이 속도를 높인다는 방향 외에 속도가 대출을 늘리는 방향도 가능하다. 관찰된 관련성은 부정하지 않았다.",
+          "choices": [
+            "cautious 신중한 — 다른 설명을 열어 두었다.",
+            "dogmatic 독단적인 — 하나의 설명을 고집하지 않는다.",
+            "indifferent 무관심한 — 역방향 가설을 직접 검토했다.",
+            "confused 혼란스러운 — 판단을 유보할 근거가 명확하다."
+          ]
+        }
+      },
+      {
+        "number": 23,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "Some reviewers took the absence of a signature as ",
+          "focus": "conclusive",
+          "after": " evidence of forgery. But the museum owns three unsigned works whose authenticity is beyond dispute.",
+          "options": [
+            "irrelevant",
+            "fabricated",
+            "decisive",
+            "inadequate"
+          ]
+        },
+        "guide": {
+          "word": "conclusive → decisive 결정적인",
+          "ko": "일부 평자는 서명이 없다는 점을 위작의 결정적 증거로 여겼다. 하지만 박물관에는 진품임에 의심의 여지가 없는 무서명 작품이 세 점 있다.",
+          "why": "근거: Some reviewers — 밑줄은 반례가 나오기 전 평자들의 판단이다. 무서명 진품 하나만 있어도 무서명이 곧 위작이라는 충분조건은 무너진다.",
+          "choices": [
+            "irrelevant 무관한 — 증거로 삼았다는 내용과 어긋난다.",
+            "fabricated 조작된 — 위조 혐의의 대상은 작품이지 증거가 아니다.",
+            "decisive 결정적인 — 이 증거만으로 결론을 내릴 수 있다고 본다.",
+            "inadequate 불충분한 — 반례를 든 쪽의 판단이다."
+          ]
+        }
+      },
+      {
+        "number": 24,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "GRE 유형 연습 · 자체 제작",
+        "text": {
+          "before": "The poet’s later work is often called a break with tradition. That description needs to be ",
+          "focus": "qualified",
+          "after": ": although she abandoned rhyme, she retained the meter of the earlier poems.",
+          "options": [
+            "extended to all features",
+            "limited in scope",
+            "rejected entirely",
+            "repeated verbatim"
+          ]
+        },
+        "guide": {
+          "word": "qualified → limited in scope 범위가 제한된",
+          "ko": "시인의 후기작은 전통과 결별했다고 흔히 평가된다. 그러나 이 설명에는 단서가 필요하다. 각운은 버렸어도 이전 시의 운율 형식은 유지했다.",
+          "why": "근거: although she abandoned rhyme — 일부는 단절이고 일부는 계승이다. 주장을 전면 폐기하지 않고 적용 범위만 좁힌다.",
+          "choices": [
+            "extended to all features 모든 특징에 확대된 — 유지한 요소가 있다.",
+            "limited in scope 범위가 제한된 — 단절은 각운에 한정한다.",
+            "rejected entirely 전면 부정된 — 각운은 실제로 버렸다.",
+            "repeated verbatim 그대로 반복된 — 원래 표현을 그대로 두면 구분이 안 된다."
+          ]
+        }
+      }
+    ]
+  }
+]

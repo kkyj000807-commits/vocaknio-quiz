@@ -95,7 +95,7 @@ export default function HomeScreen() {
             <Pressable accessibilityRole="button" style={[s.modeCard, { flexBasis: 'auto', flexGrow: 0, minHeight: 48, marginBottom: 8 }]}
               onPress={() => router.push({ pathname: '/quiz', params: { mode: 'sentence-completion', examTab: 'synonyms' } })}>
               <Text style={s.modeTitle}>기출 동의어</Text>
-              <Text style={s.modeDesc}>학교·연도별</Text>
+              <Text style={s.modeDesc}>학교별 변형·예상</Text>
             </Pressable>
           )}
           <View style={s.modeGrid}>
