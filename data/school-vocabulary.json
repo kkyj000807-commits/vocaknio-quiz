@@ -422,6 +422,134 @@
             "close examination · 면밀한 검토 — 검토한 결과 누락된 비용이 발견됐다."
           ]
         }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 6쪽 Q33 독해",
+        "text": {
+          "before": "The engineers faced competing ",
+          "focus": "constraints",
+          "after": ": the bridge had to be wide enough for buses but narrow enough to fit between the existing buildings.",
+          "options": [
+            "opportunities",
+            "preferences",
+            "restrictions",
+            "outcomes"
+          ]
+        },
+        "guide": {
+          "word": "constraints → restrictions · 제약",
+          "ko": "기술자들은 서로 충돌하는 제약에 직면했다. 다리는 버스가 다닐 만큼 넓으면서 기존 건물 사이에 들어갈 만큼 좁아야 했다.",
+          "why": "근거: had to be wide enough ... but narrow enough — 설계에서 동시에 지켜야 하는 제한 조건이다.",
+          "choices": [
+            "opportunities · 기회 — 조건은 가능성을 넓히기보다 제한한다.",
+            "preferences · 선호 — 선택 가능한 기호가 아니라 필수 요구 사항이다.",
+            "restrictions · 제약 — 폭에 대한 상충하는 제한 조건이다.",
+            "outcomes · 결과 — 완성된 결과가 아니라 설계 전부터 있는 조건이다."
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 6쪽 Q33 독해",
+        "text": {
+          "before": "Neither team got everything it demanded, but they reached a ",
+          "focus": "compromise",
+          "after": " by each accepting one of the other's conditions.",
+          "options": [
+            "unilateral decision",
+            "complete surrender",
+            "settlement by mutual concession",
+            "irreconcilable conflict"
+          ]
+        },
+        "guide": {
+          "word": "compromise → settlement by mutual concession · 상호 양보에 의한 합의",
+          "ko": "어느 팀도 요구 사항 전부를 얻지는 못했지만 서로 상대 조건 하나씩을 받아들여 절충안에 합의했다.",
+          "why": "근거: each accepting one of the other's conditions — 서로 일부를 양보하여 합의에 이르는 절충이다.",
+          "choices": [
+            "unilateral decision · 일방적 결정 — 두 팀의 상호 양보가 있었다.",
+            "complete surrender · 완전한 항복 — 어느 한쪽만 모든 것을 포기하지 않았다.",
+            "settlement by mutual concession · 상호 양보에 의한 합의 — 양측이 조건을 하나씩 받아들였다.",
+            "irreconcilable conflict · 화해할 수 없는 갈등 — 합의에 도달했다는 사실과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 4쪽 Q17 독해",
+        "text": {
+          "before": "The promise of high wages ",
+          "focus": "drew",
+          "after": " skilled carpenters from surrounding towns to the new construction site.",
+          "options": [
+            "attracted",
+            "repelled",
+            "depicted",
+            "dismissed"
+          ]
+        },
+        "guide": {
+          "word": "drew → attracted · 끌어들였다",
+          "ko": "높은 임금을 약속한 것이 인근 마을의 숙련 목수들을 새 공사장으로 끌어들였다.",
+          "why": "근거: from surrounding towns to the new construction site — 사람이 어떤 곳으로 오게 만드는 유인의 방향이다. 그림을 그리거나 물리적 선을 긋는 것이 아니다.",
+          "choices": [
+            "attracted · 끌어들였다 — 임금이 목수의 이동을 유도했다.",
+            "repelled · 쫓아냈다 — 목수들이 공사장으로 오는 방향과 반대다.",
+            "depicted · 묘사했다 — 사람을 그림으로 표현한 것이 아니다.",
+            "dismissed · 해고했다 — 고용을 종료한다는 말이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 4쪽 Q17 독해",
+        "text": {
+          "before": "The valley's first visitors were not tourists but ",
+          "focus": "prospectors",
+          "after": " who tested the river sediment for deposits of gold.",
+          "options": [
+            "holidaymakers",
+            "landowners",
+            "manufacturers",
+            "mineral explorers"
+          ]
+        },
+        "guide": {
+          "word": "prospectors → mineral explorers · 광물 탐사자",
+          "ko": "그 계곡의 첫 방문객은 관광객이 아니라 강의 퇴적물에서 금광상을 조사하던 탐광자들이었다.",
+          "why": "근거: tested the river sediment for deposits of gold — 광물이나 다른 자원을 찾아 탐사하는 사람이다.",
+          "choices": [
+            "holidaymakers · 휴가객 — 관광객이 아니라고 명시한다.",
+            "landowners · 지주 — 땅을 소유했다는 정보는 없다.",
+            "manufacturers · 제조업자 — 물건을 생산하는 직업과 다르다.",
+            "mineral explorers · 광물 탐사자 — 금 매장 가능성을 조사한다."
+          ]
+        }
       }
     ]
   },
@@ -558,6 +686,198 @@
             "falling · 줄어드는 — 제시한 비용 방향과 반대다.",
             "rising · 늘어나는 — 수리 빈도와 부품비가 올라 비용이 증가한다.",
             "fixed · 고정된 — 비용이 변화하고 있다."
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 34번",
+        "text": {
+          "before": "What once seemed a modern filing system now looks ",
+          "focus": "antiquated",
+          "after": "; even basic searches require staff to sift through thousands of paper cards.",
+          "options": [
+            "innovative",
+            "outdated",
+            "costly",
+            "incomparable"
+          ]
+        },
+        "guide": {
+          "word": "antiquated → outdated · 구식인",
+          "ko": "한때 현대적으로 보였던 문서 관리 시스템이 이제는 구식으로 보인다. 간단한 검색에도 직원이 수천 장의 종이 카드를 뒤져야 한다.",
+          "why": "근거: once seemed a modern ... now — 현재 기준에서 낡고 시대에 뒤떨어졌다는 대비다.",
+          "choices": [
+            "innovative · 혁신적인 — 현재의 평가와 반대다.",
+            "outdated · 구식인 — 예전에는 현대적이었지만 지금은 낡았다.",
+            "costly · 비용이 많이 드는 — 비용은 직접 평가되지 않았다.",
+            "incomparable · 비교 불가능한 — 비교할 수 없다는 뜻이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 37번",
+        "text": {
+          "before": "The ",
+          "focus": "avaricious",
+          "after": " official demanded a personal payment for every permit, although his salary was already more than sufficient.",
+          "options": [
+            "generous",
+            "greedy",
+            "incompetent",
+            "fearful"
+          ]
+        },
+        "guide": {
+          "word": "avaricious → greedy · 탐욕스러운",
+          "ko": "탐욕스러운 관리는 급여가 이미 충분했는데도 허가증마다 개인적인 대가를 요구했다.",
+          "why": "근거: personal payment for every permit — 돈을 더 얻고자 하는 과도한 탐욕을 의미한다.",
+          "choices": [
+            "generous · 후한 — 자신을 위해 돈을 요구하는 방향과 다르다.",
+            "greedy · 탐욕스러운 — 충분한 급여에도 금전적 이득을 요구한다.",
+            "incompetent · 무능한 — 관리의 업무 능력은 핵심이 아니다.",
+            "fearful · 두려워하는 — 공포가 행동의 원인이라는 근거가 없다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 40번",
+        "text": {
+          "before": "The app attracted millions of users in its first week, but critics called it ",
+          "focus": "a flash in the pan",
+          "after": " when nearly all of them abandoned it a month later.",
+          "options": [
+            "an inevitable outcome",
+            "a lasting achievement",
+            "an immediate failure",
+            "a short-lived success"
+          ]
+        },
+        "guide": {
+          "word": "a flash in the pan → a short-lived success · 일시적 성공",
+          "ko": "그 앱은 첫 주에 수백만 이용자를 끌어모았지만 한 달 뒤 거의 모두가 떠나자 비평가들은 이를 반짝 성공이라고 불렀다.",
+          "why": "근거: nearly all of them abandoned it a month later — 초기의 큰 관심이나 성공이 곧 사라져 오래 지속되지 않는다는 뜻이다.",
+          "choices": [
+            "an inevitable outcome · 불가피한 결과 — 반드시 그렇게 될 수밖에 없었다는 뜻은 없다.",
+            "a lasting achievement · 지속적 성취 — 한 달 뒤 이용자가 떠난 사실과 반대다.",
+            "an immediate failure · 즉각적 실패 — 첫 주에는 큰 성공이 있었다.",
+            "a short-lived success · 일시적 성공 — 초기 성과와 빠른 소멸이 모두 제시된다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 38번",
+        "text": {
+          "before": "The treatment does not merely relieve symptoms; it ",
+          "focus": "stamps out",
+          "after": " the infection itself, leaving no detectable pathogen.",
+          "options": [
+            "reveals",
+            "aggravates",
+            "tolerates",
+            "eliminates"
+          ]
+        },
+        "guide": {
+          "word": "stamps out → eliminates · 근절한다",
+          "ko": "그 치료는 단순히 증상을 완화하는 데 그치지 않고 감염 자체를 근절하여 검출 가능한 병원체를 남기지 않는다.",
+          "why": "근거: leaving no detectable pathogen — 존재하던 해로운 대상을 없애는 뜻이다. 약하게 억제하거나 드러내기만 하는 것이 아니다.",
+          "choices": [
+            "reveals · 드러낸다 — 발견이 아니라 제거다.",
+            "aggravates · 악화시킨다 — 감염을 심화하는 뜻과 반대다.",
+            "tolerates · 용인한다 — 감염을 그대로 허용하는 방향과 반대다.",
+            "eliminates · 근절한다 — 병원체가 검출되지 않을 만큼 감염 자체를 없앤다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 7쪽 독해",
+        "text": {
+          "before": "Unlike its established rivals, the ",
+          "focus": "fledgling",
+          "after": " company had launched only one product and was still building its first customer base.",
+          "options": [
+            "dominant",
+            "obsolete",
+            "emerging",
+            "defunct"
+          ]
+        },
+        "guide": {
+          "word": "fledgling → emerging · 신생의",
+          "ko": "기반을 갖춘 경쟁 업체들과 달리 그 신생 회사는 제품 하나만 출시했고 아직 첫 고객층을 구축하는 중이었다.",
+          "why": "근거: still building its first customer base — 성장 초기의 경험이나 기반이 적은 상태를 뜻한다.",
+          "choices": [
+            "dominant · 지배적인 — 시장 지배력을 갖췄다는 말은 없다.",
+            "obsolete · 낡은 — 오래되어 쓸모가 줄었다는 뜻과 다르다.",
+            "emerging · 신생의 — 사업을 막 시작해 기반을 구축 중이다.",
+            "defunct · 운영이 종료된 — 회사는 여전히 활동하고 있다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 7쪽 독해",
+        "text": {
+          "before": "The detective spent the evening ",
+          "focus": "poring over",
+          "after": " the receipts, checking every date and amount for a discrepancy.",
+          "options": [
+            "discarding",
+            "summarizing",
+            "distributing",
+            "scrutinizing"
+          ]
+        },
+        "guide": {
+          "word": "poring over → scrutinizing · 면밀히 살피는",
+          "ko": "수사관은 저녁 내내 영수증을 면밀히 살피며 모든 날짜와 금액에서 불일치를 찾았다.",
+          "why": "근거: checking every date and amount — 자료를 세심하고 집중적으로 읽고 살펴보는 동작이다.",
+          "choices": [
+            "discarding · 버리는 — 영수증을 없애는 것이 아니다.",
+            "summarizing · 요약하는 — 개별 세부를 검토하며 줄여 쓰는 것은 아니다.",
+            "distributing · 배포하는 — 다른 사람에게 나누어 주는 행동은 없다.",
+            "scrutinizing · 면밀히 살피는 — 세부 항목을 하나씩 검사하는 행동이다."
           ]
         }
       }
@@ -698,6 +1018,262 @@
             "justify · 정당화하다 — 결과가 타당함을 논증한다는 뜻이 아니다."
           ]
         }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 31번",
+        "text": {
+          "before": "The publisher ",
+          "focus": "bowdlerised",
+          "after": " the memoir for younger readers, deleting passages it considered offensive rather than merely shortening the book.",
+          "options": [
+            "translated",
+            "serialized",
+            "expanded",
+            "expurgated"
+          ]
+        },
+        "guide": {
+          "word": "bowdlerised → expurgated · 불온한 내용을 삭제했다",
+          "ko": "출판사는 어린 독자에게 맞춰 자서전의 불온하다고 판단한 부분을 삭제했다. 단순히 분량만 줄인 것이 아니었다.",
+          "why": "근거: deleting passages it considered offensive — 불쾌하거나 부적절하다고 여긴 내용을 삭제해 순화하는 편집이다.",
+          "choices": [
+            "translated · 번역했다 — 언어를 바꾼 것이 아니다.",
+            "serialized · 연재했다 — 발표 방식과 무관하다.",
+            "expanded · 확장했다 — 삭제했으며 분량이나 내용을 늘렸다는 뜻이 아니다.",
+            "expurgated · 불온한 내용을 삭제했다 — 삭제 기준이 부적절하다고 판단한 내용이다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 35번",
+        "text": {
+          "before": "The evacuation plan broke down into ",
+          "focus": "chaos",
+          "after": " when three incompatible orders were issued at once and nobody knew which exit to use.",
+          "options": [
+            "delay",
+            "harmony",
+            "disorder",
+            "silence"
+          ]
+        },
+        "guide": {
+          "word": "chaos → disorder · 무질서",
+          "ko": "서로 양립하지 않는 세 지시가 동시에 나오고 아무도 어느 출구로 가야 할지 몰라 대피 계획은 혼란에 빠졌다.",
+          "why": "근거: nobody knew which exit to use — 통일된 질서가 사라진 상태다. 어떤 질서가 부당하다는 평가와는 다르다.",
+          "choices": [
+            "delay · 지연 — 늦어질 수 있으나 혼란의 뜻 자체는 시간 지연이 아니다.",
+            "harmony · 조화 — 상충하는 지시 때문에 조화롭지 않다.",
+            "disorder · 무질서 — 한 가지 지시 체계가 작동하지 않는다.",
+            "silence · 침묵 — 지시가 여러 개 나왔으므로 조용함을 뜻하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 36번",
+        "text": {
+          "before": "The replacement parts were ",
+          "focus": "prohibitively",
+          "after": " expensive: even the entire year's maintenance budget could not cover them.",
+          "options": [
+            "moderately",
+            "predictably",
+            "excessively",
+            "temporarily"
+          ]
+        },
+        "guide": {
+          "word": "prohibitively → excessively · 지나치게",
+          "ko": "교체 부품은 비용이 엄청나서 구매하기 어려울 정도로 비쌌다. 1년 치 유지비 예산도 감당하지 못했다.",
+          "why": "근거: the entire year's maintenance budget could not cover them — 단가가 높다는 정도를 넘어 그 때문에 이용이 사실상 어렵다는 뜻이다.",
+          "choices": [
+            "moderately · 적당히 — 예산을 넘을 만큼 높은 정도와 반대다.",
+            "predictably · 예측 가능하게 — 비싸리라는 예상 여부와 무관하다.",
+            "excessively · 지나치게 — 가격이 감당할 범위를 초과했다.",
+            "temporarily · 일시적으로 — 가격 유지 기간은 언급되지 않았다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 40번",
+        "text": {
+          "before": "The aristocrats dismissed the self-made millionaire as a ",
+          "focus": "parvenu",
+          "after": "; to them, money acquired last year could not confer the standing of an old family.",
+          "options": [
+            "upstart",
+            "heir",
+            "pauper",
+            "benefactor"
+          ]
+        },
+        "guide": {
+          "word": "parvenu → upstart · 벼락출세한 사람",
+          "ko": "귀족들은 자수성가한 백만장자를 졸부라고 깎아내렸다. 그들에게 작년에 얻은 돈은 오랜 가문의 지위를 부여할 수 없었다.",
+          "why": "근거: self-made millionaire — 새로 부나 지위를 얻은 사람에 대한 경멸이 핵심이다.",
+          "choices": [
+            "upstart · 벼락출세한 사람 — 최근 부를 얻어 기존 상류층에 들어온 사람이다.",
+            "heir · 상속인 — 물려받은 재산이 아니라 스스로 얻은 돈이다.",
+            "pauper · 극빈자 — 백만장자라는 설정과 반대다.",
+            "benefactor · 후원자 — 타인을 지원했다는 근거가 없다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 36번",
+        "text": {
+          "before": "The recording was ",
+          "focus": "intriguing",
+          "after": " to the linguists: several sounds followed a pattern that had never been reported in this language before.",
+          "options": [
+            "repellent",
+            "inevitable",
+            "fascinating",
+            "unreliable"
+          ]
+        },
+        "guide": {
+          "word": "intriguing → fascinating · 매우 흥미로운",
+          "ko": "그 녹음은 언어학자들의 호기심을 자극했다. 몇몇 소리가 이 언어에서 이전에 보고된 적 없는 패턴을 따랐다.",
+          "why": "근거: never been reported — 새롭고 흥미로워 더 알아보고 싶은 성격이다. 곧바로 사실 여부나 가치가 확정된다는 뜻은 아니다.",
+          "choices": [
+            "repellent · 혐오감을 주는 — 싫어하거나 피했다는 내용이 없다.",
+            "inevitable · 불가피한 — 일어날 수밖에 있었다는 뜻이 아니다.",
+            "fascinating · 매우 흥미로운 — 생소한 패턴이 학자의 관심을 끌었다.",
+            "unreliable · 신뢰하기 어려운 — 새롭다는 사실만으로 기록이 부정확하지는 않다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 36번",
+        "text": {
+          "before": "The charter calls the right to an impartial hearing ",
+          "focus": "indefeasible",
+          "after": ": no later regulation may abolish it.",
+          "options": [
+            "optional",
+            "temporary",
+            "conditional",
+            "irrevocable"
+          ]
+        },
+        "guide": {
+          "word": "indefeasible → irrevocable · 철회할 수 없는",
+          "ko": "헌장은 공정한 심리를 받을 권리를 박탈할 수 없는 것으로 규정한다. 어떤 후속 규정도 그 권리를 폐지할 수 없다.",
+          "why": "근거: no later regulation may abolish it — 권리나 자격이 법적으로 무효화 또는 박탈될 수 없다는 의미다.",
+          "choices": [
+            "optional · 선택적인 — 권리의 박탈 가능성과 선택 여부는 다르다.",
+            "temporary · 일시적인 — 효력이 만료된다는 내용은 없다.",
+            "conditional · 조건부의 — 특정 조건 충족 여부에 따라 없어지는 권리로 설명하지 않는다.",
+            "irrevocable · 철회할 수 없는 — 후속 규정으로 없앨 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 38번",
+        "text": {
+          "before": "The expensive launch ",
+          "focus": "flopped",
+          "after": ": orders fell far short of the company's forecast, and the product was discontinued within months.",
+          "options": [
+            "stabilized",
+            "merged",
+            "failed",
+            "flourished"
+          ]
+        },
+        "guide": {
+          "word": "flopped → failed · 실패했다",
+          "ko": "막대한 비용이 든 출시가 실패했다. 주문량이 회사 예측에 훨씬 못 미쳐 몇 달 만에 제품 판매가 중단되었다.",
+          "why": "근거: orders fell far short — 기대했던 성과를 내지 못한 실패다. 물건이 물리적으로 떨어졌다는 뜻이 아니다.",
+          "choices": [
+            "stabilized · 안정되었다 — 안정적인 성과가 아니라 판매 중단이다.",
+            "merged · 합병되었다 — 다른 회사와 결합했다는 말이 없다.",
+            "failed · 실패했다 — 예측한 주문량에 못 미쳐 중단되었다.",
+            "flourished · 번창했다 — 판매 성과와 반대다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2022 30번 (다른 문맥)",
+        "text": {
+          "before": "Without any measurements of the planet's atmosphere, the team was merely ",
+          "focus": "speculating on",
+          "after": " its chemical composition; the claim could not yet be confirmed.",
+          "options": [
+            "investing in",
+            "verifying",
+            "conjecturing about",
+            "measuring"
+          ]
+        },
+        "guide": {
+          "word": "speculating on → conjecturing about · ~을 추측하는",
+          "ko": "행성 대기에 대한 측정 없이 연구진은 그 화학 조성을 그저 추측하고 있었다. 그 주장은 아직 확인할 수 없었다.",
+          "why": "근거: Without any measurements — 이 문맥에서는 증거 없이 가능성을 생각하는 뜻이다. 금융 문맥에서 이 표현이 투기로 달라질 수 있다.",
+          "choices": [
+            "investing in · ~에 투자하는 — 투자 대상이나 금전 거래가 아니다.",
+            "verifying · 검증하는 — 확인할 자료가 아직 없다.",
+            "conjecturing about · ~을 추측하는 — 측정이 없어 아직 검증되지 않은 가설이다.",
+            "measuring · 측정하는 — 측정이 없다는 전제와 모순된다."
+          ]
+        }
       }
     ]
   },
@@ -836,6 +1412,262 @@
             "conceal 감추다 — 체증이 눈에 보이느냐가 아니라 심해지느냐를 묻는다."
           ]
         }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2024 1번",
+        "text": {
+          "before": "Whenever the ferry hit a wave, the passengers would ",
+          "focus": "lurch",
+          "after": " sideways and clutch the rail for support.",
+          "options": [
+            "march",
+            "stagger",
+            "glide",
+            "sit"
+          ]
+        },
+        "guide": {
+          "word": "lurch → stagger · 휘청거리다",
+          "ko": "여객선이 파도에 부딪힐 때마다 승객들은 옆으로 휘청거리며 난간을 붙잡았다.",
+          "why": "근거: clutch the rail for support — 갑자기 균형을 잃고 움직이는 것을 뜻한다.",
+          "choices": [
+            "march · 행진하다 — 의도적으로 일정하게 걷는 동작이 아니다.",
+            "stagger · 휘청거리다 — 균형을 잃어 지탱할 난간이 필요하다.",
+            "glide · 미끄러지듯 움직이다 — 부드럽고 안정적인 운동과 대비된다.",
+            "sit · 앉다 — 갑작스러운 이동의 뜻을 보존하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2024 4번",
+        "text": {
+          "before": "Even a small undisclosed conflict of interest can ",
+          "focus": "vitiate",
+          "after": " an audit's findings, making its conclusion untrustworthy.",
+          "options": [
+            "undermine",
+            "publicize",
+            "quantify",
+            "validate"
+          ]
+        },
+        "guide": {
+          "word": "vitiate → undermine · 훼손하다",
+          "ko": "공개되지 않은 작은 이해 충돌조차 감사 결과의 효력을 해쳐 그 결론을 신뢰하기 어렵게 만들 수 있다.",
+          "why": "근거: making its conclusion untrustworthy — 결과의 품질이나 정당한 효력을 손상시킨다. 단순히 비난하는 말이 아니다.",
+          "choices": [
+            "undermine · 훼손하다 — 감사의 신뢰성을 약화시킨다.",
+            "publicize · 널리 알리다 — 공개 여부와 결과의 효력 훼손은 다른 문제다.",
+            "quantify · 수치화하다 — 결과를 수량으로 나타낸다는 뜻이 아니다.",
+            "validate · 유효하게 하다 — 신뢰성을 해치는 방향과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2024 6번",
+        "text": {
+          "before": "Fresh water mixed with seawater at the mouth of the river, producing ",
+          "focus": "brackish",
+          "after": " water that was too salty for the village's usual crops.",
+          "options": [
+            "slightly saline",
+            "entirely fresh",
+            "stagnant",
+            "poisonous"
+          ]
+        },
+        "guide": {
+          "word": "brackish → slightly saline · 다소 짠",
+          "ko": "강 하구에서 민물과 바닷물이 섞여 마을의 일반 작물에 쓰기에는 염분이 높은 기수가 생겼다.",
+          "why": "근거: Fresh water mixed with seawater — 담수와 해수가 섞여 다소 염분을 띠는 물이라는 의미다.",
+          "choices": [
+            "slightly saline · 다소 짠 — 민물에 바닷물이 섞여 염분이 생겼다.",
+            "entirely fresh · 완전히 담수인 — 바닷물이 섞였으므로 염분이 없는 물은 아니다.",
+            "stagnant · 고여 있는 — 물이 흐르는지의 여부와 무관하다.",
+            "poisonous · 유독한 — 독성이 있다는 근거는 없다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2024 7번",
+        "text": {
+          "before": "The clinic trained midwives to recognize complications arising during ",
+          "focus": "parturition",
+          "after": " and to provide immediate assistance as the infant was born.",
+          "options": [
+            "diagnosis",
+            "conception",
+            "infancy",
+            "childbirth"
+          ]
+        },
+        "guide": {
+          "word": "parturition → childbirth · 출산",
+          "ko": "그 병원은 조산사들에게 분만 중 발생하는 합병증을 알아보고 아기가 태어날 때 즉시 도움을 제공하도록 훈련했다.",
+          "why": "근거: as the infant was born — 아기를 낳는 과정 자체를 뜻한다.",
+          "choices": [
+            "diagnosis · 진단 — 합병증을 알아보는 행위와 분만 자체는 다르다.",
+            "conception · 임신의 성립 — 아기가 태어나는 시점이 아니라 임신 시작이다.",
+            "infancy · 유아기 — 출생 뒤의 성장 기간이다.",
+            "childbirth · 출산 — 출산 과정에서 발생하는 합병증이다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2025 1번",
+        "text": {
+          "before": "The robbers waited beside a deserted road to ",
+          "focus": "waylay",
+          "after": " the courier before he reached the guarded gate.",
+          "options": [
+            "escort",
+            "intercept",
+            "release",
+            "applaud"
+          ]
+        },
+        "guide": {
+          "word": "waylay → intercept · 중간에서 가로막다",
+          "ko": "강도들은 배달원이 경비가 있는 문에 도착하기 전에 가로채려고 외딴 길가에서 기다렸다.",
+          "why": "근거: waited beside a deserted road — 상대가 지나갈 길에서 기다렸다가 갑자기 가로막는 동작이다.",
+          "choices": [
+            "escort · 호위하다 — 상대를 안전하게 동행시키는 뜻과 다르다.",
+            "intercept · 중간에서 가로막다 — 도착하기 전에 기다렸다가 막는 행동이다.",
+            "release · 풀어주다 — 이미 붙잡은 사람을 놓아준다는 내용은 없다.",
+            "applaud · 박수치다 — 상대를 칭찬하거나 환영하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2025 3번",
+        "text": {
+          "before": "The committee resented the new manager's ",
+          "focus": "overweening",
+          "after": " confidence: he dismissed every expert's warning and insisted that only he was qualified to decide.",
+          "options": [
+            "arrogant",
+            "tentative",
+            "modest",
+            "well-founded"
+          ]
+        },
+        "guide": {
+          "word": "overweening → arrogant · 거만한",
+          "ko": "위원회는 새 관리자의 지나친 자신감을 못마땅해했다. 그는 모든 전문가의 경고를 묵살하고 자신만 결정할 자격이 있다고 주장했다.",
+          "why": "근거: only he was qualified to decide — 자신의 능력이나 지위를 과도하게 높게 보며 남의 판단을 무시하는 태도다.",
+          "choices": [
+            "arrogant · 거만한 — 자기만 자격이 있다고 하며 다른 전문가를 깎아내린다.",
+            "tentative · 잠정적인 — 자신의 판단을 망설이지 않고 단정한다.",
+            "modest · 겸손한 — 자기 평가의 높이가 반대다.",
+            "well-founded · 근거 있는 — 자신감이 타당한 근거를 가졌다는 내용은 없다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2025 4번",
+        "text": {
+          "before": "The salesman tried to ",
+          "focus": "wheedle",
+          "after": " the cautious owner into signing the contract by showering her with compliments.",
+          "options": [
+            "coax",
+            "inform",
+            "threaten",
+            "forbid"
+          ]
+        },
+        "guide": {
+          "word": "wheedle → coax · 구슬리다",
+          "ko": "판매원은 신중한 주인에게 아첨을 퍼부어 구슬리고 계약서에 서명하게 하려고 했다.",
+          "why": "근거: showering her with compliments — 상대를 달콤한 말이나 아첨으로 꾀어 원하는 행동을 하게 한다.",
+          "choices": [
+            "coax · 구슬리다 — 강제가 아니라 아첨으로 설득한다.",
+            "inform · 알리다 — 단순히 사실을 전달하는 동작이 아니다.",
+            "threaten · 위협하다 — 위협을 이용했다는 내용은 없다.",
+            "forbid · 금지하다 — 서명하게 하려는 목적과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2025 6번",
+        "text": {
+          "before": "The mayor remained ",
+          "focus": "insouciant",
+          "after": " about the serious water shortage, joking that residents could simply wait for rain.",
+          "options": [
+            "unconcerned",
+            "resolute",
+            "indignant",
+            "apprehensive"
+          ]
+        },
+        "guide": {
+          "word": "insouciant → unconcerned · 걱정하지 않는",
+          "ko": "시장은 심각한 물 부족에도 태평하게 주민들이 그냥 비를 기다리면 된다고 농담했다.",
+          "why": "근거: joking ... simply wait for rain — 심각한 상황에 걱정이나 염려를 거의 드러내지 않는 태도다.",
+          "choices": [
+            "unconcerned · 걱정하지 않는 — 문제를 가볍게 여기며 농담한다.",
+            "resolute · 단호한 — 문제를 해결하려는 확고한 의지가 제시되지 않았다.",
+            "indignant · 분개한 — 화가 났다는 내용은 없다.",
+            "apprehensive · 염려하는 — 걱정이 많다는 태도와 반대다."
+          ]
+        }
       }
     ]
   },
@@ -908,6 +1740,70 @@
             "borrowed 빌린 — 소유 관계를 밝히지 않았다.",
             "sophisticated 정교한 — 첨단 통신 장비가 없다.",
             "malfunctioning 고장 난 — 없는 것과 고장 난 것은 다르다."
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2026 28번",
+        "text": {
+          "before": "In the blind tasting, the inexpensive tea was rated ",
+          "focus": "on a par with",
+          "after": " the premium brand; both received the same average score.",
+          "options": [
+            "unrelated to",
+            "superior to",
+            "on the same level as",
+            "inferior to"
+          ]
+        },
+        "guide": {
+          "word": "on a par with → on the same level as · ~와 동등한 수준인",
+          "ko": "블라인드 시음에서 저렴한 차는 고급 브랜드와 동등한 평가를 받았다. 두 제품의 평균 점수가 같았다.",
+          "why": "근거: both received the same average score — 동일한 수준 또는 비교할 만한 위치를 나타낸다.",
+          "choices": [
+            "unrelated to · ~와 무관한 — 두 제품을 동일한 기준에서 비교했다.",
+            "superior to · ~보다 우월한 — 같은 점수이므로 위도 아니다.",
+            "on the same level as · ~와 동등한 수준인 — 평균 점수가 같다는 근거가 있다.",
+            "inferior to · ~보다 열등한 — 점수가 동일하므로 아래가 아니다."
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2023 28번",
+        "text": {
+          "before": "As ",
+          "focus": "game",
+          "after": " became scarce in the surrounding forest, hunters had to travel farther to find deer and other wild animals.",
+          "options": [
+            "rules of a sport",
+            "hunting equipment",
+            "wild animals pursued by hunters",
+            "competitive matches"
+          ]
+        },
+        "guide": {
+          "word": "game → wild animals pursued by hunters · 사냥 대상인 야생 동물",
+          "ko": "주변 숲의 사냥감이 부족해지자 사냥꾼들은 사슴과 다른 야생 동물을 찾으러 더 멀리 가야 했다.",
+          "why": "근거: deer and other wild animals — 여기서 game은 놀이가 아니라 사냥의 대상이 되는 야생 동물이라는 뜻이다.",
+          "choices": [
+            "rules of a sport · 경기 규칙 — 경기가 아닌 사냥할 동물의 수량이다.",
+            "hunting equipment · 사냥 장비 — 장비가 아니라 살아 있는 동물을 찾는다.",
+            "wild animals pursued by hunters · 사냥 대상인 야생 동물 — 사슴 등 잡을 대상이 부족하다.",
+            "competitive matches · 경쟁 경기 — 경기나 놀이의 개최가 아니다."
           ]
         }
       }
