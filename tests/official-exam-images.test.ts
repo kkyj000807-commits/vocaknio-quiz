@@ -27,9 +27,9 @@ beforeEach(()=>disk.clear());
 it('opens playable school vocabulary on a fresh browser, not an import gate', () => {
   const publicSets = availableExamSets([],true);
   expect(publicSets).toBeDefined();
-  expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대']));
+  expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(209);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(260);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
