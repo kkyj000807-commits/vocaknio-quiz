@@ -550,6 +550,166 @@
             "mineral explorers · 광물 탐사자 — 금 매장 가능성을 조사한다."
           ]
         }
+      },
+      {
+        "number": 18,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 2번",
+        "text": {
+          "before": "The journalist discovered that the supposedly eyewitness account was ",
+          "focus": "fictitious",
+          "after": "; neither the witness nor the reported event had ever existed.",
+          "options": [
+            "accurate",
+            "invented",
+            "authentic",
+            "unrevealed"
+          ]
+        },
+        "guide": {
+          "word": "fictitious → invented · 지어낸",
+          "ko": "기자는 목격담이라고 알려진 이야기가 꾸며낸 것임을 발견했다. 목격자도 보도된 사건도 실제로 존재한 적이 없었다.",
+          "why": "근거: neither the witness nor the reported event had ever existed — 실제 존재하지 않는 것을 꾸며냈다는 뜻이다.",
+          "choices": [
+            "accurate · 정확한 — 실재하지 않는 사건의 보고가 정확하다는 뜻은 아니다.",
+            "invented · 지어낸 — 목격자와 사건이 모두 허구였다.",
+            "authentic · 진짜인 — 실제 존재하지 않았다는 내용과 반대다.",
+            "unrevealed · 공개되지 않은 — 이미 보도된 이야기의 진위를 판단하고 있다."
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 3번",
+        "text": {
+          "before": "She found the practice of exploiting children's labor ",
+          "focus": "repugnant",
+          "after": " and refused to support the company.",
+          "options": [
+            "customary",
+            "inconvenient",
+            "repulsive",
+            "appealing"
+          ]
+        },
+        "guide": {
+          "word": "repugnant → repulsive · 혐오스러운",
+          "ko": "그녀는 아동 노동을 착취하는 관행을 혐오스럽게 여겨 그 회사를 후원하지 않았다.",
+          "why": "근거: refused to support the company — 심한 반감이나 혐오를 일으켜 받아들이기 어렵다는 뜻이다.",
+          "choices": [
+            "customary · 관례적인 — 다른 곳에서도 일반적인지와는 별개다.",
+            "inconvenient · 불편한 — 단순 편의의 문제가 아니라 강한 윤리적 거부감이다.",
+            "repulsive · 혐오스러운 — 그 관행에 반감이 커 지원을 거부했다.",
+            "appealing · 매력적인 — 관행에 대한 평가 방향이 반대다."
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 4번",
+        "text": {
+          "before": "The ",
+          "focus": "equivocality",
+          "after": " of the clause led to two conflicting interpretations, both consistent with its exact wording.",
+          "options": [
+            "ambiguity",
+            "precision",
+            "rigidity",
+            "unanimity"
+          ]
+        },
+        "guide": {
+          "word": "equivocality → ambiguity · 모호성",
+          "ko": "그 조항의 모호성 때문에 정확히 그 문구와 부합하는 서로 상충된 두 해석이 나왔다.",
+          "why": "근거: two conflicting interpretations — 하나의 표현이 여러 의미로 읽혀 명확히 결정하기 어려운 상태다.",
+          "choices": [
+            "ambiguity · 모호성 — 동일한 문구가 두 가지 해석을 허용한다.",
+            "precision · 정밀함 — 의미가 하나로 명료하게 정해지지 않았다.",
+            "rigidity · 경직성 — 변경하기 어려운 상태인지 여부는 알 수 없다.",
+            "unanimity · 만장일치 — 서로 다른 해석이 나왔다."
+          ]
+        }
+      },
+      {
+        "number": 21,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 5번",
+        "text": {
+          "before": "The new researcher found the laboratory's atmosphere ",
+          "focus": "congenial",
+          "after": "; friendly colleagues readily helped her settle in.",
+          "options": [
+            "hostile",
+            "demanding",
+            "chaotic",
+            "pleasant"
+          ]
+        },
+        "guide": {
+          "word": "congenial → pleasant · 쾌적하고 친근한",
+          "ko": "새 연구원은 연구실 분위기가 편안하고 마음에 맞는다고 느꼈다. 친절한 동료들이 기꺼이 그녀의 적응을 도왔다.",
+          "why": "근거: friendly colleagues readily helped her — 사람이나 환경이 잘 지낼 수 있을 만큼 친근하고 마음에 맞는 뜻이다.",
+          "choices": [
+            "hostile · 적대적인 — 동료들이 먼저 도움을 주었다.",
+            "demanding · 부담이 큰 — 업무 요건의 강도를 평가하지 않는다.",
+            "chaotic · 혼란스러운 — 업무 질서의 혼란은 언급되지 않았다.",
+            "pleasant · 쾌적하고 친근한 — 동료들의 도움으로 편하게 적응할 수 있다."
+          ]
+        }
+      },
+      {
+        "number": 22,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 기출 어휘 변형 · 2024 6번",
+        "text": {
+          "before": "The ",
+          "focus": "indulgent",
+          "after": " guardian excused every minor breach of the rules rather than imposing a penalty.",
+          "options": [
+            "indifferent",
+            "stern",
+            "lenient",
+            "vindictive"
+          ]
+        },
+        "guide": {
+          "word": "indulgent → lenient · 관대한",
+          "ko": "관대한 보호자는 벌을 주기보다 사소한 규칙 위반을 매번 눈감아 주었다.",
+          "why": "근거: excused every minor breach — 잘못을 엄격하게 제재하지 않고 관대하게 받아 주는 뜻이다.",
+          "choices": [
+            "indifferent · 무관심한 — 위반을 알아차리고 용서한다는 행동이지 관심 자체의 부재는 아니다.",
+            "stern · 엄격한 — 엄하게 벌을 주는 태도와 반대다.",
+            "lenient · 관대한 — 위반 행위에 벌을 부과하지 않는다.",
+            "vindictive · 앙갚음하려는 — 보복이나 처벌이 나타나지 않는다."
+          ]
+        }
       }
     ]
   },
@@ -878,6 +1038,294 @@
             "summarizing · 요약하는 — 개별 세부를 검토하며 줄여 쓰는 것은 아니다.",
             "distributing · 배포하는 — 다른 사람에게 나누어 주는 행동은 없다.",
             "scrutinizing · 면밀히 살피는 — 세부 항목을 하나씩 검사하는 행동이다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 1번",
+        "text": {
+          "before": "It took several weeks for the exchange students to ",
+          "focus": "acclimate",
+          "after": " to the unfamiliar pace of conversation in their host city.",
+          "options": [
+            "adapt",
+            "allude",
+            "attest",
+            "object"
+          ]
+        },
+        "guide": {
+          "word": "acclimate → adapt · 적응하다",
+          "ko": "교환 학생들이 체류 도시의 낯선 대화 속도에 적응하는 데 몇 주가 걸렸다.",
+          "why": "근거: took several weeks ... unfamiliar pace — 새 환경이나 조건에 점차 익숙해지는 뜻이다.",
+          "choices": [
+            "adapt · 적응하다 — 낯선 생활 환경에 익숙해지는 과정이다.",
+            "allude · 암시하다 — 어떤 대상을 간접적으로 언급하는 동작이 아니다.",
+            "attest · 증언하다 — 대화 속도를 사실로 증명하는 동작이 아니다.",
+            "object · 반대하다 — 대화 속도를 비판하거나 거부했다는 말이 없다."
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 2번",
+        "text": {
+          "before": "The grant's reporting requirements were so ",
+          "focus": "onerous",
+          "after": " that the small organization had to hire two additional staff to comply with them.",
+          "options": [
+            "unnoticed",
+            "burdensome",
+            "undemanding",
+            "optional"
+          ]
+        },
+        "guide": {
+          "word": "onerous → burdensome · 부담스러운",
+          "ko": "보조금의 보고 의무가 너무 부담스러워 작은 조직은 요건을 준수하기 위해 직원 두 명을 추가 고용해야 했다.",
+          "why": "근거: had to hire two additional staff — 시간·노력·비용 면에서 과도한 부담을 주는 뜻이다.",
+          "choices": [
+            "unnoticed · 인지되지 않은 — 조직이 요건을 알고 대응한다.",
+            "burdensome · 부담스러운 — 추가 인력까지 필요할 정도의 의무다.",
+            "undemanding · 부담이 적은 — 추가 인력이 필요한 상황과 반대다.",
+            "optional · 선택적인 — 준수해야 하는 요건이다."
+          ]
+        }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 4번",
+        "text": {
+          "before": "The technician's ",
+          "focus": "recalcitrance",
+          "after": " frustrated the supervisor: he understood the new protocol but deliberately refused to follow it.",
+          "options": [
+            "ignorance",
+            "compliance",
+            "retraction",
+            "defiance"
+          ]
+        },
+        "guide": {
+          "word": "recalcitrance → defiance · 반항",
+          "ko": "기술자의 반항적인 태도가 감독자를 좌절시켰다. 그는 새 절차를 이해했지만 고의로 따르기를 거부했다.",
+          "why": "근거: deliberately refused to follow it — 명령이나 통제에 고집스럽게 저항하는 태도다.",
+          "choices": [
+            "ignorance · 무지 — 절차를 이해했다고 명시한다.",
+            "compliance · 순응 — 절차를 따르지 않은 행동과 반대다.",
+            "retraction · 철회 — 앞서 한 주장이나 행동을 취소하는 뜻이 아니다.",
+            "defiance · 반항 — 이해했는데도 권위자의 절차를 거부한다."
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 5번",
+        "text": {
+          "before": "The nurse's ",
+          "focus": "benignant",
+          "after": " smile and gentle encouragement put the anxious child at ease.",
+          "options": [
+            "stern",
+            "malevolent",
+            "kindly",
+            "melancholy"
+          ]
+        },
+        "guide": {
+          "word": "benignant → kindly · 자애로운",
+          "ko": "간호사의 온화하고 다정한 미소와 부드러운 격려가 불안한 아이를 안심시켰다.",
+          "why": "근거: gentle encouragement — 타인에게 친절하고 자애로운 성격을 나타낸다. 선의와 적대감의 차이다.",
+          "choices": [
+            "stern · 엄격한 — 부드럽게 격려하는 모습과 대조된다.",
+            "malevolent · 악의적인 — 아이에게 해를 끼치려는 방향과 반대다.",
+            "kindly · 자애로운 — 격려와 미소가 아이를 안심시켰다.",
+            "melancholy · 우울한 — 간호사 자신의 슬픔을 표현한 것이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 6번",
+        "text": {
+          "before": "The cooperative was the ",
+          "focus": "outgrowth",
+          "after": " of the villagers' earlier campaign to share farming equipment.",
+          "options": [
+            "obstruction",
+            "origin",
+            "result",
+            "substitute"
+          ]
+        },
+        "guide": {
+          "word": "outgrowth → result · 파생 결과",
+          "ko": "그 협동조합은 농기구를 공동으로 쓰려던 마을 사람들의 이전 운동에서 발전한 결과였다.",
+          "why": "근거: of the villagers' earlier campaign — 기존 현상에서 자라나 파생된 결과물이다. 원인에서 결과로 향하는 관계다.",
+          "choices": [
+            "obstruction · 방해물 — 운동을 방해하려고 설립되었다는 말이 없다.",
+            "origin · 기원 — 협동조합이 이전 운동의 근원이라는 역방향이 된다.",
+            "result · ~에서 발전한 결과 — 이전 활동이 먼저이고 협동조합이 나중에 생겼다.",
+            "substitute · 대체물 — 기존 운동을 대신 없앴다는 말이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 기출 어휘 변형 · 2026 7번",
+        "text": {
+          "before": "The old photographs were ",
+          "focus": "redolent of",
+          "after": " her childhood summers, evoking the sounds of the sea and family meals on the shore.",
+          "options": [
+            "devoid of",
+            "reminiscent of",
+            "unrelated to",
+            "indifferent to"
+          ]
+        },
+        "guide": {
+          "word": "redolent of → reminiscent of · ~을 연상시키는",
+          "ko": "오래된 사진은 바다 소리와 해변의 가족 식사를 떠올리게 하며 그녀의 어린 시절 여름을 환기했다.",
+          "why": "근거: evoking the sounds of the sea — 냄새나 분위기·감각을 통해 어떤 기억을 강하게 떠올리게 하는 뜻이다.",
+          "choices": [
+            "devoid of · ~이 없는 — 어린 시절의 인상이 강하게 담겨 있다는 내용과 반대다.",
+            "reminiscent of · ~을 연상시키는 — 사진이 과거의 감각과 기억을 되살린다.",
+            "unrelated to · ~와 무관한 — 사진과 기억 사이에 분명한 관계가 있다.",
+            "indifferent to · ~에 무관심한 — 사진이 가진 연상 효과를 판단하는 문장이지 태도의 관심 여부가 아니다."
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 31번 (독해 표현)",
+        "text": {
+          "before": "Months of continuous night shifts began to ",
+          "focus": "take a serious toll on",
+          "after": " the workers' concentration; errors became more frequent.",
+          "options": [
+            "have no effect on",
+            "cause substantial harm to",
+            "bring improvement to",
+            "serve as a benchmark for"
+          ]
+        },
+        "guide": {
+          "word": "take a serious toll on → cause substantial harm to · ~에 상당한 피해를 주다",
+          "ko": "몇 달간의 지속적인 야간 근무는 노동자들의 집중력에 심각한 악영향을 주기 시작했고 오류가 더 잦아졌다.",
+          "why": "근거: errors became more frequent — 오랜 부담으로 손실이나 피해가 누적되는 뜻이다.",
+          "choices": [
+            "have no effect on · ~에 영향이 없다 — 오류 빈도가 변화했다.",
+            "cause substantial harm to · ~에 상당한 피해를 주다 — 집중력이 저하되어 오류가 증가했다.",
+            "bring improvement to · ~을 향상시키다 — 오류 증가와 반대다.",
+            "serve as a benchmark for · ~의 기준이 되다 — 측정 기준이 아니라 피해 원인이다."
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 5쪽 독해 부수어휘",
+        "text": {
+          "before": "A skilled interpreter must be ",
+          "focus": "attuned to",
+          "after": " subtle changes in tone, recognizing hesitation as well as the words spoken.",
+          "options": [
+            "detached from",
+            "responsible for",
+            "oblivious to",
+            "sensitive to"
+          ]
+        },
+        "guide": {
+          "word": "attuned to → sensitive to · ~에 민감한",
+          "ko": "숙련된 통역사는 말로 표현된 내용뿐 아니라 망설임도 알아차리면서 미묘한 어조 변화에 민감해야 한다.",
+          "why": "근거: recognizing hesitation — 변화나 신호를 잘 감지하도록 주의를 기울이는 상태다.",
+          "choices": [
+            "detached from · ~와 단절된 — 어조 변화에 귀를 기울인다.",
+            "responsible for · ~에 책임이 있는 — 변화를 감지하는 것과 변화의 원인·책임은 다르다.",
+            "oblivious to · ~을 알아차리지 못하는 — 신호를 알아차리는 내용과 반대다.",
+            "sensitive to · ~에 민감한 — 미묘한 망설임과 어조를 감지한다."
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 5쪽 독해 부수어휘",
+        "text": {
+          "before": "The usually ",
+          "focus": "gregarious",
+          "after": " host delighted in meeting new guests and introducing them to one another.",
+          "options": [
+            "aloof",
+            "hostile",
+            "sociable",
+            "taciturn"
+          ]
+        },
+        "guide": {
+          "word": "gregarious → sociable · 사교적인",
+          "ko": "평소 사교적인 주인은 새 손님을 만나고 서로 소개해 주는 일을 즐겼다.",
+          "why": "근거: delighted in meeting new guests — 다른 사람과 함께 어울리기를 즐기는 성향이다.",
+          "choices": [
+            "aloof · 냉담한, 쌀쌀맞은 — 사람에게 다가가 어울리는 행동과 반대다.",
+            "hostile · 적대적인 — 새 손님을 반갑게 맞는 모습과 반대다.",
+            "sociable · 사교적인 — 사람 만나는 일을 즐긴다.",
+            "taciturn · 과묵한 — 말수가 적은지 여부가 핵심이 아니다."
           ]
         }
       }
@@ -1274,6 +1722,262 @@
             "measuring · 측정하는 — 측정이 없다는 전제와 모순된다."
           ]
         }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 1번",
+        "text": {
+          "before": "After climbing the steep path, the normally pale hiker's face looked ",
+          "focus": "florid",
+          "after": ".",
+          "options": [
+            "ornate",
+            "pallid",
+            "sallow",
+            "ruddy"
+          ]
+        },
+        "guide": {
+          "word": "florid → ruddy · 붉은빛이 도는",
+          "ko": "가파른 길을 오른 뒤 평소 창백하던 등산객의 안색은 불그스름해졌다.",
+          "why": "근거: normally pale ... face — 피부나 얼굴색이 불그스름하고 혈색이 도는 뜻이다. 글의 화려함이라는 별도 용법과 구별한다.",
+          "choices": [
+            "ornate · 화려하게 장식된 — 안색의 색이 아니라 문체나 물건의 장식 정도를 뜻한다.",
+            "pallid · 창백한 — 평소 얼굴색에 대한 설명이지 변화된 색이 아니다.",
+            "sallow · 누렇게 뜬 — 노르스름한 창백함과 붉은 혈색은 다르다.",
+            "ruddy · 붉은빛이 도는 — 창백했던 얼굴이 붉게 변했다."
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 2번",
+        "text": {
+          "before": "The passengers ",
+          "focus": "grumbled",
+          "after": " about the repeated delays but eventually boarded when the train arrived.",
+          "options": [
+            "applauded",
+            "rejoiced",
+            "complained",
+            "enquired"
+          ]
+        },
+        "guide": {
+          "word": "grumbled → complained · 불평했다",
+          "ko": "승객들은 반복된 지연에 대해 투덜댔지만 열차가 오자 결국 탑승했다.",
+          "why": "근거: about the repeated delays — 불만을 낮게 표현하거나 투덜거리는 뜻이다.",
+          "choices": [
+            "applauded · 박수쳤다 — 지연을 칭찬하거나 환영하는 내용이 아니다.",
+            "rejoiced · 기뻐했다 — 지연에 대한 불만과 반대다.",
+            "complained · 불평했다 — 반복되는 지연에 대한 불만을 표현했다.",
+            "enquired · 문의했다 — 불만 표현을 단순히 정보 요청으로 바꾼다."
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 3번",
+        "text": {
+          "before": "The afternoon was ",
+          "focus": "sweltering",
+          "after": "; the normally busy outdoor market closed because customers and vendors sought shelter from the extreme heat.",
+          "options": [
+            "scorching",
+            "overcast",
+            "freezing",
+            "gusty"
+          ]
+        },
+        "guide": {
+          "word": "sweltering → scorching · 몹시 더운",
+          "ko": "푹푹 찌는 오후에 손님들과 상인들이 극심한 더위를 피해 평소 붐비는 야외 시장이 문을 닫았다.",
+          "why": "근거: extreme heat — 온도가 매우 높아 몸이 힘들 정도로 무더운 뜻이다.",
+          "choices": [
+            "scorching · 몹시 더운 — 극심한 열 때문에 시장이 문을 닫았다.",
+            "overcast · 흐린 — 구름의 유무는 온도와 별개다.",
+            "freezing · 몹시 추운 — 온도의 방향이 반대다.",
+            "gusty · 바람이 세찬 — 강한 바람 때문에 닫았다는 내용은 없다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 4번",
+        "text": {
+          "before": "The report praised the success of the program but tried to ",
+          "focus": "gloss over",
+          "after": " the two serious failures by mentioning them only in a footnote.",
+          "options": [
+            "magnify",
+            "investigate",
+            "downplay",
+            "highlight"
+          ]
+        },
+        "guide": {
+          "word": "gloss over → downplay · 대수롭지 않게 처리하다",
+          "ko": "보고서는 프로그램의 성공을 칭찬했지만 두 건의 중대한 실패는 각주에서만 언급하여 대충 덮어 넘기려 했다.",
+          "why": "근거: mentioning them only in a footnote — 불리하거나 곤란한 사실을 충분히 살피거나 드러내지 않고 넘어가는 뜻이다.",
+          "choices": [
+            "magnify · 과장하다 — 문제의 중요성을 오히려 축소한다.",
+            "investigate · 조사하다 — 문제를 충분히 분석했다는 행동이 아니다.",
+            "downplay · 대수롭지 않게 처리하다 — 중대한 실패를 거의 드러내지 않았다.",
+            "highlight · 강조하다 — 실패를 각주에만 언급했다는 내용과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 5번",
+        "text": {
+          "before": "A minor outage set off ",
+          "focus": "a ripple effect",
+          "after": " throughout the city: payment terminals stopped working, shops closed early, and delivery schedules were disrupted.",
+          "options": [
+            "an isolated incident",
+            "a coincidental event",
+            "a chain of consequences",
+            "a preventive measure"
+          ]
+        },
+        "guide": {
+          "word": "a ripple effect → a chain of consequences · 연쇄적인 결과",
+          "ko": "작은 정전이 도시 전체에 연쇄적 파급 효과를 일으켰다. 결제 단말기가 멈추고 상점이 일찍 닫았으며 배송 일정이 차질을 빚었다.",
+          "why": "근거: payment terminals stopped working ... delivery schedules were disrupted — 하나의 변화가 주변의 연결된 사건에 연쇄적으로 영향을 주는 뜻이다.",
+          "choices": [
+            "an isolated incident · 고립된 사건 — 영향이 정전에만 머물지 않았다.",
+            "a coincidental event · 우연히 겹친 사건 — 여러 결과가 정전에서 비롯되었다.",
+            "a chain of consequences · 연쇄적인 결과 — 정전 하나가 여러 후속 영향을 일으켰다.",
+            "a preventive measure · 예방 조치 — 일어난 결과이지 예방 행동이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 6번",
+        "text": {
+          "before": "Instead of allowing the simple farewell to speak for itself, the director made the scene ",
+          "focus": "overly sentimental",
+          "after": " with exaggerated sobbing and sweeping music.",
+          "options": [
+            "analytical",
+            "perfunctory",
+            "austere",
+            "maudlin"
+          ]
+        },
+        "guide": {
+          "word": "overly sentimental → maudlin · 지나치게 감상적인",
+          "ko": "감독은 단순한 작별 자체의 감정을 살리기보다 과장된 울음과 웅장한 음악으로 장면을 지나치게 감상적으로 만들었다.",
+          "why": "근거: exaggerated sobbing — 필요 이상의 감정 표현이 강조되어 감상에 지나치게 빠진 상태다.",
+          "choices": [
+            "analytical · 분석적인 — 장면을 이성적으로 분석하는 방식이 아니다.",
+            "perfunctory · 형식적인 — 감정 표현을 생략하거나 성의 없이 반복하지 않았다.",
+            "austere · 꾸밈없이 엄격한 — 감정을 과하게 표현하는 방식과 반대다.",
+            "maudlin · 지나치게 감상적인 — 울음이 과장될 만큼 감정이 넘쳤다."
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 7번",
+        "text": {
+          "before": "The board's ",
+          "focus": "insular",
+          "after": " outlook prevented it from considering successful practices outside its own organization.",
+          "options": [
+            "introspective",
+            "cosmopolitan",
+            "generous",
+            "provincial"
+          ]
+        },
+        "guide": {
+          "word": "insular → provincial · 편협하고 국지적인",
+          "ko": "이사회의 폐쇄적인 시각 때문에 조직 밖에서 성공한 방식은 고려하지 못했다.",
+          "why": "근거: outside its own organization — 자기 집단의 견해에 갇혀 외부 경험이나 관점에 개방적이지 않은 뜻이다.",
+          "choices": [
+            "introspective · 내성적으로 성찰하는 — 자기 내면을 분석하는 것과 외부에 폐쇄적인 것은 다르다.",
+            "cosmopolitan · 세계적이고 개방적인 — 외부 사례를 배제하는 태도와 반대다.",
+            "generous · 후한 — 물질적인 관대함이나 기부와 관계없다.",
+            "provincial · 편협하고 국지적인 — 자기 조직 밖의 관점을 받아들이지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2026 8번",
+        "text": {
+          "before": "The bill included a voluntary ",
+          "focus": "gratuity",
+          "after": " for the server in appreciation of her attentive service.",
+          "options": [
+            "fine",
+            "deposit",
+            "tip",
+            "tax"
+          ]
+        },
+        "guide": {
+          "word": "gratuity → tip · 팁",
+          "ko": "계산서에는 세심한 서비스에 대한 감사의 표시로 종업원에게 자발적으로 주는 팁이 포함됐다.",
+          "why": "근거: voluntary ... in appreciation of her attentive service — 서비스에 대한 감사로 의무적 요금 외에 주는 추가 보상이다.",
+          "choices": [
+            "fine · 벌금 — 잘못에 대한 처벌이 아니다.",
+            "deposit · 보증금 — 나중에 반환할 담보 금액을 뜻하지 않는다.",
+            "tip · 팁 — 서비스에 대한 자발적 금전 보상이다.",
+            "tax · 세금 — 자발적인 감사 표시가 아니라 법적 징수금이라는 뜻이다."
+          ]
+        }
       }
     ]
   },
@@ -1668,6 +2372,230 @@
             "apprehensive · 염려하는 — 걱정이 많다는 태도와 반대다."
           ]
         }
+      },
+      {
+        "number": 13,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 1번",
+        "text": {
+          "before": "Despite repeated attempts to persuade him, the chairman remained ",
+          "focus": "obdurate",
+          "after": " and refused even a minor compromise.",
+          "options": [
+            "perplexed",
+            "hesitant",
+            "unyielding",
+            "conciliatory"
+          ]
+        },
+        "guide": {
+          "word": "obdurate → unyielding · 양보하지 않는",
+          "ko": "거듭 설득했지만 의장은 고집스럽게 버티며 작은 타협조차 거절했다.",
+          "why": "근거: refused even a minor compromise — 설득해도 태도를 바꾸거나 양보하기를 거부하는 고집의 강도를 뜻한다.",
+          "choices": [
+            "perplexed · 당혹스러운 — 설득을 이해하지 못해 혼란스러워했다는 말은 없다.",
+            "hesitant · 주저하는 — 판단을 내리지 못하고 망설인다는 뜻이 아니다.",
+            "unyielding · 양보하지 않는 — 작은 타협조차 거부했다.",
+            "conciliatory · 화해적인 — 타협을 거부하는 태도와 반대다."
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 2번",
+        "text": {
+          "before": "The donor was ",
+          "focus": "munificent",
+          "after": ": she supplied enough money to build the entire public library rather than merely one reading room.",
+          "options": [
+            "reluctant",
+            "exceptionally generous",
+            "anonymous",
+            "parsimonious"
+          ]
+        },
+        "guide": {
+          "word": "munificent → exceptionally generous · 매우 후한",
+          "ko": "아낌없이 베푸는 한 기부자는 열람실 하나뿐 아니라 공공 도서관 전체를 지을 만큼 충분한 돈을 제공했다.",
+          "why": "근거: the entire public library rather than merely one reading room — 재산이나 돈을 매우 후하게 베푸는 정도를 뜻한다.",
+          "choices": [
+            "reluctant · 마지못한 — 기부를 꺼렸다는 내용은 없다.",
+            "exceptionally generous · 매우 후한 — 기부 규모가 대단히 크다.",
+            "anonymous · 익명의 — 기부자의 신원 공개 여부는 알 수 없다.",
+            "parsimonious · 인색한 — 아낌없이 기부하는 행동과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 3번",
+        "text": {
+          "before": "The silk banner ",
+          "focus": "undulated",
+          "after": " in the breeze, its surface rising and falling in a succession of smooth curves.",
+          "options": [
+            "rippled",
+            "straightened",
+            "contracted",
+            "stiffened"
+          ]
+        },
+        "guide": {
+          "word": "undulated → rippled · 물결쳤다",
+          "ko": "비단 깃발은 바람에 물결치며 표면이 연속적인 부드러운 곡선을 이루어 오르내렸다.",
+          "why": "근거: rising and falling ... smooth curves — 파도처럼 연속적으로 곡선을 이루며 움직이는 뜻이다.",
+          "choices": [
+            "rippled · 물결쳤다 — 오르내리는 연속적 곡선이 나타난다.",
+            "straightened · 곧게 펴졌다 — 연속적인 굴곡을 이루고 있었다.",
+            "contracted · 수축했다 — 크기가 작아지는 것이 아니라 물결 모양으로 움직인다.",
+            "stiffened · 딱딱해졌다 — 부드럽게 유연한 운동과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 4번",
+        "text": {
+          "before": "The editorial turned into a lengthy ",
+          "focus": "diatribe",
+          "after": " against the mayor, filled with furious accusations rather than constructive suggestions.",
+          "options": [
+            "apology",
+            "tirade",
+            "synopsis",
+            "panegyric"
+          ]
+        },
+        "guide": {
+          "word": "diatribe → tirade · 격렬한 비난",
+          "ko": "그 사설은 건설적인 제안이 아니라 격렬한 비난으로 가득한 시장에 대한 장시간의 혹평이 되었다.",
+          "why": "근거: furious accusations — 대상에 대해 길고 격렬하게 비난하는 발언이나 글이다.",
+          "choices": [
+            "apology · 사과 — 자신의 잘못을 인정하고 미안해하는 말이 아니다.",
+            "tirade · 격렬한 비난 — 분노 어린 비난을 길게 퍼부었다.",
+            "synopsis · 개요 — 내용을 요약한 설명이 아니라 공격적 논평이다.",
+            "panegyric · 찬양하는 연설 — 대상에 대한 평가 방향이 반대다."
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 5번",
+        "text": {
+          "before": "Freed from the old institution's rigid ",
+          "focus": "strictures",
+          "after": ", researchers were allowed to pursue topics previously forbidden.",
+          "options": [
+            "restrictions",
+            "incentives",
+            "digressions",
+            "privileges"
+          ]
+        },
+        "guide": {
+          "word": "strictures → restrictions · 제약",
+          "ko": "구시대 기관의 엄격한 제약에서 벗어나 연구자들은 전에는 금지된 주제를 추구할 수 있었다.",
+          "why": "근거: previously forbidden — 행동이나 선택을 제한하던 엄격한 규칙이나 금지를 뜻한다.",
+          "choices": [
+            "restrictions · 제약 — 전에는 금지된 분야가 이제 허용되었다.",
+            "incentives · 장려책 — 연구하도록 격려하기보다 막는 규칙이다.",
+            "digressions · 논점 이탈 — 말의 전개 방식이 아니라 행동 제한이다.",
+            "privileges · 특권 — 연구를 허용하는 권한이 아니라 제약이었다."
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 6번",
+        "text": {
+          "before": "The proposal to solve overcrowding by banning all visitors was dismissed as ",
+          "focus": "fatuous",
+          "after": ": it would destroy the very museum it was intended to protect.",
+          "options": [
+            "inane",
+            "tentative",
+            "judicious",
+            "practical"
+          ]
+        },
+        "guide": {
+          "word": "fatuous → inane · 어리석고 알맹이 없는",
+          "ko": "혼잡을 해결하겠다며 모든 방문객을 금지하자는 제안은 어리석다는 평가를 받았다. 보호하려던 박물관 자체의 존립 기반을 없앨 것이기 때문이다.",
+          "why": "근거: destroy the very museum it was intended to protect — 생각이 어리석고 제대로 숙고되지 않았다는 부정 평가다.",
+          "choices": [
+            "inane · 어리석고 알맹이 없는 — 목표를 스스로 훼손하는 제안이다.",
+            "tentative · 잠정적인 — 확정하기 전이라는 뜻이지 어리석다는 뜻은 아니다.",
+            "judicious · 분별 있는 — 신중하고 합리적이라는 평가와 반대다.",
+            "practical · 실용적인 — 오히려 목표 달성을 어렵게 한다."
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 A형 7번",
+        "text": {
+          "before": "The unverified rumor was ",
+          "focus": "exacerbating",
+          "after": " an already tense dispute, making both sides increasingly unwilling to negotiate.",
+          "options": [
+            "settling",
+            "alleviating",
+            "worsening",
+            "revealing"
+          ]
+        },
+        "guide": {
+          "word": "exacerbating → worsening · 악화시키는",
+          "ko": "확인되지 않은 소문이 이미 긴장된 분쟁을 악화시켜 양측 모두 협상하기를 점점 더 꺼리게 했다.",
+          "why": "근거: already tense ... increasingly unwilling — 기존에 있던 부정적 상태를 더 심하게 만드는 뜻이다.",
+          "choices": [
+            "settling · 해결하는 — 분쟁은 해소되지 않고 심해졌다.",
+            "alleviating · 완화하는 — 협상 의사가 약해지는 방향과 반대다.",
+            "worsening · 악화시키는 — 긴장된 분쟁이 더 심해졌다.",
+            "revealing · 드러내는 — 존재를 공개하는 것이 아니라 상태를 악화한다."
+          ]
+        }
       }
     ]
   },
@@ -1804,6 +2732,230 @@
             "hunting equipment · 사냥 장비 — 장비가 아니라 살아 있는 동물을 찾는다.",
             "wild animals pursued by hunters · 사냥 대상인 야생 동물 — 사슴 등 잡을 대상이 부족하다.",
             "competitive matches · 경쟁 경기 — 경기나 놀이의 개최가 아니다."
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 24번 (2쪽 밑줄)",
+        "text": {
+          "before": "New observations were enough to ",
+          "focus": "undo",
+          "after": " the team's earlier assumptions about the river's direction.",
+          "options": [
+            "restate",
+            "invalidate",
+            "confirm",
+            "conceal"
+          ]
+        },
+        "guide": {
+          "word": "undo → invalidate · 무효화하다",
+          "ko": "새로운 관찰 결과는 강의 흐름 방향에 대한 연구팀의 기존 가정을 무너뜨리기에 충분했다.",
+          "why": "근거: earlier assumptions — 이전에 믿었던 전제나 효과를 뒤집어 더 이상 성립하지 않게 하는 뜻이다.",
+          "choices": [
+            "restate · 다시 진술하다 — 기존 주장을 반복하는 행동이 아니다.",
+            "invalidate · 무효화하다 — 기존 가정이 더 이상 유효하지 않게 된다.",
+            "confirm · 확인해 주다 — 기존 가정의 효력을 뒷받침하는 방향과 반대다.",
+            "conceal · 숨기다 — 가정을 비공개로 만드는 것이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 29번",
+        "text": {
+          "before": "The shy trainee learned to speak ",
+          "focus": "assertively",
+          "after": ", expressing disagreement clearly without insulting her colleagues.",
+          "options": [
+            "aggressively",
+            "confidently",
+            "sarcastically",
+            "submissively"
+          ]
+        },
+        "guide": {
+          "word": "assertively → confidently · 자신 있게",
+          "ko": "수줍음 많던 수습 직원은 동료를 모욕하지 않으면서 이견을 분명히 표현하는 단호한 말하기를 익혔다.",
+          "why": "근거: expressing disagreement clearly without insulting — 자신의 의견이나 요구를 자신 있게 표현하는 방식이다. 공격적 언행이 필수는 아니다.",
+          "choices": [
+            "aggressively · 공격적으로 — 타인을 모욕하지 않는다는 조건과 구분된다.",
+            "confidently · 자신 있게 — 이견을 명확하게 표현하지만 모욕하지 않는다.",
+            "sarcastically · 빈정대며 — 비꼬아 말한다는 근거가 없다.",
+            "submissively · 복종하듯 — 자신의 이견을 직접 표현하는 태도와 반대다."
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 39번",
+        "text": {
+          "before": "The new mineral coating blocks ultraviolet light, but ordinary daylight easily ",
+          "focus": "penetrates",
+          "after": " the thin protective layer.",
+          "options": [
+            "precedes",
+            "removes",
+            "passes through",
+            "reflects off"
+          ]
+        },
+        "guide": {
+          "word": "penetrates → passes through · 통과한다",
+          "ko": "새 광물 코팅은 자외선을 차단하지만 일반적인 일광은 얇은 보호층을 쉽게 통과한다.",
+          "why": "근거: blocks ultraviolet light, but ordinary daylight — 어떤 장벽 안이나 그 너머로 들어가거나 통과하는 뜻이다.",
+          "choices": [
+            "precedes · ~에 앞선다 — 시간 순서가 아니라 이동의 경로다.",
+            "removes · 제거한다 — 보호층 자체를 없애는 동작이 아니다.",
+            "passes through · 통과한다 — 일광이 보호층을 지나간다.",
+            "reflects off · ~에 반사되어 나온다 — 층을 지나 내부로 가는 방향과 반대다."
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 5쪽 독해 부수어휘",
+        "text": {
+          "before": "Corruption had become ",
+          "focus": "endemic",
+          "after": " in the department; bribery was found in nearly every branch despite years of reform.",
+          "options": [
+            "persistent and widespread",
+            "short-lived",
+            "imported",
+            "isolated"
+          ]
+        },
+        "guide": {
+          "word": "endemic → persistent and widespread · 지속적으로 만연한",
+          "ko": "부패는 그 부서에 고질적으로 만연해 있었다. 수년간의 개혁에도 거의 모든 지부에서 뇌물 수수가 발견됐다.",
+          "why": "근거: nearly every branch despite years of reform — 특정 장소나 집단에서 지속적으로 널리 나타나는 상태다.",
+          "choices": [
+            "persistent and widespread · 지속적으로 만연한 — 여러 지부에 걸쳐 수년 동안 남아 있었다.",
+            "short-lived · 일시적인 — 수년 동안 지속된 상태다.",
+            "imported · 외부에서 들여온 — 외부 유입 여부가 제시되지 않았다.",
+            "isolated · 고립된 — 거의 모든 지부에서 발견되었다."
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 5쪽 독해 부수어휘",
+        "text": {
+          "before": "Learning to navigate a new city is ",
+          "focus": "akin to",
+          "after": " learning a language: both require repeated exposure and gradually recognizing patterns.",
+          "options": [
+            "similar to",
+            "opposed to",
+            "identical to",
+            "caused by"
+          ]
+        },
+        "guide": {
+          "word": "akin to → similar to · ~와 유사한",
+          "ko": "새 도시의 길을 익히는 일은 언어를 배우는 일과 유사하다. 둘 다 반복적인 노출과 점차적인 패턴 인식이 필요하다.",
+          "why": "근거: both require repeated exposure — 서로 다른 두 대상 사이에 공통 성격이 있다는 유사 관계다.",
+          "choices": [
+            "similar to · ~와 유사한 — 두 활동에 공통 과정이 있다.",
+            "opposed to · ~와 반대되는 — 반대가 아닌 공통점이 설명되었다.",
+            "identical to · ~와 완전히 동일한 — 공통점이 있어도 도시 탐색과 언어 학습 자체는 서로 다른 활동이다.",
+            "caused by · ~ 때문에 생긴 — 한 활동이 다른 활동을 일으킨다는 인과 관계가 아니다."
+          ]
+        }
+      },
+      {
+        "number": 10,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 2쪽 독해 부수어휘",
+        "text": {
+          "before": "The novel's theme ",
+          "focus": "transcends",
+          "after": " national borders, resonating with readers from several very different cultures.",
+          "options": [
+            "depends exclusively on",
+            "is confined within",
+            "creates",
+            "goes beyond"
+          ]
+        },
+        "guide": {
+          "word": "transcends → goes beyond · ~을 넘어선다",
+          "ko": "그 소설의 주제는 국경을 넘어 서로 매우 다른 여러 문화의 독자들에게 공감을 불러일으킨다.",
+          "why": "근거: readers from several very different cultures — 정해진 범위나 한계를 넘어서는 뜻이다.",
+          "choices": [
+            "depends exclusively on · ~에만 의존한다 — 여러 문화에 걸친 공감과 상충한다.",
+            "is confined within · ~안에 제한된다 — 국경을 넘는다는 방향과 반대다.",
+            "creates · 만든다 — 새로운 국경을 만드는 동작이 아니다.",
+            "goes beyond · ~을 넘어선다 — 국경에 국한되지 않고 여러 문화에 닿는다."
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "단국대 독해 어휘 변형 · 2025 5쪽 독해 부수어휘",
+        "text": {
+          "before": "Her brief silence was the first ",
+          "focus": "intimation",
+          "after": " that she disagreed with the proposal, although she made no explicit objection.",
+          "options": [
+            "instruction",
+            "denial",
+            "confirmation",
+            "hint"
+          ]
+        },
+        "guide": {
+          "word": "intimation → hint · 암시",
+          "ko": "그녀가 잠시 침묵한 것은 그 제안에 동의하지 않는다는 최초의 암시였다. 하지만 명시적으로 반대하지는 않았다.",
+          "why": "근거: no explicit objection — 명백히 말하지 않아도 무엇을 넌지시 알려 주는 징후나 암시다.",
+          "choices": [
+            "instruction · 지시 — 타인에게 행동을 요구한 것이 아니다.",
+            "denial · 부인 — 제안을 명시적으로 부정하는 말이 아니다.",
+            "confirmation · 확인 — 동의 여부를 확정해 줬다는 근거가 없다.",
+            "hint · 암시 — 침묵이 간접적인 이견의 표시였다."
           ]
         }
       }
