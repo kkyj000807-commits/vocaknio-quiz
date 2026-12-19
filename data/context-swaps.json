@@ -33139,6 +33139,1545 @@
       "definition": "surrounded by hostile pressure or difficult conflict",
       "literal": "적대적 압박이나 어려운 갈등에 둘러싸인",
       "natural": "포위된, 궁지에 몰린"
+    },
+    {
+      "id": "study-05825",
+      "section": "V501",
+      "word": "climb",
+      "gloss": "상승하다 / 오르다; 등반하다",
+      "pos": "v",
+      "prefix": "The temperature began to ",
+      "target": "climb",
+      "suffix": " steadily as the furnace warmed the room.",
+      "swaps": [
+        "rise",
+        "increase"
+      ],
+      "ko": "난로가 방을 데우면서 기온은 꾸준히 오르기 시작했다.",
+      "why": "“steadily as the furnace warmed”\nclimb은 지속적으로 올라가는 움직임이다. rise는 상승 방향, increase는 수치 증가를 강조한다.",
+      "definition": "move upward or increase steadily",
+      "literal": "위로 움직이거나 꾸준히 증가하다",
+      "natural": "꾸준히 상승하다"
+    },
+    {
+      "id": "study-05826",
+      "section": "V501",
+      "word": "jump",
+      "gloss": "상승하다 / 공중으로 뛰어오르다(=spring), 도약하다(=leap); 약동하다, 활기에 넘치다, 서두르다, 비약하다",
+      "pos": "v",
+      "prefix": "The number of subscribers could ",
+      "target": "jump",
+      "suffix": " overnight if the new feature attracts widespread attention.",
+      "swaps": [
+        "surge",
+        "rise sharply"
+      ],
+      "ko": "새 기능이 널리 주목받으면 가입자 수가 하룻밤 사이 급증할 수 있다.",
+      "why": "“overnight”\njump는 갑작스러운 상승이다. surge는 급격한 증가, rise sharply는 상승 폭이나 속도를 명시한다. could는 가능성이다.",
+      "definition": "increase suddenly and by a substantial amount",
+      "literal": "갑자기 상당한 양만큼 증가하다",
+      "natural": "급증하다, 뛰어오르다"
+    },
+    {
+      "id": "study-05827",
+      "section": "V501",
+      "word": "hike",
+      "gloss": "상승하다 / 도보여행하다; <미> (물가 등을) 갑자기 올리다; (가격 등의) 인상",
+      "pos": "v",
+      "prefix": "The utility company decided to ",
+      "target": "hike",
+      "suffix": " electricity rates by fifteen percent.",
+      "swaps": [
+        "raise",
+        "increase"
+      ],
+      "ko": "전력 회사는 전기 요금을 15% 인상하기로 결정했다.",
+      "why": "“electricity rates by fifteen percent”\nhike는 주체가 금액을 올리는 타동사이다. raise와 increase는 상승시키는 행동 일반이며 hike는 흔히 갑작스럽거나 상당한 인상을 시사한다.",
+      "definition": "raise a price, rate, or amount",
+      "literal": "가격이나 비율 또는 양을 올리다",
+      "natural": "(가격을) 인상하다"
+    },
+    {
+      "id": "study-05828",
+      "section": "V501",
+      "word": "mount",
+      "gloss": "상승하다 / v. 1. (산·사다리를) 오르다, (말에) 올라타다; (포를) 앉히다 2. (물가 등이) 오르다; 얼굴이 상기되다 n. 산, 언덕",
+      "pos": "v",
+      "prefix": "Public pressure continued to ",
+      "target": "mount",
+      "suffix": " as the officials delayed their response for a third week.",
+      "swaps": [
+        "build",
+        "increase"
+      ],
+      "ko": "당국자의 답변이 3주째 지연되면서 시민의 압박은 계속 커졌다.",
+      "why": "“as the officials delayed their response for a third week”\nmount는 압력이나 긴장이 축적되는 자동사 뜻이다. build는 쌓임, increase는 정도나 양의 증가를 뜻한다.",
+      "definition": "build up or rise progressively",
+      "literal": "점진적으로 쌓이거나 상승하다",
+      "natural": "(압력 등이) 점점 커지다"
+    },
+    {
+      "id": "study-05829",
+      "section": "V501",
+      "word": "rise",
+      "gloss": "상승하다 / 오르다(to get up); 물가 등이 상승하다; 해나 달이 뜨다 — 자동사",
+      "pos": "v",
+      "prefix": "The river could ",
+      "target": "rise",
+      "suffix": " another meter if heavy rain continues.",
+      "swaps": [
+        "go up",
+        "increase by"
+      ],
+      "ko": "폭우가 계속되면 강 수위가 1미터 더 오를 수 있다.",
+      "why": "“another meter”\nrise는 수치·수준이 높아지는 자동사다. go up은 위로 올라감, increase by는 증가분을 명시한다. raise처럼 목적어를 직접 높이는 구조가 아니다.",
+      "definition": "become higher in level, amount, or value",
+      "literal": "수준·양·가치가 더 높아지다",
+      "natural": "상승하다"
+    },
+    {
+      "id": "study-05830",
+      "section": "V501",
+      "word": "skyrocket",
+      "gloss": "폭등하다 / 갑자기 높이 날아오르다; 급등하다",
+      "pos": "v",
+      "prefix": "Rental prices began to ",
+      "target": "skyrocket",
+      "suffix": " after demand for apartments greatly exceeded supply.",
+      "swaps": [
+        "soar",
+        "shoot up"
+      ],
+      "ko": "아파트 수요가 공급을 크게 웃돌자 임대료가 폭등하기 시작했다.",
+      "why": "“demand for apartments greatly exceeded supply”\n급격한 상승을 강조한다. soar는 높은 수준으로 크게 오름, shoot up은 갑작스럽게 치솟는 모양이다.",
+      "definition": "increase very rapidly to a much higher level",
+      "literal": "매우 빠르게 훨씬 높은 수준으로 증가하다",
+      "natural": "폭등하다"
+    },
+    {
+      "id": "study-05831",
+      "section": "V501",
+      "word": "surge",
+      "gloss": "폭등하다; 큰 파도; 감정 등의 격동; 급증(하다) / 급증[급등]하다; 급증, 급등; 쇄도 / vi. 1. 급등[급증]하다 2. (군중이) 갑자기 밀려들다; (감정이) 치밀어 오르다 n. 1. 급증, 급등(=increase); 서지(전압·전류의 급증) 2. 큰 파도, 놀; (군중의) 쇄도",
+      "pos": "v",
+      "prefix": "Requests for appointments began to ",
+      "target": "surge",
+      "suffix": " immediately after the clinic announced its free screening program.",
+      "swaps": [
+        "rise steeply",
+        "spike"
+      ],
+      "ko": "병원이 무료 검사 프로그램을 발표하자마자 예약 요청이 급증했다.",
+      "why": "“immediately after”\n짧은 시간에 큰 폭으로 늘어난다. rise steeply는 가파른 증가, spike는 특히 날카롭게 치솟는 상승을 강조한다.",
+      "definition": "rise suddenly and strongly in amount or level",
+      "literal": "양이나 수준이 갑자기 크게 증가하다",
+      "natural": "급증하다, 급등하다"
+    },
+    {
+      "id": "study-05833",
+      "section": "V501",
+      "word": "plummet",
+      "gloss": "추; 폭락하다 / (인기·물가 등이) 곤두박질치다(=plunge, take a nosedive); 급락, 폭락",
+      "pos": "v",
+      "prefix": "The approval rating began to ",
+      "target": "plummet",
+      "suffix": " after evidence of widespread fraud emerged.",
+      "swaps": [
+        "plunge",
+        "drop sharply"
+      ],
+      "ko": "광범위한 부정행위의 증거가 드러나자 지지율이 급락하기 시작했다.",
+      "why": "“evidence of widespread fraud emerged”\n갑작스럽고 심한 하락이다. plunge는 빠르게 떨어짐, drop sharply는 하락 폭을 강조한다.",
+      "definition": "fall suddenly and sharply",
+      "literal": "갑자기 가파르게 하락하다",
+      "natural": "폭락하다, 급락하다"
+    },
+    {
+      "id": "study-05834",
+      "section": "V501",
+      "word": "plunge",
+      "gloss": "폭락하다 / 떨어지다, 추락하다 / 뛰어들다; 던져넣다; 급락",
+      "pos": "v",
+      "prefix": "Consumer confidence may ",
+      "target": "plunge",
+      "suffix": " if widespread layoffs are announced.",
+      "swaps": [
+        "tumble",
+        "fall sharply"
+      ],
+      "ko": "대규모 해고가 발표되면 소비자 신뢰가 급락할 수 있다.",
+      "why": "“if widespread layoffs are announced”\nplunge는 큰 폭의 빠른 하락이다. tumble은 갑작스러운 추락, fall sharply는 방향과 정도를 명시한다. 조건과 가능성을 보존한다.",
+      "definition": "fall rapidly and steeply",
+      "literal": "빠르고 가파르게 떨어지다",
+      "natural": "급락하다"
+    },
+    {
+      "id": "study-05835",
+      "section": "V501",
+      "word": "nosedive",
+      "gloss": "급강하하다; 폭락하다",
+      "pos": "v",
+      "prefix": "The pilot watched the unpowered aircraft ",
+      "target": "nosedive",
+      "suffix": " toward the open field.",
+      "swaps": [
+        "dive steeply",
+        "pitch downward"
+      ],
+      "ko": "조종사는 동력을 잃은 항공기가 들판을 향해 급강하하는 것을 지켜보았다.",
+      "why": "“unpowered aircraft”\n기수를 아래로 향해 추락하는 동작이다. dive steeply는 가파른 하강, pitch downward는 기수가 아래로 기우는 방향을 강조한다.",
+      "definition": "descend steeply with the front pointing downward",
+      "literal": "앞부분을 아래로 향한 채 가파르게 하강하다",
+      "natural": "급강하하다"
+    },
+    {
+      "id": "study-05836",
+      "section": "V501",
+      "word": "increment",
+      "gloss": "증가분 / 증가(량), 증대, 증액; 이익",
+      "pos": "n",
+      "prefix": "The salary rose by a fixed ",
+      "target": "increment",
+      "suffix": " of fifty dollars each month.",
+      "swaps": [
+        "increase",
+        "additional amount"
+      ],
+      "ko": "급여는 매달 50달러의 일정한 증가분만큼 올랐다.",
+      "why": "“of fifty dollars each month”\n늘어난 양을 뜻한다. increase는 증가 일반 및 증가량, additional amount는 새로 더해진 양이다.",
+      "definition": "the amount by which a value increases",
+      "literal": "어떤 값이 증가하는 양",
+      "natural": "증가분"
+    },
+    {
+      "id": "study-05837",
+      "section": "V501",
+      "word": "incriminate",
+      "gloss": "고소하다; -에게 죄를 씌우다; 비난하다 / vt. 1. 죄를 뒤집어씌우다, ~이 유죄인 것처럼 보이게 하다 2. (~의) 원인으로 간주하다",
+      "pos": "v",
+      "prefix": "The altered records appeared to ",
+      "target": "incriminate",
+      "suffix": " the clerk, though the investigators later found they had been forged.",
+      "swaps": [
+        "implicate",
+        "cast suspicion on"
+      ],
+      "ko": "변조된 기록은 직원을 범죄에 연루시키는 듯했지만 수사관들은 나중에 위조되었음을 알아냈다.",
+      "why": "“the investigators later found they had been forged”\n혐의가 있다는 인상을 주는 것이지 실제 유죄 확정이 아니다. implicate는 연루시키다, cast suspicion on은 의심을 향하게 한다.",
+      "definition": "make someone appear guilty of an offense",
+      "literal": "누군가가 범죄에 대해 유죄인 것처럼 보이게 하다",
+      "natural": "혐의를 받게 하다"
+    },
+    {
+      "id": "study-05838",
+      "section": "V501",
+      "word": "irrefutable",
+      "gloss": "명백한 / 반박할 수 없는",
+      "pos": "adj",
+      "prefix": "The witness provided ",
+      "target": "irrefutable",
+      "suffix": " proof of the accident’s timing: a video with an independently verified timestamp.",
+      "swaps": [
+        "indisputable",
+        "conclusive"
+      ],
+      "ko": "목격자는 독립적으로 시간 표시가 확인된 영상이라는 사고 시각의 반박할 수 없는 증거를 제공했다.",
+      "why": "“independently verified timestamp”\n증거에 반박이나 부인이 성립할 수 없다는 강한 확실성이다. indisputable은 논쟁 불가능, conclusive는 결정적임을 강조한다.",
+      "definition": "impossible to deny or prove false",
+      "literal": "부인하거나 거짓임을 입증할 수 없는",
+      "natural": "반박할 수 없는"
+    },
+    {
+      "id": "study-05840",
+      "section": "V501",
+      "word": "information superhighway",
+      "gloss": "초고속 정보통신망; 정보 고속도로",
+      "pos": "n",
+      "prefix": "The library joined the ",
+      "target": "information superhighway",
+      "suffix": " by providing users with high-speed online access to digital archives.",
+      "swaps": [
+        "internet",
+        "digital information network"
+      ],
+      "ko": "도서관은 이용자들에게 디지털 기록에 대한 고속 온라인 접근을 제공하여 초고속 정보통신망에 합류했다.",
+      "why": "“high-speed online access”\n정보를 빠르게 전달하는 전자 통신망을 비유한다. internet은 구체적인 인터넷, digital information network는 디지털 정보망 일반이다.",
+      "definition": "a large electronic network for rapid information transmission",
+      "literal": "정보의 빠른 전송을 위한 광범위한 전자망",
+      "natural": "초고속 정보통신망"
+    },
+    {
+      "id": "study-05841",
+      "section": "V501",
+      "word": "injunction",
+      "gloss": "법원의 금지명령; 명령",
+      "pos": "n",
+      "prefix": "The court issued an ",
+      "target": "injunction",
+      "suffix": " temporarily barring demolition of the historic building while the case was pending.",
+      "swaps": [
+        "interim order",
+        "official judicial order"
+      ],
+      "ko": "법원은 사건이 진행 중인 동안 역사적 건물 철거를 잠정적으로 금지하는 명령을 내렸다.",
+      "why": "“while the case was pending”\n법원이 특정 행위를 막는 조치다. interim order는 재판 중 잠정 명령, official judicial order는 법원 명령 일반이며 temporarily barring 이하가 금지 범위를 특정한다.",
+      "definition": "a court order requiring or forbidding a specified action",
+      "literal": "특정 행동을 하거나 하지 못하도록 하는 법원 명령",
+      "natural": "법원의 금지명령"
+    },
+    {
+      "id": "study-05844",
+      "section": "V501",
+      "word": "insurance policy",
+      "gloss": "보험증서",
+      "pos": "n",
+      "prefix": "She checked her ",
+      "target": "insurance policy",
+      "suffix": " to find out whether storm damage was covered.",
+      "swaps": [
+        "insurance contract",
+        "coverage agreement"
+      ],
+      "ko": "그녀는 폭풍 피해가 보장되는지 알아보기 위해 보험증서를 확인했다.",
+      "why": "“whether storm damage was covered”\n보장 범위와 조건을 규정한 계약서다. insurance contract는 계약관계, coverage agreement는 보장 내용에 초점이 있다.",
+      "definition": "a written contract specifying insurance coverage and terms",
+      "literal": "보험 보장과 조건을 정한 서면 계약",
+      "natural": "보험증서, 보험계약"
+    },
+    {
+      "id": "study-05847",
+      "section": "V501",
+      "word": "ineligible",
+      "gloss": "부적격의",
+      "pos": "adj",
+      "prefix": "Applicants under eighteen were ",
+      "target": "ineligible",
+      "suffix": " for the grant under the program’s age requirements.",
+      "swaps": [
+        "disqualified",
+        "not qualified"
+      ],
+      "ko": "18세 미만 지원자는 프로그램의 연령 요건에 따라 보조금 수급 자격이 없었다.",
+      "why": "“age requirements”\n해당 요건을 충족하지 못했다. disqualified는 제한에 의해 자격이 없다는 결과, not qualified는 자격 부족을 풀어 쓴 말이다.",
+      "definition": "not meeting the requirements for participation or receipt",
+      "literal": "참가하거나 받을 수 있는 요건을 충족하지 못한",
+      "natural": "부적격인"
+    },
+    {
+      "id": "study-05848",
+      "section": "V501",
+      "word": "inexplicable",
+      "gloss": "설명할 수 없는; 불가해한",
+      "pos": "adj",
+      "prefix": "The error remained ",
+      "target": "inexplicable",
+      "suffix": " despite repeated tests and a detailed review of the software.",
+      "swaps": [
+        "unaccountable",
+        "unexplained"
+      ],
+      "ko": "반복 시험과 소프트웨어 상세 검토에도 오류는 설명되지 않은 채 남아 있었다.",
+      "why": "“despite repeated tests”\n원인이나 사정을 설명하기 어렵다. unaccountable은 이유를 설명할 수 없음, unexplained는 아직 설명되지 않은 상태로 불가능까지 단정하지는 않는다.",
+      "definition": "impossible or extremely difficult to explain",
+      "literal": "설명하는 것이 불가능하거나 극도로 어려운",
+      "natural": "불가해한"
+    },
+    {
+      "id": "study-08790",
+      "section": "V601",
+      "word": "expository",
+      "gloss": "설명의; 해설의",
+      "pos": "adj",
+      "prefix": "The textbook uses an ",
+      "target": "expository",
+      "suffix": " style to make complex scientific concepts accessible to beginners.",
+      "swaps": [
+        "explanatory",
+        "informative"
+      ],
+      "ko": "이 교과서는 복잡한 과학 개념을 초심자가 이해할 수 있게 해설하는 문체를 사용한다.",
+      "why": "“make complex scientific concepts accessible”\n정보를 설명하는 목적이다. explanatory는 풀이, informative는 정보를 제공하는 기능을 강조한다.",
+      "definition": "intended to explain or present information clearly",
+      "literal": "정보를 명확히 설명하거나 제시하려는",
+      "natural": "설명의, 해설의"
+    },
+    {
+      "id": "study-08791",
+      "section": "V601",
+      "word": "expressly",
+      "gloss": "분명히; 명백히; 일부러 / 특별히",
+      "pos": "adv",
+      "prefix": "The room was designed ",
+      "target": "expressly",
+      "suffix": " for children with sensory sensitivities.",
+      "swaps": [
+        "specifically",
+        "deliberately"
+      ],
+      "ko": "그 공간은 감각에 민감한 아이들을 특별히 고려해 설계되었다.",
+      "why": "“for children with sensory sensitivities”\n특정 목적을 위해 의도적으로 고안됨을 나타낸다. specifically는 대상·목적의 특정, deliberately는 의도적 행동에 초점이 있다.",
+      "definition": "with a definite and stated purpose",
+      "literal": "명확하고 특정한 목적을 가지고",
+      "natural": "특별히, 명시적으로"
+    },
+    {
+      "id": "study-08792",
+      "section": "V601",
+      "word": "extortionist",
+      "gloss": "착취자",
+      "pos": "n",
+      "prefix": "The ",
+      "target": "extortionist",
+      "suffix": " demanded a payment and threatened to reveal the victim’s private correspondence otherwise.",
+      "swaps": [
+        "blackmailer",
+        "person demanding money by threats"
+      ],
+      "ko": "갈취범은 돈을 지급하지 않으면 피해자의 사적 서신을 공개하겠다고 위협했다.",
+      "why": "“threatened to reveal the victim’s private correspondence”\n위협으로 돈을 빼앗는 사람이다. blackmailer는 비밀 폭로 협박으로 돈을 요구하는 사람, person demanding money by threats는 위협에 의한 갈취 행위를 풀어 쓴 말이다.",
+      "definition": "a person who obtains money from another by threatening them",
+      "literal": "다른 사람을 위협해 돈을 뜯어내는 사람",
+      "natural": "갈취자, 공갈범"
+    },
+    {
+      "id": "study-08793",
+      "section": "V601",
+      "word": "facsimile",
+      "gloss": "복사; 모사 / (원본 그대로의) 복사, 모사전송; 팩스",
+      "pos": "n",
+      "prefix": "The museum displayed a ",
+      "target": "facsimile",
+      "suffix": " of the fragile manuscript while keeping the original in secure storage.",
+      "swaps": [
+        "faithful copy",
+        "precise reproduction"
+      ],
+      "ko": "박물관은 취약한 필사본 원본을 안전하게 보관하면서 정확한 복제본을 전시했다.",
+      "why": "“keeping the original in secure storage”\n원본의 충실한 복제품이다. faithful copy는 원본에 충실한 복사, precise reproduction은 정확한 재현을 강조한다.",
+      "definition": "an exact reproduction of an original",
+      "literal": "원본을 정확히 복제한 것",
+      "natural": "복제본, 모사본"
+    },
+    {
+      "id": "study-08795",
+      "section": "V601",
+      "word": "faded",
+      "gloss": "시든; 쇠퇴한",
+      "pos": "adj",
+      "prefix": "The once-vivid cotton curtains looked ",
+      "target": "faded",
+      "suffix": " after years of exposure to direct sunlight.",
+      "swaps": [
+        "washed-out",
+        "discolored"
+      ],
+      "ko": "한때 선명했던 면 커튼은 수년간 직사광선에 노출되어 빛이 바랜 것처럼 보였다.",
+      "why": "“years of exposure to direct sunlight”\n원래 색의 선명함이 줄었다. washed-out은 색이 빠져 희미함, discolored은 원래 빛깔이 변했음을 강조한다.",
+      "definition": "having lost brightness or freshness of color",
+      "literal": "색의 선명함이나 생생함을 잃은",
+      "natural": "빛바랜, 시든"
+    },
+    {
+      "id": "study-08797",
+      "section": "V601",
+      "word": "fancied",
+      "gloss": "공상의; 가공의(fanciful)",
+      "pos": "adj",
+      "prefix": "The child hid under the blanket to escape the ",
+      "target": "fancied",
+      "suffix": " monster that appeared only in his imagination.",
+      "swaps": [
+        "imaginary",
+        "imagined"
+      ],
+      "ko": "그 아이는 상상 속에서만 나타나는 가상의 괴물을 피하려 이불 아래에 숨었다.",
+      "why": "“only in his imagination”\n실재하지 않고 마음속에서 만들어진 대상이다. imaginary는 가상성, imagined는 상상에 의해 만들어짐을 강조한다.",
+      "definition": "existing in the imagination rather than in reality",
+      "literal": "실제가 아니라 상상 속에 존재하는",
+      "natural": "공상의, 가공의"
+    },
+    {
+      "id": "study-08798",
+      "section": "V601",
+      "word": "fancier",
+      "gloss": "동식물 애호가; 사육가 / 애호가, 공상가; (품종 개량을 하는) 사육자",
+      "pos": "n",
+      "prefix": "As a pigeon ",
+      "target": "fancier",
+      "suffix": ", he carefully studied the characteristics of different breeds.",
+      "swaps": [
+        "enthusiast",
+        "hobbyist"
+      ],
+      "ko": "비둘기 애호가인 그는 다양한 품종의 특성을 세심하게 연구했다.",
+      "why": "“characteristics of different breeds”\n특정 대상에 깊은 관심을 가진 사람이다. enthusiast는 열렬한 애호가, hobbyist는 취미로 즐기는 사람에 초점이 있다.",
+      "definition": "a person with a strong interest in something, such as a breed of animal",
+      "literal": "특정 동물 품종 등 무엇에 강한 관심을 가진 사람",
+      "natural": "애호가, 사육 애호가"
+    },
+    {
+      "id": "study-08799",
+      "section": "V601",
+      "word": "fanfare",
+      "gloss": "팡파르; 요란스러운 과시",
+      "pos": "n",
+      "prefix": "The small project was launched with great ",
+      "target": "fanfare",
+      "suffix": ", including banners, speeches, and a televised ceremony.",
+      "swaps": [
+        "publicity",
+        "ceremonial display"
+      ],
+      "ko": "작은 프로젝트가 현수막, 연설, TV 중계 행사까지 포함해 떠들썩하게 출범했다.",
+      "why": "“banners, speeches, and a televised ceremony”\n행사를 주목받게 하려는 요란한 표시다. publicity는 홍보와 관심, ceremonial display는 의식적인 과시를 강조한다.",
+      "definition": "a conspicuous or showy display accompanying an event",
+      "literal": "행사에 수반하는 눈에 띄거나 과시적인 표시",
+      "natural": "떠들썩한 과시"
+    },
+    {
+      "id": "study-08800",
+      "section": "V601",
+      "word": "fang",
+      "gloss": "송곳니; 독사의 독 이빨",
+      "pos": "n",
+      "prefix": "The biologist examined a single ",
+      "target": "fang",
+      "suffix": " of the viper and its channel for delivering venom.",
+      "swaps": [
+        "venom-delivering tooth",
+        "specialized venom tooth"
+      ],
+      "ko": "생물학자는 독사의 독니 하나와 독을 전달하는 통로를 검사했다.",
+      "why": "“channel for delivering venom”\n독을 주입하는 기능을 가진 특수한 이빨이다. venom-delivering tooth와 specialized venom tooth는 기능과 구조를 각각 명시한다.",
+      "definition": "a sharp specialized tooth through which a venomous snake delivers venom",
+      "literal": "독사가 독을 전달하는 뾰족하고 특화된 이빨",
+      "natural": "독니"
+    },
+    {
+      "id": "study-08801",
+      "section": "V601",
+      "word": "farce",
+      "gloss": "광대극; 익살극; 웃음거리",
+      "pos": "n",
+      "prefix": "The theatre staged a ",
+      "target": "farce",
+      "suffix": " in which mistaken identities and absurd coincidences drove the comedy.",
+      "swaps": [
+        "broad comedy",
+        "absurd comedy"
+      ],
+      "ko": "극장은 신원 착각과 터무니없는 우연이 웃음을 만드는 익살극을 공연했다.",
+      "why": "“mistaken identities and absurd coincidences”\n과장된 우연과 상황으로 웃기는 극이다. broad comedy는 과장된 희극성, absurd comedy는 터무니없는 상황을 강조한다.",
+      "definition": "a comic play based on exaggerated and improbable situations",
+      "literal": "과장되고 개연성 낮은 상황에 바탕을 둔 희극",
+      "natural": "익살극, 소극"
+    },
+    {
+      "id": "study-08802",
+      "section": "V601",
+      "word": "farrago",
+      "gloss": "뒤섞어 놓은 것; 잡동사니(mixture); 잡동사니; 뒤죽박죽",
+      "pos": "n",
+      "prefix": "The report presented a ",
+      "target": "farrago",
+      "suffix": " of rumors, irrelevant statistics, and unsupported conclusions.",
+      "swaps": [
+        "miscellany",
+        "jumble"
+      ],
+      "ko": "그 보고서는 소문, 무관한 통계, 근거 없는 결론이 뒤죽박죽 섞인 것이었다.",
+      "why": "“rumors, irrelevant statistics, and unsupported conclusions”\n정돈되지 않은 이종 항목의 혼합이다. miscellany는 다양한 것의 집합, jumble은 질서 없이 섞임을 강조한다.",
+      "definition": "a confused mixture of different and often unrelated things",
+      "literal": "서로 다르고 흔히 관련 없는 것들이 뒤섞인 모음",
+      "natural": "뒤죽박죽, 잡동사니"
+    },
+    {
+      "id": "study-08803",
+      "section": "V601",
+      "word": "fastidiousness",
+      "gloss": "꼼꼼함; 까다로움",
+      "pos": "n",
+      "prefix": "Her ",
+      "target": "fastidiousness",
+      "suffix": " about typography meant that every misplaced comma delayed publication.",
+      "swaps": [
+        "meticulousness",
+        "exacting care"
+      ],
+      "ko": "활자 배치에 대한 그녀의 까다로움 때문에 쉼표 하나가 잘못된 경우에도 출판이 늦어졌다.",
+      "why": "“every misplaced comma delayed publication”\n작은 세부 사항도 놓치려 하지 않는 태도다. meticulousness는 세심함, exacting care는 높은 기준을 적용하는 주의 깊음을 강조한다.",
+      "definition": "excessive or painstaking attention to detail and standards",
+      "literal": "세부 사항과 기준에 지나치거나 정성스럽게 주의함",
+      "natural": "꼼꼼함, 까다로움"
+    },
+    {
+      "id": "study-08804",
+      "section": "V601",
+      "word": "fatalism",
+      "gloss": "숙명론 / 운명론; 체념",
+      "pos": "n",
+      "prefix": "The novel contrasts human agency with ",
+      "target": "fatalism",
+      "suffix": ", the belief that no decision can alter the future.",
+      "swaps": [
+        "belief in fixed fate",
+        "doctrine of inevitability"
+      ],
+      "ko": "소설은 인간의 행위 능력과 어떤 결정도 미래를 바꿀 수 없다는 숙명론을 대조한다.",
+      "why": "“no decision can alter the future”\n인간의 선택이 결과를 바꿀 수 없다는 관점이다. belief in fixed fate는 정해진 운명, doctrine of inevitability는 피할 수 없다는 교리를 강조한다.",
+      "definition": "the belief that events are fixed in advance and cannot be changed by human action",
+      "literal": "사건이 미리 정해져 인간 행동으로 변경할 수 없다는 믿음",
+      "natural": "숙명론, 운명론"
+    },
+    {
+      "id": "study-08805",
+      "section": "V601",
+      "word": "fatalist",
+      "gloss": "숙명론자",
+      "pos": "n",
+      "prefix": "He spoke like a ",
+      "target": "fatalist",
+      "suffix": ", saying that no effort of his could change what was destined to happen.",
+      "swaps": [
+        "believer in fixed fate",
+        "person resigned to fate"
+      ],
+      "ko": "그는 아무리 노력해도 예정된 사건을 바꿀 수 없다고 말하며 숙명론자처럼 행동했다.",
+      "why": "“no effort of his could change”\n노력으로 운명을 바꿀 수 없다고 믿는다. believer in fixed fate는 믿음, person resigned to fate는 체념하는 태도를 강조한다.",
+      "definition": "a person who accepts events as inevitable because fate cannot be changed",
+      "literal": "운명을 바꿀 수 없어 사건을 불가피하다고 받아들이는 사람",
+      "natural": "숙명론자"
+    },
+    {
+      "id": "study-08806",
+      "section": "V601",
+      "word": "fatuity",
+      "gloss": "어리석음; 우둔함",
+      "pos": "n",
+      "prefix": "The committee recognized the ",
+      "target": "fatuity",
+      "suffix": " of spending its entire budget on an untested device.",
+      "swaps": [
+        "folly",
+        "absurdity"
+      ],
+      "ko": "위원회는 예산 전부를 검증되지 않은 장치에 쓰는 것이 어리석다고 인식했다.",
+      "why": "“entire budget on an untested device”\n판단이 매우 어리석다는 평가이다. folly는 어리석음, absurdity는 이치에 맞지 않음을 강조한다.",
+      "definition": "an act or idea displaying extreme foolishness",
+      "literal": "극심한 어리석음을 보이는 행동이나 생각",
+      "natural": "어리석음"
+    },
+    {
+      "id": "study-08807",
+      "section": "V601",
+      "word": "faucet",
+      "gloss": "수도꼭지(모양의 주둥이)",
+      "pos": "n",
+      "prefix": "The plumber replaced the kitchen ",
+      "target": "faucet",
+      "suffix": " because water continued dripping even when it was shut.",
+      "swaps": [
+        "tap",
+        "water outlet"
+      ],
+      "ko": "배관공은 잠근 상태에서도 물이 계속 떨어져 주방 수도꼭지를 교체했다.",
+      "why": "“water continued dripping even when it was shut”\n액체의 흐름을 여닫는 장치다. tap은 수도꼭지의 일반 명칭, water outlet은 물이 나오는 출구 기능을 강조한다.",
+      "definition": "a fitting that controls the flow of water or another liquid",
+      "literal": "물이나 다른 액체의 흐름을 조절하는 장치",
+      "natural": "수도꼭지"
+    },
+    {
+      "id": "study-08809",
+      "section": "V601",
+      "word": "feed",
+      "gloss": "음식(모이, 먹이, 연료 등)을 주다; 먹이·음식·젖을 먹이다; 부양하다; 가축의 먹이; 사료; (구어) 식사 / 1. 먹이를 주다, 부양하다, 양육하다; 먹이를 먹다, ~을 먹이로 하다[on]; 연료 등을 공급하다 2. 즐겁게 하다, 만족시키다(=gratify)",
+      "pos": "v",
+      "prefix": "The sensor will ",
+      "target": "feed",
+      "suffix": " readings into the central computer every second.",
+      "swaps": [
+        "send",
+        "stream"
+      ],
+      "ko": "센서는 매초 측정값을 중앙 컴퓨터에 공급할 것이다.",
+      "why": "“readings into the central computer”\n자료를 시스템 안으로 계속 공급한다. send는 전달, stream은 지속적으로 흐르게 하는 전송에 초점이 있다. 먹이를 주는 뜻에서 확장된 용례다.",
+      "definition": "supply something to a system or process",
+      "literal": "시스템이나 과정에 무엇을 공급하다",
+      "natural": "공급하다, 투입하다"
+    },
+    {
+      "id": "study-08810",
+      "section": "V601",
+      "word": "ferocity",
+      "gloss": "잔인; 사나움",
+      "pos": "n",
+      "prefix": "The storm’s ",
+      "target": "ferocity",
+      "suffix": " startled even experienced sailors, who quickly reduced the sails.",
+      "swaps": [
+        "fierceness",
+        "violence"
+      ],
+      "ko": "폭풍의 맹렬함은 숙련된 선원조차 놀라게 하여 서둘러 돛을 줄이게 했다.",
+      "why": "“even experienced sailors”\n자연 현상의 거칠고 격렬한 강도이다. fierceness는 사나움, violence는 거센 물리적 힘을 강조한다.",
+      "definition": "the quality of being extremely fierce or violent",
+      "literal": "극도로 사납거나 격렬한 성격",
+      "natural": "사나움, 맹렬함"
+    },
+    {
+      "id": "study-08811",
+      "section": "V601",
+      "word": "ferret",
+      "gloss": "흰담비; 끈질기게 찾아내다",
+      "pos": "v",
+      "prefix": "The reporter spent months trying to ",
+      "target": "ferret out",
+      "suffix": " the hidden source of the funds.",
+      "swaps": [
+        "track down",
+        "uncover"
+      ],
+      "ko": "기자는 숨겨진 자금 출처를 샅샅이 찾아내려고 몇 달을 보냈다.",
+      "why": "“spent months trying”\n끈질기게 조사하여 발견하는 ferret out 구조다. track down은 추적 끝에 찾음, uncover는 숨겨진 것을 드러냄을 강조한다.",
+      "definition": "discover something through persistent and careful investigation",
+      "literal": "끈질기고 세심한 조사로 무엇을 발견하다",
+      "natural": "샅샅이 찾아내다"
+    },
+    {
+      "id": "study-08812",
+      "section": "V601",
+      "word": "festive",
+      "gloss": "축제 같은; 축제의; 축하하는",
+      "pos": "adj",
+      "prefix": "Lights and colorful decorations gave the hall a ",
+      "target": "festive",
+      "suffix": " atmosphere before the ceremony began.",
+      "swaps": [
+        "celebratory",
+        "joyful"
+      ],
+      "ko": "행사가 시작되기 전 조명과 화려한 장식이 홀에 축하 분위기를 만들었다.",
+      "why": "“Lights and colorful decorations”\n축하하고 즐기는 분위기다. celebratory는 축하의 목적, joyful은 즐거운 정서를 강조한다.",
+      "definition": "cheerful and appropriate for a celebration",
+      "literal": "즐겁고 축하 행사에 어울리는",
+      "natural": "축제의, 축하 분위기의"
+    },
+    {
+      "id": "study-08813",
+      "section": "V601",
+      "word": "fete",
+      "gloss": "축제; 모금목적으로 직접 만든 물건을 파는 정원 잔치",
+      "pos": "n",
+      "prefix": "The school held its summer ",
+      "target": "fete",
+      "suffix": " in the garden, with games and stalls selling homemade cakes.",
+      "swaps": [
+        "fair",
+        "celebration"
+      ],
+      "ko": "학교는 정원에서 게임과 직접 만든 케이크 판매 부스가 있는 여름 축제를 열었다.",
+      "why": "“games and stalls selling homemade cakes”\n놀이와 판매 등을 포함한 축제이다. fair는 부스를 포함한 행사, celebration은 축하 행사 일반이다.",
+      "definition": "a celebration or organized outdoor party",
+      "literal": "축하 행사 또는 계획된 야외 잔치",
+      "natural": "축제, 잔치"
+    },
+    {
+      "id": "study-08814",
+      "section": "V601",
+      "word": "fetish",
+      "gloss": "맹목적 숭배물; 집착; 미신의 대상; (이성이나 유명인을) 맹목적으로 좋아하는 것",
+      "pos": "n",
+      "prefix": "The manager had developed a ",
+      "target": "fetish",
+      "suffix": " for numerical targets, ignoring important achievements that could not be counted.",
+      "swaps": [
+        "fixation",
+        "obsession"
+      ],
+      "ko": "관리자는 수치 목표에 맹목적으로 집착하여 수량화할 수 없는 중요한 성과를 무시했다.",
+      "why": "“ignoring important achievements that could not be counted”\n특정 대상에 지나치게 매달리는 비유적 의미이다. fixation은 고착된 관심, obsession은 강박적 집착을 강조한다.",
+      "definition": "an excessive or irrational devotion to a thing or activity",
+      "literal": "어떤 사물이나 활동에 대한 과도하거나 비합리적인 집착",
+      "natural": "맹목적 집착"
+    },
+    {
+      "id": "final-word:850000595",
+      "section": "APPENDIX",
+      "word": "prevaricate",
+      "gloss": "얼버무리다",
+      "pos": "v",
+      "prefix": "Asked whether he had approved the fraudulent invoices, the official continued to ",
+      "target": "prevaricate",
+      "suffix": " rather than give a clear answer.",
+      "swaps": [
+        "equivocate",
+        "evade the question"
+      ],
+      "ko": "조작 청구서를 승인했느냐는 질문에 공무원은 명확히 답하기보다는 계속 얼버무렸다.",
+      "why": "“rather than give a clear answer”\n진실을 숨기려고 분명한 답을 피한다. equivocate는 애매한 말을 함, evade the question은 질문에 직접 답하지 않음을 강조한다.",
+      "definition": "speak evasively to avoid revealing the truth",
+      "literal": "진실을 드러내지 않기 위해 회피적으로 말하다",
+      "natural": "얼버무리다"
+    },
+    {
+      "id": "final-word:850000596",
+      "section": "APPENDIX",
+      "word": "primordial",
+      "gloss": "원시의",
+      "pos": "adj",
+      "prefix": "Scientists study ",
+      "target": "primordial",
+      "suffix": " matter to learn what the universe was like soon after its formation.",
+      "swaps": [
+        "primeval",
+        "original"
+      ],
+      "ko": "과학자들은 우주 형성 직후의 모습을 알아보기 위해 태초의 물질을 연구한다.",
+      "why": "“soon after its formation”\n형성의 극초기라는 시점이다. primeval은 아주 오랜 초기, original은 처음부터 존재했던 상태에 초점을 둔다.",
+      "definition": "existing from the earliest stage of development",
+      "literal": "발달의 가장 초기 단계부터 존재하는",
+      "natural": "원시의, 태초의"
+    },
+    {
+      "id": "final-word:850000597",
+      "section": "APPENDIX",
+      "word": "pristine",
+      "gloss": "원래 그대로의",
+      "pos": "adj",
+      "prefix": "The expedition found this ",
+      "target": "pristine",
+      "suffix": " lake with water so clear that its rocky bottom was visible.",
+      "swaps": [
+        "unspoiled",
+        "unpolluted"
+      ],
+      "ko": "탐사대는 바닥의 바위까지 보일 만큼 물이 맑고 오염되지 않은 호수를 발견했다.",
+      "why": "“water so clear”\n오염이나 훼손이 없이 깨끗한 상태다. unspoiled은 훼손되지 않음, unpolluted는 오염되지 않음에 초점을 둔다.",
+      "definition": "in an exceptionally clean or undamaged condition",
+      "literal": "매우 깨끗하거나 손상되지 않은 상태의",
+      "natural": "원래 그대로의, 오염되지 않은"
+    },
+    {
+      "id": "final-word:850000598",
+      "section": "APPENDIX",
+      "word": "probity",
+      "gloss": "정직, 청렴",
+      "pos": "n",
+      "prefix": "The board trusted her ",
+      "target": "probity",
+      "suffix": " because she had consistently refused gifts that might compromise her judgment.",
+      "swaps": [
+        "integrity",
+        "moral uprightness"
+      ],
+      "ko": "이사회는 그녀가 판단에 영향을 줄 수 있는 선물을 일관되게 거절해 왔기에 그녀의 청렴성을 신뢰했다.",
+      "why": "“consistently refused gifts”\n부정한 이익에 흔들리지 않는 정직함이다. integrity는 원칙을 지키는 인격, moral uprightness는 도덕적 올바름을 강조한다.",
+      "definition": "complete honesty and adherence to strong moral principles",
+      "literal": "철저한 정직함과 강한 도덕 원칙의 준수",
+      "natural": "청렴, 정직"
+    },
+    {
+      "id": "final-word:850000600",
+      "section": "APPENDIX",
+      "word": "prodigal",
+      "gloss": "낭비하는, 방탕한",
+      "pos": "adj",
+      "prefix": "The company’s ",
+      "target": "prodigal",
+      "suffix": " spending on luxury offices depleted funds needed for research.",
+      "swaps": [
+        "extravagant",
+        "wasteful"
+      ],
+      "ko": "기업이 호화로운 사무실에 낭비하듯 돈을 써 연구에 필요한 자금이 고갈되었다.",
+      "why": "“depleted funds needed for research”\n필요 이상의 낭비를 비판하는 뜻이다. extravagant는 지나치게 사치스러움, wasteful은 자원의 낭비를 강조한다.",
+      "definition": "wastefully extravagant in spending or consumption",
+      "literal": "지출이나 소비에서 지나치게 낭비하는",
+      "natural": "낭비하는, 방탕한"
+    },
+    {
+      "id": "final-word:850000601",
+      "section": "APPENDIX",
+      "word": "profound",
+      "gloss": "심오한",
+      "pos": "adj",
+      "prefix": "The historian’s ",
+      "target": "profound",
+      "suffix": " analysis revealed assumptions that earlier scholars had never questioned.",
+      "swaps": [
+        "insightful",
+        "penetrating"
+      ],
+      "ko": "역사학자의 심오한 분석은 앞선 학자들이 의문을 제기하지 않았던 전제들을 드러냈다.",
+      "why": "“assumptions that earlier scholars had never questioned”\n표면을 넘어 깊이 이해하는 뜻이다. insightful은 통찰력, penetrating은 핵심까지 꿰뚫는 분석력을 강조한다.",
+      "definition": "showing unusually deep thought or understanding",
+      "literal": "비상하게 깊은 사고나 이해를 보여 주는",
+      "natural": "심오한"
+    },
+    {
+      "id": "final-word:850000602",
+      "section": "APPENDIX",
+      "word": "prohibitive",
+      "gloss": "(가격 등이) 엄두도 못 낼 정도의",
+      "pos": "adj",
+      "prefix": "The installation cost was ",
+      "target": "prohibitive",
+      "suffix": " for most small businesses, so few adopted the technology.",
+      "swaps": [
+        "unaffordable",
+        "excessively high"
+      ],
+      "ko": "설치 비용은 대부분 소기업이 감당하기 어려울 정도로 높았기 때문에 기술을 도입한 곳이 거의 없었다.",
+      "why": "“so few adopted the technology”\n비용이 실행을 가로막을 정도로 높다. unaffordable은 감당할 수 없음, excessively high는 과도한 가격에 초점을 둔다.",
+      "definition": "so high in cost that it discourages or prevents an activity",
+      "literal": "비용이 너무 높아서 활동을 단념시키거나 막는",
+      "natural": "비용이 엄두도 못 낼 정도의"
+    },
+    {
+      "id": "final-word:850000603",
+      "section": "APPENDIX",
+      "word": "proliferate",
+      "gloss": "급증하다",
+      "pos": "v",
+      "prefix": "Unregulated advertisements began to ",
+      "target": "proliferate",
+      "suffix": " across the new social platform.",
+      "swaps": [
+        "multiply rapidly",
+        "spread quickly"
+      ],
+      "ko": "규제되지 않은 광고가 새 소셜 플랫폼 전반에 빠르게 늘어나기 시작했다.",
+      "why": "“across the new social platform”\n많아지고 퍼지는 방향이다. multiply rapidly는 수의 급증, spread quickly는 여러 곳으로 퍼지는 속도를 강조한다.",
+      "definition": "increase rapidly in number or amount",
+      "literal": "수나 양이 빠르게 증가하다",
+      "natural": "급증하다, 번식하다"
+    },
+    {
+      "id": "final-word:850000604",
+      "section": "APPENDIX",
+      "word": "propensity",
+      "gloss": "성향",
+      "pos": "n",
+      "prefix": "He displayed his ",
+      "target": "propensity",
+      "suffix": " to postpone difficult decisions until the last possible moment.",
+      "swaps": [
+        "tendency",
+        "inclination"
+      ],
+      "ko": "그는 어려운 결정을 가능한 마지막 순간까지 미루는 성향이 있었다.",
+      "why": "“to postpone difficult decisions”\n반복 행동 쪽으로 기우는 성향이다. tendency는 행동 경향, inclination은 개인적 성향이나 마음의 기울어짐을 강조한다.",
+      "definition": "a tendency to think or behave in a particular way",
+      "literal": "특정 방식으로 생각하거나 행동하려는 경향",
+      "natural": "성향"
+    },
+    {
+      "id": "final-word:850000605",
+      "section": "APPENDIX",
+      "word": "propitiate",
+      "gloss": "달래다",
+      "pos": "v",
+      "prefix": "The manager tried to ",
+      "target": "propitiate",
+      "suffix": " the angry customers by offering a sincere apology and compensation.",
+      "swaps": [
+        "appease",
+        "placate"
+      ],
+      "ko": "관리자는 진심 어린 사과와 보상을 제시하여 화난 고객을 달래려고 했다.",
+      "why": "“offering a sincere apology and compensation”\n화나 적대를 누그러뜨리려는 행동이다. appease는 불만을 만족시켜 달램, placate는 화를 가라앉히는 데 초점을 둔다.",
+      "definition": "win someone’s favor or calm their anger by an accommodating act",
+      "literal": "상대에 맞추는 행위로 환심을 얻거나 화를 누그러뜨리다",
+      "natural": "달래다, 환심을 사다"
+    },
+    {
+      "id": "final-word:850000606",
+      "section": "APPENDIX",
+      "word": "propriety",
+      "gloss": "적절함",
+      "pos": "n",
+      "prefix": "The panel questioned the ",
+      "target": "propriety",
+      "suffix": " of accepting expensive gifts from companies bidding for the contract.",
+      "swaps": [
+        "appropriateness",
+        "ethical acceptability"
+      ],
+      "ko": "위원회는 계약 입찰 기업으로부터 값비싼 선물을 받는 일이 적절한지 의문을 제기했다.",
+      "why": "“accepting expensive gifts from companies bidding”\n행동이 관례·윤리적으로 적합한지를 평가한다. appropriateness는 적합성 일반, ethical acceptability는 이 사안의 윤리적 수용 가능성을 강조한다.",
+      "definition": "conduct that conforms to accepted standards of behavior",
+      "literal": "인정된 행동 기준에 부합하는 태도",
+      "natural": "적절함, 예의"
+    },
+    {
+      "id": "final-word:850000607",
+      "section": "APPENDIX",
+      "word": "proscribe",
+      "gloss": "금지하다",
+      "pos": "v",
+      "prefix": "The new regulations explicitly ",
+      "target": "proscribe",
+      "suffix": " the disposal of industrial waste in protected wetlands.",
+      "swaps": [
+        "prohibit",
+        "ban"
+      ],
+      "ko": "새 규정은 보호 습지에 산업 폐기물을 버리는 것을 명시적으로 금지한다.",
+      "why": "“new regulations explicitly”\n권한 있는 규칙으로 하지 못하게 한다. prohibit은 허용하지 않음, ban은 공식적인 금지 조치이다. prescribe(규정하다·처방하다)와 구별한다.",
+      "definition": "officially forbid an action or practice",
+      "literal": "어떤 행동이나 관행을 공식적으로 금지하다",
+      "natural": "금지하다"
+    },
+    {
+      "id": "final-word:850000608",
+      "section": "APPENDIX",
+      "word": "provident",
+      "gloss": "미래를 대비하는, 검소한",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "provident",
+      "suffix": " farmer stored part of each harvest to prepare for years of poor weather.",
+      "swaps": [
+        "far-sighted",
+        "prudent"
+      ],
+      "ko": "미래에 대비하는 농부는 흉년을 대비하여 수확물 일부를 비축했다.",
+      "why": "“to prepare for years of poor weather”\n장래의 필요를 미리 헤아려 대비한다. far-sighted는 장래를 내다봄, prudent은 위험을 고려해 신중히 판단함을 강조한다.",
+      "definition": "careful to prepare for future needs and difficulties",
+      "literal": "미래의 필요나 어려움에 조심스럽게 대비하는",
+      "natural": "미래를 대비하는, 검소한"
+    },
+    {
+      "id": "final-word:850000609",
+      "section": "APPENDIX",
+      "word": "puissant",
+      "gloss": "강력한",
+      "pos": "adj",
+      "prefix": "The small kingdom negotiated cautiously with its ",
+      "target": "puissant",
+      "suffix": " neighbor, whose army was ten times larger.",
+      "swaps": [
+        "powerful",
+        "formidable"
+      ],
+      "ko": "작은 왕국은 군대 규모가 열 배인 강력한 이웃 국가와 신중하게 협상했다.",
+      "why": "“whose army was ten times larger”\n강한 힘이나 영향력이다. powerful은 힘이 강함, formidable은 상대하기 어려울 만큼 강력한 인상을 강조한다.",
+      "definition": "possessing great power or influence",
+      "literal": "큰 힘이나 영향력을 가진",
+      "natural": "강력한"
+    },
+    {
+      "id": "final-word:850000610",
+      "section": "APPENDIX",
+      "word": "punctilious",
+      "gloss": "세심한, 격식을 차리는",
+      "pos": "adj",
+      "prefix": "The protocol demanded ",
+      "target": "punctilious",
+      "suffix": " attention to seating order and every form of address.",
+      "swaps": [
+        "meticulous",
+        "scrupulous"
+      ],
+      "ko": "의전 절차는 좌석 순서와 호칭 하나하나까지 세심한 주의를 요구했다.",
+      "why": "“seating order and every form of address”\n규칙이나 격식을 정확히 지키는 태도다. meticulous은 세부의 꼼꼼함, scrupulous는 주의 깊고 철저함을 강조한다.",
+      "definition": "showing very careful attention to precise rules or detail",
+      "literal": "정확한 규칙이나 세부 사항에 매우 세심하게 주의하는",
+      "natural": "세심한, 격식을 차리는"
+    },
+    {
+      "id": "final-word:850000611",
+      "section": "APPENDIX",
+      "word": "pungent",
+      "gloss": "톡 쏘는, 신랄한",
+      "pos": "adj",
+      "prefix": "The reviewer’s ",
+      "target": "pungent",
+      "suffix": " criticism of the film exposed its weaknesses without softening the language.",
+      "swaps": [
+        "biting",
+        "acerbic"
+      ],
+      "ko": "평론가의 신랄한 영화 비평은 표현을 완화하지 않고 그 약점을 드러냈다.",
+      "why": "“without softening the language”\n말이나 비판이 톡 쏘듯 날카롭다는 비유적 뜻이다. biting은 상처 줄 정도로 날카로움, acerbic은 신랄하고 가혹한 어조를 강조한다.",
+      "definition": "forceful or biting in a way that can cause emotional pain",
+      "literal": "감정적 상처를 줄 만큼 강력하거나 날카로운",
+      "natural": "신랄한"
+    },
+    {
+      "id": "final-word:850000612",
+      "section": "APPENDIX",
+      "word": "purport",
+      "gloss": "주장하다, 취지",
+      "pos": "v",
+      "prefix": "The websites ",
+      "target": "purport",
+      "suffix": " to provide impartial reviews, but their owners receive payments from the manufacturers.",
+      "swaps": [
+        "claim",
+        "profess"
+      ],
+      "ko": "그 웹사이트들은 공정한 리뷰를 제공한다고 주장하지만 운영자는 제조업체로부터 돈을 받는다.",
+      "why": "“but their owners receive payments”\n표면상 주장과 실제 신뢰성이 다를 수 있음을 시사한다. claim은 주장, profess는 공개적으로 표명함을 강조한다. 대조만으로 모든 리뷰가 거짓이라 단정하지 않는다.",
+      "definition": "claim or appear to be something without necessarily being genuine",
+      "literal": "진짜인지 확실하지 않으면서 무엇이라고 주장하거나 그렇게 보이다",
+      "natural": "~라고 주장하다, ~인 체하다"
+    },
+    {
+      "id": "final-word:850000613",
+      "section": "APPENDIX",
+      "word": "pusillanimous",
+      "gloss": "비겁한, 소심한",
+      "pos": "adj",
+      "prefix": "The whistleblower condemned the directors’ ",
+      "target": "pusillanimous",
+      "suffix": " refusal to protect employees from retaliation.",
+      "swaps": [
+        "cowardly",
+        "timid"
+      ],
+      "ko": "내부고발자는 보복으로부터 직원들을 보호하기를 거부한 이사들의 비겁함을 규탄했다.",
+      "why": "“refusal to protect employees from retaliation”\n옳은 행동을 할 용기를 내지 못함에 대한 강한 비판이다. cowardly는 비겁함, timid는 두려워 주저하는 태도이며 후자는 비난이 덜 강할 수 있다.",
+      "definition": "showing a contemptible lack of courage or resolve",
+      "literal": "비난받을 만큼 용기나 결단력이 부족한",
+      "natural": "비겁한, 소심한"
+    },
+    {
+      "id": "final-word:850000615",
+      "section": "APPENDIX",
+      "word": "quail",
+      "gloss": "겁을 먹다, 움츠러들다",
+      "pos": "v",
+      "prefix": "The young advocate did not ",
+      "target": "quail",
+      "suffix": " at the prospect of challenging the powerful corporation.",
+      "swaps": [
+        "flinch",
+        "cower"
+      ],
+      "ko": "젊은 변호인은 강력한 기업에 맞설 전망에도 겁먹고 움츠러들지 않았다.",
+      "why": "“did not”\n부정 did not이 두려움으로 물러나는 행동을 부정한다. flinch는 순간적으로 위축됨, cower는 겁에 질려 몸을 움츠림을 강조한다.",
+      "definition": "draw back in fear or lose courage",
+      "literal": "두려워 뒤로 물러나거나 용기를 잃다",
+      "natural": "겁먹고 움츠러들다"
+    },
+    {
+      "id": "final-word:850000616",
+      "section": "APPENDIX",
+      "word": "qualified",
+      "gloss": "자격이 있는; 제한적인",
+      "pos": "adj",
+      "prefix": "The committee gave its ",
+      "target": "qualified",
+      "suffix": " approval, provided that the budget was reviewed again.",
+      "swaps": [
+        "conditional",
+        "limited"
+      ],
+      "ko": "위원회는 예산을 다시 검토한다는 조건으로 제한적인 승인을 내렸다.",
+      "why": "“provided that the budget was reviewed again”\n조건이 붙은 승인이다. conditional은 특정 조건 종속, limited는 승인 범위가 제한됨을 강조한다. 자격 있는 뜻과 다르다.",
+      "definition": "limited by conditions or exceptions rather than absolute",
+      "literal": "절대적이지 않고 조건이나 예외로 제한된",
+      "natural": "조건부의, 제한적인"
+    },
+    {
+      "id": "final-word:850000617",
+      "section": "APPENDIX",
+      "word": "qualm",
+      "gloss": "거리낌, 양심의 가책",
+      "pos": "n",
+      "prefix": "She felt a sudden ",
+      "target": "qualm",
+      "suffix": " about publishing the confidential letters without permission.",
+      "swaps": [
+        "pang of conscience",
+        "moral scruple"
+      ],
+      "ko": "그녀는 허락 없이 기밀 서신을 공개하는 것에 갑작스러운 양심의 가책을 느꼈다.",
+      "why": "“without permission”\n적절성이나 윤리에 대한 마음의 거리낌이다. pang of conscience는 순간적인 양심의 가책, moral scruple은 도덕적 주저함을 강조한다.",
+      "definition": "a feeling of doubt or unease about whether an action is right",
+      "literal": "행동이 옳은지에 관한 의심이나 불편한 느낌",
+      "natural": "거리낌, 양심의 가책"
+    },
+    {
+      "id": "final-word:850000618",
+      "section": "APPENDIX",
+      "word": "query",
+      "gloss": "질문, 의문을 제기하다",
+      "pos": "v",
+      "prefix": "The auditor chose to ",
+      "target": "query",
+      "suffix": " the unusual payment before approving the accounts.",
+      "swaps": [
+        "question",
+        "ask about"
+      ],
+      "ko": "감사인은 회계 장부를 승인하기 전에 특이한 지급 건에 대해 질문하기로 했다.",
+      "why": "“before approving the accounts”\n확인하기 위해 질문하거나 이의를 제기한다. question은 의문을 갖다, ask about은 정보를 묻는 행동을 강조한다.",
+      "definition": "ask about something or question its accuracy",
+      "literal": "무엇에 대해 질문하거나 정확성을 의심하다",
+      "natural": "의문을 제기하다, 질문하다"
+    },
+    {
+      "id": "final-word:850010581",
+      "section": "APPENDIX",
+      "word": "embroil",
+      "gloss": "휘말리게 하다",
+      "pos": "v",
+      "prefix": "The leaked correspondence could ",
+      "target": "embroil",
+      "suffix": " the agency in a dispute with its former contractors.",
+      "swaps": [
+        "entangle",
+        "involve"
+      ],
+      "ko": "유출된 서신은 그 기관을 이전 계약업체들과의 분쟁에 휘말리게 할 수 있다.",
+      "why": "“in a dispute with”\n무엇을 분쟁에 끌어들이는 방향이다. entangle은 복잡하게 얽히게 함, involve는 관계 속에 포함시킴을 뜻한다. could로 가능성만 나타낸다.",
+      "definition": "involve someone deeply in a conflict or difficult situation",
+      "literal": "누군가를 분쟁이나 어려운 상황에 깊이 관여하게 하다",
+      "natural": "휘말리게 하다"
+    },
+    {
+      "id": "final-word:850010582",
+      "section": "APPENDIX",
+      "word": "emetic",
+      "gloss": "구토제",
+      "pos": "n",
+      "prefix": "The historical pharmacy catalog classified the compound as an ",
+      "target": "emetic",
+      "suffix": " rather than a medicine that suppresses vomiting.",
+      "swaps": [
+        "agent that induces vomiting",
+        "agent that provokes emesis"
+      ],
+      "ko": "역사적 약학 목록은 그 화합물을 구토를 억제하는 약이 아니라 구토제로 분류했다.",
+      "why": "“rather than a medicine that suppresses vomiting”\n구토를 유발하는 방향이다. agent that induces vomiting은 구토 유발 물질, agent that provokes emesis는 emesis라는 전문어로 같은 기능을 표현한다.",
+      "definition": "a substance that induces vomiting",
+      "literal": "구토를 유발하는 물질",
+      "natural": "구토제"
+    },
+    {
+      "id": "final-word:850010585",
+      "section": "APPENDIX",
+      "word": "encipher",
+      "gloss": "암호화하다",
+      "pos": "v",
+      "prefix": "The historian demonstrated how couriers would ",
+      "target": "encipher",
+      "suffix": " messages before carrying them through hostile territory.",
+      "swaps": [
+        "encrypt",
+        "encode"
+      ],
+      "ko": "역사가는 전령들이 적대 지역으로 메시지를 운반하기 전 어떻게 암호화했는지 시연했다.",
+      "why": "“through hostile territory”\n원래 내용을 바로 읽기 어렵게 암호로 바꾼다. encrypt는 비밀을 보호하는 암호화, encode는 코드로 바꾸는 더 넓은 개념이다.",
+      "definition": "convert readable text into a code or cipher",
+      "literal": "읽을 수 있는 글을 코드나 암호로 변환하다",
+      "natural": "암호화하다"
+    },
+    {
+      "id": "final-word:850010587",
+      "section": "APPENDIX",
+      "word": "encroachment",
+      "gloss": "침해",
+      "pos": "n",
+      "prefix": "The survey revealed a gradual ",
+      "target": "encroachment",
+      "suffix": " on public land as private fences extended beyond legal boundaries.",
+      "swaps": [
+        "intrusion",
+        "infringement"
+      ],
+      "ko": "조사는 사유지 울타리가 법적 경계를 넘어서면서 공공 토지를 점진적으로 침범하고 있음을 밝혀냈다.",
+      "why": "“extended beyond legal boundaries”\n허용된 범위를 넘어서 타인의 영역을 침범한다. intrusion은 영역 안으로 들어옴, infringement는 권리나 경계의 침해를 강조한다.",
+      "definition": "an unauthorized intrusion into another person’s property or area",
+      "literal": "타인의 재산이나 영역에 대한 무단 침입",
+      "natural": "침범, 침해"
+    },
+    {
+      "id": "final-word:850010590",
+      "section": "APPENDIX",
+      "word": "enfranchise",
+      "gloss": "참정권을 주다",
+      "pos": "v",
+      "prefix": "The reform sought to ",
+      "target": "enfranchise",
+      "suffix": " citizens who had previously been excluded from elections.",
+      "swaps": [
+        "grant voting rights to",
+        "give the vote to"
+      ],
+      "ko": "개혁은 이전에 선거에서 배제되었던 시민들에게 참정권을 부여하려 했다.",
+      "why": "“previously been excluded from elections”\n투표할 법적 권리를 새로 부여하는 방향이다. grant voting rights to는 권리 부여, give the vote to는 투표권을 갖게 함을 뜻한다.",
+      "definition": "grant someone the legal right to vote",
+      "literal": "누군가에게 법적으로 투표할 권리를 주다",
+      "natural": "참정권을 주다"
+    },
+    {
+      "id": "final-word:850010592",
+      "section": "APPENDIX",
+      "word": "enigma",
+      "gloss": "수수께끼",
+      "pos": "n",
+      "prefix": "The missing manuscript remains an ",
+      "target": "enigma",
+      "suffix": " because no records explain how it disappeared.",
+      "swaps": [
+        "unresolved mystery",
+        "intellectual puzzle"
+      ],
+      "ko": "어떻게 사라졌는지 설명하는 기록이 없어 사라진 필사본은 미해결 수수께끼로 남아 있다.",
+      "why": "“no records explain how it disappeared”\n이해나 설명이 쉽지 않은 문제다. unresolved mystery는 아직 해결되지 않음, intellectual puzzle은 사고를 필요로 하는 문제임을 강조한다.",
+      "definition": "something puzzling that is difficult to understand or explain",
+      "literal": "이해하거나 설명하기 어려운 수수께끼 같은 것",
+      "natural": "수수께끼, 불가사의"
+    },
+    {
+      "id": "final-word:850010593",
+      "section": "APPENDIX",
+      "word": "ennui",
+      "gloss": "권태",
+      "pos": "n",
+      "prefix": "Years of performing the same mechanical task filled him with ",
+      "target": "ennui",
+      "suffix": " and a desire for more challenging work.",
+      "swaps": [
+        "boredom",
+        "weariness"
+      ],
+      "ko": "수년간 같은 기계적 작업을 해 온 그는 권태를 느끼고 더 도전적인 일을 원하게 되었다.",
+      "why": "“same mechanical task”\n변화나 흥미가 부족하여 느끼는 권태다. boredom은 지루함, weariness는 반복으로 지치고 싫증남을 강조한다.",
+      "definition": "a feeling of deep boredom or dissatisfaction with tedious repetition",
+      "literal": "지루한 반복에 대한 깊은 권태나 불만족",
+      "natural": "권태"
+    },
+    {
+      "id": "final-word:850010594",
+      "section": "APPENDIX",
+      "word": "ensconce",
+      "gloss": "자리 잡게 하다",
+      "pos": "v",
+      "prefix": "After bringing her books upstairs, she ",
+      "target": "ensconced",
+      "suffix": " herself in a cushioned chair for the rest of the evening.",
+      "swaps": [
+        "settled",
+        "established"
+      ],
+      "ko": "책을 위층에 가져온 뒤 그녀는 저녁 내내 푹신한 의자에 편안히 자리 잡았다.",
+      "why": "“in a cushioned chair”\n특정 자리에 안정되게 정착시키는 뜻이다. settled는 편안히 자리 잡음, established는 자리를 확실히 잡았다는 상태를 강조한다.",
+      "definition": "settle or establish someone or something securely in a place",
+      "literal": "어떤 장소에 사람이나 사물을 안정적으로 자리 잡게 하다",
+      "natural": "자리 잡게 하다"
+    },
+    {
+      "id": "final-word:850010598",
+      "section": "APPENDIX",
+      "word": "eon",
+      "gloss": "영겁",
+      "pos": "n",
+      "prefix": "Over the course of what seemed like an ",
+      "target": "eon",
+      "suffix": ", the narrow canyon was carved by moving water.",
+      "swaps": [
+        "immense stretch of time",
+        "age"
+      ],
+      "ko": "영겁처럼 느껴지는 아주 긴 시간에 걸쳐 흐르는 물이 좁은 협곡을 깎아 냈다.",
+      "why": "“canyon was carved by moving water”\n상상하기 어려울 만큼 긴 시간을 나타낸다. immense stretch of time은 막대한 시간, age는 오랜 세월을 강조한다.",
+      "definition": "an extremely long or virtually immeasurable period of time",
+      "literal": "극도로 길거나 사실상 측정할 수 없을 만큼 긴 시간",
+      "natural": "영겁"
+    },
+    {
+      "id": "final-word:850010599",
+      "section": "APPENDIX",
+      "word": "epaulet",
+      "gloss": "견장",
+      "pos": "n",
+      "prefix": "The officer fixed the ceremonial ",
+      "target": "epaulet",
+      "suffix": " to the shoulder of his dress uniform.",
+      "swaps": [
+        "shoulder ornament",
+        "decorative shoulder piece"
+      ],
+      "ko": "장교는 의전용 견장을 정복의 어깨에 고정했다.",
+      "why": "“to the shoulder of his dress uniform”\n제복 어깨의 장식 부품이다. shoulder ornament는 장식 역할, decorative shoulder piece는 형태와 위치를 명시한다.",
+      "definition": "an ornamental shoulder piece on a uniform",
+      "literal": "제복 어깨에 부착하는 장식 조각",
+      "natural": "견장"
+    },
+    {
+      "id": "final-word:850010601",
+      "section": "APPENDIX",
+      "word": "episodic",
+      "gloss": "단편적인",
+      "pos": "adj",
+      "prefix": "The memoir has this ",
+      "target": "episodic",
+      "suffix": " structure, jumping between self-contained scenes from the writer’s life.",
+      "swaps": [
+        "episode-based",
+        "discontinuous"
+      ],
+      "ko": "회고록은 작가 삶의 독립된 장면 사이를 오가는 에피소드식 구성을 가진다.",
+      "why": "“self-contained scenes”\n연속된 줄거리보다 독립된 사건 단위로 구성된다. episode-based는 에피소드 중심 구성, discontinuous는 연결이 끊겨 서술됨을 강조한다.",
+      "definition": "composed of separate episodes rather than a continuous narrative",
+      "literal": "연속적인 서사보다 분리된 에피소드들로 구성된",
+      "natural": "단편적인, 에피소드식의"
+    },
+    {
+      "id": "final-word:850010603",
+      "section": "APPENDIX",
+      "word": "genealogy",
+      "gloss": "계보",
+      "pos": "n",
+      "prefix": "The archive contained a detailed ",
+      "target": "genealogy",
+      "suffix": " tracing the family back through twelve generations.",
+      "swaps": [
+        "family tree",
+        "lineage"
+      ],
+      "ko": "기록 보관소에는 그 가족을 12세대 전까지 거슬러 올라가는 상세한 가계도가 있었다.",
+      "why": "“through twelve generations”\n여러 세대로 이어지는 혈연 관계의 계보다. family tree는 도표화된 관계, lineage는 조상과 후손의 계통을 강조한다.",
+      "definition": "the succession of ancestors and descendants within a family",
+      "literal": "한 가족 내에서 이어지는 조상과 후손의 세대",
+      "natural": "계보, 가계"
+    },
+    {
+      "id": "final-word:850010605",
+      "section": "APPENDIX",
+      "word": "genteel",
+      "gloss": "품위 있는",
+      "pos": "adj",
+      "prefix": "The host’s ",
+      "target": "genteel",
+      "suffix": " manners made the formal reception feel dignified and welcoming.",
+      "swaps": [
+        "refined",
+        "cultivated"
+      ],
+      "ko": "주인의 품위 있는 예절 덕분에 공식 리셉션은 격조 있고 환영하는 분위기가 되었다.",
+      "why": "“dignified and welcoming”\n세련된 사회적 예절을 나타낸다. refined는 세련됨, cultivated는 교양을 갖춘 태도에 초점이 있다.",
+      "definition": "having refined tastes and polite manners",
+      "literal": "세련된 취향과 정중한 예절을 가진",
+      "natural": "품위 있는, 세련된"
+    },
+    {
+      "id": "final-word:850010606",
+      "section": "APPENDIX",
+      "word": "genuflect",
+      "gloss": "무릎을 꿇다",
+      "pos": "v",
+      "prefix": "Visitors watched the worshippers ",
+      "target": "genuflect",
+      "suffix": " before the altar as a sign of reverence.",
+      "swaps": [
+        "kneel",
+        "bend the knee"
+      ],
+      "ko": "방문객들은 예배자들이 경의를 표하며 제단 앞에서 무릎을 굽히는 것을 지켜보았다.",
+      "why": "“as a sign of reverence”\n경의 표시를 위해 무릎을 굽히는 행위다. kneel은 무릎 꿇기 일반, bend the knee는 무릎을 굽히는 몸짓을 뜻한다.",
+      "definition": "bend the knee in a gesture of religious reverence",
+      "literal": "종교적 경의를 나타내기 위해 무릎을 굽히다",
+      "natural": "무릎을 꿇다"
+    },
+    {
+      "id": "final-word:850010607",
+      "section": "APPENDIX",
+      "word": "germinal",
+      "gloss": "초기의",
+      "pos": "adj",
+      "prefix": "The article described the ",
+      "target": "germinal",
+      "suffix": " stage of a theory that would later transform the discipline.",
+      "swaps": [
+        "embryonic",
+        "formative"
+      ],
+      "ko": "그 글은 훗날 학문 분야를 바꿀 이론의 초기 단계를 설명했다.",
+      "why": "“would later transform”\n나중에 발달할 가능성을 담은 초기를 뜻한다. embryonic은 아직 형성 초기임, formative는 이후 형태를 만드는 단계임을 강조한다.",
+      "definition": "at an early stage that contains the potential for later development",
+      "literal": "후속 발달의 가능성을 담고 있는 초기 단계의",
+      "natural": "초기의, 싹이 트는"
+    },
+    {
+      "id": "final-word:850010608",
+      "section": "APPENDIX",
+      "word": "gerontocracy",
+      "gloss": "노인 정치",
+      "pos": "n",
+      "prefix": "The historian characterized the council as a ",
+      "target": "gerontocracy",
+      "suffix": " because all decision-making offices were reserved for senior elders.",
+      "swaps": [
+        "system governed by elders",
+        "political system controlled by older people"
+      ],
+      "ko": "역사가는 모든 의사결정 직책이 고령 원로에게만 주어졌기에 그 의회를 노인 정치 체제로 묘사했다.",
+      "why": "“all decision-making offices were reserved for senior elders”\n연장자가 통치권을 가진 구조다. system governed by elders는 통치 주체, political system controlled by older people는 정치권력의 연령 기반 구조를 강조한다.",
+      "definition": "a political system in which elderly people hold governing power",
+      "literal": "노인들이 통치 권력을 가진 정치 체제",
+      "natural": "노인 정치"
+    },
+    {
+      "id": "final-word:850000356",
+      "section": "APPENDIX",
+      "word": "gerrymander",
+      "gloss": "자의적 선거구 개편",
+      "pos": "n",
+      "prefix": "Opponents criticized the ",
+      "target": "gerrymander",
+      "suffix": " because the new boundaries were designed to favor the ruling party.",
+      "swaps": [
+        "partisan redistricting",
+        "boundary manipulation"
+      ],
+      "ko": "반대파는 새 경계가 집권당에 유리하도록 설계됐기 때문에 자의적 선거구 개편을 비판했다.",
+      "why": "“designed to favor the ruling party”\n특정 정파의 이익을 위한 불공정한 경계 조정이다. partisan redistricting은 정파적 선거구 개편, boundary manipulation은 경계를 조작한 수단에 초점이 있다.",
+      "definition": "an unfair redrawing of voting districts to benefit a political group",
+      "literal": "특정 정치 집단에 유리하도록 선거구를 불공정하게 다시 나누는 행위",
+      "natural": "자의적 선거구 개편"
+    },
+    {
+      "id": "final-word:850010611",
+      "section": "APPENDIX",
+      "word": "gibberish",
+      "gloss": "횡설수설",
+      "pos": "n",
+      "prefix": "Static interference reduced the radio transmission to ",
+      "target": "gibberish",
+      "suffix": " that none of the listeners could decipher.",
+      "swaps": [
+        "unintelligible speech",
+        "incomprehensible noise"
+      ],
+      "ko": "잡음 때문에 무선 송신은 청취자 누구도 알아듣지 못하는 말이 되었다.",
+      "why": "“none of the listeners could decipher”\n내용을 알아들을 수 없는 말이다. unintelligible speech는 이해 불가능한 말, incomprehensible noise는 이 문맥에서 신호가 소음처럼 들림을 강조한다.",
+      "definition": "speech or writing that cannot be understood",
+      "literal": "이해할 수 없는 말이나 글",
+      "natural": "횡설수설, 알아들을 수 없는 말"
+    },
+    {
+      "id": "final-word:850010612",
+      "section": "APPENDIX",
+      "word": "giddy",
+      "gloss": "어지러운",
+      "pos": "adj",
+      "prefix": "After spinning on the playground, the child felt ",
+      "target": "giddy",
+      "suffix": " and sat down to regain her balance.",
+      "swaps": [
+        "dizzy",
+        "light-headed"
+      ],
+      "ko": "놀이터에서 빙빙 돌고 난 아이는 어지러워 균형을 되찾으려고 앉았다.",
+      "why": "“regain her balance”\n신체적 현기증이나 균형 불안정이다. dizzy는 어지러움, light-headed는 머리가 가볍고 어질한 느낌을 강조한다. 들뜬 경박함의 뜻과 구별한다.",
+      "definition": "feeling dizzy or physically unsteady",
+      "literal": "현기증을 느끼거나 몸이 불안정한",
+      "natural": "어지러운"
     }
   ]
 }
