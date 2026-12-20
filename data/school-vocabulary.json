@@ -1798,6 +1798,166 @@
             "distinguished · 구별했다 — distinguished는 둘 이상을 구별하는 관계다"
           ]
         }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 38번 지문",
+        "text": {
+          "before": "The proposed merger would ",
+          "focus": "entail",
+          "after": " transferring hundreds of employees to another city; that transfer is a necessary consequence of combining the offices.",
+          "options": [
+            "involve",
+            "exclude",
+            "postpone",
+            "prevent"
+          ]
+        },
+        "guide": {
+          "word": "entail → involve · 필연적 결과로 수반하다",
+          "ko": "제안된 합병에는 수백 명의 직원을 다른 도시로 옮기는 일이 수반된다. 사무실 통합의 필연적 결과가 그 이동이다.",
+          "why": "근거: a necessary consequence — entail은 단순히 뒤이어 일어날 수 있다는 뜻보다 일정 조건에 필요한 결과가 따라옴을 뜻한다. 이 문장에서는 합병→이동이다.",
+          "choices": [
+            "involve · 수반하다 — 합병이 이루어지면 직원 이동이 필요한 결과로 따라온다",
+            "exclude · 제외하다 — 직원 이동을 배제한다는 말과 반대",
+            "postpone · 연기하다 — 시행 시점을 미룬다는 뜻",
+            "prevent · 막다 — 이동을 막는 뜻으로 방향이 반대"
+          ]
+        }
+      },
+      {
+        "number": 58,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 38번 지문",
+        "text": {
+          "before": "After hours at her desk, she found the brisk walk ",
+          "focus": "invigorating",
+          "after": " and returned to work with renewed energy.",
+          "options": [
+            "exhausting",
+            "energizing",
+            "tedious",
+            "disheartening"
+          ]
+        },
+        "guide": {
+          "word": "invigorating → energizing · 활력을 주는",
+          "ko": "몇 시간씩 책상에 앉아 있던 그녀는 빠른 걸음의 산책이 활력을 준다고 느껴 새로운 에너지를 얻고 일터로 돌아왔다.",
+          "why": "근거: with renewed energy — invigorating은 피로나 무기력에서 벗어나 생기와 힘이 생기게 하는 뜻이다.",
+          "choices": [
+            "exhausting · 기진맥진하게 하는 — 새로운 활력을 얻은 상태와 반대",
+            "energizing · 활력을 주는 — renewed energy와 일치",
+            "tedious · 지루한 — 단조로움에 관한 말",
+            "disheartening · 낙담시키는 — 기운이나 의욕을 꺾는 방향"
+          ]
+        }
+      },
+      {
+        "number": 59,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 34번 지문",
+        "text": {
+          "before": "Without permission, the developer's new fence began to ",
+          "focus": "encroach upon",
+          "after": " the neighboring garden, occupying land beyond the agreed boundary.",
+          "options": [
+            "restore",
+            "inspect",
+            "intrude on",
+            "protect"
+          ]
+        },
+        "guide": {
+          "word": "encroach upon → intrude on · 침범하다",
+          "ko": "허가 없이 개발업자의 새 울타리가 합의된 경계 너머 땅을 차지하면서 이웃 정원을 침범하기 시작했다.",
+          "why": "근거: beyond the agreed boundary — encroach upon은 다른 사람의 영역·권리로 침투해 그 범위를 잠식하는 뜻이다.",
+          "choices": [
+            "restore · 복원하다 — 원상태로 되돌리는 행위",
+            "inspect · 검사하다 — 상태를 조사하는 행위",
+            "intrude on · 침범하다 — 허용 경계를 넘어 이웃의 공간을 점유한다",
+            "protect · 보호하다 — 정원을 지키는 의미로 침범과 반대"
+          ]
+        }
+      },
+      {
+        "number": 60,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 34번 지문",
+        "text": {
+          "before": "The collapse of the only access road will ",
+          "focus": "necessitate",
+          "after": " building a temporary bridge, since no other route reaches the village.",
+          "options": [
+            "forestall",
+            "facilitate",
+            "discourage",
+            "require"
+          ]
+        },
+        "guide": {
+          "word": "necessitate → require · 필요로 하다",
+          "ko": "유일한 진입로가 붕괴되어 임시 다리 건설이 필요해질 것이다. 마을에 이르는 다른 길이 없기 때문이다.",
+          "why": "근거: no other route reaches the village — necessitate은 어떤 상황이 다른 행동을 필요하게 만드는 인과 관계다.",
+          "choices": [
+            "forestall · 미연에 방지하다 — 임시 다리 건설을 예방하는 뜻",
+            "facilitate · 용이하게 만들다 — 건설을 쉬워지게 하는 것과 필수화는 다르다",
+            "discourage · 단념시키다 — 건설 의욕을 낮추는 반대 방향",
+            "require · 필요로 하다 — 대체 접근로가 없으므로 건설이 필수다"
+          ]
+        }
+      },
+      {
+        "number": 61,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 35번 선지",
+        "text": {
+          "before": "The rescue team crossed the ",
+          "focus": "frigid",
+          "after": " valley where even the water in their bottles froze overnight.",
+          "options": [
+            "icy-cold",
+            "humid",
+            "arid",
+            "balmy"
+          ]
+        },
+        "guide": {
+          "word": "frigid → icy-cold · 얼어붙을 만큼 추운",
+          "ko": "구조대는 물병 속 물조차 밤새 얼어붙는 혹한의 골짜기를 건넜다.",
+          "why": "근거: water in their bottles froze — frigid는 온도가 몹시 낮다는 뜻이다. 비유적으로 냉담함도 나타낼 수 있지만 여기서는 물리적 추위다.",
+          "choices": [
+            "icy-cold · 얼어붙을 만큼 추운 — 물이 얼었다는 온도 단서와 부합",
+            "humid · 습한 — 습도에 관한 말",
+            "arid · 건조한 — 수분 부족을 뜻하며 기온과 다르다",
+            "balmy · 포근한 — 매서운 추위와 반대"
+          ]
+        }
       }
     ]
   },
@@ -3952,6 +4112,166 @@
             "hostile · 적대적인 — hostile은 상대에게 적대감을 지닌 상태다"
           ]
         }
+      },
+      {
+        "number": 68,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 33번 지문",
+        "text": {
+          "before": "The chair refused to give ",
+          "focus": "unqualified",
+          "after": " support to the plan; she would endorse it only if the safety requirements were met.",
+          "options": [
+            "tentative",
+            "unconditional",
+            "reluctant",
+            "ceremonial"
+          ]
+        },
+        "guide": {
+          "word": "unqualified → unconditional · 조건 없는",
+          "ko": "위원장은 그 계획을 무조건 지지하기를 거부했다. 안전 요건이 충족될 때에만 찬성하겠다는 것이었다.",
+          "why": "근거: only if the safety requirements were met — unqualified는 자격 미달이라는 뜻도 있지만 support와 결합하면 제한이나 유보 조건이 없다는 뜻이다. 거부한 것은 지지 자체가 아니라 무조건적인 지지다.",
+          "choices": [
+            "tentative · 잠정적인 — 조건이 붙을 가능성을 남기는 태도",
+            "unconditional · 조건 없는 — only if와 대조되는 조건 없는 동의",
+            "reluctant · 마지못한 — 의욕이나 태도에 관한 말",
+            "ceremonial · 의례적인 — 형식적 의식에 관한 말"
+          ]
+        }
+      },
+      {
+        "number": 69,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 33번 지문",
+        "text": {
+          "before": "From interviews with just three residents, the writer drew ",
+          "focus": "sweeping",
+          "after": " conclusions about every community in the region.",
+          "options": [
+            "narrow",
+            "provisional",
+            "overly broad",
+            "unrelated"
+          ]
+        },
+        "guide": {
+          "word": "sweeping → overly broad · 지나치게 광범위한",
+          "ko": "작가는 주민 세 명만 인터뷰하고도 그 지역의 모든 공동체에 대해 지나치게 광범위한 결론을 내렸다.",
+          "why": "근거: just three residents — sweeping은 넓은 범위에 걸치는 뜻이며 여기서는 빈약한 표본에서 전체로 확장하는 일반화의 범위가 문제다.",
+          "choices": [
+            "narrow · 좁은 — 세 명에서 지역 전체로 확대했으므로 반대",
+            "provisional · 잠정적인 — 확정 전 단계라는 뜻",
+            "overly broad · 지나치게 광범위한 — just three와 every의 범위 차이를 나타낸다",
+            "unrelated · 관련 없는 — 주제 자체가 다르다는 뜻"
+          ]
+        }
+      },
+      {
+        "number": 70,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 33번 지문",
+        "text": {
+          "before": "For years, exaggerated promises had been the lobbyist's ",
+          "focus": "stock in trade",
+          "after": "; he relied on them whenever he sought to influence a new audience.",
+          "options": [
+            "unexpected setback",
+            "minor expense",
+            "legal obligation",
+            "customary tool"
+          ]
+        },
+        "guide": {
+          "word": "stock in trade → customary tool · 늘 쓰는 수단",
+          "ko": "수년 동안 과장된 약속은 그 로비스트의 상투적인 수단이었다. 그는 새로운 청중에게 영향력을 미치려 할 때마다 그 약속에 의존했다.",
+          "why": "근거: relied on them whenever — stock in trade는 직업상 통상 사용하는 자원이나 비유적으로 늘 쓰는 수단이다. 재고품이라는 문자적 뜻이 이 문장의 핵심은 아니다.",
+          "choices": [
+            "unexpected setback · 뜻밖의 좌절 — 반복 사용 도구가 아니라 불운한 사건",
+            "minor expense · 사소한 비용 — 가격이나 지출에 관한 말",
+            "legal obligation · 법적 의무 — 법에 따라 해야 하는 일이라는 뜻",
+            "customary tool · 늘 쓰는 수단 — 대상을 바꿔도 같은 수단을 반복 사용하는 상황이다"
+          ]
+        }
+      },
+      {
+        "number": 71,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 34번 지문",
+        "text": {
+          "before": "The instructor remained ",
+          "focus": "dogmatic",
+          "after": " about his interpretation, refusing even to consider evidence that challenged it.",
+          "options": [
+            "doctrinaire",
+            "open-minded",
+            "inattentive",
+            "hesitant"
+          ]
+        },
+        "guide": {
+          "word": "dogmatic → doctrinaire · 독단적인",
+          "ko": "강사는 자신의 해석에 관해 독단적인 태도를 유지하며 그것에 반하는 증거를 고려하는 것조차 거부했다.",
+          "why": "근거: refusing even to consider evidence — dogmatic은 자기 신념이나 원리를 절대적인 것으로 주장하여 다른 근거에 닫혀 있는 태도를 나타낸다. 확신이 있다는 사실만으로 늘 독단적인 것은 아니다.",
+          "choices": [
+            "doctrinaire · 독단적인 — 반대 증거조차 고려하지 않는 경직된 태도",
+            "open-minded · 열린 사고를 하는 — 반대 견해를 수용하려는 반대 태도",
+            "inattentive · 부주의한 — 주의 집중의 부족을 뜻한다",
+            "hesitant · 망설이는 — 확신 없이 주저하는 상태"
+          ]
+        }
+      },
+      {
+        "number": 72,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2025 36번 지문",
+        "text": {
+          "before": "The conflicting instructions left the technician ",
+          "focus": "befuddled",
+          "after": "; he could no longer tell which switch he was supposed to press.",
+          "options": [
+            "reassured",
+            "confused",
+            "indignant",
+            "delighted"
+          ]
+        },
+        "guide": {
+          "word": "befuddled → confused · 혼란스러운",
+          "ko": "서로 충돌하는 지시 탓에 기술자는 혼란에 빠졌다. 어느 스위치를 눌러야 할지 더는 알 수 없었다.",
+          "why": "근거: could no longer tell which switch — befuddled는 무엇을 이해하거나 판단해야 할지 분명하지 않은 혼란 상태다.",
+          "choices": [
+            "reassured · 안심한 — 불확실성이 해소된 상태",
+            "confused · 혼란스러운 — 어떤 스위치를 눌러야 할지 구분하지 못한다",
+            "indignant · 분개한 — 분노의 감정",
+            "delighted · 기뻐하는 — 즐거움의 감정"
+          ]
+        }
       }
     ]
   },
@@ -5944,6 +6264,166 @@
             "refined · 연마했다 — refined는 기존 기술을 다듬고 개선하는 뜻이다",
             "abandoned · 버렸다 — abandoned는 버리거나 포기하는 반대 방향이다",
             "overlooked · 간과했다 — overlooked는 주의를 기울이지 않고 놓치는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 63,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 29번 지문",
+        "text": {
+          "before": "The headlines calling the delay a national catastrophe seemed ",
+          "focus": "overblown",
+          "after": " once readers learned that the disruption had lasted only ten minutes.",
+          "options": [
+            "accurate",
+            "understated",
+            "exaggerated",
+            "unpublished"
+          ]
+        },
+        "guide": {
+          "word": "overblown → exaggerated · 과장된",
+          "ko": "혼란이 10분밖에 지속되지 않았다는 사실을 독자들이 알게 되자 지연을 국가적 재앙이라 칭한 헤드라인은 과장되어 보였다.",
+          "why": "근거: only ten minutes — overblown은 사실의 규모·중요성보다 부풀려 표현되었음을 뜻한다. 단순히 심각하다는 뜻과 다르다.",
+          "choices": [
+            "accurate · 정확한 — 실제 규모를 충실히 나타낸다는 뜻",
+            "understated · 축소해서 표현한 — 실제보다 약하게 표현하는 반대 방향",
+            "exaggerated · 과장된 — 10분간의 지연을 국가적 재앙으로 키워 표현했다",
+            "unpublished · 공개되지 않은 — 기사 공개 여부에 관한 말"
+          ]
+        }
+      },
+      {
+        "number": 64,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 30번 선지",
+        "text": {
+          "before": "The ruler centralized authority to ",
+          "focus": "aggrandize",
+          "after": " his own power, depriving the local councils of influence.",
+          "options": [
+            "curtail",
+            "distribute",
+            "disguise",
+            "increase"
+          ]
+        },
+        "guide": {
+          "word": "aggrandize → increase · 확대하다",
+          "ko": "통치자는 자신의 권력을 확대하기 위해 권한을 중앙에 집중시켜 지방 의회에서 영향력을 빼앗았다.",
+          "why": "근거: depriving the local councils of influence — aggrandize는 권력·지위·위세를 증대시키는 뜻이다. own power의 주체는 통치자이며 다른 기관의 권력 증대를 뜻하지 않는다.",
+          "choices": [
+            "curtail · 축소하다 — 권력을 줄이는 반대 방향",
+            "distribute · 분배하다 — 권한을 여러 주체에 나누므로 중앙 집중과 반대",
+            "disguise · 감추다 — 권력의 존재를 숨기는 행위",
+            "increase · 확대하다 — 통치자 본인의 권력은 커지며 지방 기관의 권한은 줄어든다"
+          ]
+        }
+      },
+      {
+        "number": 65,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 30번 선지",
+        "text": {
+          "before": "In the advertising campaign, ordinary customs were ",
+          "focus": "exoticized",
+          "after": ", presented to outsiders as mysterious curiosities rather than everyday practices.",
+          "options": [
+            "depicted as strangely foreign",
+            "normalized",
+            "prohibited",
+            "documented neutrally"
+          ]
+        },
+        "guide": {
+          "word": "exoticized → depicted as strangely foreign · 이질적이고 신비롭게 묘사되었다",
+          "ko": "그 광고 캠페인에서는 평범한 관습이 일상적인 행위가 아니라 외부인에게 신비로운 구경거리로 제시되어 이국적인 것으로 대상화되었다.",
+          "why": "근거: as mysterious curiosities rather than everyday practices — exoticize는 다른 문화를 단지 낯설고 이국적인 대상으로 표현하는 방식에 관한 말이다. 그 문화를 실제로 바꾼다는 뜻은 아니다.",
+          "choices": [
+            "depicted as strangely foreign · 이질적이고 신비롭게 묘사되었다 — 일상의 관습을 기이하게 제시한다",
+            "normalized · 일상적인 것으로 인식되었다 — 일반적인 관습으로 인정하는 반대 방향",
+            "prohibited · 금지되었다 — 행위를 허용하지 않는다는 뜻",
+            "documented neutrally · 중립적으로 기록되었다 — 기이한 호기심의 대상으로 묘사하는 평가와 다르다"
+          ]
+        }
+      },
+      {
+        "number": 66,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 31번 지문",
+        "text": {
+          "before": "The operator expected the response from the new switch to be ",
+          "focus": "instantaneous",
+          "after": ", with no discernible delay between pressing it and the light appearing.",
+          "options": [
+            "gradual",
+            "immediate",
+            "unreliable",
+            "permanent"
+          ]
+        },
+        "guide": {
+          "word": "instantaneous → immediate · 즉각적인",
+          "ko": "운용자는 새 스위치에 누르는 순간과 불이 들어오는 사이 알아차릴 만한 지연이 없는 즉각적인 반응을 기대했다.",
+          "why": "근거: no discernible delay — instantaneous는 두 사건 사이에 사실상 시간 지연이 없음을 나타낸다. 반응이 얼마나 오래 유지되는지는 별개다.",
+          "choices": [
+            "gradual · 점진적인 — 시간을 두고 변화한다는 반대 방향",
+            "immediate · 즉각적인 — 조작과 반응 사이 지연이 없다는 조건과 일치",
+            "unreliable · 신뢰할 수 없는 — 신뢰성에 관한 말",
+            "permanent · 영구적인 — 반응의 지속기간에 관한 말"
+          ]
+        }
+      },
+      {
+        "number": 67,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 32번 선지",
+        "text": {
+          "before": "The inflammatory broadcast ",
+          "focus": "incited",
+          "after": " violence in the crowd, urging listeners to attack their opponents.",
+          "options": [
+            "discouraged",
+            "suppressed",
+            "provoked",
+            "recorded"
+          ]
+        },
+        "guide": {
+          "word": "incited → provoked · 촉발했다",
+          "ko": "선동적인 방송은 청취자에게 상대를 공격하라고 부추겨 군중의 폭력을 촉발했다.",
+          "why": "근거: urging listeners to attack — incite는 어떤 행동을 하도록 자극하거나 부추기는 뜻으로 여기서는 방송→군중의 폭력이라는 방향이다.",
+          "choices": [
+            "discouraged · 단념시켰다 — 폭력을 하지 않도록 하는 반대 방향",
+            "suppressed · 억제했다 — 폭력을 눌러 막는 뜻",
+            "provoked · 촉발했다 — 공격을 부추겨 폭력이 일어나는 방향이다",
+            "recorded · 기록했다 — 이미 발생한 일을 기록하는 행위"
           ]
         }
       }

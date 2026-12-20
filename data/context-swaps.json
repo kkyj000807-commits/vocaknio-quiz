@@ -48358,6 +48358,1431 @@
       "definition": "an accidental misuse of a word confused with another of similar sound",
       "literal": "소리가 비슷한 다른 단어와 혼동하여 우연히 생기는 단어 오용",
       "natural": "비슷한 소리의 단어 혼동으로 인한 오용"
+    },
+    {
+      "id": "study-06175",
+      "section": "V501",
+      "word": "ringleader",
+      "gloss": "주모자; 주동자",
+      "pos": "n",
+      "prefix": "Investigators identified the ",
+      "target": "ringleader",
+      "suffix": " who recruited the other participants and organized the fraudulent scheme.",
+      "swaps": [
+        "chief instigator",
+        "organizer"
+      ],
+      "ko": "조사관들은 다른 참가자들을 모집하고 사기 계획을 조직한 주모자를 확인했다.",
+      "why": "“recruited the other participants”\nchief instigator는 주된 선동·촉발 인물, organizer는 행동을 조직한 사람을 뜻한다. ringleader는 특히 범죄나 문제 행동의 지도자라는 함의를 가진다.",
+      "definition": "a person who leads a group in an illicit or disruptive activity",
+      "literal": "불법적이거나 문제를 일으키는 활동에서 집단을 이끄는 사람",
+      "natural": "주모자·주동자"
+    },
+    {
+      "id": "study-06179",
+      "section": "V501",
+      "word": "retinue",
+      "gloss": "수행단; [집합적]수행원; 시종(suite)",
+      "pos": "n",
+      "prefix": "The ambassador's ",
+      "target": "retinue",
+      "suffix": " included advisers and personal assistants who accompanied her on the visit.",
+      "swaps": [
+        "entourage",
+        "group of attendants"
+      ],
+      "ko": "대사의 수행단에는 방문길에 동행한 고문과 개인 보좌관이 포함되어 있었다.",
+      "why": "“accompanied her on the visit”\nentourage는 중요한 인물을 따라다니는 일행, group of attendants는 시중·보좌하는 사람들의 집단을 뜻한다. retinue는 개인을 따르는 집합적 수행단이다.",
+      "definition": "a group of people who accompany and attend an important person",
+      "literal": "중요한 사람을 따라다니며 보좌하는 일행",
+      "natural": "수행단"
+    },
+    {
+      "id": "study-06180",
+      "section": "V501",
+      "word": "retirement pension",
+      "gloss": "퇴직금 / 퇴직 연금",
+      "pos": "n",
+      "prefix": "Each former employee received a monthly ",
+      "target": "retirement pension",
+      "suffix": " after leaving the company.",
+      "swaps": [
+        "pension",
+        "retirement payment"
+      ],
+      "ko": "각 퇴직 직원은 회사를 떠난 뒤 매월 퇴직 연금을 받았다.",
+      "why": "“monthly”\npension은 은퇴 후 정기 지급되는 연금, retirement payment는 퇴직 관련 지급금을 넓게 말한다. retirement pension은 정기적 지급을 강조하며 일시금 퇴직금과 꼭 같은 것은 아니다.",
+      "definition": "regular payments received after retirement from employment",
+      "literal": "직장에서 은퇴한 뒤 정기적으로 받는 지급금",
+      "natural": "퇴직 연금"
+    },
+    {
+      "id": "study-06181",
+      "section": "V501",
+      "word": "retirement benefit",
+      "gloss": "퇴직금 / 퇴직 연금",
+      "pos": "n",
+      "prefix": "The retiree relied on a monthly ",
+      "target": "retirement benefit",
+      "suffix": " from her former employer to cover rent.",
+      "swaps": [
+        "pension payment",
+        "retirement payment"
+      ],
+      "ko": "그 퇴직자는 임대료를 내기 위해 전 직장에서 매월 지급하는 퇴직 급여에 의존했다.",
+      "why": "“monthly”\npension payment는 연금으로 받는 지급금, retirement payment는 퇴직 관련 지급금을 넓게 말한다. retirement benefit은 제도에 따라 정기 지급이나 다른 퇴직 혜택을 포함할 수 있으며 이 문맥은 월별 지급에 한정한다.",
+      "definition": "a payment provided to an employee after retirement",
+      "literal": "직원이 은퇴한 뒤 제공받는 지급금이나 급여",
+      "natural": "은퇴 후 지급 혜택"
+    },
+    {
+      "id": "study-06184",
+      "section": "V501",
+      "word": "repute",
+      "gloss": "평판 / n. 평판, 세평(=reputation, hearsay); 명성 vt. ~이라고 생각하다, 여기다",
+      "pos": "n",
+      "prefix": "The institute's ",
+      "target": "repute",
+      "suffix": " rested on decades of careful and independent research.",
+      "swaps": [
+        "reputation",
+        "standing"
+      ],
+      "ko": "그 연구소의 명성은 수십 년 동안의 신중하고 독립적인 연구에 바탕을 두었다.",
+      "why": "“careful and independent research”\nreputation은 사람이나 기관에 대한 평판 일반, standing은 사회적 평가나 위상을 강조한다. repute는 격식 있는 표현으로 좋은 명성을 나타낼 때 자주 쓰지만 평판의 방향은 문맥이 정한다.",
+      "definition": "a state of being held in high public esteem",
+      "literal": "대중에게 높은 평가를 받는 상태",
+      "natural": "좋은 평판·명성"
+    },
+    {
+      "id": "study-06185",
+      "section": "V501",
+      "word": "reputation",
+      "gloss": "평판 / 세평; 명성; 덕망",
+      "pos": "n",
+      "prefix": "The restaurant's ",
+      "target": "reputation",
+      "suffix": " was built on years of consistently serving fresh food.",
+      "swaps": [
+        "good name",
+        "public image"
+      ],
+      "ko": "그 식당의 평판은 수년 동안 항상 신선한 음식을 제공하는 데서 쌓였다.",
+      "why": "“consistently serving fresh food”\ngood name은 좋은 평판, public image는 대중이 인식하는 모습이다. reputation은 개인이나 조직에 대한 축적된 평가이며 유명함 자체보다 평가의 내용을 포함한다.",
+      "definition": "the general opinion others hold about a person or organization",
+      "literal": "사람이나 기관에 대해 다른 이들이 갖는 일반적인 평가",
+      "natural": "평판"
+    },
+    {
+      "id": "study-06186",
+      "section": "V501",
+      "word": "reputedly",
+      "gloss": "세평(世評)에 의하면",
+      "pos": "adv",
+      "prefix": "The elusive author was ",
+      "target": "reputedly",
+      "suffix": " living in a small coastal town, though no journalist had confirmed the report.",
+      "swaps": [
+        "reportedly",
+        "supposedly"
+      ],
+      "ko": "은둔 작가는 평판에 따르면 작은 해안 마을에 살고 있었지만 어떤 기자도 그 보도를 확인하지 못했다.",
+      "why": "“no journalist had confirmed”\nreportedly는 전해진 보고에 따르면, supposedly는 그렇게 알려져 있으나 사실인지 확실하지 않다는 뉘앙스다. reputedly는 일반의 평판·전언에 기반한다는 뜻이지 사실 확인을 보장하지 않는다.",
+      "definition": "according to what people generally say or believe",
+      "literal": "사람들이 일반적으로 말하거나 믿는 바에 따르면",
+      "natural": "평판에 따르면"
+    },
+    {
+      "id": "study-06187",
+      "section": "V501",
+      "word": "reservation",
+      "gloss": "인디언 보호거주지; 의견 표명의 유보 · 예약; 호텔이나 열차 등의 예약 / 예약; 거리낌, 유보조항",
+      "pos": "n",
+      "prefix": "The committee approved the proposal but expressed a ",
+      "target": "reservation",
+      "suffix": " about its long-term cost.",
+      "swaps": [
+        "misgiving",
+        "concern"
+      ],
+      "ko": "위원회는 제안을 승인했지만 장기 비용에 관해서는 유보적인 우려를 표했다.",
+      "why": "“approved the proposal but”\nmisgiving은 불안하거나 미심쩍은 느낌, concern은 우려를 나타낸다. reservation은 동의하더라도 완전히 받아들이지는 못하는 유보이며 예약이라는 뜻과 별개다.",
+      "definition": "a doubt that prevents wholehearted acceptance",
+      "literal": "전적으로 받아들이는 것을 막는 의구심",
+      "natural": "유보·거리낌"
+    },
+    {
+      "id": "study-06188",
+      "section": "V501",
+      "word": "reshuffle",
+      "gloss": "개각(하다); (내각 등을) 개편하다; 인사이동",
+      "pos": "v",
+      "prefix": "The director decided to ",
+      "target": "reshuffle",
+      "suffix": " the management team, assigning several executives to new roles.",
+      "swaps": [
+        "reorganize",
+        "rearrange"
+      ],
+      "ko": "국장은 여러 임원을 새 직책에 배정하여 관리진을 개편하기로 결정했다.",
+      "why": "“assigning several executives to new roles”\nreorganize는 조직 구조를 다시 정리함, rearrange는 기존 구성원을 다른 위치에 배치함을 뜻한다. reshuffle은 사람들의 직책·배치를 바꾸는 인사 재편에 초점을 둔다.",
+      "definition": "reorganize a group by assigning positions to different people",
+      "literal": "직책을 다른 사람들에게 배정하여 조직을 개편하다",
+      "natural": "인사 개편하다"
+    },
+    {
+      "id": "study-06189",
+      "section": "V501",
+      "word": "residue",
+      "gloss": "잔재; 후유증; 나머지; 찌꺼기 / 잉여; 잔여재산",
+      "pos": "n",
+      "prefix": "A white ",
+      "target": "residue",
+      "suffix": " remained in the container after the liquid evaporated.",
+      "swaps": [
+        "deposit",
+        "remnant"
+      ],
+      "ko": "액체가 증발한 뒤 용기 안에 흰 잔여물이 남았다.",
+      "why": "“after the liquid evaporated”\ndeposit은 바닥이나 표면에 남은 침전·부착물, remnant는 제거 뒤 남은 부분을 뜻한다. residue는 원래 물질에서 분리·제거 후 남은 잔여에 초점을 둔다.",
+      "definition": "material remaining after the rest has been removed",
+      "literal": "다른 부분이 제거된 뒤 남아 있는 물질",
+      "natural": "잔여물"
+    },
+    {
+      "id": "study-06190",
+      "section": "V501",
+      "word": "respectively",
+      "gloss": "각각",
+      "pos": "adv",
+      "prefix": "The first and second containers held ten and twenty liters, ",
+      "target": "respectively",
+      "suffix": ".",
+      "swaps": [
+        "in that order",
+        "in the order stated"
+      ],
+      "ko": "첫 번째 용기와 두 번째 용기는 각각 10리터와 20리터를 담고 있었다.",
+      "why": "“first and second containers”\nin that order와 in the order stated는 앞서 제시한 순서를 그대로 따른다는 뜻이다. respectively는 첫 항목과 첫 수치, 두 번째 항목과 두 번째 수치를 대응시킨다.",
+      "definition": "corresponding to items in the order in which they were stated",
+      "literal": "제시된 항목들의 순서에 따라 하나씩 대응하는",
+      "natural": "제시된 순서대로 각각"
+    },
+    {
+      "id": "study-06191",
+      "section": "V501",
+      "word": "rest",
+      "gloss": "(사건의) 증거제출을 마치다 · 휴식; 나머지; · 쉬다 / n. 1. (어떤 것의) 나머지 2. 휴식, 수면 v. 쉬다, 자다; (어떤 것이) 받[쳐]지다",
+      "pos": "n",
+      "prefix": "Three participants left early, while the ",
+      "target": "rest",
+      "suffix": " stayed until the meeting ended.",
+      "swaps": [
+        "others",
+        "remaining participants"
+      ],
+      "ko": "참여자 세 명은 일찍 떠났고 나머지는 회의가 끝날 때까지 남았다.",
+      "why": "“Three participants left early”\nothers는 앞서 언급한 사람을 제외한 다른 사람, remaining participants는 남은 참여자를 명시한다. rest는 이 문맥에서 휴식이나 받침이 아니라 전체 중 일부를 제외한 나머지다.",
+      "definition": "the portion left after other parts have been taken away",
+      "literal": "다른 부분을 제외하고 남은 몫",
+      "natural": "나머지"
+    },
+    {
+      "id": "study-06192",
+      "section": "V501",
+      "word": "retail",
+      "gloss": "소매(의) / vt. 소매로 팔다 n. 소매, 소매상",
+      "pos": "n",
+      "prefix": "The manufacturer expanded into ",
+      "target": "retail",
+      "suffix": ", opening stores that sold individual products directly to shoppers.",
+      "swaps": [
+        "consumer sales",
+        "direct sales to consumers"
+      ],
+      "ko": "제조사는 소비자에게 제품을 하나씩 직접 판매하는 점포를 열어 소매업으로 확장했다.",
+      "why": "“directly to shoppers”\nconsumer sales와 direct sales to consumers는 최종 소비자를 대상으로 하는 판매를 명시한다. retail은 재판매를 위한 도매와 구분된다.",
+      "definition": "the sale of goods directly to final consumers",
+      "literal": "상품을 최종 소비자에게 직접 판매하는 것",
+      "natural": "소매"
+    },
+    {
+      "id": "study-06193",
+      "section": "V501",
+      "word": "retroactive",
+      "gloss": "(법령 등이) 소급 적용되는",
+      "pos": "adj",
+      "prefix": "The revised benefit policy was ",
+      "target": "retroactive",
+      "suffix": "; qualifying claims submitted before the announcement would also be covered.",
+      "swaps": [
+        "backdated",
+        "applicable to past claims"
+      ],
+      "ko": "개정된 급여 정책은 소급 적용되어 발표 전에 제출된 요건 충족 청구에도 적용되었다.",
+      "why": "“submitted before the announcement”\nbackdated는 효력이나 날짜를 앞선 시점으로 설정함, applicable to past claims는 과거 청구에도 적용됨을 나타낸다. retroactive는 적용 방향이 과거를 향한다는 뜻이며 정책의 적법성을 판단하는 말이 아니다.",
+      "definition": "having effect on a time or event before the rule was introduced",
+      "literal": "규칙이 도입되기 전의 시점이나 사건에 효력이 미치는",
+      "natural": "소급 적용되는"
+    },
+    {
+      "id": "study-06194",
+      "section": "V501",
+      "word": "retrofit",
+      "gloss": "개조(하다); (구형장치에 새 부품을) 새로 장착하다; 설비를 개량하다",
+      "pos": "v",
+      "prefix": "The engineers planned to ",
+      "target": "retrofit",
+      "suffix": " the older buses with modern emission-control equipment.",
+      "swaps": [
+        "upgrade",
+        "reequip"
+      ],
+      "ko": "기술자들은 구형 버스에 현대식 배출가스 제어 장치를 장착해 개조할 계획이었다.",
+      "why": "“older buses with modern”\nupgrade는 성능을 개선함, reequip은 기존 대상에 장비를 새로 갖추어 줌이다. retrofit은 이미 만들어진 장치에 후발 기술이나 부품을 끼워 개선하는 것이며 새 버스를 만드는 행위가 아니다.",
+      "definition": "upgrade existing equipment by fitting it with modernized components",
+      "literal": "기존 장비에 현대화된 부품을 장착하여 개선하다",
+      "natural": "기존 장치를 개조하다"
+    },
+    {
+      "id": "study-06195",
+      "section": "V501",
+      "word": "return(s)",
+      "gloss": "(투자에 대한) 수익",
+      "pos": "n",
+      "prefix": "The foundation reinvested the ",
+      "target": "returns",
+      "suffix": " generated by its investments.",
+      "swaps": [
+        "earnings",
+        "investment income"
+      ],
+      "ko": "그 재단은 투자에서 발생한 수익을 재투자했다.",
+      "why": "“generated by its investments”\nearnings는 벌어들인 수입, investment income은 투자에서 발생한 소득을 나타낸다. returns는 투자 성과의 수익을 말하며 항상 원금 대비 양의 수익이 보장된다는 뜻은 아니다.",
+      "definition": "income or profit obtained from an investment",
+      "literal": "투자에서 얻는 수입이나 이익",
+      "natural": "투자 수익"
+    },
+    {
+      "id": "study-06196",
+      "section": "V501",
+      "word": "ricochet",
+      "gloss": "물체에 부딪혀 튀면서 날아가다",
+      "pos": "v",
+      "prefix": "The marble appeared to ",
+      "target": "ricochet",
+      "suffix": " off the angled metal plate and strike the opposite wall.",
+      "swaps": [
+        "rebound",
+        "bounce"
+      ],
+      "ko": "구슬은 기울어진 금속판에 맞고 튕겨 나가 반대편 벽을 치는 듯했다.",
+      "why": "“off the angled metal plate”\nrebound는 충돌 후 되튕김, bounce는 표면에서 튀는 움직임 일반이다. ricochet은 특히 비스듬히 충돌하여 방향이 바뀌는 튕김을 뜻한다.",
+      "definition": "rebound from a surface after striking it at an angle",
+      "literal": "비스듬히 표면에 맞은 뒤 튕겨 나가다",
+      "natural": "부딪혀 튕겨 나가다"
+    },
+    {
+      "id": "study-06198",
+      "section": "V501",
+      "word": "riddled",
+      "gloss": "벌집처럼 된",
+      "pos": "adj",
+      "prefix": "The old wooden panel was ",
+      "target": "riddled with",
+      "suffix": " small holes left by boring insects.",
+      "swaps": [
+        "perforated by",
+        "full of"
+      ],
+      "ko": "오래된 목재 판은 나무를 파먹는 곤충이 남긴 작은 구멍들로 숭숭 뚫려 있었다.",
+      "why": "“small holes”\nperforated by는 구멍이 꿰뚫어 있음, full of는 무언가가 가득하다는 일반 표현이다. riddled with는 결함·구멍이 널리 퍼져 있음을 강조한다.",
+      "definition": "penetrated throughout by numerous holes",
+      "literal": "수많은 구멍이 온통 뚫려 있는",
+      "natural": "구멍이 숭숭 난"
+    },
+    {
+      "id": "study-06199",
+      "section": "V501",
+      "word": "rider",
+      "gloss": "추가[보완]조항",
+      "pos": "n",
+      "prefix": "The committee debated the ",
+      "target": "rider",
+      "suffix": " attached to the bill; the extra clause would impose a separate reporting requirement.",
+      "swaps": [
+        "supplementary clause",
+        "added provision"
+      ],
+      "ko": "위원회는 별도의 보고 의무를 도입하는 법안의 추가 조항에 관해 토론했다.",
+      "why": "“attached to the bill”\nsupplementary clause는 보완적으로 붙는 조항, added provision은 새로 추가된 규정을 뜻한다. rider는 법안 등에 덧붙는 조항이 핵심이며 말을 타는 사람의 뜻과 별개다.",
+      "definition": "an additional clause attached to a legislative proposal",
+      "literal": "입법안에 덧붙이는 추가 조항",
+      "natural": "추가 조항"
+    },
+    {
+      "id": "study-06201",
+      "section": "V501",
+      "word": "ripple",
+      "gloss": "파문; 여파; 잔물결(잔주름)(이 지게 하다)",
+      "pos": "n",
+      "prefix": "The falling leaf produced a small ",
+      "target": "ripple",
+      "suffix": " on the still pond.",
+      "swaps": [
+        "wavelet",
+        "surface wave"
+      ],
+      "ko": "떨어진 잎이 잔잔한 연못에 작은 잔물결을 일으켰다.",
+      "why": "“still pond”\nwavelet은 작은 물결, surface wave는 표면의 파동을 뜻한다. ripple은 물에 생긴 작은 파문이며 그러한 파문이 확산되는 모양이 비유적으로 ripple effect에 쓰인다.",
+      "definition": "a small wave spreading across the surface of a liquid",
+      "literal": "액체 표면으로 번져 가는 작은 물결",
+      "natural": "잔물결"
+    },
+    {
+      "id": "study-06203",
+      "section": "V501",
+      "word": "roadblock",
+      "gloss": "방해물; (도로상의) 바리케이드; 장애물",
+      "pos": "n",
+      "prefix": "The lack of funding proved to be a major ",
+      "target": "roadblock",
+      "suffix": " to completing the project.",
+      "swaps": [
+        "obstacle",
+        "barrier"
+      ],
+      "ko": "자금 부족은 프로젝트 완료에 큰 장애물로 드러났다.",
+      "why": "“to completing the project”\nobstacle은 목표 달성의 방해 요소, barrier는 진입·진행을 막는 장벽을 나타낸다. roadblock은 이 문맥에서 물리적 도로 장벽이 아니라 비유적 진행 장애다.",
+      "definition": "a condition that prevents or hinders progress toward a goal",
+      "literal": "목표를 향한 진행을 방해하거나 막는 조건",
+      "natural": "장애물"
+    },
+    {
+      "id": "study-06206",
+      "section": "V501",
+      "word": "rose-colored",
+      "gloss": "장미색의; 빛나는",
+      "pos": "adj",
+      "prefix": "The setting sun cast a ",
+      "target": "rose-colored",
+      "suffix": " glow over the snowy peaks.",
+      "swaps": [
+        "pinkish",
+        "rosy"
+      ],
+      "ko": "저무는 해가 눈 덮인 봉우리 위로 장미색의 빛을 드리웠다.",
+      "why": "“setting sun”\npinkish는 분홍빛을 띰, rosy는 장미빛을 띠는 색을 나타낸다. 두 표현은 낙관적이라는 비유적 뜻도 있지만 여기서는 물리적 색채다.",
+      "definition": "having a pinkish color resembling a rose",
+      "literal": "장미와 비슷한 분홍빛을 띠는",
+      "natural": "장미색의"
+    },
+    {
+      "id": "study-06207",
+      "section": "V501",
+      "word": "rose-tinted",
+      "gloss": "장미색의; 빛나는",
+      "pos": "adj",
+      "prefix": "The glass gave the room a ",
+      "target": "rose-tinted",
+      "suffix": " appearance as afternoon light passed through it.",
+      "swaps": [
+        "pinkish",
+        "rose-hued"
+      ],
+      "ko": "오후 빛이 유리를 통과하면서 방은 장미빛을 띠는 모습이 되었다.",
+      "why": "“light passed through it”\npinkish는 분홍 기운을 띤, rose-hued는 장미색을 띤 상태를 뜻한다. rose-tinted는 직역상 색채를 나타내며 낙관적 관점의 비유로도 쓰인다.",
+      "definition": "tinged with a pink or rose hue",
+      "literal": "분홍색이나 장미색 기운이 섞인",
+      "natural": "장미빛을 띤"
+    },
+    {
+      "id": "study-06208",
+      "section": "V501",
+      "word": "rough-and-ready",
+      "gloss": "임시변통의; 졸속의; 대강의",
+      "pos": "adj",
+      "prefix": "The team devised a ",
+      "target": "rough-and-ready",
+      "suffix": " estimate for budgeting until more complete data became available.",
+      "swaps": [
+        "rough but workable",
+        "quick and practical"
+      ],
+      "ko": "더 완전한 자료를 확보할 때까지 팀은 예산 편성을 위한 대강의 실용적인 추산을 마련했다.",
+      "why": "“until more complete data became available”\nrough but workable은 정밀하지 않지만 실행에 쓸 수 있음, quick and practical은 빠르고 실용적인 임시 방편을 뜻한다. rough-and-ready는 완벽한 정밀성을 주장하지 않는다.",
+      "definition": "not refined but adequate for an immediate purpose",
+      "literal": "세련되거나 완벽하지는 않지만 당장의 목적에는 충분한",
+      "natural": "대강이지만 당장 쓸 만한"
+    },
+    {
+      "id": "study-09031",
+      "section": "V601",
+      "word": "inverse",
+      "gloss": "거꾸로의 / (양·위치가) 역[반대]의",
+      "pos": "adj",
+      "prefix": "The instructions asked students to list the steps in ",
+      "target": "inverse",
+      "suffix": " order, beginning with the last step and ending with the first.",
+      "swaps": [
+        "reverse",
+        "backward"
+      ],
+      "ko": "지시문은 학생들에게 마지막 단계에서 시작해 첫 단계로 끝나는 역순으로 절차를 나열하라고 했다.",
+      "why": "“beginning with the last step”\nreverse와 backward는 순서나 방향이 반대인 것을 뜻한다. inverse는 기준 관계를 뒤집었다는 뜻이며 수학적 용법에서는 역수 등 특정 관계를 뜻할 수 있다.",
+      "definition": "reversed in order, direction, or effect",
+      "literal": "순서·방향·효과가 거꾸로 된",
+      "natural": "역방향의·거꾸로의"
+    },
+    {
+      "id": "study-09033",
+      "section": "V601",
+      "word": "ironclad",
+      "gloss": "철갑의; 어길(깨뜨릴)수 없는",
+      "pos": "adj",
+      "prefix": "The lawyer described the evidence-based argument as ",
+      "target": "ironclad",
+      "suffix": " because no plausible counterexample had been found.",
+      "swaps": [
+        "airtight",
+        "watertight"
+      ],
+      "ko": "변호사는 설득력 있는 반례가 발견되지 않았으므로 증거에 기반한 논증이 허점없다고 묘사했다.",
+      "why": "“no plausible counterexample”\nairtight와 watertight는 비유적으로 빈틈없는 주장을 뜻한다. ironclad는 여기서 철판 갑옷 자체가 아니라 반박할 허점이 적다고 평가하는 강조 표현이다.",
+      "definition": "having no apparent defect or loophole",
+      "literal": "명백한 결함이나 빠져나갈 허점이 없는",
+      "natural": "허점없는·확고한"
+    },
+    {
+      "id": "study-09034",
+      "section": "V601",
+      "word": "irremediable",
+      "gloss": "치료할 수 없는 / 불치의; 돌이킬 수 없는",
+      "pos": "adj",
+      "prefix": "The loss of the sole manuscript was ",
+      "target": "irremediable",
+      "suffix": " because no copy had ever been made.",
+      "swaps": [
+        "irreparable",
+        "beyond remedy"
+      ],
+      "ko": "유일한 원고를 잃은 일은 복사본이 없었으므로 돌이킬 수 없었다.",
+      "why": "“no copy had ever been made”\nirreparable은 손상이나 손실을 복구할 수 없음, beyond remedy는 구제·해결의 범위를 벗어남을 뜻한다. irremediable은 그저 수리가 어렵다는 뜻보다 강하다.",
+      "definition": "impossible to repair, correct, or put right",
+      "literal": "고치거나 시정하거나 바로잡을 수 없는",
+      "natural": "돌이킬 수 없는·시정할 수 없는"
+    },
+    {
+      "id": "study-09035",
+      "section": "V601",
+      "word": "irrepressible",
+      "gloss": "억누를 수 없는",
+      "pos": "adj",
+      "prefix": "The discovery filled the children with ",
+      "target": "irrepressible",
+      "suffix": " excitement despite the teacher's requests for silence.",
+      "swaps": [
+        "uncontainable",
+        "uncontrollable"
+      ],
+      "ko": "그 발견으로 아이들은 선생님의 조용히 하라는 요청에도 억누를 수 없는 흥분에 휩싸였다.",
+      "why": "“despite the teacher's requests”\nuncontainable은 안에 가두거나 숨길 수 없음, uncontrollable은 통제할 수 없음이다. irrepressible은 감정·활력 등이 억눌러도 표출되는 성격을 강조한다.",
+      "definition": "impossible to hold back or control",
+      "literal": "억제하거나 통제할 수 없는",
+      "natural": "억누를 수 없는"
+    },
+    {
+      "id": "study-09036",
+      "section": "V601",
+      "word": "irresolution",
+      "gloss": "우유부단",
+      "pos": "n",
+      "prefix": "The committee's ",
+      "target": "irresolution",
+      "suffix": " delayed the project as members repeatedly changed their preferred plan.",
+      "swaps": [
+        "indecision",
+        "hesitation"
+      ],
+      "ko": "위원회 구성원들이 선호하는 계획을 몇 번이나 바꾸면서 우유부단함으로 프로젝트가 지연되었다.",
+      "why": "“repeatedly changed their preferred plan”\nindecision은 결정을 내리지 못함, hesitation은 행동 전에 머뭇거리는 상태를 뜻한다. irresolution은 특히 서로 다른 대안 중 하나를 확정할 결의 부족을 말한다.",
+      "definition": "uncertainty that prevents a choice between alternatives",
+      "literal": "여러 선택지 사이에서 결정을 못 하게 하는 불확실함",
+      "natural": "우유부단함"
+    },
+    {
+      "id": "study-09037",
+      "section": "V601",
+      "word": "irreverence",
+      "gloss": "불경; 무례; 불손; 불손(=impiety)",
+      "pos": "n",
+      "prefix": "The audience regarded the deliberate mockery during the solemn service as an act of ",
+      "target": "irreverence",
+      "suffix": ".",
+      "swaps": [
+        "disrespect",
+        "impiety"
+      ],
+      "ko": "청중은 엄숙한 예배 중 고의적인 조롱을 불경한 행동으로 보았다.",
+      "why": "“deliberate mockery”\ndisrespect는 존중 부족 전반, impiety는 종교적 불경을 강하게 나타낸다. irreverence는 경외의 대상에 대한 경의 부족으로 종교가 아닌 권위나 전통에도 쓸 수 있다.",
+      "definition": "an act or attitude showing lack of due respect",
+      "literal": "마땅한 존중이나 경의를 보이지 않는 행동 또는 태도",
+      "natural": "불손·무례"
+    },
+    {
+      "id": "study-09038",
+      "section": "V601",
+      "word": "irritant",
+      "gloss": "자극물; 자극하는",
+      "pos": "n",
+      "prefix": "The dust was identified as the ",
+      "target": "irritant",
+      "suffix": " responsible for the workers' persistent coughing.",
+      "swaps": [
+        "source of irritation",
+        "cause of discomfort"
+      ],
+      "ko": "그 분진은 노동자들의 지속적인 기침을 유발한 자극물로 확인되었다.",
+      "why": "“persistent coughing”\nsource of irritation은 자극의 원인, cause of discomfort는 불편을 일으키는 대상을 풀어 쓴다. irritant는 신체의 자극 또는 성가신 요소를 뜻하며 독성 여부는 별도다.",
+      "definition": "something that causes discomfort or irritation",
+      "literal": "불편이나 자극을 유발하는 것",
+      "natural": "자극물·성가시게 하는 것"
+    },
+    {
+      "id": "study-09039",
+      "section": "V601",
+      "word": "isotope",
+      "gloss": "동위원소(同位元素)",
+      "pos": "n",
+      "prefix": "The class compared each ",
+      "target": "isotope of carbon",
+      "suffix": " by counting its protons and neutrons.",
+      "swaps": [
+        "isotopic form of carbon",
+        "variant of carbon"
+      ],
+      "ko": "수업에서는 양성자와 중성자 수를 세어 각각의 탄소 동위원소를 비교했다.",
+      "why": "“protons and neutrons”\nisotopic form of carbon은 탄소의 동위원소 형태, variant of carbon은 탄소의 변이형을 넓게 풀어 쓴다. isotope는 양성자 수가 같아 동일 원소이고 중성자 수가 다르다는 기준이 핵심이다.",
+      "definition": "an atom of an element with the same proton number but a different neutron number from another form",
+      "literal": "같은 원소에서 양성자 수는 같지만 중성자 수가 다른 원자 형태",
+      "natural": "동위원소"
+    },
+    {
+      "id": "study-09040",
+      "section": "V601",
+      "word": "itinerary",
+      "gloss": "여행의; 여정; 여행 스케줄; 여행기 / 여행 스케줄(=travel plan); 여행안내서",
+      "pos": "n",
+      "prefix": "The travelers adjusted their ",
+      "target": "itinerary",
+      "suffix": " to allow an extra day in the mountain village.",
+      "swaps": [
+        "travel plan",
+        "schedule"
+      ],
+      "ko": "여행자들은 산골 마을에서 하루 더 머무를 수 있도록 여행 일정을 조정했다.",
+      "why": "“an extra day”\ntravel plan은 여행의 이동과 체류 계획, schedule은 시간·일정에 초점을 둔다. itinerary는 여행에 예정된 경로와 일정을 의미하며 실제로 다녀온 여행 기록과 구별된다.",
+      "definition": "a planned route or schedule for a journey",
+      "literal": "여행을 위해 계획한 이동 경로나 일정",
+      "natural": "여행 일정·여정"
+    },
+    {
+      "id": "study-09041",
+      "section": "V601",
+      "word": "jaded",
+      "gloss": "몹시 지친; 지칠 대로 지친; 싫증난",
+      "pos": "adj",
+      "prefix": "After years of reviewing nearly identical films, the critic had become ",
+      "target": "jaded",
+      "suffix": " and rarely felt excited by new releases.",
+      "swaps": [
+        "bored",
+        "wearied"
+      ],
+      "ko": "거의 똑같은 영화를 수년간 평론한 그 평론가는 싫증이 나 새 작품에 흥분하는 일이 드물어졌다.",
+      "why": "“years of reviewing nearly identical films”\nbored는 지루함, wearied는 반복적 경험에 지쳐 있는 상태를 강조한다. jaded는 지나친 경험으로 새로움에 대한 감흥이 무뎌지는 것을 뜻한다.",
+      "definition": "no longer interested because of excessive repeated exposure",
+      "literal": "과도하게 반복하여 접한 탓에 관심이나 감흥이 없어진",
+      "natural": "싫증 난·무뎌진"
+    },
+    {
+      "id": "study-09042",
+      "section": "V601",
+      "word": "jagged",
+      "gloss": "톱니모양의(serrate(d)); 고르지 않은",
+      "pos": "adj",
+      "prefix": "The edge of the broken glass was ",
+      "target": "jagged",
+      "suffix": " and could easily cut a hand.",
+      "swaps": [
+        "uneven",
+        "sharply irregular"
+      ],
+      "ko": "깨진 유리의 가장자리는 들쭉날쭉하고 날카로워 손을 쉽게 베일 수 있었다.",
+      "why": "“could easily cut a hand”\nuneven은 고르지 않음, sharply irregular는 날카롭고 불규칙한 형태를 직접 표현한다. jagged는 단순히 평평하지 않은 것보다 날카로운 돌출과 불규칙성을 함께 나타낸다.",
+      "definition": "having a rough uneven edge or outline with sharp points",
+      "literal": "거칠고 불규칙한 가장자리나 윤곽에 날카로운 돌출부가 있는",
+      "natural": "들쭉날쭉하고 날카로운"
+    },
+    {
+      "id": "study-09043",
+      "section": "V601",
+      "word": "jamb",
+      "gloss": "문설주(문짝을 끼워 달기 위하여 문의 양쪽에 세운 기둥)",
+      "pos": "n",
+      "prefix": "The carpenter fixed the loose hinge to the ",
+      "target": "jamb",
+      "suffix": " of the door.",
+      "swaps": [
+        "frame upright",
+        "vertical frame member"
+      ],
+      "ko": "목수는 헐거워진 경첩을 문설주에 고정했다.",
+      "why": "“fixed the loose hinge”\nframe upright는 틀의 수직 부재, vertical frame member는 수직으로 선 구조 요소를 뜻한다. jamb는 문틀 전체가 아니라 양쪽 세로 부위다.",
+      "definition": "a vertical side of the frame of a door or window",
+      "literal": "문이나 창틀의 수직 측면 부재",
+      "natural": "문설주"
+    },
+    {
+      "id": "study-09044",
+      "section": "V601",
+      "word": "jaunt",
+      "gloss": "소풍(유람여행)(을 가다); 소풍; 짧은 여행",
+      "pos": "n",
+      "prefix": "The friends took a weekend ",
+      "target": "jaunt",
+      "suffix": " to a nearby coastal town.",
+      "swaps": [
+        "excursion",
+        "pleasure trip"
+      ],
+      "ko": "친구들은 주말에 인근 해안 마을로 짧은 유람 여행을 떠났다.",
+      "why": "“weekend”\nexcursion은 짧은 외출·소풍, pleasure trip은 즐거움을 위한 여행을 뜻한다. jaunt는 가벼운 여행이라는 밝고 일상적인 뉘앙스가 있다.",
+      "definition": "a brief journey made for enjoyment",
+      "literal": "즐기기 위해 떠나는 짧은 여행",
+      "natural": "짧은 유람 여행"
+    },
+    {
+      "id": "study-09045",
+      "section": "V601",
+      "word": "jest",
+      "gloss": "농담; 조롱; 웃음거리; 놀림; 희롱; 놀리다; 농담하다",
+      "pos": "n",
+      "prefix": "Everyone laughed at his ",
+      "target": "jest",
+      "suffix": " about the printer's habit of jamming before deadlines.",
+      "swaps": [
+        "joke",
+        "humorous remark"
+      ],
+      "ko": "마감 직전에 프린터가 걸리곤 한다는 그의 농담에 모두가 웃었다.",
+      "why": "“Everyone laughed”\njoke는 일상적 농담, humorous remark는 웃음을 유발하려는 언급을 풀어 쓴다. jest는 다소 문어적인 농담으로 반드시 악의적 조롱은 아니다.",
+      "definition": "a remark made in order to amuse others",
+      "literal": "다른 사람을 웃기기 위해 한 말",
+      "natural": "농담"
+    },
+    {
+      "id": "study-09046",
+      "section": "V601",
+      "word": "jigsaw puzzle",
+      "gloss": "조각그림 맞추기",
+      "pos": "n",
+      "prefix": "The children worked on their ",
+      "target": "jigsaw puzzle",
+      "suffix": ", fitting the scattered pieces together to recreate the picture.",
+      "swaps": [
+        "picture puzzle",
+        "interlocking-piece puzzle"
+      ],
+      "ko": "아이들은 흩어진 조각들을 맞춰 그림을 재구성하는 조각그림 퍼즐을 풀었다.",
+      "why": "“fitting the scattered pieces together”\npicture puzzle은 그림을 이용한 퍼즐, interlocking-piece puzzle은 서로 맞물리는 조각으로 구성됨을 강조한다. jigsaw puzzle은 그림을 절단 조각으로 나누고 맞추는 방식이 핵심이다.",
+      "definition": "a puzzle solved by fitting separate picture pieces back together",
+      "literal": "분리된 그림 조각을 다시 서로 맞추어 푸는 퍼즐",
+      "natural": "조각그림 맞추기"
+    },
+    {
+      "id": "study-09047",
+      "section": "V601",
+      "word": "jockey",
+      "gloss": "경마의 기수(를 하다); 책략을 쓰다",
+      "pos": "n",
+      "prefix": "The experienced ",
+      "target": "jockey",
+      "suffix": " guided the horse through the final turn of the race.",
+      "swaps": [
+        "racehorse rider",
+        "professional rider"
+      ],
+      "ko": "숙련된 경마 기수는 경주의 마지막 회전 구간에서 말을 이끌었다.",
+      "why": "“the horse through the final turn”\nracehorse rider는 경주마를 타는 사람, professional rider는 직업으로 말을 타는 사람을 강조한다. jockey는 명사 경마 기수이며 동사로는 유리한 자리를 경쟁하거나 책략을 쓰는 뜻도 있다.",
+      "definition": "a person employed to ride horses in races",
+      "literal": "경주에서 말을 타도록 고용되는 사람",
+      "natural": "경마 기수"
+    },
+    {
+      "id": "study-09048",
+      "section": "V601",
+      "word": "jog",
+      "gloss": "살짝 밀다; 흔들다; 꾹 찌르다",
+      "pos": "v",
+      "prefix": "Try to ",
+      "target": "jog",
+      "suffix": " the stuck lever gently rather than forcing it downward.",
+      "swaps": [
+        "nudge",
+        "jiggle"
+      ],
+      "ko": "걸린 레버를 억지로 아래로 밀기보다 가볍게 툭 밀거나 흔들어 보라.",
+      "why": "“gently rather than forcing”\nnudge는 살짝 밀거나 건드리는 움직임, jiggle은 작게 흔드는 움직임을 뜻한다. jog는 이 문맥에서 작은 물리적 자극이며 천천히 뛰거나 기억을 환기시키는 용법도 있다.",
+      "definition": "give a small push or shake to something",
+      "literal": "무언가를 가볍게 밀거나 흔들다",
+      "natural": "가볍게 툭 밀다"
+    },
+    {
+      "id": "study-09049",
+      "section": "V601",
+      "word": "jubilation",
+      "gloss": "환희; 환호(exultation); 승리감; (성공에 대한) 환호",
+      "pos": "n",
+      "prefix": "The players expressed their ",
+      "target": "jubilation",
+      "suffix": " after winning the championship for the first time.",
+      "swaps": [
+        "elation",
+        "exultation"
+      ],
+      "ko": "선수들은 처음으로 우승한 뒤 환희를 표현했다.",
+      "why": "“winning the championship”\nelation은 매우 기쁜 고양된 감정, exultation은 성공이나 승리에서 오는 큰 환희를 뜻한다. jubilation은 축하할 만한 성공에 대한 기쁨을 강하게 표현한다.",
+      "definition": "a feeling of great joy or triumph",
+      "literal": "크나큰 기쁨이나 승리감",
+      "natural": "환희"
+    },
+    {
+      "id": "study-09050",
+      "section": "V601",
+      "word": "judiciousness",
+      "gloss": "분별력 있음",
+      "pos": "n",
+      "prefix": "The board praised her ",
+      "target": "judiciousness",
+      "suffix": " in weighing the benefits against the long-term risks.",
+      "swaps": [
+        "sound judgment",
+        "discretion"
+      ],
+      "ko": "이사회는 장점과 장기 위험을 비교하여 따진 그녀의 분별력을 높이 평가했다.",
+      "why": "“weighing the benefits against the long-term risks”\nsound judgment는 건전한 판단, discretion은 신중하고 상황에 맞는 판단을 강조한다. judiciousness는 문제를 비교·평가한 후 현명하게 결정하는 특성이다.",
+      "definition": "the quality of exercising good and careful judgment",
+      "literal": "신중하고 올바른 판단을 하는 성질",
+      "natural": "분별력 있음"
+    },
+    {
+      "id": "study-09051",
+      "section": "V601",
+      "word": "junket",
+      "gloss": "소풍; 관광여행(excursion, jaunt); (호화) 유람 여행",
+      "pos": "n",
+      "prefix": "Critics questioned the official's overseas ",
+      "target": "junket",
+      "suffix": ", which involved lavish hotels paid for by taxpayers.",
+      "swaps": [
+        "taxpayer-funded trip",
+        "publicly funded excursion"
+      ],
+      "ko": "비판자들은 납세자의 돈으로 호화 호텔을 이용한 관료의 해외 여행에 의문을 제기했다.",
+      "why": "“paid for by taxpayers”\ntaxpayer-funded trip은 재원을 직접 밝힌 여행, publicly funded excursion은 공적 자금이 투입된 외부 여행을 뜻한다. junket은 공비 여행에 불필요하거나 호화롭다는 비판적 뉘앙스를 줄 수 있으며 모든 공무 여행을 부정하게 단정하지는 않는다.",
+      "definition": "a trip by an official paid for from public funds",
+      "literal": "공적 자금으로 비용을 충당하는 관료의 여행",
+      "natural": "공비를 쓰는 관료의 여행"
+    },
+    {
+      "id": "study-09052",
+      "section": "V601",
+      "word": "jurist",
+      "gloss": "법학자",
+      "pos": "n",
+      "prefix": "The distinguished ",
+      "target": "jurist",
+      "suffix": " published a systematic study of competing approaches to legal interpretation.",
+      "swaps": [
+        "legal scholar",
+        "legal theorist"
+      ],
+      "ko": "저명한 법학자는 서로 다른 법률 해석 접근 방식에 관한 체계적 연구를 발표했다.",
+      "why": "“study of competing approaches to legal interpretation”\nlegal scholar는 법학 연구자, legal theorist는 법 이론 분석에 초점을 둔 학자를 뜻한다. jurist는 나라나 문맥에 따라 법학자 또는 법관을 나타낼 수 있다.",
+      "definition": "a scholar who has specialized knowledge of law",
+      "literal": "법률에 관한 전문적인 학문 지식을 가진 학자",
+      "natural": "법학자"
+    },
+    {
+      "id": "study-09053",
+      "section": "V601",
+      "word": "kaleidoscope",
+      "gloss": "만화경의; 만화경; 변화무쌍한 것",
+      "pos": "n",
+      "prefix": "The child rotated the ",
+      "target": "kaleidoscope",
+      "suffix": " and watched its colored glass form new symmetrical patterns.",
+      "swaps": [
+        "mirror-pattern toy",
+        "optical pattern maker"
+      ],
+      "ko": "아이는 만화경을 돌리며 색유리가 새로운 대칭 무늬를 만드는 것을 보았다.",
+      "why": "“colored glass form new symmetrical patterns”\nmirror-pattern toy는 거울로 무늬를 만드는 장난감, optical pattern maker는 광학적으로 무늬를 생성하는 도구를 설명한다. kaleidoscope는 계속 변하는 다양한 모습이라는 비유적인 용법도 있다.",
+      "definition": "an optical instrument using mirrors to produce shifting symmetrical patterns",
+      "literal": "거울로 변화하는 대칭적 무늬를 만드는 광학 기구",
+      "natural": "만화경"
+    },
+    {
+      "id": "final-word:850000391",
+      "section": "APPENDIX",
+      "word": "impermeable",
+      "gloss": "스며들지 않는",
+      "pos": "adj",
+      "prefix": "The protective outer layer remained ",
+      "target": "impermeable",
+      "suffix": " to water even after hours of exposure.",
+      "swaps": [
+        "impervious",
+        "impenetrable"
+      ],
+      "ko": "보호 외층은 몇 시간 동안 물에 노출된 후에도 물이 스며들지 않았다.",
+      "why": "“to water”\nimpervious to와 impenetrable to는 어떤 물질이나 영향이 통과할 수 없음을 나타낸다. impermeable은 특히 막이나 물질의 투과 불가능성에 초점을 둔다.",
+      "definition": "not allowing liquid to pass through a material",
+      "literal": "액체가 물질을 통과해 스며들지 못하게 하는",
+      "natural": "스며들지 않는"
+    },
+    {
+      "id": "final-word:850000395",
+      "section": "APPENDIX",
+      "word": "implacable",
+      "gloss": "달랠 수 없는",
+      "pos": "adj",
+      "prefix": "The opponent remained ",
+      "target": "implacable",
+      "suffix": " despite repeated apologies and offers of compensation.",
+      "swaps": [
+        "unappeasable",
+        "unpacifiable"
+      ],
+      "ko": "상대는 반복되는 사과와 보상 제안에도 결코 달랠 수 없는 상태로 남았다.",
+      "why": "“despite repeated apologies”\nunappeasable과 unpacifiable은 불만이나 적대감을 달래어 누그러뜨릴 수 없음을 나타낸다. implacable은 단순히 화가 났다는 것보다 화해·완화가 매우 어렵다는 강한 뜻이다.",
+      "definition": "not capable of being appeased or pacified",
+      "literal": "달래거나 진정시키는 것이 불가능한",
+      "natural": "달랠 수 없는"
+    },
+    {
+      "id": "final-word:850000452",
+      "section": "APPENDIX",
+      "word": "lascivious",
+      "gloss": "음탕한",
+      "pos": "adj",
+      "prefix": "The critic objected to the film's ",
+      "target": "lascivious",
+      "suffix": " portrayal of the characters, arguing that it reduced them to objects of sexual desire.",
+      "swaps": [
+        "lewd",
+        "lustful"
+      ],
+      "ko": "평론가는 등장인물을 성적 욕망의 대상으로만 전락시켰다고 주장하며 영화의 음탕한 묘사에 반대했다.",
+      "why": "“objects of sexual desire”\nlewd는 노골적으로 음란한 표현, lustful은 성적 욕망에 찬 상태를 나타낸다. lascivious는 성적 욕망에 집중된 부정적·비판적 평가다.",
+      "definition": "expressing or motivated by lustful desire",
+      "literal": "성적 욕망을 드러내거나 그러한 욕망에서 비롯된",
+      "natural": "음탕한"
+    },
+    {
+      "id": "final-word:850000460",
+      "section": "APPENDIX",
+      "word": "libertine",
+      "gloss": "방탕아",
+      "pos": "n",
+      "prefix": "The novel depicts a wealthy ",
+      "target": "libertine",
+      "suffix": " who pursues pleasure without regard for his obligations to others.",
+      "swaps": [
+        "dissolute person",
+        "unrestrained hedonist"
+      ],
+      "ko": "그 소설은 타인에 대한 의무를 무시한 채 쾌락을 추구하는 부유한 방탕아를 그린다.",
+      "why": "“without regard for his obligations”\ndissolute person은 방탕하게 사는 사람, unrestrained hedonist는 절제 없이 쾌락을 추구하는 인물을 뜻한다. libertine은 특히 도덕·성적 관습의 제약을 무시하는 인물에 대한 문어적 표현이다.",
+      "definition": "a person who disregards accepted moral restraints in pursuing pleasure",
+      "literal": "쾌락을 추구하며 통상적인 도덕적 제약을 무시하는 사람",
+      "natural": "방탕아"
+    },
+    {
+      "id": "final-word:850000482",
+      "section": "APPENDIX",
+      "word": "maverick",
+      "gloss": "독불장군",
+      "pos": "n",
+      "prefix": "The scientists were regarded as ",
+      "target": "mavericks",
+      "suffix": " because they pursued unconventional theories despite pressure to conform.",
+      "swaps": [
+        "independent thinkers",
+        "nonconformists"
+      ],
+      "ko": "그 과학자들은 순응하라는 압력에도 비전통적인 이론을 추구하여 독립적인 인물들로 여겨졌다.",
+      "why": "“despite pressure to conform”\nindependent thinkers는 독립적으로 사고하는 사람들, nonconformists는 기존 기준이나 관습에 따르지 않는 사람들이다. maverick은 독자적 행동을 강조하며 반드시 능력이 없거나 타인에게 해롭다는 뜻은 아니다.",
+      "definition": "a person who follows an independent course rather than conforming to a group",
+      "literal": "집단에 순응하기보다 독자적 방향을 따르는 사람",
+      "natural": "독립적인 독불장군"
+    },
+    {
+      "id": "final-word:850000485",
+      "section": "APPENDIX",
+      "word": "mendacious",
+      "gloss": "거짓말을 하는",
+      "pos": "adj",
+      "prefix": "The editor withdrew the ",
+      "target": "mendacious",
+      "suffix": " report after discovering that its author had knowingly fabricated the statistics.",
+      "swaps": [
+        "deceitful",
+        "deliberately false"
+      ],
+      "ko": "편집자는 저자가 통계를 알면서도 조작했다는 사실을 확인하고 거짓된 보고서를 철회했다.",
+      "why": "“knowingly fabricated”\ndeceitful은 속이려는 성격, deliberately false는 의도적으로 거짓임을 명시한다. mendacious는 실수로 틀린 것이 아니라 알고도 거짓으로 제시하는 것을 강조한다.",
+      "definition": "deliberately presenting something untrue",
+      "literal": "의도적으로 사실이 아닌 것을 사실처럼 제시하는",
+      "natural": "거짓말하는·의도적으로 거짓된"
+    },
+    {
+      "id": "final-word:850000486",
+      "section": "APPENDIX",
+      "word": "mendicant",
+      "gloss": "걸식하는, 거지",
+      "pos": "adj",
+      "prefix": "The medieval account describes the ",
+      "target": "mendicant",
+      "suffix": " monk who traveled between towns and depended on alms.",
+      "swaps": [
+        "alms-seeking",
+        "begging"
+      ],
+      "ko": "중세의 기록은 마을들을 돌아다니며 시주에 의존한 걸식 수도사를 묘사한다.",
+      "why": "“depended on alms”\nalms-seeking은 자선을 구하는 행동, begging은 다른 이에게 도움을 구하여 생활함을 나타낸다. mendicant는 종교적 탁발 생활에도 쓰이는 격식어다.",
+      "definition": "living through begging for alms",
+      "literal": "시주나 구걸로 생활하는",
+      "natural": "걸식하는"
+    },
+    {
+      "id": "final-word:850000487",
+      "section": "APPENDIX",
+      "word": "meretricious",
+      "gloss": "겉만 번지르르한",
+      "pos": "adj",
+      "prefix": "The critic dismissed the proposal's ",
+      "target": "meretricious",
+      "suffix": " appeal, noting that its impressive promises lacked any workable plan.",
+      "swaps": [
+        "deceptive",
+        "superficial"
+      ],
+      "ko": "평론가는 화려한 약속에 실행할 수 있는 계획이 없다고 지적하며 그 제안의 겉만 번지르르한 매력을 일축했다.",
+      "why": "“lacked any workable plan”\ndeceptive는 실제와 다른 인상을 주어 속임, superficial은 표면에 머물러 실질이 부족함을 강조한다. meretricious는 매력적으로 보이나 실질이 없는 겉치레를 비판한다.",
+      "definition": "appearing attractive or impressive through pretense rather than genuine merit",
+      "literal": "실제 가치보다 겉치레로 매력적이거나 훌륭해 보이는",
+      "natural": "겉만 번지르르한"
+    },
+    {
+      "id": "final-word:850000490",
+      "section": "APPENDIX",
+      "word": "metaphysics",
+      "gloss": "형이상학",
+      "pos": "n",
+      "prefix": "In the seminar on ",
+      "target": "metaphysics",
+      "suffix": ", students debated what it means for something to exist.",
+      "swaps": [
+        "fundamental philosophy",
+        "the philosophy of reality"
+      ],
+      "ko": "형이상학 세미나에서 학생들은 무언가가 존재한다는 것이 무엇을 뜻하는지 토론했다.",
+      "why": "“what it means for something to exist”\nfundamental philosophy는 근본적 철학 연구를 넓게 나타내고 the philosophy of reality는 실재 자체에 관한 탐구를 강조한다. metaphysics는 존재와 실재의 근본적 성격을 다루는 전문 철학 용어다.",
+      "definition": "the branch of philosophy concerned with fundamental aspects of reality and existence",
+      "literal": "실재와 존재의 근본 성격을 다루는 철학 분야",
+      "natural": "형이상학"
+    },
+    {
+      "id": "final-word:850000494",
+      "section": "APPENDIX",
+      "word": "mettlesome",
+      "gloss": "기개 있는",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "mettlesome",
+      "suffix": " climber volunteered to lead the ascent despite the difficult conditions.",
+      "swaps": [
+        "spirited",
+        "courageous"
+      ],
+      "ko": "기개 있는 등반가는 어려운 조건에도 자원해 등반을 이끌었다.",
+      "why": "“despite the difficult conditions”\nspirited는 활기와 기개, courageous는 위험 앞에서의 용기를 강조한다. mettlesome는 특히 어려움을 두려워하지 않고 기개를 보이는 다소 문어적인 표현이다.",
+      "definition": "having the courage and spirit to face danger or difficulty",
+      "literal": "위험이나 난관을 마주할 용기와 기백이 있는",
+      "natural": "기개 있는"
+    },
+    {
+      "id": "final-word:850000496",
+      "section": "APPENDIX",
+      "word": "militate",
+      "gloss": "작용하다",
+      "pos": "v",
+      "prefix": "The high operating costs ",
+      "target": "militate against",
+      "suffix": " the adoption of the new system even though its technology is promising.",
+      "swaps": [
+        "work against",
+        "act against"
+      ],
+      "ko": "기술이 유망하더라도 높은 운영비는 새로운 시스템 도입에 불리하게 작용한다.",
+      "why": "“even though its technology is promising”\nwork against와 act against는 어떤 결과에 반대 방향으로 작용함을 나타낸다. militate는 영향력을 행사한다는 뜻이며 against와 결합하면 목표 실현에 불리한 방향이다.",
+      "definition": "exert force or influence toward or against a result",
+      "literal": "어떤 결과를 향하거나 막는 쪽으로 힘이나 영향을 미치다",
+      "natural": "~에 반대 방향으로 작용하다"
+    },
+    {
+      "id": "final-word:850000497",
+      "section": "APPENDIX",
+      "word": "minatory",
+      "gloss": "위협하는",
+      "pos": "adj",
+      "prefix": "The letter's ",
+      "target": "minatory",
+      "suffix": " tone conveyed the threat of punishment if the demand was ignored.",
+      "swaps": [
+        "menacing",
+        "threatening"
+      ],
+      "ko": "그 편지의 위협적인 어조는 요구를 무시하면 처벌하겠다는 위협을 전달했다.",
+      "why": "“threat of punishment”\nmenacing은 위협적인 인상, threatening은 해를 입히겠다는 예고를 뜻한다. minatory는 특히 위협·경고를 담은 격식 있는 표현이다.",
+      "definition": "expressing or foreshadowing harm or danger",
+      "literal": "해악이나 위험을 예고하거나 위협하는",
+      "natural": "위협적인"
+    },
+    {
+      "id": "final-word:850010832",
+      "section": "APPENDIX",
+      "word": "malodorous",
+      "gloss": "악취가 나는",
+      "pos": "adj",
+      "prefix": "The cleaning staff removed the ",
+      "target": "malodorous",
+      "suffix": " waste because its smell was overpowering.",
+      "swaps": [
+        "foul-smelling",
+        "bad-smelling"
+      ],
+      "ko": "청소 직원은 악취가 너무 심했기 때문에 냄새가 나는 폐기물을 제거했다.",
+      "why": "“smell was overpowering”\nfoul-smelling은 몹시 불쾌한 냄새, bad-smelling은 좋지 않은 냄새를 직접 나타낸다. malodorous는 냄새에 관한 부정적 평가이며 악취의 건강 위험 여부를 자동으로 확정하지 않는다.",
+      "definition": "having an unpleasant or offensive smell",
+      "literal": "불쾌하거나 역겨운 냄새가 나는",
+      "natural": "악취가 나는"
+    },
+    {
+      "id": "final-word:850010833",
+      "section": "APPENDIX",
+      "word": "manacle",
+      "gloss": "수갑",
+      "pos": "n",
+      "prefix": "The museum displayed a pair of old ",
+      "target": "manacles",
+      "suffix": " designed to restrain a prisoner's wrists.",
+      "swaps": [
+        "handcuffs",
+        "wrist shackles"
+      ],
+      "ko": "박물관은 수감자의 손목을 구속하도록 만들어진 옛 수갑 한 쌍을 전시했다.",
+      "why": "“restrain a prisoner's wrists”\nhandcuffs는 손목을 구속하는 수갑, wrist shackles는 손목의 족쇄라는 풀이다. manacle은 사람의 행동·자유를 구속한다는 비유적 동사로도 쓰인다.",
+      "definition": "a metal restraint that can be locked around a wrist",
+      "literal": "손목 둘레에 잠글 수 있는 금속 구속 장치",
+      "natural": "수갑·손목 족쇄"
+    },
+    {
+      "id": "final-word:850010834",
+      "section": "APPENDIX",
+      "word": "maniacal",
+      "gloss": "미친 듯한",
+      "pos": "adj",
+      "prefix": "The actor gave a ",
+      "target": "maniacal",
+      "suffix": " laugh as he portrayed the wildly agitated villain.",
+      "swaps": [
+        "frantic",
+        "wild"
+      ],
+      "ko": "그 배우는 몹시 흥분한 악역을 연기하며 미친 듯이 웃었다.",
+      "why": "“wildly agitated villain”\nfrantic은 극도로 흥분하거나 동요한 상태, wild는 통제되지 않는 격렬함을 나타낸다. maniacal은 극단적으로 광적인 모습을 묘사하는 강조 표현으로 이 문맥에서 의학적 진단이 아니다.",
+      "definition": "wildly uncontrolled or extremely agitated",
+      "literal": "극도로 흥분해 통제되지 않는",
+      "natural": "미친 듯한·광적인"
+    },
+    {
+      "id": "final-word:850010835",
+      "section": "APPENDIX",
+      "word": "manifesto",
+      "gloss": "선언문",
+      "pos": "n",
+      "prefix": "The movement published a ",
+      "target": "manifesto",
+      "suffix": " setting out its goals and proposed changes.",
+      "swaps": [
+        "declaration",
+        "statement of principles"
+      ],
+      "ko": "그 운동 단체는 목표와 제안된 변화들을 명시한 선언문을 발표했다.",
+      "why": "“setting out its goals and proposed changes”\ndeclaration은 공식적인 선언, statement of principles는 핵심 원칙을 밝힌 문서를 뜻한다. manifesto는 단체가 공개적으로 무엇을 지향하는지 천명하는 문서에 초점을 둔다.",
+      "definition": "a public statement declaring aims, beliefs, or intentions",
+      "literal": "목표·신념·의도를 공개적으로 천명하는 문서",
+      "natural": "선언문"
+    },
+    {
+      "id": "final-word:850010836",
+      "section": "APPENDIX",
+      "word": "manumit",
+      "gloss": "해방하다",
+      "pos": "v",
+      "prefix": "The historical document records the owner's decision to ",
+      "target": "manumit",
+      "suffix": " the enslaved workers.",
+      "swaps": [
+        "emancipate",
+        "free"
+      ],
+      "ko": "그 역사 문서는 소유주가 노예 상태에 놓였던 노동자들을 해방하기로 결정한 일을 기록한다.",
+      "why": "“enslaved workers”\nemancipate는 억압·예속에서 해방함, free는 구속에서 풀어줌 일반이다. manumit은 특히 역사적으로 노예 소유자가 노예 상태를 법적으로 해제하는 행위에 쓰인다.",
+      "definition": "free a person from slavery or bondage",
+      "literal": "사람을 노예 상태나 예속에서 풀어 주다",
+      "natural": "노예 상태에서 해방하다"
+    },
+    {
+      "id": "final-word:850010837",
+      "section": "APPENDIX",
+      "word": "marital",
+      "gloss": "결혼의",
+      "pos": "adj",
+      "prefix": "The couple sought counseling to resolve their ",
+      "target": "marital",
+      "suffix": " disagreements about household responsibilities.",
+      "swaps": [
+        "conjugal",
+        "marriage-related"
+      ],
+      "ko": "그 부부는 가사 책임에 대한 결혼 생활상의 갈등을 해결하기 위해 상담을 구했다.",
+      "why": "“The couple sought counseling”\nconjugal은 배우자나 부부 관계에 관한 격식어, marriage-related는 혼인과 관련됨을 풀어 쓴다. marital은 결혼 생활 전반과 관련된 형용사다.",
+      "definition": "relating to marriage or the relationship of spouses",
+      "literal": "혼인 상태 또는 배우자 관계와 관련된",
+      "natural": "결혼 생활에 관한"
+    },
+    {
+      "id": "final-word:850010838",
+      "section": "APPENDIX",
+      "word": "maritime",
+      "gloss": "해양의",
+      "pos": "adj",
+      "prefix": "The museum preserves the city's ",
+      "target": "maritime",
+      "suffix": " history through maps of shipping routes and models of sailing vessels.",
+      "swaps": [
+        "seafaring",
+        "shipping"
+      ],
+      "ko": "박물관은 항로 지도와 범선 모형을 통해 그 도시의 해양 역사를 보존한다.",
+      "why": "“shipping routes and models of sailing vessels”\nseafaring은 항해·해상 활동에 관한 뜻, shipping은 선박을 이용한 운송을 강조한다. maritime은 해운뿐 아니라 해상 활동 전반을 포괄한다.",
+      "definition": "related to ships, navigation, or activities at sea",
+      "literal": "선박·항해·해상 활동과 관련된",
+      "natural": "해상·항해의"
+    },
+    {
+      "id": "final-word:850010840",
+      "section": "APPENDIX",
+      "word": "matriarch",
+      "gloss": "여가장",
+      "pos": "n",
+      "prefix": "As the ",
+      "target": "matriarch",
+      "suffix": " of the family, their grandmother made major decisions and coordinated family gatherings.",
+      "swaps": [
+        "female head",
+        "woman in charge"
+      ],
+      "ko": "가족의 여가장인 할머니는 주요 결정을 내리고 가족 모임을 조율했다.",
+      "why": "“made major decisions”\nfemale head는 여성인 지도자·가장, woman in charge는 실제 책임을 맡은 여성을 나타낸다. matriarch는 특히 가족·부족에서 중심적 권위를 지닌 여성을 가리킨다.",
+      "definition": "a woman who acts as the head of a family or group",
+      "literal": "가족이나 집단의 가장 역할을 하는 여성",
+      "natural": "여가장"
+    },
+    {
+      "id": "final-word:850010841",
+      "section": "APPENDIX",
+      "word": "matrix",
+      "gloss": "모체",
+      "pos": "n",
+      "prefix": "The shared workshops formed a creative ",
+      "target": "matrix",
+      "suffix": " in which new designs could develop.",
+      "swaps": [
+        "environment",
+        "framework"
+      ],
+      "ko": "공유 작업실들은 새로운 디자인이 발전할 수 있는 창조적 형성 기반을 이루었다.",
+      "why": "“in which new designs could develop”\nenvironment는 발달 환경, framework는 활동을 지탱하는 구조나 틀을 강조한다. matrix는 여기서 수학의 행렬이 아니라 무언가가 생겨나고 자라는 모체 같은 기반이다.",
+      "definition": "an environment or framework within which something originates and develops",
+      "literal": "무언가가 발생하고 발달하는 환경이나 틀",
+      "natural": "모체·형성 기반"
+    },
+    {
+      "id": "final-word:850010842",
+      "section": "APPENDIX",
+      "word": "maudlin",
+      "gloss": "감상적인",
+      "pos": "adj",
+      "prefix": "The reviewer found the ending ",
+      "target": "maudlin",
+      "suffix": " because it relied on exaggerated displays of grief rather than believable emotion.",
+      "swaps": [
+        "overly sentimental",
+        "weepy"
+      ],
+      "ko": "평론가는 결말이 믿을 만한 감정보다 과장된 슬픔 표현에 의존했다는 이유로 지나치게 감상적이라고 보았다.",
+      "why": "“exaggerated displays of grief”\noverly sentimental은 감상적인 정도가 지나침, weepy는 눈물 어린 감상적 분위기를 뜻한다. maudlin은 특히 과도한 감상성을 비판하는 뉘앙스를 갖는다.",
+      "definition": "excessively or insincerely emotional",
+      "literal": "지나치게 또는 진정성 없이 감정적인",
+      "natural": "지나치게 감상적인"
+    },
+    {
+      "id": "final-word:850010845",
+      "section": "APPENDIX",
+      "word": "mediocre",
+      "gloss": "평범한",
+      "pos": "adj",
+      "prefix": "The committee considered the performance ",
+      "target": "mediocre",
+      "suffix": ", noting that it met basic standards but showed no particular distinction.",
+      "swaps": [
+        "unremarkable",
+        "middling"
+      ],
+      "ko": "위원회는 기본 기준은 충족했지만 특별히 두드러진 점이 없다고 지적하며 공연을 평범하다고 보았다.",
+      "why": "“met basic standards but showed no particular distinction”\nunremarkable은 특별히 주목할 만하지 않음, middling은 중간 정도의 수준을 뜻한다. mediocre는 기대에 못 미친다는 부정적 평가를 자주 내포한다.",
+      "definition": "lacking the quality or ability needed to be outstanding",
+      "literal": "뛰어날 만큼의 품질이나 능력이 없는",
+      "natural": "평범하고 썩 뛰어나지 않은"
+    },
+    {
+      "id": "final-word:850010846",
+      "section": "APPENDIX",
+      "word": "medley",
+      "gloss": "혼합곡",
+      "pos": "n",
+      "prefix": "The musicians played a ",
+      "target": "medley",
+      "suffix": " of folk songs, moving smoothly from one tune to another.",
+      "swaps": [
+        "musical mixture",
+        "succession"
+      ],
+      "ko": "연주자들은 한 곡에서 다른 곡으로 부드럽게 이어가며 민요 메들리를 연주했다.",
+      "why": "“moving smoothly from one tune to another”\nmusical mixture는 여러 곡을 혼합한 것, succession은 순서대로 이어지는 것을 강조한다. medley는 여러 곡의 일부를 이어 하나의 연주 구성으로 만든 것이다.",
+      "definition": "a musical piece combining excerpts from several songs or compositions",
+      "literal": "여러 노래나 곡의 일부를 결합한 음악 작품",
+      "natural": "혼합곡·메들리"
+    },
+    {
+      "id": "final-word:850010848",
+      "section": "APPENDIX",
+      "word": "melee",
+      "gloss": "난투",
+      "pos": "n",
+      "prefix": "A quarrel near the gate escalated into a chaotic ",
+      "target": "melee",
+      "suffix": " involving several spectators.",
+      "swaps": [
+        "brawl",
+        "scuffle"
+      ],
+      "ko": "출입구 근처의 말다툼이 여러 관중이 엉킨 혼란스러운 난투로 확대되었다.",
+      "why": "“involving several spectators”\nbrawl은 거칠고 시끄러운 싸움, scuffle은 짧게 뒤엉켜 몸싸움함을 강조한다. melee는 여러 사람이 뒤섞여 혼란스럽게 싸우는 모습이다.",
+      "definition": "a loud disorderly fight involving several people",
+      "literal": "여러 사람이 관련된 시끄럽고 혼란스러운 싸움",
+      "natural": "난투"
+    },
+    {
+      "id": "final-word:850010849",
+      "section": "APPENDIX",
+      "word": "mellifluous",
+      "gloss": "듣기 좋은",
+      "pos": "adj",
+      "prefix": "The announcer's ",
+      "target": "mellifluous",
+      "suffix": " voice made even the routine notices pleasant to hear.",
+      "swaps": [
+        "dulcet",
+        "melodious"
+      ],
+      "ko": "아나운서의 감미로운 목소리 덕분에 평범한 공지조차 듣기 즐거웠다.",
+      "why": "“pleasant to hear”\ndulcet은 부드럽고 감미로운 소리, melodious는 음악처럼 아름답게 들리는 소리를 뜻한다. mellifluous는 음성이 매끄럽고 듣기 좋은 흐름을 특히 강조한다.",
+      "definition": "pleasantly smooth and sweet in sound",
+      "literal": "소리가 부드럽고 달콤하게 듣기 좋은",
+      "natural": "듣기 좋고 감미로운"
+    },
+    {
+      "id": "final-word:850010853",
+      "section": "APPENDIX",
+      "word": "meteoric",
+      "gloss": "급속히 성공하는",
+      "pos": "adj",
+      "prefix": "The engineer's ",
+      "target": "meteoric",
+      "suffix": " rise from trainee to director took less than three years.",
+      "swaps": [
+        "rapid",
+        "spectacularly fast"
+      ],
+      "ko": "그 기술자가 연수생에서 국장으로 급부상하는 데는 3년도 채 걸리지 않았다.",
+      "why": "“less than three years”\nrapid는 속도가 빠름, spectacularly fast는 눈에 띌 만큼 비범하게 빠름을 나타낸다. meteoric은 유성처럼 갑작스럽고 빠른 성공이나 상승이라는 비유적 평가다.",
+      "definition": "happening with remarkable speed or sudden brilliance",
+      "literal": "놀라운 속도나 갑작스러운 찬란함을 보이며 일어나는",
+      "natural": "급속히 일어나는·급부상하는"
+    },
+    {
+      "id": "final-word:850010854",
+      "section": "APPENDIX",
+      "word": "metropolis",
+      "gloss": "대도시",
+      "pos": "n",
+      "prefix": "The former trading port grew into a bustling ",
+      "target": "metropolis",
+      "suffix": " with millions of residents.",
+      "swaps": [
+        "major city",
+        "large urban center"
+      ],
+      "ko": "옛 무역항은 수백만 주민이 사는 분주한 대도시로 성장했다.",
+      "why": "“millions of residents”\nmajor city는 크고 중요한 도시, large urban center는 인구·기능이 집중된 대규모 도시 중심지를 뜻한다. metropolis는 단순히 도시가 있다는 것보다 규모와 집중성에 초점을 둔다.",
+      "definition": "a large and densely populated urban center",
+      "literal": "인구가 밀집한 대규모 도시 중심지",
+      "natural": "대도시"
+    },
+    {
+      "id": "final-word:850010855",
+      "section": "APPENDIX",
+      "word": "miasma",
+      "gloss": "악취 나는 기운",
+      "pos": "n",
+      "prefix": "The ",
+      "target": "miasma",
+      "suffix": " rose from the stagnant pool and drifted across the path.",
+      "swaps": [
+        "noxious vapor",
+        "unpleasant haze"
+      ],
+      "ko": "고여 있는 웅덩이에서 악취 나는 기운이 올라와 길을 가로질러 퍼졌다.",
+      "why": "“rose from the stagnant pool”\nnoxious vapor는 불쾌하거나 해로운 증기, unpleasant haze는 불쾌한 안개 같은 공기를 강조한다. miasma는 옛날에는 질병을 일으킨다고 여긴 공기를 가리켰지만 실제 질병 원인을 뜻하는 것은 아니다.",
+      "definition": "unpleasant or unhealthy vapors rising from a source",
+      "literal": "어떤 근원에서 올라오는 불쾌하거나 해로운 증기",
+      "natural": "악취 나는 기운·유해한 증기"
     }
   ]
 }
