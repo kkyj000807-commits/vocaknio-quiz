@@ -2118,6 +2118,198 @@
             "forget · 잊다 — 기억의 실패에 관한 말이다"
           ]
         }
+      },
+      {
+        "number": 67,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 31번 지문",
+        "text": {
+          "before": "The treaty established a clear ",
+          "focus": "demarcation",
+          "after": " between the two territories, so neither side could claim the other's land.",
+          "options": [
+            "alliance",
+            "merger",
+            "boundary",
+            "migration"
+          ]
+        },
+        "guide": {
+          "word": "demarcation → boundary · 경계",
+          "ko": "그 조약은 두 영토 사이에 명확한 경계를 세워 어느 쪽도 상대방의 땅을 주장할 수 없게 했다.",
+          "why": "근거: between the two territories — demarcation은 구역이나 범주를 나누는 경계 또는 구획 행위다. 물리적 경계와 추상적 구분에 모두 쓰일 수 있다.",
+          "choices": [
+            "alliance · 동맹 — 협력하기로 한 관계이며 공간 경계와 다르다",
+            "merger · 합병 — 구분된 단위를 합친다는 반대 방향이다",
+            "boundary · 경계 — 두 영토가 서로 나뉘는 선을 뜻한다",
+            "migration · 이동 — 사람이나 집단의 이동에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 68,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 32번 지문",
+        "text": {
+          "before": "The technician was remarkably ",
+          "focus": "adept",
+          "after": " at repairing unfamiliar devices, often identifying faults within minutes.",
+          "options": [
+            "skillful",
+            "reluctant",
+            "careless",
+            "inexperienced"
+          ]
+        },
+        "guide": {
+          "word": "adept → skillful · 능숙한",
+          "ko": "기술자는 낯선 기기 수리에 놀랍도록 능숙해 종종 몇 분 안에 고장 원인을 찾아냈다.",
+          "why": "근거: identifying faults within minutes — adept at은 특정 활동에 상당히 숙련되어 있다는 뜻이며 모든 분야에서 뛰어나다는 일반 평가가 아니다.",
+          "choices": [
+            "skillful · 능숙한 — 낯선 기기의 고장도 짧은 시간에 찾아내는 숙련성이다",
+            "reluctant · 꺼리는 — 행동 의욕이 부족하다는 뜻이다",
+            "careless · 부주의한 — 주의를 기울이지 않는 태도다",
+            "inexperienced · 경험이 부족한 — 능숙한 수행과 반대되는 상태다"
+          ]
+        }
+      },
+      {
+        "number": 69,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 32번 지문",
+        "text": {
+          "before": "By changing the ",
+          "focus": "inflection",
+          "after": " of her voice, the speaker made the same words sound like either a question or a command.",
+          "options": [
+            "choice of vocabulary",
+            "speed of delivery",
+            "degree of loudness",
+            "intonation"
+          ]
+        },
+        "guide": {
+          "word": "inflection → intonation · 억양",
+          "ko": "연사는 목소리의 억양을 바꾸어 똑같은 말이 질문처럼 또는 명령처럼 들리게 했다.",
+          "why": "근거: the same words — inflection은 여기서 목소리의 톤이나 억양 변화를 뜻한다. 문법에서 단어의 형태 변화라는 다른 뜻도 있다.",
+          "choices": [
+            "choice of vocabulary · 어휘 선택 — same words로 단어는 바뀌지 않았다",
+            "speed of delivery · 발화 속도 — 말하는 빠르기에 관한 말이다",
+            "degree of loudness · 음량의 정도 — 소리 크기에 관한 말이다",
+            "intonation · 억양 — 같은 말이 목소리의 높낮이에 따라 질문 또는 명령처럼 들린다"
+          ]
+        }
+      },
+      {
+        "number": 70,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 34번 지문",
+        "text": {
+          "before": "The candidate struggled to ",
+          "focus": "articulate",
+          "after": " her objection, knowing what she meant but unable to express it clearly.",
+          "options": [
+            "withdraw entirely",
+            "express",
+            "conceal deliberately",
+            "misinterpret"
+          ]
+        },
+        "guide": {
+          "word": "articulate → express · 말로 표현하다",
+          "ko": "후보자는 자신이 무슨 뜻인지 알고도 명료하게 표현하지 못해 이의를 말로 전달하는 데 애를 먹었다.",
+          "why": "근거: unable to express it clearly — articulate는 생각이나 말을 분명하게 표현한다는 동사다. 여기서 struggle to는 표현의 어려움을 나타내며 이의가 없다는 뜻이 아니다.",
+          "choices": [
+            "withdraw entirely · 완전히 철회하다 — 이의를 없애는 행동이다",
+            "express · 말로 표현하다 — 생각은 있지만 명료하게 말로 전달하지 못한다",
+            "conceal deliberately · 의도적으로 숨기다 — 표현하지 못하는 것과 일부러 숨기는 것은 다르다",
+            "misinterpret · 잘못 해석하다 — 다른 의미를 오인하는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 71,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 37번 지문",
+        "text": {
+          "before": "The authors' interpretation remains ",
+          "focus": "contested",
+          "after": "; several researchers dispute it and advance competing explanations.",
+          "options": [
+            "unquestioned",
+            "undocumented",
+            "disputed",
+            "irrelevant"
+          ]
+        },
+        "guide": {
+          "word": "contested → disputed · 논쟁 중인",
+          "ko": "저자들의 해석은 여전히 논쟁 중이다. 여러 연구자가 이의를 제기하고 경쟁하는 설명을 내놓는다.",
+          "why": "근거: several researchers dispute it — contested는 주장이나 해석이 반대의견과 논쟁의 대상이라는 뜻이다. 논쟁 중이라는 사실만으로 해석이 틀렸다고 결론 내릴 수 없다.",
+          "choices": [
+            "unquestioned · 의심받지 않는 — 논쟁의 존재와 반대다",
+            "undocumented · 기록되지 않은 — 기록의 유무에 관한 말이다",
+            "disputed · 논쟁 중인 — 다른 연구자들이 해석에 이의를 제기하고 경쟁 설명을 내놓는다",
+            "irrelevant · 무관한 — 논점과 관계 없다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 72,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2023 39번 지문",
+        "text": {
+          "before": "The survey designers must ",
+          "focus": "calibrate",
+          "after": " their scoring scale against a known reference before comparing results across groups.",
+          "options": [
+            "adjust",
+            "discard without review",
+            "conceal from users",
+            "expand without limit"
+          ]
+        },
+        "guide": {
+          "word": "calibrate → adjust · 조정하다",
+          "ko": "설문 설계자는 집단 간 결과를 비교하기 전에 알려진 기준에 비추어 채점 척도를 조정해야 한다.",
+          "why": "근거: against a known reference — calibrate는 측정이나 판단을 일정한 기준과 맞추어 조절한다는 뜻이다. 비교 가능성을 위한 사전 절차다.",
+          "choices": [
+            "adjust · 조정하다 — 알려진 기준을 이용해 채점 척도를 맞춘다",
+            "discard without review · 검토 없이 버리다 — 척도 자체를 없앤다는 행위다",
+            "conceal from users · 사용자에게 숨기다 — 척도의 공개 여부와 관련된다",
+            "expand without limit · 제한 없이 확대하다 — 기준에 맞춰 조정한다는 뜻과 다르다"
+          ]
+        }
       }
     ]
   },
@@ -4592,6 +4784,166 @@
             "standardization · 표준화·획일화 — 서로 다른 지역이 같은 메뉴와 장식으로 닮아 가는 과정이다"
           ]
         }
+      },
+      {
+        "number": 78,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 31번 지문",
+        "text": {
+          "before": "Repeated nights of interrupted sleep ",
+          "focus": "took a toll on",
+          "after": " the workers' concentration, and mistakes became noticeably more frequent.",
+          "options": [
+            "enhanced",
+            "damaged",
+            "depended on",
+            "revealed"
+          ]
+        },
+        "guide": {
+          "word": "took a toll on → damaged · 악영향을 주었다",
+          "ko": "수면이 반복적으로 방해받은 여러 밤은 노동자들의 집중력에 악영향을 주었고 실수가 눈에 띄게 잦아졌다.",
+          "why": "근거: mistakes became noticeably more frequent — take a toll on은 부담이나 반복된 손상으로 대상에 악영향을 미친다는 뜻이다. 통행료의 문자적 의미가 아니다.",
+          "choices": [
+            "enhanced · 향상시켰다 — 집중력이 좋아진다는 반대 방향이다",
+            "damaged · 악영향을 주었다 — 집중력이 나빠져 실수가 잦아졌다",
+            "depended on · ~에 의존했다 — 필요조건이나 의존 관계를 나타내는 뜻이다",
+            "revealed · 드러냈다 — 이미 존재한 사실을 보여 주는 행동이다"
+          ]
+        }
+      },
+      {
+        "number": 79,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 32번 선지",
+        "text": {
+          "before": "A minor software update can ",
+          "focus": "play havoc with",
+          "after": " the booking system if it disables the shared database.",
+          "options": [
+            "gradually improve",
+            "accurately document",
+            "gently stabilize",
+            "severely disrupt"
+          ]
+        },
+        "guide": {
+          "word": "play havoc with → severely disrupt · 심각하게 혼란시키다",
+          "ko": "사소한 소프트웨어 업데이트도 공유 데이터베이스를 사용할 수 없게 만들면 예약 시스템을 심각하게 혼란시킬 수 있다.",
+          "why": "근거: if it disables the shared database — play havoc with는 질서가 무너지도록 심각한 문제를 유발하는 뜻이다. can과 if는 조건이 충족될 때 가능함을 보존한다.",
+          "choices": [
+            "gradually improve · 점차 개선하다 — 체계가 나아진다는 반대 방향이다",
+            "accurately document · 정확히 기록하다 — 현황을 기록하는 행위다",
+            "gently stabilize · 부드럽게 안정시키다 — 문제의 혼란을 줄이는 방향이다",
+            "severely disrupt · 심각하게 혼란시키다 — 공유 데이터베이스 사용을 막아 예약 체계를 크게 방해한다"
+          ]
+        }
+      },
+      {
+        "number": 80,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 35번 지문",
+        "text": {
+          "before": "The training session was so ",
+          "focus": "grueling",
+          "after": " that even experienced athletes were too exhausted to continue.",
+          "options": [
+            "mildly entertaining",
+            "physically exhausting",
+            "entirely optional",
+            "deeply reassuring"
+          ]
+        },
+        "guide": {
+          "word": "grueling → physically exhausting · 극도로 힘든",
+          "ko": "그 훈련은 경험 많은 선수조차 너무 지쳐 계속할 수 없을 만큼 힘들었다.",
+          "why": "근거: too exhausted to continue — grueling은 사람의 체력이나 정신력을 소모시킬 정도로 혹독한 활동을 가리킨다.",
+          "choices": [
+            "mildly entertaining · 가볍게 재미있는 — 힘들고 지친 상태가 아니라 즐거움을 뜻한다",
+            "physically exhausting · 극도로 힘든 — 숙련된 선수조차 너무 지쳐 계속할 수 없었다",
+            "entirely optional · 전적으로 선택적인 — 참가 의무가 있는지에 관한 말이다",
+            "deeply reassuring · 매우 안심시키는 — 불안이 줄어드는 정서 변화다"
+          ]
+        }
+      },
+      {
+        "number": 81,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 36번 지문",
+        "text": {
+          "before": "The playwright filled the comedy with ",
+          "focus": "bawdy",
+          "after": " jokes, using explicit sexual references rather than subtle wit.",
+          "options": [
+            "indecent",
+            "solemn",
+            "abstract",
+            "cryptic"
+          ]
+        },
+        "guide": {
+          "word": "bawdy → indecent · 외설적인",
+          "ko": "극작가는 미묘한 재치 대신 노골적인 성적 언급을 사용하는 외설적인 농담으로 희극을 채웠다.",
+          "why": "근거: explicit sexual references — bawdy는 외설적이거나 거친 성적 유머를 표현하는 뜻이다. 단지 재미있거나 익살스럽다는 뜻과 다르다.",
+          "choices": [
+            "indecent · 외설적인 — 노골적인 성적 언급을 사용하는 농담이다",
+            "solemn · 엄숙한 — 가벼운 농담과 대조적인 진지한 태도다",
+            "abstract · 추상적인 — 구체성이 부족하다는 뜻이다",
+            "cryptic · 알기 어려운 — 숨겨져 이해하기 어렵다는 뜻이며 explicit와 대조된다"
+          ]
+        }
+      },
+      {
+        "number": 82,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 36번 지문",
+        "text": {
+          "before": "The shelters were unusable, leaving commuters ",
+          "focus": "subjected to the elements",
+          "after": " as cold wind and rain swept across the platform.",
+          "options": [
+            "protected from the weather",
+            "delayed by traffic",
+            "exposed to the weather",
+            "surrounded by crowds"
+          ]
+        },
+        "guide": {
+          "word": "subjected to the elements → exposed to the weather · 날씨에 그대로 노출된",
+          "ko": "대피 시설을 쓸 수 없어 차가운 바람과 비가 승강장을 휩쓰는 동안 통근자들은 날씨에 그대로 노출되었다.",
+          "why": "근거: cold wind and rain — the elements는 여기서 바람·비 같은 자연의 기상 조건이다. subjected to는 외부 조건에 노출되거나 그 영향을 받는 수동 구조다.",
+          "choices": [
+            "protected from the weather · 날씨로부터 보호된 — 보호막이 없는 상태와 반대다",
+            "delayed by traffic · 교통 때문에 지연된 — 교통 사정에 관한 말이다",
+            "exposed to the weather · 날씨에 그대로 노출된 — 바람과 비를 피할 시설이 없어 직접 노출된다",
+            "surrounded by crowds · 인파에 둘러싸인 — 사람의 밀집 상태에 관한 말이다"
+          ]
+        }
       }
     ]
   },
@@ -6904,6 +7256,166 @@
             "harmful · 해로운 — 집중을 더 어렵게 하는 부정적 영향이다",
             "irrelevant · 무관한 — 집중과 아무 관계가 없다는 뜻이다",
             "proportionate · 비례하는 — 다른 양이나 기준에 알맞게 대응하는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 73,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2023 28번 지문",
+        "text": {
+          "before": "The army ",
+          "focus": "laid siege to",
+          "after": " the fortress, blocking every route by which supplies could enter.",
+          "options": [
+            "evacuated",
+            "reconstructed",
+            "besieged",
+            "defended"
+          ]
+        },
+        "guide": {
+          "word": "laid siege to → besieged · 포위했다",
+          "ko": "군대는 보급품이 들어갈 수 있는 모든 경로를 차단해 요새를 포위했다.",
+          "why": "근거: blocking every route — lay siege to는 대상을 포위하여 공격하거나 압박하는 뜻이다. 비유에서는 어떤 대상에 지속적으로 강한 압력을 가하는 의미로 쓰인다.",
+          "choices": [
+            "evacuated · 대피시켰다·철수했다 — 포위가 아니라 이동하여 떠나는 상태다",
+            "reconstructed · 재건했다 — 무너진 시설을 다시 세우는 행위다",
+            "besieged · 포위했다 — 보급품이 진입할 수 있는 모든 길을 차단했다",
+            "defended · 방어했다 — 외부 위협에서 지키는 반대 역할이다"
+          ]
+        }
+      },
+      {
+        "number": 74,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2023 35번 지문",
+        "text": {
+          "before": "Asked how many proposals had been submitted, he gave an estimate ",
+          "focus": "off the top of his head",
+          "after": ", admitting that he had not checked the official records.",
+          "options": [
+            "without prior calculation",
+            "after extensive research",
+            "by official instruction",
+            "with exact precision"
+          ]
+        },
+        "guide": {
+          "word": "off the top of his head → without prior calculation · 미리 계산하지 않고 즉석에서",
+          "ko": "몇 건의 제안이 제출됐냐는 질문을 받고 그는 공식 기록을 확인하지 않은 채 즉석에서 어림값을 내놓았다.",
+          "why": "근거: had not checked the official records — off the top of one's head는 따로 준비하거나 확인하지 않고 바로 떠오르는 대로 말한다는 표현이다.",
+          "choices": [
+            "without prior calculation · 미리 계산하지 않고 즉석에서 — 공식 기록을 확인하지 않은 어림값이다",
+            "after extensive research · 치밀하게 조사한 뒤 — 사전 확인이 없다는 근거와 반대다",
+            "by official instruction · 공식 지시에 따라 — 누군가의 지침에 따른다는 뜻이다",
+            "with exact precision · 정확한 수치로 — estimate는 추정값이며 정확성을 보장하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 75,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2023 30번 지문",
+        "text": {
+          "before": "The once-busy settlement looked ",
+          "focus": "desolate",
+          "after": " after its last residents departed and all the shops closed.",
+          "options": [
+            "crowded",
+            "prosperous",
+            "orderly",
+            "deserted"
+          ]
+        },
+        "guide": {
+          "word": "desolate → deserted · 황량하게 버려진",
+          "ko": "한때 북적였던 정착지는 마지막 주민이 떠나고 모든 상점이 문을 닫자 황량하게 버려진 듯 보였다.",
+          "why": "근거: its last residents departed — desolate는 사람이 떠나거나 생기 없이 황량한 상태를 나타낸다. 여기서는 감정이 아닌 장소의 상태다.",
+          "choices": [
+            "crowded · 붐비는 — 주민과 상점이 떠난 상태와 반대다",
+            "prosperous · 번창하는 — 경제적으로 번영하는 뜻이다",
+            "orderly · 질서정연한 — 정리된 배열이나 질서에 관한 말이다",
+            "deserted · 황량하게 버려진 — 마지막 주민이 떠나고 모든 가게가 문을 닫았다"
+          ]
+        }
+      },
+      {
+        "number": 76,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2023 30번 선지",
+        "text": {
+          "before": "The loss of its final customer hastened the ",
+          "focus": "demise",
+          "after": " of the small firm, which closed permanently two weeks later.",
+          "options": [
+            "expansion",
+            "end",
+            "recovery",
+            "relocation"
+          ]
+        },
+        "guide": {
+          "word": "demise → end · 종말·소멸",
+          "ko": "마지막 고객을 잃은 일은 그 소기업의 종말을 앞당겼고 회사는 2주 후 영구 폐업했다.",
+          "why": "근거: closed permanently — demise는 사람의 사망 또는 조직·제도의 종말을 가리킨다. 여기서는 기업의 존재가 끝나는 의미다.",
+          "choices": [
+            "expansion · 확장 — 사업이 커지는 반대 방향이다",
+            "end · 종말·소멸 — 영구적으로 폐업했으므로 기업의 존속이 끝났다",
+            "recovery · 회복 — 지금의 문제에서 회생하는 상태다",
+            "relocation · 이전 — 위치를 옮기는 행위이며 존속의 끝과 다르다"
+          ]
+        }
+      },
+      {
+        "number": 77,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2023 33번 지문",
+        "text": {
+          "before": "The delegate became increasingly ",
+          "focus": "belligerent",
+          "after": " during the negotiations, threatening his opponents rather than seeking compromise.",
+          "options": [
+            "conciliatory",
+            "apathetic",
+            "impartial",
+            "combative"
+          ]
+        },
+        "guide": {
+          "word": "belligerent → combative · 호전적인",
+          "ko": "대표는 협상 중 타협점을 찾기보다 상대를 위협하며 점점 호전적이 되었다.",
+          "why": "근거: threatening his opponents rather than seeking compromise — belligerent는 대립이나 싸움을 벌이려는 공격적 태도를 나타낸다. 단지 강한 의견을 표현한다는 뜻과 다르다.",
+          "choices": [
+            "conciliatory · 유화적인 — 갈등을 줄이고 화해하려는 반대 태도다",
+            "apathetic · 무관심한 — 관여하지 않고 관심을 잃은 상태다",
+            "impartial · 공정한 — 한쪽으로 치우치지 않는 평가 태도다",
+            "combative · 호전적인 — 타협을 모색하기보다 상대를 위협했다"
           ]
         }
       }

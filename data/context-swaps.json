@@ -51284,6 +51284,1450 @@
       "definition": "speak in a low voice that is difficult for others to hear",
       "literal": "다른 사람이 듣기 어려울 정도로 낮은 목소리로 말하다",
       "natural": "중얼거리다"
+    },
+    {
+      "id": "study-06245",
+      "section": "V501",
+      "word": "second-guess",
+      "gloss": "사후[결과론적으로] 비판[판단] 하다",
+      "pos": "v",
+      "prefix": "The commentators were quick to ",
+      "target": "second-guess",
+      "suffix": " the coach after the match, although they had praised his strategy beforehand.",
+      "swaps": [
+        "criticize in hindsight",
+        "question after the fact"
+      ],
+      "ko": "해설자들은 경기 전에는 감독의 전략을 칭찬했지만 경기 후에는 잽싸게 결과론적으로 비판했다.",
+      "why": "“after the match”\ncriticize in hindsight는 결과를 안 뒤 비판하는 행위를 강조한다 question after the fact는 일이 끝난 뒤 판단의 타당성을 문제 삼는 뜻이다 second-guess는 이 문맥에서 사후 비판이며 미리 예측한다는 다른 뜻과 구분한다.",
+      "definition": "judge or criticize a decision after its outcome is known",
+      "literal": "결과를 알고 나서 결정을 평가하거나 비판하다",
+      "natural": "결과론적으로 판단하다"
+    },
+    {
+      "id": "study-06246",
+      "section": "V501",
+      "word": "security",
+      "gloss": "유가증권 / 안전, 보안, 방위; 담보물",
+      "pos": "n",
+      "prefix": "The certificate represented the ",
+      "target": "security",
+      "suffix": " that gave its holder a claim to regular interest payments.",
+      "swaps": [
+        "financial instrument",
+        "investment instrument"
+      ],
+      "ko": "그 증서는 소지자가 정기 이자 지급을 청구할 수 있는 유가증권을 나타냈다.",
+      "why": "“claim to regular interest payments”\nfinancial instrument는 금융상 권리의 수단을 가리키는 넓은 용어다 investment instrument는 투자 목적으로 발행되는 수단이라는 점을 강조한다 security는 여기서 안전이나 보안이 아니라 금융상 권리를 표시하는 증권이다.",
+      "definition": "an investment instrument representing a financial claim or ownership interest",
+      "literal": "금전적 청구권이나 소유 지분을 나타내는 투자 증서",
+      "natural": "유가증권"
+    },
+    {
+      "id": "study-06247",
+      "section": "V501",
+      "word": "sedative",
+      "gloss": "가라앉히는; 진정제; 진정시키는; 달래는",
+      "pos": "adj",
+      "prefix": "The narrator's slow, ",
+      "target": "sedative",
+      "suffix": " voice made the listeners feel increasingly relaxed.",
+      "swaps": [
+        "soothing",
+        "calming"
+      ],
+      "ko": "화자의 느리고 진정시키는 목소리는 청중을 점점 편안하게 했다.",
+      "why": "“increasingly relaxed”\nsoothing는 불편이나 긴장을 달래는 느낌을 뜻한다 calming는 흥분을 낮추어 차분하게 하는 효과를 말한다 sedative는 형용사로 진정시키는 성격이며 여기서는 약품을 복용했다는 뜻이 아니다.",
+      "definition": "tending to produce a calmer or more relaxed state",
+      "literal": "더 차분하고 이완된 상태가 되게 하는",
+      "natural": "진정시키는"
+    },
+    {
+      "id": "study-06248",
+      "section": "V501",
+      "word": "sediment",
+      "gloss": "침전물; 퇴적물; 앙금",
+      "pos": "n",
+      "prefix": "A layer of ",
+      "target": "sediment",
+      "suffix": " accumulated at the bottom of the jar after the muddy water had stood overnight.",
+      "swaps": [
+        "deposited material",
+        "settled matter"
+      ],
+      "ko": "흙탕물을 밤새 두었더니 병 바닥에 침전물 층이 쌓였다.",
+      "why": "“at the bottom of the jar”\ndeposited material는 가라앉아 쌓인 물질을 가리킨다 settled matter는 액체 속에서 아래로 가라앉은 물질에 초점을 둔다 sediment는 부유 물질이 바닥에 쌓인 결과이며 물 자체를 뜻하지 않는다.",
+      "definition": "particles that have settled out of water or accumulated by natural processes",
+      "literal": "물에서 가라앉거나 자연 과정으로 쌓인 입자",
+      "natural": "침전물·퇴적물"
+    },
+    {
+      "id": "study-06249",
+      "section": "V501",
+      "word": "seep",
+      "gloss": "스며 나오다 / 똑똑 떨어지다; 새다; (사상이) 침투하다",
+      "pos": "v",
+      "prefix": "Rainwater began to ",
+      "target": "seep",
+      "suffix": " through tiny cracks in the basement wall.",
+      "swaps": [
+        "trickle",
+        "leak slowly"
+      ],
+      "ko": "빗물이 지하실 벽의 미세한 틈을 통해 서서히 스며들기 시작했다.",
+      "why": "“through tiny cracks”\ntrickle는 소량이 조금씩 흐르는 모습을 강조한다 leak slowly는 틈으로 천천히 새는 동작을 나타낸다 seep는 갑자기 쏟아지는 것보다 작은 틈을 통한 점진적인 이동을 나타낸다.",
+      "definition": "pass gradually through small openings or pores",
+      "literal": "작은 틈이나 구멍을 통해 서서히 지나가다",
+      "natural": "스며 나오다·새다"
+    },
+    {
+      "id": "study-06250",
+      "section": "V501",
+      "word": "seethe",
+      "gloss": "(불만으로) 끓다; 심하게 펄펄 끓다 / 끓어오르다, 소용돌이치다; (화가 나서) 속이 끓다",
+      "pos": "v",
+      "prefix": "The employee continued to ",
+      "target": "seethe",
+      "suffix": " with anger long after the humiliating meeting ended.",
+      "swaps": [
+        "simmer",
+        "burn"
+      ],
+      "ko": "직원은 굴욕적인 회의가 끝난 뒤에도 오랫동안 속으로 분노했다.",
+      "why": "“with anger”\nsimmer는 겉으로 폭발하지 않고 속에서 불만이 지속됨을 강조한다 burn는 내면의 강한 감정을 나타내는 비유다 seethe with anger는 액체가 실제로 끓는 것이 아니라 분노가 속에서 들끓는 모습을 비유한다.",
+      "definition": "remain in a state of intense suppressed agitation or anger",
+      "literal": "강하지만 억눌린 동요나 분노 상태에 머무르다",
+      "natural": "속이 끓다·분노하다"
+    },
+    {
+      "id": "study-06251",
+      "section": "V501",
+      "word": "segregation",
+      "gloss": "인종적 차별[분리] / 분리, 격리; 인종 차별",
+      "pos": "n",
+      "prefix": "The exhibit documented a system of racial ",
+      "target": "segregation",
+      "suffix": " in which citizens were assigned different public facilities solely according to race.",
+      "swaps": [
+        "separation",
+        "institutional division"
+      ],
+      "ko": "전시는 인종만을 기준으로 시민들에게 서로 다른 공공 시설을 배정한 인종 분리 제도를 기록했다.",
+      "why": "“solely according to race”\nseparation는 서로 다른 집단을 분리하는 조치를 뜻한다 institutional division는 제도에 의해 접근과 이용을 구분하는 구조를 강조한다 segregation은 집단 차원의 분리 제도이며 단순한 개인 간 다툼과 다르다.",
+      "definition": "a social system that separates groups and restricts shared access to facilities",
+      "literal": "집단을 분리해 시설을 함께 사용할 수 없게 하는 사회 제도",
+      "natural": "인종 분리·차별"
+    },
+    {
+      "id": "study-06252",
+      "section": "V501",
+      "word": "seismic",
+      "gloss": "지진의; 지진성의",
+      "pos": "adj",
+      "prefix": "The instruments recorded ",
+      "target": "seismic",
+      "suffix": " vibrations caused by an earthquake beneath the ocean floor.",
+      "swaps": [
+        "earthquake-related",
+        "earthquake-induced"
+      ],
+      "ko": "기기는 해저 지진으로 발생한 지진성 진동을 기록했다.",
+      "why": "“caused by an earthquake”\nearthquake-related는 지진과 관련되었음을 나타낸다 earthquake-induced는 지진으로 일어났다는 원인을 강조한다 seismic은 여기서 물리적 지진에 관한 표현이며 심대한 변화라는 비유적 용법은 별개다.",
+      "definition": "arising from or associated with movements of the earth during an earthquake",
+      "literal": "지진 때의 지구 진동에서 발생하거나 관련된",
+      "natural": "지진의·지진성의"
+    },
+    {
+      "id": "study-06253",
+      "section": "V501",
+      "word": "self-contained",
+      "gloss": "독립적인; 남에게 터놓지 않는",
+      "pos": "adj",
+      "prefix": "The research station was ",
+      "target": "self-contained",
+      "suffix": ", generating its own power and treating its own water.",
+      "swaps": [
+        "self-sufficient",
+        "independent"
+      ],
+      "ko": "그 연구 기지는 자체적으로 전력을 생산하고 물을 정화하는 독립 시설이었다.",
+      "why": "“generating its own power”\nself-sufficient는 필요한 자원을 자체적으로 마련한다는 점을 강조한다 independent는 외부에 의존하지 않는 상태를 뜻한다 self-contained는 자체 시설 안에서 필요한 기능을 갖추었다는 의미이며 모든 관계가 단절되었다는 뜻은 아니다.",
+      "definition": "forming a complete unit that can operate without outside facilities",
+      "literal": "외부 시설에 의존하지 않고 작동할 수 있는 완결된 단위인",
+      "natural": "독립적인·자급적인"
+    },
+    {
+      "id": "study-06254",
+      "section": "V501",
+      "word": "self-esteem",
+      "gloss": "자존심; 자긍심",
+      "pos": "n",
+      "prefix": "The teacher offered constructive feedback to help pupils develop their ",
+      "target": "self-esteem",
+      "suffix": " rather than feel ashamed of mistakes.",
+      "swaps": [
+        "self-respect",
+        "sense of self-worth"
+      ],
+      "ko": "교사는 학생들이 실수를 부끄러워하기보다 자존감을 기를 수 있도록 건설적인 피드백을 주었다.",
+      "why": "“rather than feel ashamed”\nself-respect는 자기 자신을 존중하는 태도를 뜻한다 sense of self-worth는 스스로의 가치를 인식한다는 의미를 강조한다 self-esteem은 자신의 가치에 대한 평가이며 남보다 우월하다는 자만심과 다르다.",
+      "definition": "a feeling that one has value and merits respect",
+      "literal": "자신이 가치 있고 존중받을 만하다는 감정",
+      "natural": "자긍심·자존감"
+    },
+    {
+      "id": "study-06256",
+      "section": "V501",
+      "word": "self-styled",
+      "gloss": "자칭의",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "self-styled",
+      "suffix": " expert had no evidence of relevant training or experience.",
+      "swaps": [
+        "self-proclaimed",
+        "so-called"
+      ],
+      "ko": "그 자칭 전문가는 관련 교육이나 경험을 입증할 근거가 없었다.",
+      "why": "“no evidence of relevant training”\nself-proclaimed는 스스로 직함을 주장한다는 뜻이다 so-called는 그 명칭이 타당한지 의문을 표시할 수 있는 표현이다 self-styled는 스스로 붙인 명칭을 말하며 그 직함의 자격을 인정하는 것은 아니다.",
+      "definition": "claiming a title or status for oneself without necessary proof",
+      "literal": "필요한 입증 없이 자신에게 직함이나 지위를 부여하는",
+      "natural": "자칭의"
+    },
+    {
+      "id": "study-06257",
+      "section": "V501",
+      "word": "sell",
+      "gloss": "이해시키다",
+      "pos": "v",
+      "prefix": "The director had to ",
+      "target": "sell",
+      "suffix": " the new proposal to a skeptical board before it could be implemented.",
+      "swaps": [
+        "pitch",
+        "make a case for"
+      ],
+      "ko": "이사는 새 계획을 실행하기 전에 회의적인 이사회를 설득해야 했다.",
+      "why": "“to a skeptical board”\npitch는 아이디어를 설득력 있게 제안하는 활동을 뜻한다 make a case for는 제안을 지지하는 논거를 내놓는 것을 강조한다 sell은 이 문맥에서 물건을 팔기보다 아이디어의 타당성을 납득시키는 의미다.",
+      "definition": "persuade someone to accept an idea or proposal",
+      "literal": "누군가가 생각이나 계획을 받아들이도록 설득하다",
+      "natural": "이해시키다·설득하다"
+    },
+    {
+      "id": "study-06259",
+      "section": "V501",
+      "word": "sellout",
+      "gloss": "배반",
+      "pos": "n",
+      "prefix": "The activists regarded the agreement as ",
+      "target": "a sellout",
+      "suffix": " because their leaders had abandoned every principle they had promised to defend.",
+      "swaps": [
+        "a betrayal",
+        "an abandonment of principles"
+      ],
+      "ko": "활동가들은 지도자들이 옹호하기로 약속한 모든 원칙을 저버렸다며 그 합의를 배반으로 여겼다.",
+      "why": "“abandoned every principle”\na betrayal는 충성하거나 지켜야 할 대상을 배신한다는 뜻이다. an abandonment of principles는 원칙을 포기한 지점을 명시한다. sellout은 여기서 매진이 아니라 대의나 원칙을 저버렸다는 강한 비판이다.",
+      "definition": "a betrayal of a cause or principle for advantage",
+      "literal": "이익을 위해 대의나 원칙을 배반하는 것",
+      "natural": "배반·변절"
+    },
+    {
+      "id": "study-06260",
+      "section": "V501",
+      "word": "semiconductor",
+      "gloss": "반도체",
+      "pos": "n",
+      "prefix": "The demonstration used silicon as a ",
+      "target": "semiconductor",
+      "suffix": " whose electrical behavior could be manipulated in a circuit.",
+      "swaps": [
+        "semiconducting material",
+        "partially conducting material"
+      ],
+      "ko": "시연에서는 회로에서 전기적 거동을 조절할 수 있는 반도체로 실리콘을 사용했다.",
+      "why": "“used silicon”\nsemiconducting material는 반도체 성질을 가진 재료를 뜻한다 partially conducting material는 일정한 조건에서 도전성을 갖는 물질이라는 점을 설명한다 semiconductor는 모든 조건에서 동일하게 도전하는 금속도 완전한 절연체도 아닌 물질이다.",
+      "definition": "a material with electrical properties intermediate between conductors and insulators",
+      "literal": "도체와 절연체 사이의 전기적 특성을 가진 물질",
+      "natural": "반도체"
+    },
+    {
+      "id": "study-06263",
+      "section": "V501",
+      "word": "separatist",
+      "gloss": "분리주의자; 분리주의의",
+      "pos": "n",
+      "prefix": "The government held talks with the ",
+      "target": "separatist",
+      "suffix": " who advocated independence for the northern region.",
+      "swaps": [
+        "proponent of secession",
+        "advocate of separation"
+      ],
+      "ko": "정부는 북부 지역의 독립을 주장하는 분리주의자와 대화를 나눴다.",
+      "why": "“advocated independence”\nproponent of secession는 정치적 분리 독립을 지지하는 사람을 말한다 advocate of separation는 더 큰 집단과의 분리를 주장하는 넓은 표현이다 separatist는 분리 자체를 목표로 한다는 의미이며 특정 수단을 지지하는지는 별개다.",
+      "definition": "a person who supports a group breaking away from a larger entity",
+      "literal": "한 집단이 더 큰 단위에서 분리되는 것을 지지하는 사람",
+      "natural": "분리주의자"
+    },
+    {
+      "id": "study-06264",
+      "section": "V501",
+      "word": "secessionist",
+      "gloss": "분리주의자",
+      "pos": "n",
+      "prefix": "The candidate was described as a ",
+      "target": "secessionist",
+      "suffix": " because he called for the province to leave the federation.",
+      "swaps": [
+        "proponent of withdrawal",
+        "supporter of secession"
+      ],
+      "ko": "후보자는 그 주가 연방에서 탈퇴할 것을 촉구했으므로 분리 독립주의자로 묘사됐다.",
+      "why": "“leave the federation”\nproponent of withdrawal는 기존 연합에서 탈퇴할 것을 지지함을 뜻한다 supporter of secession는 정치적 분리 독립을 지지하는 입장을 가리킨다 secessionist는 기존 정치 단위의 구성원이 이탈하자는 입장에 초점을 둔다.",
+      "definition": "a supporter of formal withdrawal from a political union",
+      "literal": "정치적 연합에서 공식적으로 탈퇴하는 것을 지지하는 사람",
+      "natural": "분리 독립주의자"
+    },
+    {
+      "id": "study-06267",
+      "section": "V501",
+      "word": "shadow cabinet",
+      "gloss": "그림자 내각; 예비내각",
+      "pos": "n",
+      "prefix": "The opposition party's ",
+      "target": "shadow cabinet",
+      "suffix": " assigned senior members to monitor the corresponding government ministries.",
+      "swaps": [
+        "front bench",
+        "alternative ministerial team"
+      ],
+      "ko": "야당의 예비내각은 고위 당원들에게 대응하는 정부 부처를 감시할 역할을 배정했다.",
+      "why": "“corresponding government ministries”\nfront bench는 야당의 핵심 지도부를 나타낸다. alternative ministerial team는 정부 장관 직책에 대응하는 대안적 팀이라는 점을 강조한다. shadow cabinet은 실제 집권 내각이 아니라 장관 직책별로 정부 정책을 검토하는 야당 지도부다.",
+      "definition": "a group of opposition politicians assigned roles corresponding to government ministers",
+      "literal": "현직 장관의 업무에 대응하는 역할을 맡은 야당 정치인 집단",
+      "natural": "그림자 내각·예비내각"
+    },
+    {
+      "id": "study-06268",
+      "section": "V501",
+      "word": "shah",
+      "gloss": "(이란의) 국왕",
+      "pos": "n",
+      "prefix": "The museum's exhibit described the ceremonial court of the former Iranian ",
+      "target": "shah",
+      "suffix": ".",
+      "swaps": [
+        "monarch",
+        "king"
+      ],
+      "ko": "박물관 전시는 과거 이란 국왕의 의례적인 궁정을 묘사했다.",
+      "why": "“former Iranian”\nmonarch는 군주라는 넓은 직함이다 king는 왕이라는 통상적 표현이다 shah는 특정 역사적 군주의 칭호이며 현재 이란 통치자의 직함을 뜻하는 것은 아니다.",
+      "definition": "the title of a former hereditary ruler of Iran",
+      "literal": "과거 이란 세습 통치자에게 사용된 칭호",
+      "natural": "이란 국왕"
+    },
+    {
+      "id": "study-06269",
+      "section": "V501",
+      "word": "shakeout",
+      "gloss": "조직개편 / 기업의 구조조정, (조직의) 대대적인 개혁, 주식의 폭락",
+      "pos": "n",
+      "prefix": "The recession triggered the ",
+      "target": "shakeout",
+      "suffix": " in the industry, forcing poorly financed firms out of business.",
+      "swaps": [
+        "market consolidation",
+        "industry contraction"
+      ],
+      "ko": "경기 침체는 자금력이 부족한 기업들을 퇴출시키는 업계 구조조정을 촉발했다.",
+      "why": "“forcing poorly financed firms out of business”\nmarket consolidation는 기업이 줄어들며 시장이 재편되는 결과를 강조한다 industry contraction는 산업 규모가 축소되는 측면을 나타낸다 shakeout은 특히 취약한 업체가 시장에서 퇴출되는 재편 과정이다.",
+      "definition": "a process in which weaker businesses are eliminated from an industry",
+      "literal": "산업의 자금력이 약한 기업들이 탈락하는 과정",
+      "natural": "업계 구조조정"
+    },
+    {
+      "id": "study-06270",
+      "section": "V501",
+      "word": "share",
+      "gloss": "주식 / 몫, 할당; 주식(미: stock), 지분; 분배[할당]하다; ~와 함께 나누다, 같이 쓰다(with); (고통 등을) 분담하다(in)",
+      "pos": "n",
+      "prefix": "The employee received a single ",
+      "target": "share",
+      "suffix": " of the company as part of her compensation.",
+      "swaps": [
+        "unit of stock",
+        "equity unit"
+      ],
+      "ko": "직원은 보수의 일부로 회사 주식 한 주를 받았다.",
+      "why": "“of the company”\nunit of stock는 주식의 개별 단위를 명시한다 equity unit는 기업 소유 지분의 단위임을 강조한다 share는 여기서 한 주의 소유권이며 어떤 것의 몫 일반이나 공유한다는 동사와 다르다.",
+      "definition": "one equal unit into which a corporation's ownership capital is divided",
+      "literal": "회사의 소유 자본을 나눈 하나의 동일한 단위",
+      "natural": "주식·지분"
+    },
+    {
+      "id": "study-06271",
+      "section": "V501",
+      "word": "shareholder",
+      "gloss": "주주 / 〈영〉주주",
+      "pos": "n",
+      "prefix": "Each ",
+      "target": "shareholder",
+      "suffix": " was invited to vote at the company's annual meeting.",
+      "swaps": [
+        "stockholder",
+        "owner of shares"
+      ],
+      "ko": "각 주주는 회사의 연례 총회에서 투표하도록 초청받았다.",
+      "why": "“company's annual meeting”\nstockholder는 주식 보유자를 부르는 미국식 표현이다 owner of shares는 주식의 소유자라는 뜻을 풀어 쓴다 shareholder는 주식 보유자이며 회사에서 일하는 직원이나 채권자와 같지 않다.",
+      "definition": "a person or entity holding shares in a corporation",
+      "literal": "기업의 주식을 보유한 개인이나 단체",
+      "natural": "주주"
+    },
+    {
+      "id": "study-06272",
+      "section": "V501",
+      "word": "sheik",
+      "gloss": "회교도 족장; 교주",
+      "pos": "n",
+      "prefix": "The travelers sought permission from the local ",
+      "target": "sheik",
+      "suffix": ", who headed the village council.",
+      "swaps": [
+        "village chief",
+        "community leader"
+      ],
+      "ko": "여행자들은 마을 의회를 이끄는 현지 족장에게 허가를 구했다.",
+      "why": "“headed the village council”\nvillage chief는 마을의 지도자라는 역할을 명시한다 community leader는 공동체를 이끄는 사람을 폭넓게 뜻한다 sheik은 지역·문화에 따른 지도자 칭호이며 특정 종교의 모든 성직자를 지칭하지 않는다.",
+      "definition": "a leader of an Arab family, tribe, or village",
+      "literal": "아랍의 가족·부족·마을을 이끄는 지도자",
+      "natural": "족장·지도자"
+    },
+    {
+      "id": "study-06273",
+      "section": "V501",
+      "word": "sheriff",
+      "gloss": "각 county에 소속된 경찰",
+      "pos": "n",
+      "prefix": "The county ",
+      "target": "sheriff",
+      "suffix": " announced that the missing hikers had been located.",
+      "swaps": [
+        "chief law-enforcement officer",
+        "law-enforcement official"
+      ],
+      "ko": "카운티 보안관은 실종된 등산객들을 찾았다고 발표했다.",
+      "why": "“county”\nchief law-enforcement officer는 법 집행 책임자라는 지위를 강조한다. law-enforcement official는 법 집행 담당자라는 넓은 표현이다. sheriff는 특정 지방 관할의 직책이며 모든 경찰관을 가리키는 일반명사는 아니다.",
+      "definition": "the principal law-enforcement official of a county",
+      "literal": "카운티의 주요 법 집행 책임자",
+      "natural": "카운티 보안관"
+    },
+    {
+      "id": "study-06276",
+      "section": "V501",
+      "word": "show trial",
+      "gloss": "여론조작용 재판",
+      "pos": "n",
+      "prefix": "Observers described the proceedings as a ",
+      "target": "show trial",
+      "suffix": " in which the verdict had been fixed before testimony began.",
+      "swaps": [
+        "staged trial",
+        "sham proceeding"
+      ],
+      "ko": "관찰자들은 증언이 시작되기 전 판결이 이미 정해진 그 절차를 여론조작용 재판이라고 묘사했다.",
+      "why": "“verdict had been fixed before testimony”\nstaged trial는 연출된 재판이라는 점을 강조한다 sham proceeding는 형식뿐이고 실질적인 공정한 절차가 아니라는 뜻이다 show trial은 공개 재판 모두를 뜻하는 것이 아니라 결과를 미리 정한 연출된 절차를 일컫는다.",
+      "definition": "a public trial whose outcome has already been determined for show",
+      "literal": "결과가 미리 정해진 채 공개적으로 연출된 재판",
+      "natural": "여론조작용 재판"
+    },
+    {
+      "id": "study-06278",
+      "section": "V501",
+      "word": "shuttle diplomacy",
+      "gloss": "분쟁 중재를 위한 왕복외교",
+      "pos": "n",
+      "prefix": "The envoy engaged in ",
+      "target": "shuttle diplomacy",
+      "suffix": ", flying between the two capitals to relay proposals without a face-to-face meeting.",
+      "swaps": [
+        "indirect mediation",
+        "back-and-forth negotiation"
+      ],
+      "ko": "특사는 두 수도를 오가며 대면 회담 없이 제안을 전달하는 왕복외교를 수행했다.",
+      "why": "“flying between the two capitals”\nindirect mediation는 직접 대면하지 않는 중재 방식을 강조한다 back-and-forth negotiation는 양쪽을 오가며 벌이는 협상을 나타낸다 shuttle diplomacy는 중재자의 반복적인 왕복을 핵심으로 하며 협상 성공을 보장하지 않는다.",
+      "definition": "mediation in which an intermediary repeatedly travels between opposing parties",
+      "literal": "중재자가 대립 당사자 사이를 반복적으로 오가며 중재하는 것",
+      "natural": "왕복외교"
+    },
+    {
+      "id": "study-09079",
+      "section": "V601",
+      "word": "lathe",
+      "gloss": "금속 등의 공작용 선반",
+      "pos": "n",
+      "prefix": "The machinist shaped the cylinder on a ",
+      "target": "lathe",
+      "suffix": ", rotating the metal against a cutting tool.",
+      "swaps": [
+        "turning machine",
+        "rotary machine tool"
+      ],
+      "ko": "기계공은 금속을 절삭 도구에 대어 회전시키며 선반에서 원통을 가공했다.",
+      "why": "“rotating the metal”\nturning machine는 회전시켜 가공하는 기계를 뜻한다 rotary machine tool는 회전 운동을 사용하는 공작기계임을 강조한다 lathe는 고정된 도구에 회전하는 공작물을 대어 모양을 내는 기계다.",
+      "definition": "a tool that shapes a rotating piece of wood or metal against a cutting edge",
+      "literal": "회전하는 목재나 금속을 절삭 날에 대어 가공하는 기계",
+      "natural": "공작용 선반"
+    },
+    {
+      "id": "study-09080",
+      "section": "V601",
+      "word": "lattice",
+      "gloss": "격자(모양으로 하다)",
+      "pos": "n",
+      "prefix": "Under the microscope, the material's atoms formed a regular ",
+      "target": "lattice",
+      "suffix": " with repeating geometric patterns.",
+      "swaps": [
+        "periodic array",
+        "grid"
+      ],
+      "ko": "현미경 아래에서 그 물질의 원자들은 반복되는 기하학적 패턴을 가진 규칙적 격자를 이루었다.",
+      "why": "“repeating geometric patterns”\nperiodic array는 주기적으로 반복하는 배열을 강조한다 grid는 격자 모양으로 늘어선 점들의 구조를 뜻한다 lattice는 여기서 원자의 규칙적 공간 배열이며 장식 창살이라는 다른 뜻도 있다.",
+      "definition": "a regular repeating arrangement of points or particles",
+      "literal": "점이나 입자가 규칙적으로 반복 배열된 구조",
+      "natural": "격자"
+    },
+    {
+      "id": "study-09081",
+      "section": "V601",
+      "word": "leafstalk",
+      "gloss": "잎꼭지",
+      "pos": "n",
+      "prefix": "The botanist identified the ",
+      "target": "leafstalk",
+      "suffix": " that connected the leaf blade to the main stem.",
+      "swaps": [
+        "petiole",
+        "leaf stem"
+      ],
+      "ko": "식물학자는 잎몸을 본줄기에 이어 주는 잎자루를 알아냈다.",
+      "why": "“connected the leaf blade to the main stem”\npetiole는 잎자루의 식물학적 전문 명칭이다 leaf stem는 잎을 지지하는 줄기라는 쉬운 풀이이다 leafstalk는 잎몸 전체가 아니라 줄기와 잎몸 사이의 연결 부위다.",
+      "definition": "the narrow stalk connecting a leaf blade to the plant's stem",
+      "literal": "잎몸과 식물의 줄기를 잇는 좁은 자루",
+      "natural": "잎꼭지·잎자루"
+    },
+    {
+      "id": "study-09082",
+      "section": "V601",
+      "word": "leakage",
+      "gloss": "누출; 누설",
+      "pos": "n",
+      "prefix": "The engineer repaired the damaged seal to prevent ",
+      "target": "leakage",
+      "suffix": " of coolant from the tank.",
+      "swaps": [
+        "escape",
+        "loss through leaks"
+      ],
+      "ko": "기술자는 냉각수가 탱크 밖으로 새는 것을 방지하기 위해 손상된 밀봉 장치를 수리했다.",
+      "why": "“from the tank”\nescape는 용기 밖으로 빠져나오는 상태를 뜻한다 loss through leaks는 새어나가면서 양이 줄어드는 점을 강조한다 leakage는 여기서 액체가 밖으로 새는 물리적 누출이고 정보 유출의 비유적 뜻도 있다.",
+      "definition": "the escape of liquid through an unintended opening",
+      "literal": "의도하지 않은 틈을 통해 액체가 빠져나가는 것",
+      "natural": "누출"
+    },
+    {
+      "id": "study-09083",
+      "section": "V601",
+      "word": "lectern",
+      "gloss": "성서 낭독 대; 독서 대 / 강의대",
+      "pos": "n",
+      "prefix": "The speaker placed her notes on the ",
+      "target": "lectern",
+      "suffix": " before addressing the audience.",
+      "swaps": [
+        "reading stand",
+        "speaker's stand"
+      ],
+      "ko": "연사는 청중에게 연설하기 전에 원고를 독서대에 올려놓았다.",
+      "why": "“placed her notes”\nreading stand는 글을 읽기 위한 받침대라는 기능을 나타낸다 speaker's stand는 발언자가 원고를 두는 받침대임을 강조한다 lectern은 사람이 올라서는 단상 그 자체보다 원고를 올려두는 독서대다.",
+      "definition": "a raised stand with an angled surface for holding a text",
+      "literal": "글을 올려 읽을 수 있게 비스듬한 상판이 있는 높은 받침대",
+      "natural": "연단·독서대"
+    },
+    {
+      "id": "study-09084",
+      "section": "V601",
+      "word": "ledger",
+      "gloss": "원장(부기의 주요장부)",
+      "pos": "n",
+      "prefix": "The accountant compared each receipt with the corresponding entry in the ",
+      "target": "ledger",
+      "suffix": ".",
+      "swaps": [
+        "account book",
+        "accounting record"
+      ],
+      "ko": "회계 담당자는 각 영수증을 원장의 해당 항목과 대조했다.",
+      "why": "“corresponding entry”\naccount book는 계정을 적은 장부라는 물리적 형태를 강조한다 accounting record는 회계 거래를 기록한 자료라는 뜻이다 ledger는 계정별 기록 장부이며 한 장의 영수증이나 요약 손익 자료와 구분한다.",
+      "definition": "a record used to keep commercial or financial accounts",
+      "literal": "상업 또는 금융 계정 내역을 관리하는 기록",
+      "natural": "회계 원장"
+    },
+    {
+      "id": "study-09085",
+      "section": "V601",
+      "word": "libelous",
+      "gloss": "명예훼손의; 중상모략의",
+      "pos": "adj",
+      "prefix": "The editor rejected the article's ",
+      "target": "libelous",
+      "suffix": " allegations, which falsely accused a named person of fraud.",
+      "swaps": [
+        "defamatory",
+        "reputation-damaging"
+      ],
+      "ko": "편집자는 특정 인물을 거짓으로 사기 혐의에 연루시킨 기사의 명예훼손성 주장을 거부했다.",
+      "why": "“falsely accused”\ndefamatory는 명예를 해치는 언어를 뜻한다 reputation-damaging는 평판이 손상되는 결과를 강조한다 libelous는 대체로 공개된 글 등의 명예훼손성 진술을 나타내며 이 설명은 법적 판결을 확정하는 것이 아니다.",
+      "definition": "containing statements that harm a person's reputation, often through false claims",
+      "literal": "흔히 거짓 주장으로 사람의 평판을 해치는 진술을 담은",
+      "natural": "명예훼손의"
+    },
+    {
+      "id": "study-09086",
+      "section": "V601",
+      "word": "libretto",
+      "gloss": "오페라의 대본",
+      "pos": "n",
+      "prefix": "The composer studied the ",
+      "target": "libretto",
+      "suffix": " before setting each scene to music.",
+      "swaps": [
+        "operatic text",
+        "script"
+      ],
+      "ko": "작곡가는 각 장면에 음악을 붙이기 전에 오페라 대본을 검토했다.",
+      "why": "“setting each scene to music”\noperatic text는 오페라의 말로 이루어진 부분을 명시한다 script는 연극·영상물까지 포함하는 대본의 넓은 표현이다 libretto는 음악극의 텍스트이며 악보 자체와 구별된다.",
+      "definition": "the words and written dialogue of an opera or musical work",
+      "literal": "오페라나 음악극의 말과 대사를 적은 글",
+      "natural": "오페라 대본"
+    },
+    {
+      "id": "study-09089",
+      "section": "V601",
+      "word": "limb",
+      "gloss": "팔다리; 큰 가지; 앞잡이 / 큰 가지(=bough); 사지; 날개; 분과",
+      "pos": "n",
+      "prefix": "The gardener removed a dead ",
+      "target": "limb",
+      "suffix": " that extended over the roof.",
+      "swaps": [
+        "branch",
+        "bough"
+      ],
+      "ko": "정원사는 지붕 위로 뻗은 죽은 가지를 제거했다.",
+      "why": "“extended over the roof”\nbranch는 나무에서 뻗어 나온 가지 일반을 뜻한다 bough는 특히 큰 가지를 강조한다 limb는 이 문맥에서 나뭇가지이고 몸의 팔·다리라는 다른 뜻과 구별한다.",
+      "definition": "one of the main woody branches of a tree",
+      "literal": "나무에서 뻗어 나온 큰 목질 가지 중 하나",
+      "natural": "큰 가지"
+    },
+    {
+      "id": "study-09090",
+      "section": "V601",
+      "word": "limn",
+      "gloss": "(그림, 선을) 그리다; 묘사하다",
+      "pos": "v",
+      "prefix": "The artist used a thin pencil to ",
+      "target": "limn",
+      "suffix": " the outline of a distant mountain.",
+      "swaps": [
+        "trace",
+        "delineate"
+      ],
+      "ko": "화가는 가는 연필로 멀리 보이는 산의 윤곽을 그렸다.",
+      "why": "“the outline”\ntrace는 윤곽을 따라 선을 긋는 동작을 뜻한다 delineate는 모양이나 경계를 구체적으로 나타내는 행위를 강조한다 limn은 문어적으로 형태를 그리거나 묘사하는 뜻이다.",
+      "definition": "draw or trace the shape of something",
+      "literal": "무언가의 형태나 윤곽을 그리다",
+      "natural": "윤곽을 그리다·묘사하다"
+    },
+    {
+      "id": "study-09091",
+      "section": "V601",
+      "word": "linen",
+      "gloss": "아마포(亞麻布); (셔츠, 시트 등의) 리넨 제품",
+      "pos": "n",
+      "prefix": "The tailor chose lightweight ",
+      "target": "linen",
+      "suffix": " woven from flax for the summer shirts.",
+      "swaps": [
+        "flax fabric",
+        "cloth made from flax"
+      ],
+      "ko": "재단사는 여름 셔츠를 위해 아마 섬유로 짠 가벼운 리넨을 골랐다.",
+      "why": "“woven from flax”\nflax fabric는 아마 직물이라는 재료를 나타낸다 cloth made from flax는 어떤 섬유를 사용했는지 풀어 쓴다 linen은 직물의 재료를 가리키며 문맥에 따라 침구나 테이블보 등 리넨 제품을 뜻하기도 한다.",
+      "definition": "a fabric made from the fibers of the flax plant",
+      "literal": "아마 식물 섬유로 짠 직물",
+      "natural": "아마포"
+    },
+    {
+      "id": "study-09093",
+      "section": "V601",
+      "word": "lint",
+      "gloss": "붕대 천",
+      "pos": "n",
+      "prefix": "The historical exhibit showed sheets of ",
+      "target": "lint",
+      "suffix": " used in old medical dressings.",
+      "swaps": [
+        "dressing fabric",
+        "soft wound-dressing cloth"
+      ],
+      "ko": "역사 전시는 옛 의료용 드레싱에 사용되던 붕대 천 조각들을 보여 주었다.",
+      "why": "“old medical dressings”\ndressing fabric는 드레싱에 쓰이는 직물임을 뜻한다 soft wound-dressing cloth는 상처를 덮는 부드러운 천이라는 용도를 강조한다 lint는 여기서 역사적 붕대 천이며 현대 의류에서 발생하는 보풀이라는 뜻과 다르다.",
+      "definition": "soft cotton or linen cloth historically used as material for wound dressings",
+      "literal": "과거 상처 드레싱 재료로 사용되던 부드러운 면 또는 아마 직물",
+      "natural": "붕대 천"
+    },
+    {
+      "id": "study-09094",
+      "section": "V601",
+      "word": "list",
+      "gloss": "목록; 명부; 기울다; 기울이다",
+      "pos": "v",
+      "prefix": "The damaged boat began to ",
+      "target": "list",
+      "suffix": " sharply to starboard when water entered its lower deck.",
+      "swaps": [
+        "lean",
+        "tilt"
+      ],
+      "ko": "아래쪽 갑판에 물이 들어오자 손상된 배는 우현으로 급격히 기울기 시작했다.",
+      "why": "“sharply to starboard”\nlean는 한쪽으로 비스듬히 기운 전체 상태를 뜻한다 tilt는 수직 위치에서 방향이 바뀌는 기울어짐을 강조한다 list는 항해 문맥에서 배가 한쪽으로 기우는 자동사이며 목록이라는 명사와 다르다.",
+      "definition": "incline to one side rather than remain upright",
+      "literal": "똑바로 서 있지 않고 한쪽으로 기울다",
+      "natural": "기울다"
+    },
+    {
+      "id": "study-09095",
+      "section": "V601",
+      "word": "litany",
+      "gloss": "연도; 장황한 설명; 지루한 이야기; (같은 말을 되풀이하는) 장황한 설명; 이야기",
+      "pos": "n",
+      "prefix": "The inspector presented a seemingly endless ",
+      "target": "litany",
+      "suffix": " of complaints about the neglected building.",
+      "swaps": [
+        "recital",
+        "long series"
+      ],
+      "ko": "감독관은 방치된 건물에 관한 불만을 끝없이 장황하게 열거했다.",
+      "why": "“seemingly endless”\nrecital는 여러 대목을 연달아 말하는 형식이다 long series는 길게 이어지는 항목들이라는 점을 강조한다 litany는 반복적이고 길게 이어지는 열거를 나타내며 종교적 기도라는 용법도 있다.",
+      "definition": "a lengthy and often tedious sequence of repeated statements",
+      "literal": "길고 흔히 지루하게 이어지는 진술의 연속",
+      "natural": "장황한 열거·반복 설명"
+    },
+    {
+      "id": "study-09096",
+      "section": "V601",
+      "word": "literati",
+      "gloss": "식자층; 지식계급",
+      "pos": "n",
+      "prefix": "The journal was widely discussed among the city's ",
+      "target": "literati",
+      "suffix": ", especially its poets and critics.",
+      "swaps": [
+        "literary intellectuals",
+        "people of letters"
+      ],
+      "ko": "그 학술지는 특히 시인과 비평가를 포함한 도시의 문학계 식자층 사이에서 널리 논의됐다.",
+      "why": "“especially its poets and critics”\nliterary intellectuals는 문학적 활동과 식견을 지닌 지식인들을 뜻한다 people of letters는 학문이나 문학의 종사자를 가리키는 격식 표현이다 literati는 문학 문화와 관련된 식자들의 집단이며 단순히 글을 읽을 수 있는 모든 사람을 가리키지는 않는다.",
+      "definition": "people engaged in or knowledgeable about literary culture",
+      "literal": "문학 문화에 종사하거나 식견이 있는 사람들의 집단",
+      "natural": "문학계 식자층"
+    },
+    {
+      "id": "study-09097",
+      "section": "V601",
+      "word": "litigate",
+      "gloss": "소송하다; 고소하다",
+      "pos": "v",
+      "prefix": "The firms attempted mediation because neither wanted to ",
+      "target": "litigate",
+      "suffix": " over the disputed contract.",
+      "swaps": [
+        "go to court",
+        "take legal action"
+      ],
+      "ko": "두 회사는 어느 쪽도 분쟁 계약을 두고 소송하기를 원하지 않아 중재를 시도했다.",
+      "why": "“over the disputed contract”\ngo to court는 법원에서 분쟁을 해결하려 한다는 뜻이다 take legal action는 법적 절차를 취한다는 넓은 의미다 litigate는 법적 소송 절차를 밟는 의미이며 승패가 정해졌다는 뜻은 아니다.",
+      "definition": "engage in formal legal proceedings to settle a dispute",
+      "literal": "분쟁 해결을 위해 법적 소송 절차에 참여하다",
+      "natural": "소송하다"
+    },
+    {
+      "id": "study-09098",
+      "section": "V601",
+      "word": "liturgy",
+      "gloss": "교회의식",
+      "pos": "n",
+      "prefix": "The congregation followed a prescribed ",
+      "target": "liturgy",
+      "suffix": " during the weekly service.",
+      "swaps": [
+        "ritual",
+        "order of worship"
+      ],
+      "ko": "회중은 주간 예배 중 정해진 예배 의식 순서를 따랐다.",
+      "why": "“prescribed”\nritual는 정해진 종교적 행위의 형식을 뜻한다 order of worship는 예배에서 어떤 순서로 의식이 진행되는지 강조한다 liturgy는 예배를 수행하는 규정된 의식 체계이며 개인의 신앙심과는 별개다.",
+      "definition": "an established sequence of religious rites for public worship",
+      "literal": "공적인 예배를 위해 정해진 의식의 순서",
+      "natural": "예배 의식"
+    },
+    {
+      "id": "study-09099",
+      "section": "V601",
+      "word": "lobby",
+      "gloss": "법안이 통과되도록 영향력을 행사하다; 휴게실·응접실로 사용되는 현관의 홀",
+      "pos": "v",
+      "prefix": "Environmental groups continued to ",
+      "target": "lobby",
+      "suffix": " lawmakers for stricter emissions standards.",
+      "swaps": [
+        "press",
+        "petition"
+      ],
+      "ko": "환경 단체들은 더 엄격한 배출 기준을 위해 입법자에게 계속 영향력을 행사하려 했다.",
+      "why": "“for stricter emissions standards”\npress는 공직자에게 요구나 압력을 가하는 점을 강조한다 petition는 공식적으로 청원하거나 요청하는 행위를 뜻한다 lobby A for B는 A에게 B라는 정책을 지지하도록 영향력을 행사하는 의미이며 결과를 보장하지 않는다.",
+      "definition": "seek to influence officials to support a particular policy",
+      "literal": "정책을 지지하도록 공직자에게 영향력을 행사하려 하다",
+      "natural": "로비하다·영향력을 행사하다"
+    },
+    {
+      "id": "study-09100",
+      "section": "V601",
+      "word": "lode",
+      "gloss": "광맥; 풍부한 공급원",
+      "pos": "n",
+      "prefix": "The miners discovered a rich ",
+      "target": "lode",
+      "suffix": " of silver ore within the surrounding rock.",
+      "swaps": [
+        "vein",
+        "deposit"
+      ],
+      "ko": "광부들은 주변 암석 속에서 은광석이 풍부한 광맥을 발견했다.",
+      "why": "“of silver ore”\nvein는 암석 안에 줄기처럼 있는 광석층을 강조한다. deposit는 광석이 집중되어 쌓인 지점을 나타낸다. lode는 문자 그대로 광맥이며 풍부한 공급원의 비유적 의미도 있다.",
+      "definition": "a concentrated deposit of valuable ore within surrounding rock",
+      "literal": "주변 암석 속에 집중되어 있는 가치 있는 광석의 퇴적층",
+      "natural": "광맥"
+    },
+    {
+      "id": "study-09101",
+      "section": "V601",
+      "word": "log",
+      "gloss": "항해일지(에 기록하다); 통나무",
+      "pos": "n",
+      "prefix": "The captain's ",
+      "target": "log",
+      "suffix": " recorded the vessel's position and weather conditions throughout the voyage.",
+      "swaps": [
+        "voyage journal",
+        "ship's record"
+      ],
+      "ko": "선장의 항해일지는 항해 내내 선박의 위치와 기상 조건을 기록했다.",
+      "why": "“throughout the voyage”\nvoyage journal는 항해의 경과를 기록한 일지를 뜻한다 ship's record는 선박의 활동과 상태를 적은 기록이라는 점을 강조한다 log는 여기서 통나무나 수학의 로그가 아니라 항해 기록이다.",
+      "definition": "a written account of events and conditions during a voyage",
+      "literal": "항해 중의 사건과 상황을 적은 기록",
+      "natural": "항해일지"
+    },
+    {
+      "id": "study-09102",
+      "section": "V601",
+      "word": "lucre",
+      "gloss": "(경멸적 의미로) 금전; 부",
+      "pos": "n",
+      "prefix": "The critic accused the artist of pursuing ",
+      "target": "lucre",
+      "suffix": " rather than artistic excellence.",
+      "swaps": [
+        "money",
+        "financial gain"
+      ],
+      "ko": "비평가는 그 예술가가 예술적 탁월함 대신 금전적 이익을 추구한다고 비난했다.",
+      "why": "“rather than artistic excellence”\nmoney는 돈을 뜻하는 일반적 표현이다 financial gain는 경제적 이익이라는 동기를 강조한다 lucre는 특히 물질적 이익 추구를 비판적으로 표현할 수 있다.",
+      "definition": "money or wealth, often viewed with contempt as a motive",
+      "literal": "흔히 경멸적인 동기로 평가되는 돈이나 부",
+      "natural": "금전·이익"
+    },
+    {
+      "id": "final-word:850000722",
+      "section": "APPENDIX",
+      "word": "suffrage",
+      "gloss": "참정권, 투표권",
+      "pos": "n",
+      "prefix": "The movement fought to extend ",
+      "target": "suffrage",
+      "suffix": " to citizens who were excluded from elections.",
+      "swaps": [
+        "voting rights",
+        "the right to vote"
+      ],
+      "ko": "그 운동은 선거에서 배제된 시민들에게까지 투표권을 확대하려고 싸웠다.",
+      "why": "“excluded from elections”\nvoting rights는 선거에 참여할 법적 권리를 뜻한다 the right to vote는 투표라는 구체적 권한을 직접 설명한다 suffrage는 투표할 권리이며 모든 정치적 권한을 다 포함하는 일반 개념은 아니다.",
+      "definition": "the legal entitlement to vote in an election",
+      "literal": "선거에서 투표할 수 있는 법적 권리",
+      "natural": "참정권·투표권"
+    },
+    {
+      "id": "final-word:850000736",
+      "section": "APPENDIX",
+      "word": "tautology",
+      "gloss": "동어 반복",
+      "pos": "n",
+      "prefix": "The statement “A serious crisis is a grave crisis” amounts to a ",
+      "target": "tautology",
+      "suffix": " because it repeats the point without adding information.",
+      "swaps": [
+        "redundant formulation",
+        "pointless repetition"
+      ],
+      "ko": "“심각한 위기는 중대한 위기다”라는 진술은 정보를 추가하지 않고 요점을 반복하므로 동어 반복에 해당한다.",
+      "why": "“without adding information”\nredundant formulation는 새 정보를 추가하지 않는 겹치는 표현을 뜻한다 pointless repetition는 내용 없는 반복을 직접 강조한다 tautology는 여기서 불필요한 의미 반복이며 논리학에서는 항상 참인 명제라는 별도 뜻이 있다.",
+      "definition": "the needless repetition of the same meaning in different words",
+      "literal": "다른 말로 같은 의미를 불필요하게 되풀이함",
+      "natural": "동어 반복"
+    },
+    {
+      "id": "final-word:850000740",
+      "section": "APPENDIX",
+      "word": "theocracy",
+      "gloss": "신권 정치",
+      "pos": "n",
+      "prefix": "The reformers opposed the ",
+      "target": "theocracy",
+      "suffix": ", in which religious leaders held the highest state offices.",
+      "swaps": [
+        "clerical regime",
+        "religiously governed state"
+      ],
+      "ko": "개혁가들은 종교 지도자들이 국가의 최고 직책을 맡은 신권 정치에 반대했다.",
+      "why": "“religious leaders held the highest state offices”\nclerical regime는 성직자가 통치하는 체제를 강조한다 religiously governed state는 종교적 권위가 지배하는 국가를 풀어 쓴다 theocracy는 정부 권력의 근거와 행사 방식에 관한 개념이며 종교가 존재하는 모든 국가를 뜻하지 않는다.",
+      "definition": "a political system in which governing authority is understood as divine or exercised by religious officials",
+      "literal": "통치 권위가 신에게 있다고 여겨지거나 종교 지도자가 행사하는 정치 체제",
+      "natural": "신권 정치"
+    },
+    {
+      "id": "final-word:850000756",
+      "section": "APPENDIX",
+      "word": "treatise",
+      "gloss": "논문",
+      "pos": "n",
+      "prefix": "The professor published a lengthy ",
+      "target": "treatise",
+      "suffix": " explaining the theoretical foundations of the new approach.",
+      "swaps": [
+        "scholarly work",
+        "formal exposition"
+      ],
+      "ko": "교수는 새 접근법의 이론적 토대를 설명하는 장문의 전문 저술을 출판했다.",
+      "why": "“explaining the theoretical foundations”\nscholarly work는 학술적으로 쓰인 저술을 넓게 가리킨다 formal exposition는 주제를 체계적으로 설명하는 형식에 초점을 둔다 treatise는 특정 주제를 심도 있게 다룬 글이며 짧은 기사와 구별된다.",
+      "definition": "a systematic and detailed written examination of a subject",
+      "literal": "주제에 관한 체계적이고 상세한 글",
+      "natural": "논문·전문 저술"
+    },
+    {
+      "id": "final-word:850000760",
+      "section": "APPENDIX",
+      "word": "tryst",
+      "gloss": "밀회",
+      "pos": "n",
+      "prefix": "The novel's two protagonists arranged a secret ",
+      "target": "tryst",
+      "suffix": " at an abandoned inn to avoid being seen together.",
+      "swaps": [
+        "rendezvous",
+        "meeting"
+      ],
+      "ko": "소설 속 두 주인공은 함께 있는 모습이 눈에 띄지 않도록 버려진 여관에서 은밀한 만남을 약속했다.",
+      "why": "“to avoid being seen together”\nrendezvous는 미리 약속한 만남을 강조한다 meeting는 만나는 행위 일반을 뜻한다 tryst는 문맥상 특히 연인들의 은밀한 만남을 나타내며 이 문장만으로 관계의 적법성을 판단할 수 없다.",
+      "definition": "an arranged private meeting, especially between lovers",
+      "literal": "특히 연인 사이에 약속된 은밀한 만남",
+      "natural": "밀회"
+    },
+    {
+      "id": "final-word:850000775",
+      "section": "APPENDIX",
+      "word": "variegated",
+      "gloss": "다양한",
+      "pos": "adj",
+      "prefix": "The artist used ",
+      "target": "variegated",
+      "suffix": " tiles, alternating shades of blue, green, and gold across the wall.",
+      "swaps": [
+        "multicolored",
+        "colorfully patterned"
+      ],
+      "ko": "화가는 벽 전체에 파랑, 초록, 금색의 색조를 번갈아 배치한 다양한 색깔의 타일을 사용했다.",
+      "why": "“shades of blue, green, and gold”\nmulticolored는 여러 색으로 구성됐다는 뜻이다 colorfully patterned는 여러 색상의 무늬가 있다는 점을 강조한다 variegated는 이 문맥에서 색채의 다양함을 뜻하며 다양성이 있는 모든 추상적 구조를 지칭하는 것은 아니다.",
+      "definition": "having several different colors or colored markings",
+      "literal": "여러 색이나 색채 무늬를 가진",
+      "natural": "다양한 색의·얼룩무늬의"
+    },
+    {
+      "id": "final-word:850000776",
+      "section": "APPENDIX",
+      "word": "vaunt",
+      "gloss": "자랑하다, 과시하다",
+      "pos": "v",
+      "prefix": "Rather than acknowledge the team's effort, the executive chose to ",
+      "target": "vaunt",
+      "suffix": " his own achievements at every meeting.",
+      "swaps": [
+        "boast about",
+        "show off"
+      ],
+      "ko": "팀의 노력을 인정하는 대신 임원은 회의 때마다 자신의 성취를 과시하기로 했다.",
+      "why": "“his own achievements at every meeting”\nboast about는 자신의 성취를 대단하다고 말하는 점을 강조한다 show off는 다른 사람에게 보여 주며 과시하는 행위를 뜻한다 vaunt는 겸손한 보고와 달리 자기 성취나 장점을 과장해 내세우는 문어적 동사다.",
+      "definition": "display or praise one's achievements in a boastful manner",
+      "literal": "자신의 성취를 자랑하듯 드러내거나 칭찬하다",
+      "natural": "자랑하다·과시하다"
+    },
+    {
+      "id": "final-word:850000778",
+      "section": "APPENDIX",
+      "word": "vendetta",
+      "gloss": "복수",
+      "pos": "n",
+      "prefix": "The two families were trapped in a violent ",
+      "target": "vendetta",
+      "suffix": ", in which each killing provoked a retaliatory attack.",
+      "swaps": [
+        "blood feud",
+        "cycle of revenge"
+      ],
+      "ko": "두 가문은 각각의 살해가 보복 공격을 부르는 폭력적 복수의 악순환에 빠져 있었다.",
+      "why": "“each killing provoked a retaliatory attack”\nblood feud는 피를 흘리는 가문 간의 원한과 적대 관계를 뜻한다 cycle of revenge는 보복이 다시 보복으로 이어지는 구조를 강조한다 vendetta는 한 번의 보복보다 끈질기고 상호적인 원한의 지속을 강조한다.",
+      "definition": "a long and bitter feud involving violent retaliation",
+      "literal": "폭력적 보복을 동반하는 장기간의 적대 관계",
+      "natural": "복수·보복의 악순환"
+    },
+    {
+      "id": "final-word:850000782",
+      "section": "APPENDIX",
+      "word": "vertigo",
+      "gloss": "현기증",
+      "pos": "n",
+      "prefix": "Looking down from the glass walkway, the character felt a sudden wave of ",
+      "target": "vertigo",
+      "suffix": " and gripped the rail.",
+      "swaps": [
+        "dizziness",
+        "disorientation"
+      ],
+      "ko": "유리 보행로에서 아래를 내려다보던 인물은 갑작스러운 현기증을 느끼고 난간을 붙잡았다.",
+      "why": "“gripped the rail”\ndizziness는 어지러운 느낌을 넓게 가리킨다. disorientation는 균형과 방향 감각을 잃는 느낌에 초점을 둔다. vertigo는 회전하거나 흔들리는 듯한 현기증을 뜻하며 단순히 높은 곳을 두려워하는 공포와 구분한다.",
+      "definition": "a sensation of disorientation or movement as if one might fall",
+      "literal": "움직이거나 떨어질 듯한 감각 또는 방향 감각의 혼란",
+      "natural": "현기증·어지럼증"
+    },
+    {
+      "id": "final-word:850010883",
+      "section": "APPENDIX",
+      "word": "myriad",
+      "gloss": "무수한",
+      "pos": "adj",
+      "prefix": "The expedition encountered ",
+      "target": "myriad",
+      "suffix": " obstacles, from unreliable maps to unexpected snowstorms.",
+      "swaps": [
+        "countless",
+        "innumerable"
+      ],
+      "ko": "탐험대는 믿을 수 없는 지도부터 예상치 못한 눈보라까지 무수한 장애물을 마주했다.",
+      "why": "“from unreliable maps to unexpected snowstorms”\ncountless는 셀 수 없을 정도로 많음을 뜻한다 innumerable는 매우 큰 수를 강조하는 격식 표현이다 myriad는 이 문맥에서 정확한 수량을 나타내기보다 대단히 많다는 의미다.",
+      "definition": "so numerous that counting them is impractical",
+      "literal": "수가 너무 많아 세기 어려운",
+      "natural": "무수한"
+    },
+    {
+      "id": "final-word:850010884",
+      "section": "APPENDIX",
+      "word": "narcissist",
+      "gloss": "자기애가 강한 사람",
+      "pos": "n",
+      "prefix": "The fictional ",
+      "target": "narcissist",
+      "suffix": " constantly demanded admiration yet showed little interest in anyone else's achievements.",
+      "swaps": [
+        "self-absorbed person",
+        "egotist"
+      ],
+      "ko": "소설 속 자기애가 강한 인물은 계속 칭찬을 요구하면서도 다른 사람의 성취에는 별다른 관심을 보이지 않았다.",
+      "why": "“constantly demanded admiration”\nself-absorbed person는 자신에게 지나치게 몰두하는 사람을 뜻한다 egotist는 자기 자신을 지나치게 중요하게 여기는 인물을 나타낸다 narcissist는 여기서 소설 속 인물의 자기 중심성을 묘사하며 임상적 진단은 아니다.",
+      "definition": "someone excessively absorbed in admiration of themselves",
+      "literal": "지나치게 자기 자신을 감탄하고 그에 몰두하는 사람",
+      "natural": "자기애가 강한 사람"
+    },
+    {
+      "id": "final-word:850010885",
+      "section": "APPENDIX",
+      "word": "nascent",
+      "gloss": "초기의",
+      "pos": "adj",
+      "prefix": "The ",
+      "target": "nascent",
+      "suffix": " movement had only just begun to attract a small number of supporters.",
+      "swaps": [
+        "emerging",
+        "fledgling"
+      ],
+      "ko": "막 형성된 운동은 이제서야 소수의 지지자를 끌어모으기 시작했다.",
+      "why": "“only just begun”\nemerging는 새롭게 나타나 성장하는 상태를 뜻한다 fledgling는 막 시작해 경험이나 기반을 쌓는 초기 상태를 강조한다 nascent는 아직 성장 초기 단계라는 의미이며 미래 성공을 보장하지 않는다.",
+      "definition": "at the beginning of formation or development",
+      "literal": "막 형성되거나 발전하기 시작하는 단계인",
+      "natural": "초기의·발생 단계의"
+    },
+    {
+      "id": "final-word:850010886",
+      "section": "APPENDIX",
+      "word": "nautical",
+      "gloss": "항해의",
+      "pos": "adj",
+      "prefix": "The library preserved old ",
+      "target": "nautical",
+      "suffix": " charts used by sailors to navigate the coastline.",
+      "swaps": [
+        "maritime",
+        "navigation-related"
+      ],
+      "ko": "도서관은 선원들이 해안을 항해할 때 사용한 옛 해도를 보존했다.",
+      "why": "“used by sailors to navigate”\nmaritime는 해상 활동과 관련된다는 넓은 뜻이다 navigation-related는 항해·길 찾기와의 관련성을 직접 명시한다 nautical은 여기서 선박의 항해에 관한 형용사다.",
+      "definition": "relating to sailing, ships, or navigation at sea",
+      "literal": "바다에서의 항해·선박·길 찾기와 관련된",
+      "natural": "항해의"
+    },
+    {
+      "id": "final-word:850010888",
+      "section": "APPENDIX",
+      "word": "nebulous",
+      "gloss": "모호한",
+      "pos": "adj",
+      "prefix": "The committee rejected the ",
+      "target": "nebulous",
+      "suffix": " proposal because its goals and procedures were never clearly defined.",
+      "swaps": [
+        "vague",
+        "ill-defined"
+      ],
+      "ko": "위원회는 목표와 절차가 명확히 정의되지 않았다는 이유로 모호한 제안을 거부했다.",
+      "why": "“never clearly defined”\nvague는 의미나 범위가 분명하지 않음을 뜻한다 ill-defined는 구체적 정의와 경계가 정해지지 않았음을 강조한다 nebulous는 내용이 뿌옇게 불분명하다는 비유적 뜻이며 성운의 물리적 특성과 구별한다.",
+      "definition": "lacking clear content, boundaries, or precise meaning",
+      "literal": "분명한 내용이나 경계, 정확한 의미가 부족한",
+      "natural": "모호한"
+    },
+    {
+      "id": "final-word:850010892",
+      "section": "APPENDIX",
+      "word": "nepotism",
+      "gloss": "친족 등용",
+      "pos": "n",
+      "prefix": "The report alleged ",
+      "target": "nepotism",
+      "suffix": " after several senior jobs were given to the director's relatives rather than qualified applicants.",
+      "swaps": [
+        "family favoritism",
+        "preferential hiring of relatives"
+      ],
+      "ko": "여러 고위직에 자격을 갖춘 지원자 대신 소장의 친족들이 임명되자 보고서는 족벌 인사를 주장했다.",
+      "why": "“director's relatives rather than qualified applicants”\nfamily favoritism는 가족에게 편향된 특혜를 주는 태도를 뜻한다 preferential hiring of relatives는 임용에서 친족을 우대했다는 행동을 구체화한다 nepotism은 권력자의 친족 우대라는 구조이고 alleged는 보고서의 의혹 제기임을 보존한다.",
+      "definition": "the practice of using power to favor relatives, especially in appointments",
+      "literal": "권한을 이용하여 특히 인사에서 친족에게 특혜를 주는 관행",
+      "natural": "친족 등용·족벌주의"
+    },
+    {
+      "id": "final-word:850010893",
+      "section": "APPENDIX",
+      "word": "nether",
+      "gloss": "아래쪽의",
+      "pos": "adj",
+      "prefix": "The explorers marked the ",
+      "target": "nether",
+      "suffix": " levels of the cave on a separate map.",
+      "swaps": [
+        "lower",
+        "deeper"
+      ],
+      "ko": "탐험가들은 동굴의 아래쪽 층들을 별도의 지도에 표시했다.",
+      "why": "“levels of the cave”\nlower는 비교 기준보다 아래에 있음을 뜻한다. deeper는 동굴 안으로 더 깊이 들어간 위치에 초점을 둔다. nether는 아래쪽을 뜻하는 다소 문어적 표현이며 반드시 최저 지점이라는 뜻은 아니다.",
+      "definition": "located lower than another part of something",
+      "literal": "다른 부분보다 아래에 위치한",
+      "natural": "아래쪽의"
+    },
+    {
+      "id": "final-word:850010894",
+      "section": "APPENDIX",
+      "word": "nettle",
+      "gloss": "짜증나게 하다",
+      "pos": "v",
+      "prefix": "Repeated interruptions began to ",
+      "target": "nettle",
+      "suffix": " the presenter, who struggled to finish the explanation.",
+      "swaps": [
+        "irritate",
+        "annoy"
+      ],
+      "ko": "반복적인 끼어들기는 설명을 끝내려고 애쓰는 발표자를 짜증나게 하기 시작했다.",
+      "why": "“Repeated interruptions”\nirritate는 신경을 거슬리게 만드는 불쾌함을 뜻한다 annoy는 불만이나 짜증을 일으키는 행위를 말한다 nettle은 여기서 쐐기풀의 쏘는 자극에서 비유하여 사람의 감정을 건드리는 뜻이다.",
+      "definition": "cause annoyance or minor irritation in someone",
+      "literal": "누군가에게 불쾌함이나 작은 자극을 일으키다",
+      "natural": "짜증나게 하다"
+    },
+    {
+      "id": "final-word:850010896",
+      "section": "APPENDIX",
+      "word": "nib",
+      "gloss": "펜촉",
+      "pos": "n",
+      "prefix": "The writer replaced the damaged ",
+      "target": "nib",
+      "suffix": " of her fountain pen because it scratched the paper.",
+      "swaps": [
+        "pen point",
+        "writing tip"
+      ],
+      "ko": "작가는 종이에 긁힘을 내는 만년필의 손상된 펜촉을 교체했다.",
+      "why": "“of her fountain pen”\npen point는 펜의 뾰족한 부분을 뜻한다 writing tip는 실제 글을 쓰는 끝부분임을 강조한다 nib는 펜 전체가 아니라 글씨를 쓰는 촉이며 새의 부리라는 다른 뜻도 있다.",
+      "definition": "the pointed part of a pen that contacts the writing surface",
+      "literal": "종이에 닿아 글을 쓰는 펜의 뾰족한 부분",
+      "natural": "펜촉"
+    },
+    {
+      "id": "final-word:850010897",
+      "section": "APPENDIX",
+      "word": "nicety",
+      "gloss": "세부 사항",
+      "pos": "n",
+      "prefix": "The translator considered every ",
+      "target": "nicety",
+      "suffix": " of meaning before choosing the final wording.",
+      "swaps": [
+        "nuance",
+        "subtle distinction"
+      ],
+      "ko": "번역가는 최종 표현을 선택하기 전에 의미의 모든 미묘한 차이를 고려했다.",
+      "why": "“of meaning”\nnuance는 의미의 미세한 뉘앙스를 뜻한다 subtle distinction는 가까운 개념을 나누는 작고 섬세한 차이를 강조한다 nicety는 여기서 작은 차이나 세부 표현의 정밀함이며 예절의 적절함이라는 뜻도 있다.",
+      "definition": "a fine or subtle difference in meaning or judgment",
+      "literal": "의미나 판단에서의 미묘한 차이",
+      "natural": "세밀한 차이·세부 사항"
+    },
+    {
+      "id": "final-word:850010898",
+      "section": "APPENDIX",
+      "word": "niggardly",
+      "gloss": "인색한",
+      "pos": "adj",
+      "prefix": "The landlord's ",
+      "target": "niggardly",
+      "suffix": " spending on repairs left the building in poor condition despite ample reserves.",
+      "swaps": [
+        "stingy",
+        "miserly"
+      ],
+      "ko": "집주인은 충분한 적립금에도 수리비를 인색하게 지출해 건물을 열악한 상태로 방치했다.",
+      "why": "“despite ample reserves”\nstingy는 돈을 쓰거나 나눠 주기를 꺼리는 태도를 뜻한다 miserly는 필요한 지출조차 아끼는 인색함을 강조한다 niggardly는 돈이나 자원의 지나친 인색함을 나타내는 격식·구식 어휘이며 인종을 지칭하는 말이 아니다.",
+      "definition": "reluctant to spend or give even small amounts",
+      "literal": "아주 적은 지출이나 베풂에도 인색한",
+      "natural": "인색한"
+    },
+    {
+      "id": "final-word:850010899",
+      "section": "APPENDIX",
+      "word": "niggle",
+      "gloss": "사소한 일로 트집 잡다",
+      "pos": "v",
+      "prefix": "The reviewer continued to ",
+      "target": "niggle",
+      "suffix": " over minor formatting details rather than address the research itself.",
+      "swaps": [
+        "quibble",
+        "split hairs"
+      ],
+      "ko": "심사자는 연구 자체를 다루는 대신 사소한 서식에 계속 트집을 잡았다.",
+      "why": "“minor formatting details”\nquibble는 사소한 차이를 문제 삼아 시비를 거는 뜻이다 split hairs는 극히 미세한 차이를 과도하게 구분하는 행동을 강조한다 niggle over는 중요하지 않은 작은 사항을 놓고 계속 문제 삼는다는 부정적 뉘앙스를 갖는다.",
+      "definition": "argue or complain about trivial details",
+      "literal": "사소한 세부 사항을 두고 논쟁하거나 불평하다",
+      "natural": "사소한 일로 트집 잡다"
+    },
+    {
+      "id": "final-word:850010900",
+      "section": "APPENDIX",
+      "word": "nip",
+      "gloss": "꼬집다",
+      "pos": "v",
+      "prefix": "The tailor used two fingers to ",
+      "target": "nip",
+      "suffix": " the excess cloth together before marking the seam.",
+      "swaps": [
+        "pinch",
+        "squeeze"
+      ],
+      "ko": "재단사는 봉합선을 표시하기 전에 두 손가락으로 남는 천을 집어 모았다.",
+      "why": "“used two fingers”\npinch는 손가락으로 집어 누르는 동작을 뜻한다 squeeze는 압력을 가해 눌러 모으는 점을 강조한다 nip은 이 문맥에서 손가락으로 집는 동작이며 자르거나 조금 물어뜯는 뜻도 있다.",
+      "definition": "press something tightly between the fingers",
+      "literal": "손가락 사이에 무언가를 단단히 집어 누르다",
+      "natural": "꼬집다·집다"
+    },
+    {
+      "id": "final-word:850010902",
+      "section": "APPENDIX",
+      "word": "nocturnal",
+      "gloss": "야행성의",
+      "pos": "adj",
+      "prefix": "The cameras detected mammals that were ",
+      "target": "nocturnal",
+      "suffix": ", emerging from their burrows only after sunset.",
+      "swaps": [
+        "night-active",
+        "active at night"
+      ],
+      "ko": "카메라는 해가 진 뒤에만 굴에서 나온 야행성 포유류를 포착했다.",
+      "why": "“only after sunset”\nnight-active는 밤에 활동하는 성격을 나타낸다 active at night는 활동 시점이 야간임을 명시한다 nocturnal은 활동 시간이 밤이라는 뜻이며 낮에는 절대 활동할 수 없다는 단정과는 다르다.",
+      "definition": "active during the night rather than the day",
+      "literal": "주간보다 야간에 활동하는",
+      "natural": "야행성의"
+    },
+    {
+      "id": "final-word:850010903",
+      "section": "APPENDIX",
+      "word": "noisome",
+      "gloss": "악취 나는",
+      "pos": "adj",
+      "prefix": "The investigators traced the ",
+      "target": "noisome",
+      "suffix": " smell to rotting waste behind the building.",
+      "swaps": [
+        "foul",
+        "offensive"
+      ],
+      "ko": "조사관들은 악취의 원인을 건물 뒤의 썩은 폐기물에서 찾아냈다.",
+      "why": "“rotting waste”\nfoul는 아주 불쾌하고 역겨운 냄새를 뜻한다. offensive는 감각을 불쾌하게 하는 성격을 강조한다. noisome은 소음이 아니라 불쾌한 냄새에 관한 표현이다.",
+      "definition": "having an extremely unpleasant odor",
+      "literal": "몹시 불쾌한 냄새를 가진",
+      "natural": "악취 나는"
+    },
+    {
+      "id": "final-word:850010904",
+      "section": "APPENDIX",
+      "word": "nomadic",
+      "gloss": "유목 생활의",
+      "pos": "adj",
+      "prefix": "The documentary followed the ",
+      "target": "nomadic",
+      "suffix": " community that moved with its herds to seasonal pastures.",
+      "swaps": [
+        "migratory",
+        "itinerant"
+      ],
+      "ko": "다큐멘터리는 계절별 목초지로 가축과 함께 이동하는 유목 공동체를 따라갔다.",
+      "why": "“seasonal pastures”\nmigratory는 계절이나 조건에 따라 이동하는 행동을 강조한다 itinerant는 여러 곳을 옮겨 다니는 생활 방식을 뜻한다 nomadic은 고정 정착지보다 이동을 중심으로 하는 생활 방식이며 모든 여행이 유목 생활인 것은 아니다.",
+      "definition": "moving from place to place rather than settling permanently",
+      "literal": "한곳에 영구 정착하지 않고 여러 곳으로 이동하는",
+      "natural": "유목 생활의"
+    },
+    {
+      "id": "final-word:850010905",
+      "section": "APPENDIX",
+      "word": "nomenclature",
+      "gloss": "명명법",
+      "pos": "n",
+      "prefix": "The committee adopted a common ",
+      "target": "nomenclature",
+      "suffix": " so that researchers would label the same species consistently.",
+      "swaps": [
+        "naming system",
+        "terminology"
+      ],
+      "ko": "위원회는 연구자들이 같은 종에 일관된 명칭을 붙이도록 공통 명명 체계를 채택했다.",
+      "why": "“label the same species consistently”\nnaming system는 이름을 붙이는 규칙이나 체계를 뜻한다 terminology는 특정 분야에서 사용하는 전문 용어 집합을 강조한다 nomenclature는 이름 및 명명 방식에 관한 체계이며 대상의 분류 기준 전체와 동일한 개념은 아니다.",
+      "definition": "a system of names used within a specified field",
+      "literal": "특정 학문 분야에서 사용하는 이름의 체계",
+      "natural": "명명법"
+    },
+    {
+      "id": "final-word:850010906",
+      "section": "APPENDIX",
+      "word": "nominal",
+      "gloss": "명목상의",
+      "pos": "adj",
+      "prefix": "The club's president held the ",
+      "target": "nominal",
+      "suffix": " title only, while the secretary made every major decision.",
+      "swaps": [
+        "titular",
+        "merely formal"
+      ],
+      "ko": "동호회 회장은 명목상 직함만 보유했으며 실질적인 주요 결정은 모두 총무가 내렸다.",
+      "why": "“secretary made every major decision”\ntitular는 실제 권한 없이 직함을 가지고 있다는 뜻이다. merely formal는 실질적인 힘이 아니라 형식상의 위치임을 나타낸다. nominal은 여기서 직함과 실권의 차이를 나타내며 소액이나 물가 조정 전 금액이라는 별도 뜻이 있다.",
+      "definition": "existing in title or name without corresponding actual power or substance",
+      "literal": "그에 상응하는 실제 권력이나 실질 없이 명칭상만 존재하는",
+      "natural": "명목상의"
+    },
+    {
+      "id": "final-word:850010907",
+      "section": "APPENDIX",
+      "word": "nonchalance",
+      "gloss": "무관심",
+      "pos": "n",
+      "prefix": "His apparent ",
+      "target": "nonchalance",
+      "suffix": " contrasted with the anxiety shown by his colleagues before the announcement.",
+      "swaps": [
+        "casual unconcern",
+        "indifference"
+      ],
+      "ko": "발표를 앞두고 그의 겉보기 태연함은 동료들이 보인 불안과 대조되었다.",
+      "why": "“contrasted with the anxiety”\ncasual unconcern는 걱정하지 않는 듯 자연스러운 태도를 뜻한다 indifference는 관심이나 염려가 부족함을 강조한다 nonchalance는 태연해 보이는 모습에 관한 말이며 그 사람의 내면에 불안이 전혀 없다고 단정할 수 없다.",
+      "definition": "an apparently calm and unconcerned attitude",
+      "literal": "겉으로 차분하며 별다른 걱정을 드러내지 않는 태도",
+      "natural": "무관심·태연함"
+    },
+    {
+      "id": "final-word:850010908",
+      "section": "APPENDIX",
+      "word": "noncommittal",
+      "gloss": "확답을 피하는",
+      "pos": "adj",
+      "prefix": "Asked whether she would endorse the proposal, the chair remained ",
+      "target": "noncommittal",
+      "suffix": " and declined to state her position.",
+      "swaps": [
+        "evasive",
+        "uncommitted"
+      ],
+      "ko": "제안을 지지할지 질문받은 의장은 뚜렷한 입장을 밝히지 않고 확답을 피하는 답을 했다.",
+      "why": "“declined to state her position”\nevasive는 직접적인 답을 피해 가는 행동을 강조한다 uncommitted는 특정 입장에 확약하지 않은 상태임을 나타낸다 noncommittal은 찬성도 반대도 명확히 밝히지 않는 태도이며 반대한다는 결론을 허용하지 않는다.",
+      "definition": "avoiding commitment to a definite position or course of action",
+      "literal": "명확한 입장이나 행동 방침에 확약하는 것을 피하는",
+      "natural": "확답을 피하는"
+    },
+    {
+      "id": "final-word:850010909",
+      "section": "APPENDIX",
+      "word": "nondescript",
+      "gloss": "특징 없는",
+      "pos": "adj",
+      "prefix": "The warehouse looked ",
+      "target": "nondescript",
+      "suffix": ", with unpainted walls and no features identifying its purpose.",
+      "swaps": [
+        "unremarkable",
+        "featureless"
+      ],
+      "ko": "그 창고는 색칠하지 않은 벽과 용도를 알려 주는 특징이 없어 특별한 인상을 주지 않았다.",
+      "why": "“no features identifying its purpose”\nunremarkable는 눈에 띄거나 주목할 만한 특징이 없음을 뜻한다. featureless는 다른 대상과 구별되는 특성이 부족하다는 뜻이다. nondescript는 뚜렷하게 기억할 만한 외관 특성이 없는 상태를 나타낸다.",
+      "definition": "lacking individual or distinctive characteristics",
+      "literal": "개별적이거나 눈에 띄는 특징이 부족한",
+      "natural": "특징 없는·평범한"
     }
   ]
 }
