@@ -16,7 +16,7 @@ import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, writeExamRecall, availableExamSets,
   isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, needsSchoolReview } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
 const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
@@ -24,12 +24,12 @@ const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
 // Keep answer text legible on both paper and dark surfaces.
 const feedbackColors = {
   bright: {
-    excluded: { ink:'#85400e', fill:'#fff7e6', edge:'#ae570e', onEdge:'#ffffff' },
+    excluded: { ink:'#a11b28', fill:'#fff3f3', edge:'#d84a55', onEdge:'#ffffff' },
     correct: { ink:'#065f46', fill:'#d1fae5', edge:'#047857', onEdge:'#ffffff' },
     wrong: { ink:'#9f1239', fill:'#ffe4e6', edge:'#be123c', onEdge:'#ffffff' },
   },
   dark: {
-    excluded: { ink:'#ffce84', fill:'#2d2218', edge:'#e5a347', onEdge:'#271500' },
+    excluded: { ink:'#ff9d9d', fill:'#2c161d', edge:'#e55c66', onEdge:'#27070a' },
     correct: { ink:'#6ee7b7', fill:'#083a31', edge:'#34d399', onEdge:'#042f28' },
     wrong: { ink:'#fda4af', fill:'#471929', edge:'#fb7185', onEdge:'#390813' },
   },
@@ -439,9 +439,11 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         {!!q.guide.choices?.length && <Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>선지별 뜻과 차이</Text>}
         {q.guide.choices?.map((choice,i) => {
           const tone = feedback(i+1);
+          const contrast = compact ? schoolChoiceContrast(set,q,i) : undefined;
+          const detail = contrast?.reason ? choice.split(' — ')[0]+' — '+contrast.reason : choice;
           return <View key={i} style={tone && {backgroundColor:tone.fill,borderLeftWidth:4,borderLeftColor:tone.edge,borderRadius:8,padding:9}}>
-            {tone && <Text style={{color:tone.ink,fontWeight:'700',fontSize:12,lineHeight:19}}>{tone.label}</Text>}
-            <Text style={{color:tone?.ink??c.foreground,lineHeight:22}}>{set.choices[i]} {choice}</Text>
+            {tone && <Text style={{color:tone.ink,fontWeight:'700',fontSize:13,lineHeight:20}}>{tone.label}{contrast?' · '+contrast.label:''}</Text>}
+            <Text style={{color:tone?.ink??c.foreground,lineHeight:22}}>{set.choices[i]} {detail}</Text>
           </View>;
         })}
       </View>}

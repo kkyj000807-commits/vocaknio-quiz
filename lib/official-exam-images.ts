@@ -6,6 +6,7 @@ import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytic
 import { withExamHistory } from '@/lib/store';
 import schoolVocabulary from '@/data/school-vocabulary.json';
 import answerFamilies from '@/data/school-answer-families.json';
+import choiceContrasts from '@/data/school-choice-contrasts.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
@@ -17,6 +18,19 @@ export type ScannedExamSet = { school: string; year: number; kind: ExamKind; for
 // Public authored sentences, never the private exam pack. Preserve these
 // source IDs and question numbers when adding lessons to an existing set.
 export const SCHOOL_VOCABULARY_SETS: ScannedExamSet[] = schoolVocabulary.map(set => ({ ...set, kind:'vocabulary' }));
+
+// Study-only. Reject stale notes if a question's target, key or options change.
+const contrasts: Record<string, (string[] | null)[]> = choiceContrasts;
+export function schoolChoiceContrast(set: ScannedExamSet, q: ExamQuestionImage, index: number) {
+  if (!q.text || !q.answer || q.answer === index+1 || !SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return;
+  const key = [set.school,q.number,q.text.focus,q.answer,...q.text.options].join('|');
+  const entry = contrasts[key]?.[index];
+  if (!entry) return;
+  const [kind,reason] = entry;
+  const label = kind==='긍정 → 부정' ? '＋ → − · 긍정에서 부정으로'
+    : kind==='부정 → 긍정' ? '− → ＋ · 부정에서 긍정으로' : kind;
+  return {label,reason};
+}
 
 // Study-only contrasts. Never infer a synonym or a grading key from membership.
 const familyBindings: Record<string, {focus:string;answer:string;group:number}> = answerFamilies.bindings;

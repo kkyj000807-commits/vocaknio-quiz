@@ -1,5 +1,14 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L76 · 기출 동의어 오답 방향과 명암 구분
+- Base 2fe933e1e8729bcefe77d874c1b5e8327daebc88, lock PID 35784/session 60409. 정답 초록, 선택 오답 진한 빨강·제외 빨강. 615문항 오답 1845개 분류 {"근거 부족":20,"문맥과 무관":338,"반대 방향":340,"초점 차이":868,"시점·기간":66,"정도 차이":29,"대상·역할":14,"부정 → 긍정":106,"긍정 → 부정":49,"범위·조건":15}. 채점 뒤 해설 전용, 독립 의미 검수나 학습 효과 보장 아님.
+- 학습용 자체 보충: 중앙대 대화 11 및 건국대·공통 convivial 2, 오답 39개 근거 보완. 원문·기존 답안·공개범위·기록 불변. 변경: components/official-logic-practice.tsx, tests/official-exam-images.test.ts, docs/WORKING_CONTEXT.md, lib/official-exam-images.ts, data/school-choice-contrasts.json.
+- Preview, 영향 69, ESLint, security:audit, verify-project(type + 1052 pass, auth.logout 1 skip) exit 0. Production gates pending.
+
+### 2026-12-21 01:23:29 KST L75 DEPLOYED
+- 2fe933e1e8729bcefe77d874c1b5e8327daebc88 → d1a0c44d7d48c63493cf552fcf5a600b66828e63, Actions 50649739026 success. Production 1.0/1.29 clean, build 01:18:51 KST.
+- Local Chrome viewport finish paths (single CAU 2026, 2 forecast gap, pass, recap, school/year, home), binary recall + no second rating, prior V301 session restored phone/tablet/desktop. Production build, audit and live asset match, scope navigation and 68 scopes read-only exit 0. Physical devices unverified. Next: red exclusions + sense-specific contrast notes.
+
 ### 2026-12-21 L75 · 기출 동의어 인출·종료 이동
 - Base 21482d6334a7ab47c38225ba96669af58992a93c, lock PID 35784/session 60409. 학교별 기출 동의어 인출 2개, preChoice 있으면 중복 질문 없음. 과거 hesitant 보존·압축 대상 유지. 본문·정답·저장 형식 변경 없음.
 - 중앙대 2026 생활영어 1문제, 압축 1문제의 양쪽 이동 불가 재현. 하단 범위·남은 문제·결과, 선택 목록 점수/패스/복습/학교·연도/홈 이동. 변경: components/official-logic-practice.tsx, tests/official-exam-images.test.ts, docs/WORKING_CONTEXT.md.

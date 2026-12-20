@@ -15,7 +15,30 @@ vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivat
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, needsSchoolReview } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
+
+it('binds exclusions to exact authored options, not correct choices or private copies',()=>{
+  let wrong=0,dialogue=0;
+  for(const set of SCHOOL_VOCABULARY_SETS) for(const q of set.questions) {
+    q.text!.options.forEach((word,i)=>{
+      const note=schoolChoiceContrast(set,q,i);
+      if(i+1===q.answer) return expect(note).toBeUndefined();
+      expect(note?.label).toBeTruthy();
+      expect(schoolChoiceContrast({...set},q,i)).toBeUndefined();
+      expect(q.guide!.choices![i]).toContain(' — ');
+      if(set.school==='중앙대' && q.conversation) {
+        expect(note?.reason?.length).toBeGreaterThan(15);
+        dialogue++;
+      }
+      if(q.text!.focus==='convivial' && word==='hostile') expect(note?.label).toContain('＋ → −');
+      if(q.text!.focus==='aggravate' && word==='ease') expect(note?.label).toContain('− → ＋');
+      if(word==='called off the party' && q.text!.focus==='let the cat out of the bag') expect(note?.label).toBe('문맥과 무관');
+      wrong++;
+    });
+  }
+  expect(wrong).toBeGreaterThanOrEqual(1845);
+  expect(dialogue).toBeGreaterThanOrEqual(33);
+});
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
