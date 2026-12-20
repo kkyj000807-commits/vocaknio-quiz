@@ -1,5 +1,18 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-20 23:49 KST · L71 기출 동의어 채점 구분 (소스 검사 통과, 배포 대기)
+
+- L70 2c5d8ee 기준 components/official-logic-practice.tsx: 채점 후 정답 ✓/내 오답 ✕, 선지·근거·해설 강조, 미확인 정답 중립, 재시도 가림, 선택지 표시 너비 고정. 569문제, 정답·저장·개인 자료 불변.
+- preview0, 영향 50 PASS, ESLint0, security0, verify-project 1046 PASS/1 SKIP exit0 220.83s. 새 빌드/산출물 감사·격리 로컬 테마/복습/복원·Pages 확인 전.
+
+### 2026-12-20 23:39:43 KST · L70 DEPLOYED · 기출 동의어 일반 문풀 UI 통일 + 반복 출제 어휘 15문항
+
+- source 2c5d8ee4d8aed33fd2d5e731e422140484bfbb1e / Pages 7ba211c4a34c532b9c694f2186a1bb835bd03b73 / Actions 50638599051 success. 공통 예상24→39, 전체554→569(526 dated/43 undated), 51 출처연도 범위. 기존 문항 내용/ID/정답 그대로. 15문항의 출처 관찰 근거·원본 식별/사전 대조는 output/dec20-L70-manifest.json; 독립 새 문맥과 정답·선지별 뜻/배제·번역. 적중률 주장이 아님.
+- 학교/출처연도 가로 스크롤, 진행률+정오답, 일반 카드형 선지/고정 크기, 이전·다음 하단 고정, 정답 뒤 표제어 발음/본문 해석/정답 근거/선지별 차이. 저장 경로와 이전 기출 원문 루트 및 로컬 팩 그대로.
+- preview0(최초 로컬 manifest clue 오기재 exit1 정정)·영향50PASS·ESLint0(기존5 warnings)·security0·verify-project1046PASS/1SKIP exit0(216.80s). 새 Production/감사0, 494산출물/468동일, private image358 불포함. 격리 360×680/800×1280/1280×800 회전, 선지 채점 전후 기하 위치 동일/고정 하단, 51출처·15문항 전정답/개별 해설·오답 재풀이·새로고침·기존 private auto-link PASS. 다크390×844 화면 시각 검사(배경 rgb(7,8,15), 가로 넘침 없음, 고정 다음 버튼44px) 별도 PASS, 캡처 output/dec20-L70-school-dark*.png.
+- 이전 V301 세션 업그레이드 복원 3 Chromium viewport PASS, coldReady1994/1880/1850ms, reload1260/1230/1213ms, heap130/139/138MiB. 공개9자산 동일,51범위/15문항/고정 이동 read-only 확인, controller exit0. builtAt 2026-12-20T14:34:39.201Z, bundle25016800→25047019bytes. 실제 iPhone/Galaxy/가청 음성/SSOT/시험 효과 미검증, 실제 사용자 기록·Cloudflare 불변.
+
+
 ### 2026-12-20 23:34 KST · L70 기출 동의어 UI 통합 및 재등장 어휘 예상 15문항 (검증 완료 / Production 대기)
 
 - 현재 운영 L69 840425e/PAGES 5e3f835. 공통 예상 세트 24→39, 학교·공통 공개 자체 제작 554→569(526 dated/43 undated; 51 출처연도 범위). 기존 검수 출처 레이블의 서로 다른 원문 위치에서 반복 관찰된 어휘 15개(conspicuous~assuage)를 새 문맥으로 작성. 문제당 정답 하나/오답 3개 개별 뜻 및 배제 이유/번역/결정 근거와 품사·다의어·강도 구분. 출처 중복 제거 후 관찰 근거만 사용하며 예상 확률·적중률을 주장하지 않음. OEWN2025 15 표제어, assuage·convoluted·exponential growth 별도 Cambridge 검수. 비공개 기출 원문·정답 승격 없음, 이전 554문항 내용/ID/정답 불변.
