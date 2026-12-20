@@ -1,5 +1,15 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L75 · 기출 동의어 인출·종료 이동
+- Base 21482d6334a7ab47c38225ba96669af58992a93c, lock PID 35784/session 60409. 학교별 기출 동의어 인출 2개, preChoice 있으면 중복 질문 없음. 과거 hesitant 보존·압축 대상 유지. 본문·정답·저장 형식 변경 없음.
+- 중앙대 2026 생활영어 1문제, 압축 1문제의 양쪽 이동 불가 재현. 하단 범위·남은 문제·결과, 선택 목록 점수/패스/복습/학교·연도/홈 이동. 변경: components/official-logic-practice.tsx, tests/official-exam-images.test.ts, docs/WORKING_CONTEXT.md.
+- Preview, 영향 68, ESLint, security:audit, verify-project(type + 1051 pass, auth.logout 1 skip) exit 0. Production gates pending.
+
+### 2026-12-21 01:05:45 KST · L74 DEPLOYED
+- Source 21482d6334a7ab47c38225ba96669af58992a93c, Pages 342c515bf8c8563fca16b506d75f11aa32eeb6e0, Actions 50647763039 success, Production 01:00:03 KST 1.0 / 1.29 clean. https://kkyj000807-commits.github.io/vocaknio-quiz/
+- 2027 예상 27, 선지별 한글 뜻, 정답/내 오답/제외 표시, 압축 복습·선지 가리기. 승인 7개 파일. Production build/audit, privacy check, QA, atomic push, release/assets and public read-only browser all exit 0.
+- Local Chromium: light/paper/dark, 27 answers + guides, skip and recall, blind retry, refresh, compression, 390/800/1280 upgraded V301 session restored. Live: 68 scopes, 27 read-only, 11 dialogue incl 2 forecasts. No real learner answers. No physical device or SSOT confirmation. PDF keys 27/27. Next: Hongik 2017 original if available.
+
 ### 2026-12-21 L74 · 학교별 예상·선지 뜻·오답 구분·압축 복습
 - Base 6fde946af0b465869d670d59cb0ce988aa1ebf97, lock PID 2916/session 51266. 기출 동의어: 중앙대 9(대화 2 포함)·가천대 8·홍익대 10 자체 예상 추가, 원문 및 개인 파일 제외. 2017–26 대표 자료 29개 학교-연도(홍익대 2017 미확인), 실제 출제 예측률 아님.
 - 588→615, 2460 선지 뜻. 정답/내 오답/제외를 두 곳에서 기호·색으로 구분. 기존 저장 경로에 선택 전 인출만 선택적으로 보존. 선지 가리기·압축 복습, 통계 재확인 이동 제거(기록 보존).

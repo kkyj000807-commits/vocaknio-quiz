@@ -289,7 +289,10 @@ it('preserves a real pass and optional self-rating without inventing a distracto
   await writeExamPick(s,n,q.answer!,{id:'retry',expectedRevision:2,revealed:true});
   expect((await readExamProgress(s)).ratings[n]).toBeUndefined();
   await writeExamRecall(s,n,'hesitant',3);
-  expect((await readExamProgress(s)).due[n]).toBe(due);
+  const legacy = await readExamProgress(s);
+  expect(legacy.due[n]).toBe(due);
+  expect(legacy.ratings[n]).toBe('hesitant');
+  expect(needsSchoolReview(q,legacy)).toBe(true);
   expect((await readExamSummary()).retry).toEqual({correct:1,graded:1});
 });
 
