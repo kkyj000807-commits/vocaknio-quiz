@@ -1638,6 +1638,166 @@
             "reassuring · 안심시키는 — reassuring은 불안을 덜어 주는 뜻이다"
           ]
         }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "All loan applications are ",
+          "focus": "subject to",
+          "after": " review, and approval is not automatic even when the basic criteria are met.",
+          "options": [
+            "exempt from",
+            "required to undergo",
+            "independent of",
+            "excluded from"
+          ]
+        },
+        "guide": {
+          "word": "subject to → required to undergo · ~을 받아야 하는",
+          "ko": "모든 대출 신청은 심사 대상이며 기본 기준을 충족하더라도 자동으로 승인되지는 않는다.",
+          "why": "근거: approval is not automatic — subject to는 어떤 절차·조건·영향의 적용을 받는다는 뜻이다. 모든 신청이 심사를 받아야 한다는 의미이지 심사 결과가 이미 정해졌다는 뜻은 아니다.",
+          "choices": [
+            "exempt from · 면제되는 — exempt from은 심사에서 면제된다는 반대 방향이다",
+            "required to undergo · ~을 받아야 하는 — required to undergo는 심사를 거쳐야 한다는 뜻이다",
+            "independent of · ~와 독립적인 — independent of는 심사와 독립적이라는 뜻이다",
+            "excluded from · ~에서 제외되는 — excluded from은 심사 대상에서 제외됨을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "The investigators sought an ",
+          "focus": "unbiased",
+          "after": " assessment by asking reviewers with no personal stake in the dispute.",
+          "options": [
+            "incomplete",
+            "error-prone",
+            "impartial",
+            "exaggerated"
+          ]
+        },
+        "guide": {
+          "word": "unbiased → impartial · 공평한",
+          "ko": "조사관들은 분쟁에 개인적 이해관계가 없는 심사자들에게 요청함으로써 편견 없는 평가를 얻고자 했다.",
+          "why": "근거: no personal stake — unbiased는 특정 개인이나 입장을 미리 편들지 않는 뜻이다. 이해관계가 없는 독립적 심사자를 선정했다는 단서가 판단 주체의 편향을 줄이는 방향이다.",
+          "choices": [
+            "incomplete · 불완전한 — incomplete는 내용이 완전하지 않음을 뜻한다",
+            "error-prone · 오류가 나기 쉬운 — error-prone은 오류가 생기기 쉬운 상태로 편향과는 구별된다",
+            "impartial · 공평한 — impartial은 어느 편도 편들지 않는 공정성을 뜻한다",
+            "exaggerated · 과장된 — exaggerated는 실제보다 과장된 정도를 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "Maintaining the outdated equipment became increasingly ",
+          "focus": "costly",
+          "after": " as repair bills consumed most of the annual budget.",
+          "options": [
+            "expensive",
+            "efficient",
+            "optional",
+            "economical"
+          ]
+        },
+        "guide": {
+          "word": "costly → expensive · 비용이 많이 드는",
+          "ko": "수리비가 연간 예산의 대부분을 차지하면서 노후 장비를 유지하는 데 점점 더 많은 비용이 들었다.",
+          "why": "근거: repair bills consumed most of the annual budget — costly는 돈이나 자원 또는 대가를 많이 요구하는 뜻이다. 여기서는 수리비가 예산을 소진한다는 금전적 단서다.",
+          "choices": [
+            "expensive · 비용이 많이 드는 — expensive는 비용이 많이 드는 뜻이다",
+            "efficient · 효율적인 — efficient는 적은 낭비로 목적을 달성하는 성격이다",
+            "optional · 선택적인 — optional은 필수가 아니라 선택 가능함을 뜻한다",
+            "economical · 경제적인 — economical은 비용을 아낄 수 있다는 반대 방향이다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "Police questioned the ",
+          "focus": "suspect",
+          "after": ", although they had not yet established his involvement in the robbery.",
+          "options": [
+            "partner in the crime",
+            "witness to the event",
+            "person harmed by the crime",
+            "person under suspicion"
+          ]
+        },
+        "guide": {
+          "word": "suspect → person under suspicion · 혐의를 받는 사람",
+          "ko": "경찰은 그가 강도 사건에 관여했는지 아직 확정하지 못했지만 용의자를 조사했다.",
+          "why": "근거: not yet established his involvement — suspect는 범죄에 관련됐다고 의심받는 사람을 뜻한다. 아직 혐의가 확인되지 않았으므로 범죄 사실이 확정됐다고 확대하면 안 된다.",
+          "choices": [
+            "partner in the crime · 범행의 공범 — partner in the crime은 다른 사람과 함께 범죄에 관여한 사람으로 단순 혐의보다 강하다",
+            "witness to the event · 사건의 목격자 — witness to the event는 사건을 목격한 사람이다",
+            "person harmed by the crime · 범죄 피해자 — person harmed by the crime은 범죄 피해를 입은 사람이다",
+            "person under suspicion · 혐의를 받는 사람 — person under suspicion은 범죄 관련 여부를 의심받는 사람이라는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "The missing laboratory records ",
+          "focus": "cast doubt on",
+          "after": " the reliability of the initial findings without proving them false.",
+          "options": [
+            "confirmed",
+            "called into question",
+            "explained",
+            "distinguished"
+          ]
+        },
+        "guide": {
+          "word": "cast doubt on → called into question · 의문을 제기했다",
+          "ko": "누락된 실험실 기록은 최초 결과가 거짓이라고 입증하지는 않으면서 그 신뢰성에 의문을 제기했다.",
+          "why": "근거: without proving them false — cast doubt on은 기존 주장이나 결과의 신뢰성이 확실하지 않다고 여겨지게 만드는 뜻이다. 불확실성의 증가와 거짓의 확정은 다르다.",
+          "choices": [
+            "confirmed · 확인했다 — confirmed는 신뢰성을 확정하는 반대 방향이다",
+            "called into question · 의문을 제기했다 — called into question은 타당성이나 신뢰성에 의문을 제기한다",
+            "explained · 설명했다 — explained는 이유나 내용을 설명함으로 반대와 무관하다",
+            "distinguished · 구별했다 — distinguished는 둘 이상을 구별하는 관계다"
+          ]
+        }
       }
     ]
   },
@@ -3632,6 +3792,166 @@
             "dispersion · 분산 — dispersion은 여러 곳으로 흩어지는 움직임이다"
           ]
         }
+      },
+      {
+        "number": 63,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 26번 지문",
+        "text": {
+          "before": "The two successful rural clinics became ",
+          "focus": "poster children",
+          "after": " for the reform, repeatedly cited as examples of what it could achieve.",
+          "options": [
+            "exceptions",
+            "defenders",
+            "representative examples",
+            "obstacles"
+          ]
+        },
+        "guide": {
+          "word": "poster children → representative examples · 대표적 사례들",
+          "ko": "성공적인 두 농촌 진료소는 개혁의 대표적인 사례가 되어 그 개혁이 무엇을 달성할 수 있는지 보여 주는 예로 반복해서 인용되었다.",
+          "why": "근거: cited as examples — poster children은 어떤 운동·특성·정책을 상징적으로 대표하는 사람이나 사례들을 말한다. 실제 포스터에 나오는 아동이라는 문자적 해석은 문맥상 맞지 않는다.",
+          "choices": [
+            "exceptions · 예외 — exceptions는 일반적인 특성과 달리 벗어나는 사례를 뜻한다",
+            "defenders · 옹호자 — defenders는 주장이나 대상을 지지하고 옹호하는 사람들이다",
+            "representative examples · 대표적 사례들 — representative examples는 이 문맥에서 개혁의 특징과 성과를 대표하는 사례들이다",
+            "obstacles · 장애물 — obstacles는 개혁의 진행을 막는 장애물이다"
+          ]
+        }
+      },
+      {
+        "number": 64,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 28번 지문",
+        "text": {
+          "before": "In her lecture, the professor ",
+          "focus": "analogized",
+          "after": " the immune system to a network of security guards to help students grasp its role.",
+          "options": [
+            "likened",
+            "reduced",
+            "opposed",
+            "subordinated"
+          ]
+        },
+        "guide": {
+          "word": "analogized → likened · ~에 비유했다",
+          "ko": "교수는 강의에서 학생들이 면역 체계의 역할을 이해하도록 그것을 경비원 네트워크에 비유했다.",
+          "why": "근거: to help students grasp its role — analogize A to B는 공통점을 이용해 A를 B에 빗대어 설명한다는 뜻이다. 두 대상이 실제로 동일하다고 주장하거나 A를 B에 종속시키는 것이 아니다.",
+          "choices": [
+            "likened · ~에 비유했다 — likened A to B는 두 대상의 유사성을 나타내는 비유다",
+            "reduced · 축소했다 — reduced는 더 작은 단위나 범위로 줄인다는 뜻이다",
+            "opposed · 반대시켰다 — opposed는 대립 관계를 나타내는 반대 방향이다",
+            "subordinated · 종속시켰다 — subordinated는 더 낮은 지위에 종속시키는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 65,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 26번 지문",
+        "text": {
+          "before": "The rescue team found a colony of ",
+          "focus": "feral",
+          "after": " cats that had lived independently of human care for years.",
+          "options": [
+            "pampered",
+            "domesticated",
+            "obedient",
+            "wild-living"
+          ]
+        },
+        "guide": {
+          "word": "feral → wild-living · 야생화된",
+          "ko": "구조팀은 수년 동안 사람의 돌봄 없이 살아온 야생화된 고양이 무리를 발견했다.",
+          "why": "근거: independently of human care — feral은 길들여졌던 종의 동물이 사람의 관리에서 벗어나 야생 상태로 살아가는 뜻에 쓰이며, 문맥에 따라 야생적이라는 넓은 뜻도 있다. 공격성을 필연적으로 뜻하지 않는다.",
+          "choices": [
+            "pampered · 응석받이의 — pampered는 과도한 보살핌을 받는 상태를 뜻한다",
+            "domesticated · 길들여진 — domesticated는 인간에게 길들여진 상태를 강조한다",
+            "obedient · 순종적인 — obedient는 명령에 잘 따르는 성격이다",
+            "wild-living · 야생화된 — wild-living은 사람의 관리 밖에서 야생 생활을 하는 상황을 나타낸다"
+          ]
+        }
+      },
+      {
+        "number": 66,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 28번 지문",
+        "text": {
+          "before": "Without any supervision, the malfunctioning robots began to ",
+          "focus": "run amok",
+          "after": " throughout the warehouse, knocking over shelves and damaging equipment.",
+          "options": [
+            "stand idle",
+            "behave chaotically",
+            "work methodically",
+            "retreat quietly"
+          ]
+        },
+        "guide": {
+          "word": "run amok → behave chaotically · 걷잡을 수 없이 날뛰다",
+          "ko": "감독이 없는 상태에서 고장 난 로봇들은 창고 곳곳을 걷잡을 수 없이 날뛰며 선반을 쓰러뜨리고 장비를 파손했다.",
+          "why": "근거: knocking over shelves and damaging equipment — run amok은 통제를 잃고 마구 날뛰거나 파괴적으로 행동하는 뜻이다. 단순히 빠르게 움직인다는 사실보다 통제 상실이 핵심이다.",
+          "choices": [
+            "stand idle · 가만히 멈춰 있다 — stand idle은 행동하지 않고 정지한 상태다",
+            "behave chaotically · 걷잡을 수 없이 날뛰다 — behave chaotically는 통제되지 않는 혼란스러운 행동이다",
+            "work methodically · 체계적으로 일하다 — work methodically는 정해진 절차대로 체계적으로 움직이는 반대 방향이다",
+            "retreat quietly · 조용히 물러나다 — retreat quietly는 조용히 뒤로 물러나는 움직임이다"
+          ]
+        }
+      },
+      {
+        "number": 67,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 28번 지문",
+        "text": {
+          "before": "The landlord proved ",
+          "focus": "benevolent",
+          "after": ", offering rent relief to struggling tenants rather than exploiting their vulnerability.",
+          "options": [
+            "vindictive",
+            "indifferent",
+            "kindhearted",
+            "hostile"
+          ]
+        },
+        "guide": {
+          "word": "benevolent → kindhearted · 자애로운",
+          "ko": "그 임대인은 형편이 어려운 세입자들의 취약함을 악용하는 대신 임대료를 감면해 주며 자애로운 면모를 보였다.",
+          "why": "근거: rather than exploiting their vulnerability — benevolent는 타인의 안녕을 바라고 선의로 대하는 뜻이다. 상대를 이용하거나 해를 가하는 악의적 태도와 반대이며, 선의 자체가 모든 결과의 성공을 보장하지 않는다.",
+          "choices": [
+            "vindictive · 복수심에 찬 — vindictive는 해악을 되갚으려는 복수심이다",
+            "indifferent · 무관심한 — indifferent는 타인의 상태에 관심이 없다는 뜻이다",
+            "kindhearted · 자애로운 — kindhearted는 남에게 선의를 품고 친절하게 대하는 태도다",
+            "hostile · 적대적인 — hostile은 상대에게 적대감을 지닌 상태다"
+          ]
+        }
       }
     ]
   },
@@ -5496,6 +5816,134 @@
             "recovery · 회복 — recovery는 회복되는 방향이다",
             "recurrence · 재발 — recurrence는 사라졌던 상태가 다시 나타나는 뜻이다",
             "prevention · 예방 — prevention은 발생을 막는다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 59,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 33번 지문",
+        "text": {
+          "before": "The new oversight process increased ",
+          "focus": "accountability",
+          "after": " by requiring executives to explain their decisions and accept responsibility for the outcomes.",
+          "options": [
+            "secrecy",
+            "permanence",
+            "answerability",
+            "efficiency"
+          ]
+        },
+        "guide": {
+          "word": "accountability → answerability · 설명하고 책임질 의무",
+          "ko": "새로운 감독 절차는 경영진이 결정 내용을 설명하고 결과에 책임지도록 요구하여 책임성을 높였다.",
+          "why": "근거: explain their decisions and accept responsibility — accountability는 권한을 행사한 사람이 그 결정과 결과에 대해 설명하고 책임질 의무를 뜻한다. 단순히 더 투명하게 공개한다는 개념과도 구분된다.",
+          "choices": [
+            "secrecy · 비밀 유지 — secrecy는 정보나 절차를 숨기는 상태다",
+            "permanence · 영속성 — permanence는 상태가 오래 이어짐을 뜻한다",
+            "answerability · 설명하고 책임질 의무 — answerability는 자신의 행동·결정에 대해 답변하고 책임져야 함을 뜻한다",
+            "efficiency · 효율성 — efficiency는 낭비 없이 성과를 내는 것으로 책임성 자체가 아니다"
+          ]
+        }
+      },
+      {
+        "number": 60,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "Before assembling the dessert, the pastry chef ",
+          "focus": "macerated",
+          "after": " the berries in sweetened wine until their skins softened.",
+          "options": [
+            "soaked",
+            "toasted",
+            "crushed",
+            "froze"
+          ]
+        },
+        "guide": {
+          "word": "macerated → soaked · 액체에 담갔다",
+          "ko": "디저트를 조립하기 전 페이스트리 셰프는 베리류를 단 와인에 담가 껍질이 부드러워지게 했다.",
+          "why": "근거: in sweetened wine until their skins softened — macerate는 식재료 등을 액체에 담가 부드럽게 하거나 조직을 풀어 주는 과정이다. 액체·연화가 함께 제시되어 담그기라는 뜻이 좁혀진다.",
+          "choices": [
+            "soaked · 액체에 담갔다 — soaked는 액체에 담가 흡수·연화시키는 과정이다",
+            "toasted · 구웠다 — toasted는 열로 표면을 굽는 과정이다",
+            "crushed · 으깨었다 — crushed는 힘으로 눌러 으깨는 방식으로 액체에 담그는 행위가 아니다",
+            "froze · 얼렸다 — froze는 얼리는 과정이다"
+          ]
+        }
+      },
+      {
+        "number": 61,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 34번 지문",
+        "text": {
+          "before": "The company refused to increase short-term profit ",
+          "focus": "at the expense of",
+          "after": " employee safety, insisting that safety measures remain in place.",
+          "options": [
+            "in accordance with",
+            "for the benefit of",
+            "at the cost of",
+            "independently of"
+          ]
+        },
+        "guide": {
+          "word": "at the expense of → at the cost of · ~을 희생하여",
+          "ko": "회사는 직원 안전을 희생해 단기 이윤을 높이는 것을 거부하며 안전 조치가 유지되어야 한다고 주장했다.",
+          "why": "근거: insisting that safety measures remain in place — at the expense of B는 A를 얻기 위해 B가 손해를 보거나 희생되는 관계다. 문장은 그런 선택을 거부했다는 부정 방향을 보존한다.",
+          "choices": [
+            "in accordance with · ~에 따라 — in accordance with는 기준과 일치한다는 뜻으로 희생 관계가 아니다",
+            "for the benefit of · ~의 이익을 위해 — for the benefit of는 B에 이익을 주는 반대 방향이다",
+            "at the cost of · ~을 희생하여 — at the cost of는 B에 손해를 끼치거나 B를 희생하는 관계다",
+            "independently of · ~와 독립적으로 — independently of는 두 요소가 무관하게 결정됨을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 62,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 35번 지문",
+        "text": {
+          "before": "Through years of deliberate practice, she ",
+          "focus": "honed",
+          "after": " her skills as an interpreter until she could handle difficult negotiations.",
+          "options": [
+            "concealed",
+            "refined",
+            "abandoned",
+            "overlooked"
+          ]
+        },
+        "guide": {
+          "word": "honed → refined · 연마했다",
+          "ko": "그녀는 수년의 의도적인 연습을 통해 어려운 협상도 처리할 수 있을 만큼 통역 기술을 연마했다.",
+          "why": "근거: years of deliberate practice — hone은 칼날을 갈아 날카롭게 하듯 기술·능력을 반복 연습으로 개선한다는 비유적 의미다. 기술을 새로 얻는다는 뜻보다 기존 기량을 정교하게 향상하는 과정이 중심이다.",
+          "choices": [
+            "concealed · 감추었다 — concealed는 드러나지 않게 숨기는 행위다",
+            "refined · 연마했다 — refined는 기존 기술을 다듬고 개선하는 뜻이다",
+            "abandoned · 버렸다 — abandoned는 버리거나 포기하는 반대 방향이다",
+            "overlooked · 간과했다 — overlooked는 주의를 기울이지 않고 놓치는 행위다"
           ]
         }
       }
