@@ -14,7 +14,8 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
-  SCHOOL_VOCABULARY_SETS } from '@/lib/official-exam-images';
+  SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
+  schoolVocabularyQuestionsForYear } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
@@ -62,6 +63,53 @@ it('restores authored vocabulary answers through the existing journal without me
   const target = {...authored,number:q.number};
   expect(isSchoolVocabularyTarget(target)).toBe(true);
   expect(isSchoolVocabularyTarget({...target,sourceSha256:set.sourceSha256})).toBe(false);
+});
+
+it('partitions only public authored vocabulary by verified origin label without changing any set or question identity', () => {
+  let dated=0, undated=0;
+  for (const s of SCHOOL_VOCABULARY_SETS) {
+    const original = JSON.stringify(s);
+    const scopes = schoolVocabularyYearScopes(s);
+    expect(s.year).toBe(2027);
+    expect(schoolVocabularyQuestionsForYear(s,'all')).toBe(s.questions);
+    const partition = scopes.length ? scopes.slice(1).flatMap(year => schoolVocabularyQuestionsForYear(s,year)) : s.questions;
+    expect(partition.map(q=>q.number).sort((a,b)=>a-b)).toEqual(s.questions.map(q=>q.number).sort((a,b)=>a-b));
+    expect(partition.every(q=>s.questions.includes(q))).toBe(true);
+    for (const q of s.questions) {
+      const fromLabel = q.origin?.match(/어휘 변형 · (20\d{2})(?=\s|$)/)?.[1];
+      const year = schoolVocabularySourceYear(s,q);
+      expect(year).toBe(fromLabel ? Number(fromLabel) : null);
+      if (year===null) undated++; else dated++;
+      expect(schoolVocabularyQuestionsForYear(s,year??'undated')).toContain(q);
+    }
+    expect(JSON.stringify(s)).toBe(original);
+  }
+  expect(dated).toBe(383);
+  expect(undated).toBe(28);
+  const privateVocab = {...set,kind:'vocabulary' as const};
+  expect(schoolVocabularyYearScopes(privateVocab)).toEqual([]);
+  expect(schoolVocabularyQuestionsForYear(privateVocab,2026)).toBe(privateVocab.questions);
+});
+
+it('retains per-question progress, source identity, and exact review across filtered public years', async () => {
+  const authored=SCHOOL_VOCABULARY_SETS.find(s=>s.school==='건국대')!;
+  const fullId=examSetId(authored);
+  const q2022=schoolVocabularyQuestionsForYear(authored,2022)[0];
+  const q2026=schoolVocabularyQuestionsForYear(authored,2026)[0];
+  expect(q2022.number).not.toBe(q2026.number);
+  const key=examProgressKey(authored,q2022.number,'pick');
+  await writeExamPick(authored,q2022.number,q2022.answer!,{id:'year2022',expectedRevision:0,revealed:false});
+  await writeExamPick(authored,q2026.number,q2026.answer===1?2:1,{id:'year2026',expectedRevision:0,revealed:false});
+  const restored=await readExamProgress(authored);
+  expect(restored.picks[q2022.number]).toBe(q2022.answer);
+  expect(restored.picks[q2026.number]).not.toBe(q2026.answer);
+  expect(schoolVocabularyQuestionsForYear(authored,2022).filter(q=>restored.picks[q.number]!==undefined)).toEqual([q2022]);
+  expect(schoolVocabularyQuestionsForYear(authored,2026).filter(q=>restored.picks[q.number]!==undefined)).toEqual([q2026]);
+  expect(examSetId(authored)).toBe(fullId);
+  expect(examProgressKey(authored,q2022.number,'pick')).toBe(key);
+  expect(isSchoolVocabularyTarget({...authored,number:q2026.number})).toBe(true);
+  expect((await readExamSummary()).total).toBe(2);
+  expect(await readExamProgress(set)).toEqual(emptyExamProgress());
 });
 
 it('keeps a vocabulary-only import separate and retains previous review targets', async () => {

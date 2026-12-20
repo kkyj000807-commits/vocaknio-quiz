@@ -24,6 +24,28 @@ export function isSchoolVocabularyTarget(target: ExamIdentity) {
     set.school === target.school && set.year === target.year && set.form === target.form &&
     set.kind === target.kind && set.questions.some(q => q.number === target.number));
 }
+
+// Source-year is a presentation-only facet of the public authored set.
+// It must never become set.year, sourceSha256, number, or a new exam identity.
+export type SchoolVocabularyYear = 'all' | 'undated' | number;
+export function schoolVocabularySourceYear(set: ScannedExamSet, q: ExamQuestionImage): number | null {
+  if (!SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return null;
+  const prefixes = [set.school + ' 기출 어휘 변형 · ', set.school + ' 독해 어휘 변형 · '];
+  const prefix = prefixes.find(value => q.origin?.startsWith(value));
+  const year = prefix && q.origin?.slice(prefix.length).match(/^(20\d{2})(?=\s|$)/)?.[1];
+  return year ? Number(year) : null;
+}
+export function schoolVocabularyYearScopes(set: ScannedExamSet): SchoolVocabularyYear[] {
+  if (!SCHOOL_VOCABULARY_SETS.includes(set)) return [];
+  const years = set.questions.map(q => schoolVocabularySourceYear(set, q));
+  const known = [...new Set(years.filter((year): year is number => year !== null))].sort((a,b) => b-a);
+  // Common expected questions have no source year, so don't invent one.
+  return known.length ? ['all', ...known, ...(years.includes(null) ? ['undated' as const] : [])] : [];
+}
+export function schoolVocabularyQuestionsForYear(set: ScannedExamSet, year: SchoolVocabularyYear) {
+  if (year === 'all' || !SCHOOL_VOCABULARY_SETS.includes(set)) return set.questions;
+  return set.questions.filter(q => schoolVocabularySourceYear(set, q) === (year === 'undated' ? null : year));
+}
 type ExamPack = { sets: ScannedExamSet[] };
 export const EXAM_FILE_MAX_BYTES = 24 * 1024 ** 2;
 // This digest identifies the verified private artifact. The artifact itself

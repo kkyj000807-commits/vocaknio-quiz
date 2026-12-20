@@ -9,7 +9,8 @@ import { ScreenContainer } from '@/components/screen-container';
 import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, availableExamSets,
-  isSchoolVocabularyTarget } from '@/lib/official-exam-images';
+  isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
+  schoolVocabularyQuestionsForYear } from '@/lib/official-exam-images';
 
 const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
@@ -124,6 +125,7 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
   const [busy,setBusy] = useState(true);
   const [ready,setReady] = useState(false);
   const [message,setMessage] = useState('');
+  const [sourceYear,setSourceYear] = useState<SchoolVocabularyYear>('all');
   // Freeze this pass. Correcting or unmarking an item must not move the
   // selected question onto the next row before its feedback is read.
   const [review,setReview] = useState<typeof set.questions | null>(null);
@@ -148,9 +150,11 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
     return ()=>{active = false;};
   },[set, requested, clock]);
   if (!ready) return <Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text>;
-  const marked = set.questions.filter(q=>progress.revisit[q.number] ||
+  const sourceYears = schoolVocabularyYearScopes(set);
+  const scope = schoolVocabularyQuestionsForYear(set, sourceYear);
+  const marked = scope.filter(q=>progress.revisit[q.number] ||
     (q.answer !== undefined && progress.picks[q.number] !== undefined && progress.picks[q.number] !== q.answer));
-  const list = review ?? set.questions;
+  const list = review ?? scope;
   const position = Math.min(index, Math.max(0,list.length-1));
   const q = list[position];
   const pick = q && !retry ? progress.picks[q.number] : undefined;
@@ -162,6 +166,15 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
       if (writable) setMessage('');
     }
     setIndex(next);
+  };
+  const chooseSourceYear = (year: SchoolVocabularyYear) => {
+    if (busy || writing.current || year === sourceYear) return;
+    const next = schoolVocabularyQuestionsForYear(set, year);
+    if (!next.length) return;
+    setSourceYear(year);
+    setReview(null);
+    // Only the view changes; the shared progress snapshot and all writes still use set.
+    change(Math.max(0, next.findIndex(item => progress.picks[item.number] === undefined)), next);
   };
   const choose = async (value: number) => {
     if (busy || writing.current || pick !== undefined || (!q.text && loaded !== q.number)) return;
@@ -194,9 +207,16 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
     finally { writing.current=false;setBusy(false); }
   };
   return <View style={{gap:10}}>
-    <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.questions[0]?.text ? ' 대비' : ''}{set.form ? ` · ${set.form}` : ''} · {set.questions.length}문항</Text>
+    <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.questions[0]?.text ? ' 대비' : ''}{set.form ? ` · ${set.form}` : ''} · {scope.length}문항</Text>
+    {sourceYears.length > 0 && <View style={{gap:6}}>
+      <Text style={{color:c.muted}}>출처 연도 (변형 문항)</Text>
+      <View style={row}>{sourceYears.map(year => <ExamButton key={year}
+        label={year === 'all' ? '출처 전체' : year === 'undated' ? '연도 미표기' : `${year}년 출처`}
+        selected={sourceYear === year} disabled={busy}
+        action={()=>chooseSourceYear(year)} />)}</View>
+    </View>}
     <View style={row}>
-      <ExamButton label={`전체 · ${Object.keys(progress.picks).length}/${set.questions.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(null);change(0,set.questions);}} />
+      <ExamButton label={`전체 · ${scope.filter(item=>progress.picks[item.number] !== undefined).length}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(null);change(0,scope);}} />
       <ExamButton label={`다시 볼 문제 · ${review?.length ?? marked.length}`} selected={!!review} disabled={busy} action={()=>{setReview(marked);change(0,marked);}} />
     </View>
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
