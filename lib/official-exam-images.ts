@@ -5,6 +5,7 @@ import { findExamItem, summarizeExams, updateExamItem, type ExamHistory, type Ex
 import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytics';
 import { withExamHistory } from '@/lib/store';
 import schoolVocabulary from '@/data/school-vocabulary.json';
+import answerFamilies from '@/data/school-answer-families.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
@@ -16,6 +17,22 @@ export type ScannedExamSet = { school: string; year: number; kind: ExamKind; for
 // Public authored sentences, never the private exam pack. Preserve these
 // source IDs and question numbers when adding lessons to an existing set.
 export const SCHOOL_VOCABULARY_SETS: ScannedExamSet[] = schoolVocabulary.map(set => ({ ...set, kind:'vocabulary' }));
+
+// Study-only contrasts. Never infer a synonym or a grading key from membership.
+const familyBindings: Record<string, {focus:string;answer:string;group:number}> = answerFamilies.bindings;
+const optionSources: Record<string,string> = answerFamilies.optionSources;
+export function schoolAnswerFamily(set: ScannedExamSet, q: ExamQuestionImage) {
+  if (!q.text || !q.answer || !SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return;
+  const binding = familyBindings[set.school+':'+q.number];
+  if (!binding || binding.focus!==q.text.focus || binding.answer!==q.text.options[q.answer-1]) return;
+  const group = answerFamilies.groups[binding.group];
+  if (!group) return;
+  const seen = new Set([q.text.focus,...q.text.options].map(word=>word.trim().toLowerCase()));
+  const terms = group.terms.filter(([word])=>!seen.has(word.toLowerCase()))
+    .map(([word,meaning])=>({word,meaning,source:optionSources[word]}))
+    .sort((a,b)=>Number(!!b.source)-Number(!!a.source));
+  if (terms.length) return {topic:group.topic,terms,answer:binding.answer};
+}
 export function availableExamSets(privateSets: ScannedExamSet[], directVocabulary: boolean) {
   return directVocabulary ? [...SCHOOL_VOCABULARY_SETS, ...privateSets.filter(set => set.kind === 'vocabulary')] : privateSets;
 }

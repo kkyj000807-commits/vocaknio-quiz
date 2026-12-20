@@ -15,7 +15,7 @@ vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivat
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, schoolAnswerFamily } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
@@ -24,6 +24,33 @@ import {loadExamPack} from '@/lib/official-exam-images';
 const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
 beforeEach(()=>disk.clear());
+
+it('binds reviewed study groups to the actual answer sense, never the picked distractor or a private lookalike',()=>{
+  const terms = new Set<string>(),topics = new Set<string>();
+  let count=0;
+  for(const school of SCHOOL_VOCABULARY_SETS) for(const q of school.questions) {
+    const family = schoolAnswerFamily(school,q)!;
+    expect(family.answer).toBe(q.text!.options[q.answer!-1]);
+    expect(family.terms.length).toBeGreaterThanOrEqual(2);
+    const seen=new Set([q.text!.focus,...q.text!.options].map(x=>x.toLowerCase()));
+    for(const term of family.terms) {
+      expect(seen.has(term.word.toLowerCase())).toBe(false);
+      seen.add(term.word.toLowerCase());
+      expect(term.meaning).toMatch(/[가-힣]/);
+      if(term.source){
+        expect(term.source).toMatch(/^(가천대|중앙대|홍익대) (201[7-9]|202[0-6])$/);
+        terms.add(term.word);
+      }
+    }
+    if(q.text!.focus==='florid')expect(family.topic).toBe(family.answer==='ruddy'?'얼굴빛':'화려한 문체');
+    expect(schoolAnswerFamily({...school},q)).toBeUndefined();
+    expect(schoolAnswerFamily(school,{...q,answer:undefined})).toBeUndefined();
+    count++;topics.add(family.topic);
+  }
+  expect(count).toBeGreaterThanOrEqual(569);
+  expect(topics.size).toBeGreaterThanOrEqual(187);
+  expect(terms.size).toBeGreaterThanOrEqual(130);
+});
 
 it('opens playable school vocabulary on a fresh browser, not an import gate', () => {
   const publicSets = availableExamSets([],true);

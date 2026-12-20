@@ -1,5 +1,13 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 00:16 KST · L72 소스 검증 완료 / 배포 대기
+
+- 기출 동의어 569개 정답 후 범주187종 674표현, 뜻 가리기. 공개 자체 제작, 선지 등장 표기130어휘(정답·출제 전망 아님), 실제 문항·정답 ID 불변. private 10개년 29/30개 학교-연도 확보(홍익대 2017 미확보); 공개 원문 없음. preview0 / 영향51 / eslint 0(기존5경고) / security0 / verify-project 1047 pass 1 skip exit0 222.56s. 다음 신규 Production 및 로컬/운영 확인.
+
+### 2026-12-20 23:55:07 KST · L71 DEPLOYED · 기출 동의어 정답과 내 오답 구분
+
+- source 4e4b436172f07b07cd269567f55f5d772e045e89, Pages 0117ca9437d22d568ad732c6a60ac66c50a2c673, Actions 50640187578 success. 운영 release 및 9자산 동일, 51범위/점수색/고정 이동 read-only PASS. 새 Production 및 감사0(494파일/468동일, private358 probes 없음), 밝은·미색·다크 채점/재시도/선지 위치/51범위 restore + V301 이전 세션 3 Chromium viewport 통과. 실기기 미검증. output/dec20-L71-{dark,paper}.png. 다음: 같은 범주 암기어·중앙/홍익/가천 10개년 근거 확인. 개인 자료·Cloudflare 불변.
+
 ### 2026-12-20 23:49 KST · L71 기출 동의어 채점 구분 (소스 검사 통과, 배포 대기)
 
 - L70 2c5d8ee 기준 components/official-logic-practice.tsx: 채점 후 정답 ✓/내 오답 ✕, 선지·근거·해설 강조, 미확인 정답 중립, 재시도 가림, 선택지 표시 너비 고정. 569문제, 정답·저장·개인 자료 불변.

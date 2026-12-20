@@ -12,7 +12,7 @@ import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, availableExamSets,
   isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, schoolAnswerFamily } from '@/lib/official-exam-images';
 
 const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
@@ -153,6 +153,27 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
   </ScreenContainer>;
 }
 
+function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAnswerFamily>>}) {
+  const c = useColors();
+  const [hidden, setHidden] = useState(false);
+  return <View style={{borderTopWidth:1,borderTopColor:c.border,marginTop:4,paddingTop:6,gap:6}}>
+    <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
+      <View style={{flex:1,minWidth:0}}>
+        <Text style={{fontWeight:'700',fontSize:12,color:c.metadata}}>함께 외울 예상 어휘</Text>
+        <Text style={{fontWeight:'700',fontSize:15,lineHeight:22,color:c.foreground}}>{family.answer} · {family.topic}</Text>
+      </View>
+      <ExamButton label={hidden?'뜻 보기':'뜻 가리기'} action={()=>setHidden(value=>!value)} />
+    </View>
+    {family.terms.map(({word,meaning,source})=><View key={word} style={{flexDirection:'row',alignItems:'center',gap:10,paddingVertical:4}}>
+      <View style={{flex:1,minWidth:0}}>
+        <Text style={{fontSize:15,lineHeight:21,fontWeight:'600',color:c.foreground}}>{word}</Text>
+        {source && <Text style={{fontSize:11,lineHeight:17,color:c.metadata}}>{source} 선지</Text>}
+      </View>
+      <Text style={{flex:1,minWidth:0,fontSize:14,lineHeight:21,color:hidden?c.metadata:c.foreground}}>{hidden?'···':meaning}</Text>
+    </View>)}
+  </View>;
+}
+
 function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExamSet; requested?: number; header?: ReactNode; compact?: boolean}) {
   const c = useColors();
   const tones = feedbackColors[useThemeContext().colorScheme === 'dark' ? 'dark' : 'bright'];
@@ -198,6 +219,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const position = Math.min(index, Math.max(0,list.length-1));
   const q = list[position];
   const pick = q && !retry ? progress.picks[q.number] : undefined;
+  const family = pick!==undefined && compact ? schoolAnswerFamily(set,q) : undefined;
   const feedback = (number: number) => {
     if (pick === undefined || q.answer === undefined) return;
     if (number === q.answer) return { ...tones.correct, label:'✓ 정답' };
@@ -338,6 +360,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}
         {q.guide.why && <><Text style={{color:q.answer===undefined?c.metadata:tones.correct.ink,fontSize:13,fontWeight:'700'}}>정답 근거</Text>
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.why}</Text></>}
+        {family && <AnswerFamily key={q.number} family={family} />}
         {!!q.guide.choices?.length && <Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>선지별 뜻과 차이</Text>}
         {q.guide.choices?.map((choice,i) => {
           const tone = feedback(i+1);
