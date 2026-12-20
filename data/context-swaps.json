@@ -56357,6 +56357,329 @@
       "definition": "relating to ordinary people rather than the aristocracy",
       "literal": "귀족층보다 일반 평민에 관련된",
       "natural": "평민의·서민의"
+    },
+    {
+      "id": "study-06390",
+      "section": "V501",
+      "word": "supremacy",
+      "gloss": "최고; 최상; 주권; 지배권(=dominance)",
+      "pos": "n",
+      "prefix": "No rival could challenge the firm's ",
+      "target": "supremacy",
+      "suffix": " in the market: it controlled nine out of ten sales.",
+      "swaps": [
+        "dominance",
+        "commanding position"
+      ],
+      "ko": "열 건 중 아홉 건을 차지한 이 회사의 시장 지배력에 맞설 경쟁자는 없었다.",
+      "why": "“it controlled nine out of ten sales”\ndominance는 시장을 좌우하는 힘, commanding position은 경쟁에서 크게 앞선 위치다. 아홉 건을 차지했으니 압도적이지만 열 건 전부를 차지한 독점은 아니다.",
+      "definition": "power or control greater than that of all rivals",
+      "literal": "모든 경쟁자보다 더 큰 힘이나 통제력",
+      "natural": "다른 경쟁자를 누르는 지배적 우위"
+    },
+    {
+      "id": "study-06391",
+      "section": "V501",
+      "word": "sure-fire",
+      "gloss": "틀림없는; 확실한",
+      "pos": "adj",
+      "prefix": "The ad promised a ",
+      "target": "sure-fire",
+      "suffix": " way to remove stains, but the ink remained.",
+      "swaps": [
+        "guaranteed",
+        "foolproof"
+      ],
+      "ko": "광고는 얼룩이 반드시 지워진다고 장담했지만 잉크 자국은 남았다.",
+      "why": "“but the ink remained”\nguaranteed는 결과를 보장한다는 말이고 foolproof는 실패할 여지가 없다는 점을 강조한다. 확신의 주체는 광고다. 실제 결과는 but 뒤에서 그 장담을 깨뜨린다.",
+      "definition": "certain to bring about the intended result",
+      "literal": "의도한 결과를 틀림없이 가져오는",
+      "natural": "성공이 확실한"
+    },
+    {
+      "id": "study-06392",
+      "section": "V501",
+      "word": "surprise attack",
+      "gloss": "기습공격",
+      "pos": "n",
+      "prefix": "The guards had received no warning and were caught off balance by a ",
+      "target": "surprise attack",
+      "suffix": " at dawn.",
+      "swaps": [
+        "sudden assault",
+        "raid without warning"
+      ],
+      "ko": "경비병들은 아무 경고도 받지 못해 새벽 기습에 허를 찔렸다.",
+      "why": "“had received no warning”\nsudden assault는 공격이 갑작스러웠다는 점, raid without warning은 예고 없는 급습이라는 점에 무게를 둔다. 핵심은 새벽이라는 시각이 아니라 수비 측이 대비하지 못했다는 것이다.",
+      "definition": "an assault launched before the target expects it",
+      "literal": "대상이 예상하기 전에 시작한 공격",
+      "natural": "예고 없이 들이닥친 기습"
+    },
+    {
+      "id": "study-06393",
+      "section": "V501",
+      "word": "stonewall",
+      "gloss": "[영국식] (의사진행을) 방해하다",
+      "pos": "v",
+      "prefix": "By refusing to answer even routine questions, the officials tried to ",
+      "target": "stonewall",
+      "suffix": " the inquiry.",
+      "swaps": [
+        "obstruct",
+        "impede"
+      ],
+      "ko": "관리들은 기본적인 질문에도 답하지 않으며 조사를 가로막으려 했다.",
+      "why": "“refusing to answer even routine questions”\nobstruct는 진행을 막는 행동 전반, impede는 진행을 어렵게 하는 효과에 초점을 둔다. 여기서는 답변 거부가 수단이다. tried to만으로 조사가 실제 중단됐다고 볼 수 없다.",
+      "definition": "to obstruct discussion by refusing to engage",
+      "literal": "논의에 응하지 않음으로써 진행을 막다",
+      "natural": "협조를 거부해 논의를 가로막다"
+    },
+    {
+      "id": "study-06396",
+      "section": "V501",
+      "word": "take-home pay",
+      "gloss": "(세금 공제 후) 실 수령 임금",
+      "pos": "n",
+      "prefix": "Higher insurance deductions reduced her ",
+      "target": "take-home pay",
+      "suffix": " even though her gross salary stayed the same.",
+      "swaps": [
+        "net pay",
+        "pay after deductions"
+      ],
+      "ko": "세전 급여는 그대로였지만 보험료 공제가 늘어 실수령액이 줄었다.",
+      "why": "“gross salary stayed the same”\nnet pay는 공제를 마친 결과, pay after deductions는 무엇을 빼고 남았는지 풀어 쓴다. 변하지 않은 것은 급여 총액이고 줄어든 것은 실제 수령액이다.",
+      "definition": "earnings left after taxes and other deductions",
+      "literal": "세금과 다른 공제액을 뺀 뒤 남는 임금",
+      "natural": "실제로 손에 쥐는 급여"
+    },
+    {
+      "id": "study-06421",
+      "section": "V501",
+      "word": "tally",
+      "gloss": "기록; 득점; 일치하다",
+      "pos": "v",
+      "prefix": "The dates in his diary ",
+      "target": "tally",
+      "suffix": " with the dates on the tickets, down to the very day.",
+      "swaps": [
+        "agree",
+        "coincide"
+      ],
+      "ko": "일기장에 적힌 날짜와 표에 찍힌 날짜가 하루까지 정확히 일치한다.",
+      "why": "“down to the very day”\nagree는 두 기록이 모순되지 않는다는 뜻이고 coincide는 날짜가 꼭 겹친다는 점에 초점을 둔다. tally 뒤에 with가 오면 비교 대상이다. 표의 개수를 센다는 뜻이 아니다.",
+      "definition": "to agree with another account or record",
+      "literal": "다른 설명이나 기록과 서로 맞다",
+      "natural": "두 기록이 일치하다"
+    },
+    {
+      "id": "study-06422",
+      "section": "V501",
+      "word": "tangential",
+      "gloss": "접선의; 거의 관계가 없는 / 이야기가 옆길로 새는(=indirect); 접하는",
+      "pos": "adj",
+      "prefix": "The color of the bus was ",
+      "target": "tangential",
+      "suffix": " to the inquiry, which focused on why the brakes failed.",
+      "swaps": [
+        "peripheral",
+        "only marginally relevant"
+      ],
+      "ko": "조사의 초점은 브레이크 고장 원인이어서 버스 색깔은 핵심 쟁점에서 벗어났다.",
+      "why": "“why the brakes failed”\nperipheral은 중심이 아닌 주변부, only marginally relevant는 관련성이 아주 작다는 뜻이다. 둘 다 주된 설명이 아니라는 점에서 맞으며 관련성이 전혀 없다고 단정할 필요는 없다.",
+      "definition": "connected only slightly to the central issue",
+      "literal": "중심 쟁점에 약하게만 연결된",
+      "natural": "본론에서 비껴난"
+    },
+    {
+      "id": "study-09175",
+      "section": "V601",
+      "word": "mnemonic",
+      "gloss": "기억력을 돕는; 기억술의",
+      "pos": "adj",
+      "prefix": "The children used a ",
+      "target": "mnemonic",
+      "suffix": " device: a rhyme that helped them recall the planets in order.",
+      "swaps": [
+        "memory-aiding",
+        "recall-enhancing"
+      ],
+      "ko": "아이들은 행성을 순서대로 떠올리도록 돕는 짧은 운율을 기억 장치로 썼다.",
+      "why": "“a rhyme that helped them recall”\nmemory-aiding은 기억에 도움을 주는 기능, recall-enhancing은 저장한 내용을 꺼내는 기능에 초점을 둔다. 여기서는 device를 꾸미는 형용사다. 운율은 수단이고 순서 회상이 목적이다.",
+      "definition": "designed to make something easier to remember",
+      "literal": "무언가를 더 쉽게 기억하도록 고안된",
+      "natural": "기억을 돕는"
+    },
+    {
+      "id": "study-09177",
+      "section": "V601",
+      "word": "moat",
+      "gloss": "성을 둘러싼 강이나 호수",
+      "pos": "n",
+      "prefix": "The drawbridge crossed a ",
+      "target": "moat",
+      "suffix": " filled with water that surrounded the castle.",
+      "swaps": [
+        "defensive ditch",
+        "protective trench"
+      ],
+      "ko": "도개교는 성 둘레에 물을 채워 놓은 해자를 가로질렀다.",
+      "why": "“surrounded the castle”\ndefensive ditch는 방어용 도랑, protective trench는 방어를 위해 길게 판 구덩이다. 성을 둘러싼다는 조건이 더해져야 이 장면의 해자가 된다. 물은 이 문장에서 명시된 특징이다.",
+      "definition": "a deep defensive ditch around a fortified place",
+      "literal": "요새화된 장소 둘레의 깊은 방어용 도랑",
+      "natural": "성을 둘러싼 방어용 해자"
+    },
+    {
+      "id": "study-09178",
+      "section": "V601",
+      "word": "mode",
+      "gloss": "방식; 양식; 습관; 관행; 기호 / 유행",
+      "pos": "n",
+      "prefix": "The team changed its ",
+      "target": "mode",
+      "suffix": " of communication from printed notices to video calls.",
+      "swaps": [
+        "method",
+        "means"
+      ],
+      "ko": "팀은 소통 방식을 종이 공지에서 영상 통화로 바꿨다.",
+      "why": "“from printed notices to video calls”\nmethod는 일을 하는 방법, means는 목적을 이루는 수단을 강조한다. 바뀐 것은 소통의 통로이지 전달할 내용이 아니다. 통계의 최빈값이라는 뜻은 여기에 맞지 않는다.",
+      "definition": "a particular way of doing something",
+      "literal": "어떤 일을 하는 특정한 방식",
+      "natural": "일을 수행하는 방식"
+    },
+    {
+      "id": "study-09179",
+      "section": "V601",
+      "word": "modish",
+      "gloss": "유행의; 현대풍의",
+      "pos": "adj",
+      "prefix": "The once ",
+      "target": "modish",
+      "suffix": " jackets looked dated by the following spring.",
+      "swaps": [
+        "fashionable",
+        "trendy"
+      ],
+      "ko": "한때 유행했던 재킷들이 이듬해 봄에는 구식으로 보였다.",
+      "why": "“by the following spring”\nfashionable은 당시 유행에 맞는다는 말이고 trendy는 최신 유행을 좇는 느낌이 강하다. once와 이듬해 봄이 가리키는 때가 달라서 유행했다는 말과 구식이라는 평가는 모순되지 않는다.",
+      "definition": "following the styles popular at the moment",
+      "literal": "지금 인기 있는 양식을 따르는",
+      "natural": "요즘 유행에 맞는"
+    },
+    {
+      "id": "final-word:850011004",
+      "section": "APPENDIX",
+      "word": "plenitude",
+      "gloss": "풍부함",
+      "pos": "n",
+      "prefix": "An unusually wet spring brought a ",
+      "target": "plenitude",
+      "suffix": " of wildflowers to the valley.",
+      "swaps": [
+        "wealth",
+        "profusion"
+      ],
+      "ko": "유난히 비가 많이 온 봄을 맞아 골짜기에는 들꽃이 풍성하게 피었다.",
+      "why": "“of wildflowers”\nwealth는 돈이 아니라 넉넉한 양을, profusion은 한꺼번에 풍성하게 나타나는 모습을 강조한다. 풍부한 것은 비 자체가 아니라 of 뒤의 들꽃이다.",
+      "definition": "a plentiful supply of something",
+      "literal": "어떤 것이 넉넉히 공급된 상태",
+      "natural": "모자라지 않을 만큼 풍부함"
+    },
+    {
+      "id": "final-word:850011009",
+      "section": "APPENDIX",
+      "word": "polyglot",
+      "gloss": "여러 언어를 구사하는 사람",
+      "pos": "n",
+      "prefix": "The guide was a ",
+      "target": "polyglot",
+      "suffix": " who could switch effortlessly among five languages.",
+      "swaps": [
+        "multilingual speaker",
+        "speaker of several languages"
+      ],
+      "ko": "안내인은 다섯 언어를 자유자재로 오가는 다언어 구사자였다.",
+      "why": "“among five languages”\nmultilingual speaker는 한 사람의 언어 능력을 압축하고 speaker of several languages는 그 능력을 풀어 쓴다. a와 who가 사람을 가리키므로 여러 언어로 쓰인 책을 꾸미는 형용사 용법이 아니다.",
+      "definition": "someone who can speak several languages",
+      "literal": "여러 언어를 말할 수 있는 사람",
+      "natural": "여러 언어를 구사하는 사람"
+    },
+    {
+      "id": "final-word:850011010",
+      "section": "APPENDIX",
+      "word": "portend",
+      "gloss": "예고하다",
+      "pos": "v",
+      "prefix": "Falling advance orders may ",
+      "target": "portend",
+      "suffix": " a slowdown in sales next quarter.",
+      "swaps": [
+        "foreshadow",
+        "signal"
+      ],
+      "ko": "사전 주문 감소는 다음 분기 판매 둔화를 예고할 수 있다.",
+      "why": "“may”\nforeshadow는 나중 상황의 윤곽이 먼저 비치는 것, signal은 단서가 변화 가능성을 알리는 것이다. 주문 감소는 징후이고 판매 둔화는 전망이다. may가 있어 둔화가 확정됐다는 뜻은 아니다.",
+      "definition": "to serve as an early sign of a later event",
+      "literal": "나중에 일어날 사건의 이른 징표가 되다",
+      "natural": "앞으로 생길 일을 예고하다"
+    },
+    {
+      "id": "final-word:850011017",
+      "section": "APPENDIX",
+      "word": "precedent",
+      "gloss": "선례",
+      "pos": "n",
+      "prefix": "The panel cited the previous waiver as a ",
+      "target": "precedent",
+      "suffix": " for granting another exception.",
+      "swaps": [
+        "prior example",
+        "model"
+      ],
+      "ko": "위원회는 또 한 번 예외를 허용할 선례로 이전의 면제 조치를 들었다.",
+      "why": "“for granting another exception”\nprior example은 앞선 사례, model은 뒤의 판단이 본뜨는 기준이다. 이전 조치를 근거로 인용했지만 그대로 따라야 할 의무까지 생겼다고 말하지는 않았다.",
+      "definition": "an earlier case used to justify a later decision",
+      "literal": "나중 결정을 정당화하는 데 쓰는 앞선 사례",
+      "natural": "새 판단의 근거로 삼는 선례"
+    },
+    {
+      "id": "final-word:850011022",
+      "section": "APPENDIX",
+      "word": "predilection",
+      "gloss": "선호",
+      "pos": "n",
+      "prefix": "Her ",
+      "target": "predilection",
+      "suffix": " for short fiction showed in the dozens of story collections on her shelves.",
+      "swaps": [
+        "preference",
+        "fondness"
+      ],
+      "ko": "책장에 꽂힌 수십 권의 단편집에서 단편소설을 유독 좋아하는 취향이 드러났다.",
+      "why": "“dozens of story collections”\npreference는 다른 선택지보다 더 좋아한다는 비교, fondness는 마음이 끌린다는 애호에 초점을 둔다. 단편을 선호한다고 장편을 싫어한다는 결론까지 나오지는 않는다.",
+      "definition": "a distinct liking for one thing over others",
+      "literal": "다른 것보다 하나를 뚜렷이 좋아하는 마음",
+      "natural": "유독 더 좋아하는 취향"
+    },
+    {
+      "id": "final-word:850011034",
+      "section": "APPENDIX",
+      "word": "profligate",
+      "gloss": "낭비하는",
+      "pos": "adj",
+      "prefix": "The audit criticized the agency's ",
+      "target": "profligate",
+      "suffix": " spending on luxury suites that went unused.",
+      "swaps": [
+        "wasteful",
+        "extravagant"
+      ],
+      "ko": "감사 보고서는 쓰지도 않은 고급 객실에 돈을 흥청망청 쓴 기관을 비판했다.",
+      "why": "“luxury suites that went unused”\nwasteful은 쓸모없이 자원을 버린 결과에, extravagant는 필요 이상으로 돈을 많이 쓴 정도에 주목한다. 객실을 쓰지 않았다는 단서가 있으므로 단순히 지출액이 컸다는 중립적 설명을 넘어선다.",
+      "definition": "using money or resources with reckless disregard for waste",
+      "literal": "낭비를 개의치 않고 돈이나 자원을 쓰는",
+      "natural": "앞뒤 가리지 않고 낭비하는"
     }
   ]
 }

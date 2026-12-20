@@ -1,5 +1,13 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L79 · 학교 예상 어휘 및 교재 문맥 / lock 9772 session 84743
+- c4d66fe9ac0610c32e04c7cf1bc8cff73c6ac4d5 → 건국대·경희대·가천대 2027 자체 예상 2개씩(615→621, 출처·예상 범위 68→70). 6개 모두 교재의 문맥 해설과 같은 뜻으로 별도 장면을 작성. 공개 원문 아님·빈도/적중률 주장 없음. 원문 13교 52회차 358개 별도 보존, 후보 38개 미승격.
+- V501 812/1395, V601 767/1654, APP001 758/800, APP002 985/1439. 고유 2983/4933(+17, 잔여1950), 기존 ID/정답/저장 불변. 다음: study-06394(미연결)·06395, study-09176, final-word:850011006. APP1 잔여42 근거 확보 시. 실기기, SSOT, 학습 효과 NOT_VERIFIED.
+- preview/impact 71/ESLint (5 import warnings)/security/diff/verify-project exit 0. 전체 1053PASS/1SKIP. 신규 clean Production/감사·실화면·Pages 대기.
+
+### 2026-12-21 02:07:34 KST L78 DEPLOYED · 기출 동의어 채점 근거 가림
+- c4d66fe9ac0610c32e04c7cf1bc8cff73c6ac4d5 → 1829400cb90aae73dc24af1411bb9e6100606894 Actions 50654463574 success. Clean 1.0 / 1.29 build, output/privacy audit, 68 scopes, compact wrong re-open, reload, colors, V301 upgrade ×3, remote HTML, JS, CSS, study and release match. Delivered isolated offline Chrome 360x680 languid reason y511..603, next y610. Local 390x844 PASS. Physical Safari/Samsung, SSOT, Shorts NOT_VERIFIED. No learner records used. Next: actual device acceptance.
+
 ### 2026-12-21 L78 · 기출 동의어 작은 화면 근거 가림 / lock 13500 session 70878
 - base d165466ec999b050e2c6e164e026cff57935b765; components/official-logic-practice.tsx, docs/WORKING_CONTEXT.md. After a new graded choice only, scroll just the necessary distance to the word and evidence above navigation; reduced motion. QA requires full text above next button.
 - preview, impact 70, ESLint, security, diff, verify-project exit 0 1053 pass / 1 skip. Pending Production, Chromium UI and Pages. Physical devices NOT_VERIFIED.

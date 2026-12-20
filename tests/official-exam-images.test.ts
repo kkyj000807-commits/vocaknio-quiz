@@ -60,7 +60,7 @@ it('binds exclusions to exact authored options, not correct choices or private c
       wrong++;
     });
   }
-  expect(wrong).toBeGreaterThanOrEqual(1845);
+  expect(wrong).toBeGreaterThanOrEqual(1863);
   expect(dialogue).toBeGreaterThanOrEqual(33);
 });
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
@@ -104,7 +104,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(615);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(621);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -291,7 +291,7 @@ it('deduplicates replay after storage failure, rejects stale updates and restore
 it('separates original forecast sets from past papers, including two CAU conversations',()=>{
   for(const s of SCHOOL_VOCABULARY_SETS){
     const qs=schoolVocabularyQuestionsForYear(s,'forecast');
-    expect(qs.length).toBe(({중앙대:9,가천대:8,홍익대:10} as Record<string,number>)[s.school]??0);
+    expect(qs.length).toBe(({건국대:2,경희대:2,중앙대:9,가천대:10,홍익대:10} as Record<string,number>)[s.school]??0);
     expect(qs.filter(q=>q.conversation)).toHaveLength(s.school==='중앙대'?2:0);
     for(const q of qs){
       expect(q.origin).toContain('2027 예상');

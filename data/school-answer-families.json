@@ -232,9 +232,17 @@
     {"topic":"정상과 이탈","terms":[["atypical","비전형적인"],["deviant","기준에서 벗어난"],["typical","전형적인"]]},
     {"topic":"불필요하게 만들기","terms":[["dispense with","없이 지내다"],["preclude","미리 막다"],["necessitate","필요하게 만들다"]]},
     {"topic":"호전적 태도","terms":[["pugnacious","싸우기 좋아하는"],["combative","공격적인"],["placatory","달래려는"]]},
-    {"topic":"명료성","terms":[["obscure","뜻이 불분명한"],["impenetrable","이해하기 어려운"],["lucid","명쾌한"]]}
+    {"topic":"명료성","terms":[["obscure","뜻이 불분명한"],["impenetrable","이해하기 어려운"],["lucid","명쾌한"]]},
+    {"topic":"기록의 일치와 불일치","terms":[["correspond to","서로 대응하다"],["coincide with","정확히 일치하다"],["be consistent with","모순되지 않다"],["discrepancy","기록 사이의 차이"]]},
+    {"topic":"낭비와 절약","terms":[["extravagant","지나치게 돈을 쓰는"],["squander","헛되이 써 버리다"],["frugal","검소한"],["thrifty","알뜰한"]]}
   ],
   "bindings": {
+    "건국대:93": {"focus":"tangential","answer":"peripheral","group":208},
+    "건국대:94": {"focus":"tally","answer":"agree","group":233},
+    "경희대:103": {"focus":"portend","answer":"foreshadow","group":80},
+    "경희대:104": {"focus":"supremacy","answer":"dominance","group":27},
+    "가천대:112": {"focus":"modish","answer":"fashionable","group":69},
+    "가천대:113": {"focus":"profligate","answer":"wasteful","group":234},
     "중앙대:49": {"focus":"noncommittal","answer":"evasive","group":206},
     "중앙대:50": {"focus":"tirade","answer":"diatribe","group":207},
     "중앙대:51": {"focus":"germane","answer":"pertinent","group":208},

@@ -1,4 +1,10 @@
 {
+  "건국대|93|tangential|3|essential|conclusive|peripheral|fraudulent": [["반대 방향"],["초점 차이"],null,["대상·역할"]],
+  "건국대|94|tally|1|agree|conflict|interfere|alternate": [null,["반대 방향"],["근거 부족"],["시점·기간"]],
+  "경희대|103|portend|4|prevent|conceal|repair|foreshadow": [["반대 방향"],["반대 방향"],["대상·역할"],null],
+  "경희대|104|supremacy|2|inferiority|dominance|monopoly|neutrality": [["반대 방향"],null,["범위·조건"],["문맥과 무관"]],
+  "가천대|112|modish|1|fashionable|timeless|spacious|inexpensive": [null,["시점·기간"],["문맥과 무관"],["근거 부족"]],
+  "가천대|113|profligate|3|economical|mandatory|wasteful|temporary": [["반대 방향"],["근거 부족"],null,["시점·기간"]],
   "건국대|1|solitary|2|wounded|lone|timid|ferocious": [["근거 부족"],null,["근거 부족"],["근거 부족"]],
   "건국대|2|conspicuous|2|fragile|noticeable|invisible|rare": [["문맥과 무관"],null,["반대 방향"],["초점 차이"]],
   "건국대|3|covertly|4|regularly|publicly|briefly|secretly": [["문맥과 무관"],["반대 방향"],["시점·기간"],null],

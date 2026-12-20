@@ -2950,6 +2950,72 @@
             "self-governing · 자율적으로 운영되는 — 본사의 승인 없이 자체 예산을 결정할 수 있다"
           ]
         }
+      },
+      {
+        "number": 93,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "건국대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "The reviewer found the debate over the author's birthplace ",
+          "focus": "tangential",
+          "after": " to the central question of whether the figures had been fabricated.",
+          "options": [
+            "essential",
+            "conclusive",
+            "peripheral",
+            "fraudulent"
+          ]
+        },
+        "guide": {
+          "word": "tangential → peripheral · 주변적인",
+          "ko": "평론가는 저자의 출생지를 둘러싼 논쟁이 수치 조작 여부라는 핵심 쟁점에서 비껴나 있다고 봤다.",
+          "why": "근거: the central question — 출생지와 수치 조작은 서로 다른 판단 대상이다. tangential은 중심에서 비켜난다는 뜻으로, 논쟁 자체가 거짓이라는 평가는 아니다.",
+          "choices": [
+            "essential · 필수적인 — 출생지를 알아야만 수치 조작을 판단할 수 있다는 얘기가 된다.",
+            "conclusive · 결정적인 — 논쟁이 결론을 확정할 만큼 강한지가 아니라 쟁점과 얼마나 관련되는지를 묻는다.",
+            "peripheral · 주변적인 — 쟁점과 주변적으로만 연결된다는 뜻이다.",
+            "fraudulent · 사기성의 — 조작 의혹은 수치에 걸려 있다. 출생지 논쟁이 속임수라는 판단으로 옮길 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 94,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "건국대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "The witness's estimates ",
+          "focus": "tally",
+          "after": " with the meter readings: both put the speed at exactly 47 miles per hour.",
+          "options": [
+            "agree",
+            "conflict",
+            "interfere",
+            "alternate"
+          ]
+        },
+        "guide": {
+          "word": "tally → agree · 일치하다",
+          "ko": "목격자의 추정치는 계기판 수치와 일치한다. 둘 다 속도를 정확히 시속 47마일로 제시한다.",
+          "why": "근거: both put the speed at exactly 47 — tally with 뒤에는 비교하는 두 번째 기록이 온다. 같은 수치가 두 번 나왔다는 말이지 두 값을 더하라는 말이 아니다.",
+          "choices": [
+            "agree · 일치하다 — 두 출처가 같은 수치를 제시하므로 agree with로 바꿀 수 있다.",
+            "conflict · 충돌하다 — 두 속도가 달라야 충돌하는데 둘 다 47이다.",
+            "interfere · 방해하다 — 목격자의 추정 때문에 계기판 측정이 방해받은 것은 아니다.",
+            "alternate · 번갈아 나타나다 — 두 자료의 일치 여부를 시간에 따른 교대로 바꿨다."
+          ]
+        }
       }
     ]
   },
@@ -6222,6 +6288,72 @@
             "dreamlike · 꿈 같은·초현실적인 — 현실에서는 불가능한 사물 배치로 꿈 같은 공간을 만들었다",
             "conventional · 관습적인 — 일반적인 양식에 따르는 뜻이다",
             "minimal · 최소한의 — 규모나 구성 요소의 수가 적다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 103,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "경희대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "The hairline cracks may ",
+          "focus": "portend",
+          "after": " structural failure, the inspector warned, though the bridge could remain sound for years.",
+          "options": [
+            "prevent",
+            "conceal",
+            "repair",
+            "foreshadow"
+          ]
+        },
+        "guide": {
+          "word": "portend → foreshadow · 전조가 되다",
+          "ko": "점검자는 실금이 구조적 파손의 전조일 수 있다고 경고했다. 다만 다리가 여러 해 동안 멀쩡할 수도 있다.",
+          "why": "근거: could remain sound for years — 실금은 지금 보이는 단서이고 파손은 미래에 일어날 수 있는 일이다. may와 though가 예고를 확정이나 원인으로 읽지 못하게 한다.",
+          "choices": [
+            "prevent · 막다 — 위험을 알리는 징후를 위험을 막는 보호 장치로 바꿨다.",
+            "conceal · 감추다 — 실금은 점검자가 알아챈 경고 신호이지 위험을 가리는 장막이 아니다.",
+            "repair · 수리하다 — 균열은 점검의 대상이지 파손을 수리하는 행위자가 아니다.",
+            "foreshadow · 전조가 되다 — 현재의 징후가 미래의 파손 가능성을 비춘다는 관계를 유지한다."
+          ]
+        }
+      },
+      {
+        "number": 104,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "경희대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "Even after losing two routes, the carrier retained its ",
+          "focus": "supremacy",
+          "after": " in the region, transporting more passengers than all its rivals combined.",
+          "options": [
+            "inferiority",
+            "dominance",
+            "monopoly",
+            "neutrality"
+          ]
+        },
+        "guide": {
+          "word": "supremacy → dominance · 지배적 우위",
+          "ko": "그 항공사는 두 노선을 잃고도 경쟁사를 모두 합친 것보다 많은 승객을 운송하며 지역 내 우위를 지켰다.",
+          "why": "근거: more passengers than all its rivals combined — 두 노선의 상실은 양보한 사실이다. 우열을 가르는 기준은 노선 수가 아니라 경쟁사 전체와 비교한 승객 수다.",
+          "choices": [
+            "inferiority · 열세 — 승객 수가 모든 경쟁사의 합보다도 많은 회사를 뒤진 쪽으로 바꿨다.",
+            "dominance · 지배적 우위 — 경쟁사는 존재하되 이 항공사가 압도적으로 앞선다는 뜻이다.",
+            "monopoly · 독점 — 다른 회사도 승객을 나른다. 우세하다고 유일한 공급자인 것은 아니다.",
+            "neutrality · 중립성 — 어느 편도 들지 않는 태도는 승객 수로 판단하는 시장 지위와 다르다."
           ]
         }
       }
@@ -9792,6 +9924,72 @@
             "tendency · 경향 — 예외가 있어도 전반적인 경향은 성립한다.",
             "refusal · 거부 — 행동하지 않겠다는 뜻이다",
             "guarantee · 보장 — 반대 사례 두 곳이 있다"
+          ]
+        }
+      },
+      {
+        "number": 112,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 9 · 자체 제작",
+        "text": {
+          "before": "The café's ",
+          "focus": "modish",
+          "after": " interior, once copied by every new restaurant in town, fell out of fashion in a single season.",
+          "options": [
+            "fashionable",
+            "timeless",
+            "spacious",
+            "inexpensive"
+          ]
+        },
+        "guide": {
+          "word": "modish → fashionable · 유행에 맞는",
+          "ko": "한때 동네에 새로 생기는 식당마다 따라 할 만큼 유행했던 카페 인테리어가 한 계절 만에 인기를 잃었다.",
+          "why": "근거: once copied by every new restaurant — 한때 모두가 따라 했다는 말은 당시의 유행을 가리킨다. 유행에서 밀려난 것은 그다음이다. 문장 끝의 평가를 앞 시점으로 옮기지 않는다.",
+          "choices": [
+            "fashionable · 유행에 맞는 — 따라 하는 식당이 많았던 시점의 인기를 가리킨다.",
+            "timeless · 유행을 타지 않는 — 한 계절 만에 유행이 지난 장식이므로 시대를 타지 않는다는 말과 맞지 않는다.",
+            "spacious · 넓은 — 공간의 크기는 다른 식당이 장식을 따라 한 현상과 별개다.",
+            "inexpensive · 값이 싼 — 여러 곳에서 따라 했다고 해서 비용이 적게 들었다고 할 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 113,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 10 · 자체 제작",
+        "text": {
+          "before": "The mayor called the lighting policy ",
+          "focus": "profligate",
+          "after": ": the city paid to illuminate empty stadiums all night while closing libraries to save money.",
+          "options": [
+            "economical",
+            "mandatory",
+            "wasteful",
+            "temporary"
+          ]
+        },
+        "guide": {
+          "word": "profligate → wasteful · 낭비가 심한",
+          "ko": "시장은 조명 정책이 낭비가 심하다고 했다. 시는 예산을 아끼려고 도서관 문을 닫으면서 빈 경기장을 밤새 밝히는 데 돈을 썼다.",
+          "why": "근거: illuminate empty stadiums all night — 콜론 뒤에서 조명비와 절약 조치를 대비한다. 비판 대상은 도서관 폐쇄 자체가 아니라 아무도 없는 곳에 밤새 돈을 쓰는 정책이다.",
+          "choices": [
+            "economical · 절약하는 — 도서관을 닫은 목적을 조명 정책의 효과로 잘못 옮겼다.",
+            "mandatory · 의무적인 — 시가 비용을 냈다는 사실은 법이나 규정이 강제했다는 증거가 아니다.",
+            "wasteful · 낭비가 심한 — 쓰지 않는 경기장에 밤새 조명비를 들이는 비효율을 정확히 짚는다.",
+            "temporary · 일시적인 — all night는 불을 켜 둔 시간이다. 정책이 얼마 동안 시행되는지는 알 수 없다."
           ]
         }
       }
