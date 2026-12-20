@@ -216,6 +216,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const [writable,setWritable] = useState(false);
   const writing = useRef(false);
   const scroll = useRef<ScrollView>(null);
+  const pendingEvidence = useRef<number | null>(null);
+  const evidence = useRef<View>(null);
   const contentY = useRef(0);
   const questionY = useRef(0);
   useEffect(()=>{
@@ -258,6 +260,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   };
   const change = (next: number, nextList = list) => {
     if (busy || writing.current) return;
+    pendingEvidence.current = null;
     setShowResult(false);
     if (nextList[next]?.number !== q?.number) {
       setPreChoice(undefined);
@@ -293,6 +296,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           preChoice, revealed: (pendingRecap || retry === 'revealed') && q.answer !== undefined }));
         setMessage('');
       } else setProgress(before=>({...before,picks:{...before.picks,[q.number]:value}}));
+      if (compact && q.text && q.guide?.why) pendingEvidence.current = q.number;
       if (pendingRecap) setRecap(current=>{const remaining=new Set(current);remaining.delete(q.number);return remaining;});
       setRetry(null);
     } catch { setMessage('저장을 확인하지 못했습니다. 같은 답을 다시 누르거나 기록을 다시 열어 주세요.'); }
@@ -436,12 +440,27 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         {!q.answer && (q.guide.comparison || q.guide.suggested) && <Text style={{color:c.primary,fontWeight:'700'}}>
           {q.guide.comparison ? '대조표' : '풀이안'} · {set.choices[(q.guide.comparison ?? q.guide.suggested!) - 1]} · 점수 제외
         </Text>}
+        <View ref={evidence} style={{gap:6,paddingBottom:4}} onLayout={() => {
+          // Only a fresh submission can move the viewport. Restores, navigation
+          // and self-ratings keep the reader's position.
+          if (pendingEvidence.current !== q.number) return;
+          pendingEvidence.current = null;
+          const node = evidence.current;
+          if (typeof HTMLElement === 'undefined' || !(node instanceof HTMLElement)) return;
+          requestAnimationFrame(() => {
+            if (node.isConnected && node === evidence.current) {
+              const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+              node.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced ? 'instant' : 'smooth'});
+            }
+          });
+        }}>
         {q.guide.word && <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
           <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>
           {compact && q.text && <PronunciationButton text={q.text.focus} compact />}
         </View>}
         {q.guide.why && <><Text style={{color:q.answer===undefined?c.metadata:tones.correct.ink,fontSize:13,fontWeight:'700'}}>정답 근거</Text>
           <Text style={{color:c.foreground,lineHeight:23,fontSize:15}}>{compact ? q.guide.why.replace(/^근거:\s*/, '') : q.guide.why}</Text></>}
+        </View>
         {!!headings.length && <Text style={{color:c.metadata,fontSize:13,lineHeight:19}}>{headings.join(' / ')}</Text>}
         {q.guide.ko && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>문장 해석</Text>
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}

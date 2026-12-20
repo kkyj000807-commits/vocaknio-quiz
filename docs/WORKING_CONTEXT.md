@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L78 · 기출 동의어 작은 화면 근거 가림 / lock 13500 session 70878
+- base d165466ec999b050e2c6e164e026cff57935b765; components/official-logic-practice.tsx, docs/WORKING_CONTEXT.md. After a new graded choice only, scroll just the necessary distance to the word and evidence above navigation; reduced motion. QA requires full text above next button.
+- preview, impact 70, ESLint, security, diff, verify-project exit 0 1053 pass / 1 skip. Pending Production, Chromium UI and Pages. Physical devices NOT_VERIFIED.
+
+### 2026-12-21 01:57:22 KST L77 DEPLOYED · 학교 해설/오답 접기
+- d165466ec999b050e2c6e164e026cff57935b765 → 74fe5d03c608f3b3d30595c36962abf7389d3467 Actions 50653356607 success. Clean Production, output audit, privacy, 68 scopes, 360/800/1280 Chromium, compact wrong reopen + grading, V301 upgrade ×3, public release + assets, offline delivered languid check exit 0. Follow-up: small screens need scroll for evidence. Real device and SSOT NOT_VERIFIED.
+
 ### 2026-12-21 L77 / ed4997ce7597c93115bc7d2ff0b5fe7699976420 / lock 13500 session 70878. 학교 동의어: 본문 근거 우선, 인출 2개는 상세 뒤, 301/502 위치별 연관어, 오답 목록 접기·첫 문항 바로 복습. 80문항 85개 제외 근거 수정. 교재 v1.7.4 조회: 615 중 301/502 위치 연결 506 (450/153 중복 포함), 제목 매칭 206. 기출 원본·채점·기록 변경 없음.
 - components/exam-feedback.tsx, components/official-logic-practice.tsx, data/school-choice-contrasts.json, tests/official-exam-images.test.ts, lib/quiz-book-reference.ts, docs/WORKING_CONTEXT.md. preview, impact 115, ESLint, security, diff exit 0. verify exit 2 test fixture corrected; targeted 20, ESLint, diff, verify-project exit 0: 1053 pass/1 skip. Pending clean Production + browser QA + Pages. Physical devices and video NOT_VERIFIED.
 
