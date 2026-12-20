@@ -1958,6 +1958,166 @@
             "balmy · 포근한 — 매서운 추위와 반대"
           ]
         }
+      },
+      {
+        "number": 62,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2024 31번 지문",
+        "text": {
+          "before": "A nonrefundable deposit does not ",
+          "focus": "preclude",
+          "after": " cancellation; customers may cancel, but they cannot recover the deposit.",
+          "options": [
+            "postpone",
+            "rule out",
+            "authorize",
+            "conceal"
+          ]
+        },
+        "guide": {
+          "word": "preclude → rule out · 불가능하게 하다·배제하다",
+          "ko": "환불되지 않는 보증금은 취소 자체를 불가능하게 하지는 않는다. 고객은 취소할 수 있지만 보증금을 돌려받지는 못한다.",
+          "why": "근거: customers may cancel — preclude는 어떤 행동·가능성을 사전에 막거나 배제한다는 뜻이다. not이 적용되므로 배제하지 않는다는 방향을 보존해야 한다.",
+          "choices": [
+            "postpone · 연기하다 — 취소 시점을 늦추는 문제와 다르다",
+            "rule out · 불가능하게 하다·배제하다 — 취소가 가능함을 명시하므로 취소 자체를 배제하지 않는다",
+            "authorize · 허가하다 — 취소를 공식 허가한다는 뜻이다",
+            "conceal · 감추다 — 취소 사실을 숨기는 행동이다"
+          ]
+        }
+      },
+      {
+        "number": 63,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2024 31번 지문",
+        "text": {
+          "before": "The redesigned control panel was ",
+          "focus": "intuitive",
+          "after": " enough for first-time users to operate it without consulting the instructions.",
+          "options": [
+            "deliberately concealed",
+            "needlessly complex",
+            "inherently hazardous",
+            "instinctively understandable"
+          ]
+        },
+        "guide": {
+          "word": "intuitive → instinctively understandable · 직관적으로 이해 가능한",
+          "ko": "새롭게 설계된 조작판은 처음 사용하는 사람도 설명서를 보지 않고 조작할 수 있을 만큼 직관적이었다.",
+          "why": "근거: without consulting the instructions — intuitive는 별도의 명시적인 추론이나 복잡한 안내 없이도 이해하거나 사용하는 데 무리가 없다는 뜻이다.",
+          "choices": [
+            "deliberately concealed · 의도적으로 숨겨진 — 버튼이 숨겨진다는 뜻이다",
+            "needlessly complex · 불필요하게 복잡한 — 설명 없이 사용할 수 있는 상태와 반대다",
+            "inherently hazardous · 본질적으로 위험한 — 안전에 관한 말이다",
+            "instinctively understandable · 직관적으로 이해 가능한 — 처음부터 별도 설명 없이 조작할 수 있다"
+          ]
+        }
+      },
+      {
+        "number": 64,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2024 32번 지문",
+        "text": {
+          "before": "The afternoon heat made the normally energetic dog ",
+          "focus": "languid",
+          "after": "; it barely lifted its head when its owner arrived.",
+          "options": [
+            "vigilant",
+            "sluggish",
+            "restive",
+            "aggressive"
+          ]
+        },
+        "guide": {
+          "word": "languid → sluggish · 기력 없는·활기가 없는",
+          "ko": "오후의 더위로 평소 활발한 개는 기운이 없어졌다. 주인이 도착했는데도 고개를 겨우 들어 올렸다.",
+          "why": "근거: barely lifted its head — languid는 힘이나 활기가 부족하여 느리고 무기력한 상태를 묘사한다. 단지 조용하거나 온순하다는 뜻은 아니다.",
+          "choices": [
+            "vigilant · 경계하는 — 주의를 기울이고 있는 상태다",
+            "sluggish · 기력 없는·활기가 없는 — 주인이 왔는데도 고개를 겨우 들었다",
+            "restive · 안절부절못하는 — 기다리지 못해 불안정하게 움직이는 상태다",
+            "aggressive · 공격적인 — 적대적 행동에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 65,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2024 31번 지문",
+        "text": {
+          "before": "The unexpected anniversary ceremony threatened to ",
+          "focus": "reawaken",
+          "after": " grief that the survivors had gradually learned to live with.",
+          "options": [
+            "rekindle",
+            "extinguish",
+            "disguise",
+            "justify"
+          ]
+        },
+        "guide": {
+          "word": "reawaken → rekindle · 되살리다",
+          "ko": "뜻밖의 추모식은 생존자들이 조금씩 견디는 법을 배워 온 슬픔을 다시 일으킬 우려가 있었다.",
+          "why": "근거: had gradually learned to live with — reawaken은 잠잠해졌던 감정이나 관심을 다시 활성화한다. threatened to는 실제 슬픔이 되살아났다는 확정이 아니다.",
+          "choices": [
+            "rekindle · 되살리다 — 이미 경험하고 어느 정도 가라앉았던 슬픔을 다시 일으킨다",
+            "extinguish · 없애다 — 감정을 소멸시키는 반대 방향이다",
+            "disguise · 감추다 — 감정을 드러내지 않도록 숨기는 뜻이다",
+            "justify · 정당화하다 — 감정이 타당하다고 논증하는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 66,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2024 30번 지문",
+        "text": {
+          "before": "The brochures ",
+          "focus": "purport",
+          "after": " to offer independent advice, but they were commissioned by the seller itself.",
+          "options": [
+            "hesitate",
+            "refuse",
+            "claim",
+            "forget"
+          ]
+        },
+        "guide": {
+          "word": "purport → claim · ~라고 주장하다",
+          "ko": "그 안내 책자들은 독립적인 조언을 제공한다고 주장했지만, 실제로는 판매자가 의뢰한 것이었다.",
+          "why": "근거: but they were commissioned by the seller itself — purport to는 어떤 역할이나 사실을 내세우는 말로 그것이 사실이라고 승인하는 말은 아니다.",
+          "choices": [
+            "hesitate · 망설이다 — 선뜻 표현하지 못하는 심리 상태다",
+            "refuse · 거부하다 — 조언 제공을 하지 않겠다는 반대 방향이다",
+            "claim · ~라고 주장하다 — 스스로 독립적 조언이라고 내세우지만 사실 여부는 별도다",
+            "forget · 잊다 — 기억의 실패에 관한 말이다"
+          ]
+        }
       }
     ]
   },
@@ -4272,6 +4432,166 @@
             "delighted · 기뻐하는 — 즐거움의 감정"
           ]
         }
+      },
+      {
+        "number": 73,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2024 30번 지문",
+        "text": {
+          "before": "The decline in enrollment was ",
+          "focus": "put down to",
+          "after": " the rising cost of tuition rather than a change in curriculum.",
+          "options": [
+            "confused with",
+            "isolated from",
+            "followed by",
+            "attributed to"
+          ]
+        },
+        "guide": {
+          "word": "put down to → attributed to · ~의 탓으로 돌려진",
+          "ko": "등록 인원 감소는 교육 과정의 변화가 아니라 등록금 상승 때문인 것으로 여겨졌다.",
+          "why": "근거: rather than a change in curriculum — put A down to B는 A가 B 때문이라고 판단한다는 뜻이다. 이러한 귀속 자체가 인과의 과학적 증명은 아니다.",
+          "choices": [
+            "confused with · ~와 혼동된 — 두 현상을 같은 것으로 잘못 파악하는 행위다",
+            "isolated from · ~와 분리된 — 두 현상을 서로 떼어 놓는 관계다",
+            "followed by · ~가 뒤이어 나온 — 단순한 시간적 선후이며 원인 귀속과 다르다",
+            "attributed to · ~의 탓으로 돌려진 — 등록 감소의 원인을 등록금 인상으로 돌리고 있다"
+          ]
+        }
+      },
+      {
+        "number": 74,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2024 30번 지문",
+        "text": {
+          "before": "The editor found the review ",
+          "focus": "gushy",
+          "after": " because it poured out emotional praise without discussing a single weakness.",
+          "options": [
+            "effusively sentimental",
+            "stringently critical",
+            "clinically detached",
+            "technically precise"
+          ]
+        },
+        "guide": {
+          "word": "gushy → effusively sentimental · 지나치게 감상적인",
+          "ko": "편집자는 서평이 단 하나의 약점도 다루지 않고 감정적인 칭찬을 쏟아내어 지나치게 감상적이라고 판단했다.",
+          "why": "근거: poured out emotional praise — gushy는 감정이나 칭찬의 과도한 표현을 비판적으로 묘사하는 구어적 표현이다.",
+          "choices": [
+            "effusively sentimental · 지나치게 감상적인 — 감정 섞인 칭찬을 쏟아내며 약점을 하나도 다루지 않았다",
+            "stringently critical · 엄격하게 비판적인 — 혹독한 비판과 정반대 평가다",
+            "clinically detached · 냉정하게 거리를 두는 — 감정에 휘둘리지 않는 태도와 반대다",
+            "technically precise · 기술적으로 정밀한 — 정확한 기술적 표현에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 75,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2024 31번 지문",
+        "text": {
+          "before": "Several smaller communities felt ",
+          "focus": "marginalized",
+          "after": " when their representatives were repeatedly excluded from major decisions.",
+          "options": [
+            "sidelined",
+            "empowered",
+            "reimbursed",
+            "vindicated"
+          ]
+        },
+        "guide": {
+          "word": "marginalized → sidelined · 주변부로 밀려난",
+          "ko": "여러 소규모 공동체는 대표자들이 주요 의사결정에서 반복적으로 배제되자 소외되었다고 느꼈다.",
+          "why": "근거: excluded from major decisions — marginalize는 사람이나 집단을 중요 위치나 영향력에서 주변부로 밀어낸다는 뜻이다.",
+          "choices": [
+            "sidelined · 주변부로 밀려난 — 반복적인 의사결정 배제로 영향력이 주변으로 밀려났다",
+            "empowered · 권한을 부여받은 — 참여와 권한이 커지는 반대 방향이다",
+            "reimbursed · 비용을 돌려받은 — 금전 보상에 관한 말이다",
+            "vindicated · 정당성이 입증된 — 주장이나 사람의 옳음이 확인되는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 76,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2024 32번 지문",
+        "text": {
+          "before": "Unlicensed online marketplaces ",
+          "focus": "proliferated",
+          "after": " as hundreds of new websites appeared over the course of a single month.",
+          "options": [
+            "disappeared",
+            "merged",
+            "multiplied",
+            "stabilized"
+          ]
+        },
+        "guide": {
+          "word": "proliferated → multiplied · 급증했다",
+          "ko": "한 달 사이 수백 개의 새 웹사이트가 생겨나면서 무허가 온라인 시장이 급증했다.",
+          "why": "근거: hundreds of new websites appeared — proliferate는 수나 범위가 빠르게 늘어나는 뜻으로 증가하는 것이 온라인 시장의 수라는 점을 보존한다.",
+          "choices": [
+            "disappeared · 사라졌다 — 사이트가 줄어드는 반대 방향이다",
+            "merged · 합병했다 — 독립된 대상을 하나로 묶는 의미다",
+            "multiplied · 급증했다 — 짧은 기간에 수백 개 사이트가 추가되어 수가 늘어났다",
+            "stabilized · 안정되었다 — 수가 더 이상 급변하지 않는 상태다"
+          ]
+        }
+      },
+      {
+        "number": 77,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2024 33번 선지",
+        "text": {
+          "before": "The chain's identical menus and decor contributed to the ",
+          "focus": "homogenization",
+          "after": " of shopping districts that had once been locally distinctive.",
+          "options": [
+            "fragmentation",
+            "diversification",
+            "privatization",
+            "standardization"
+          ]
+        },
+        "guide": {
+          "word": "homogenization → standardization · 표준화·획일화",
+          "ko": "그 체인점의 동일한 메뉴와 장식은 한때 지역 특색이 있었던 상권들의 획일화에 기여했다.",
+          "why": "근거: identical menus and decor — homogenization은 서로 다른 대상 사이의 차이가 줄어들어 유사해지는 과정이다.",
+          "choices": [
+            "fragmentation · 분열·파편화 — 통일된 것이 여러 부분으로 흩어지는 방향이다",
+            "diversification · 다양화 — 차이가 늘어나는 반대 방향이다",
+            "privatization · 민영화 — 소유권이 공공에서 민간으로 넘어가는 것을 뜻한다",
+            "standardization · 표준화·획일화 — 서로 다른 지역이 같은 메뉴와 장식으로 닮아 가는 과정이다"
+          ]
+        }
       }
     ]
   },
@@ -6424,6 +6744,166 @@
             "suppressed · 억제했다 — 폭력을 눌러 막는 뜻",
             "provoked · 촉발했다 — 공격을 부추겨 폭력이 일어나는 방향이다",
             "recorded · 기록했다 — 이미 발생한 일을 기록하는 행위"
+          ]
+        }
+      },
+      {
+        "number": 68,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 34번 지문",
+        "text": {
+          "before": "The study compared the ",
+          "focus": "incidence",
+          "after": " of equipment failures per thousand operating hours across three factories.",
+          "options": [
+            "severity",
+            "rate of occurrence",
+            "duration",
+            "repair cost"
+          ]
+        },
+        "guide": {
+          "word": "incidence → rate of occurrence · 발생률",
+          "ko": "연구는 세 공장의 가동 천 시간당 장비 고장 발생률을 비교했다.",
+          "why": "근거: per thousand operating hours — incidence는 일정한 범위나 기간에 사건이 얼마나 발생하는지를 뜻한다. 각 사건의 심각도와 다르다.",
+          "choices": [
+            "severity · 심각도 — 각 고장이 얼마나 심한지의 문제다",
+            "rate of occurrence · 발생률 — 가동 시간 천 시간당 고장 건수를 비교한다",
+            "duration · 지속시간 — 고장 한 건이 얼마나 길게 이어지는지를 뜻한다",
+            "repair cost · 수리비 — 경제적인 비용을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 69,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 35번 선지",
+        "text": {
+          "before": "The inspectors concluded that the faint odor was ",
+          "focus": "innocuous",
+          "after": " because the substance caused no harm at the measured concentration.",
+          "options": [
+            "toxic",
+            "persistent",
+            "harmless",
+            "volatile"
+          ]
+        },
+        "guide": {
+          "word": "innocuous → harmless · 해가 없는",
+          "ko": "조사관들은 측정된 농도에서 그 물질이 해를 끼치지 않으므로 희미한 냄새가 무해하다고 결론 내렸다.",
+          "why": "근거: caused no harm at the measured concentration — innocuous는 해당 조건에서 해를 끼치지 않는다는 뜻이다. 다른 농도나 상황에서도 안전하다는 뜻으로 확대하면 안 된다.",
+          "choices": [
+            "toxic · 유독한 — 해가 없다는 판단과 반대다",
+            "persistent · 지속적인 — 냄새가 얼마나 오래 계속되는지의 문제다",
+            "harmless · 해가 없는 — 측정된 농도에서 해를 초래하지 않는다",
+            "volatile · 휘발성이 있는 — 물질이 쉽게 기화하는 성질에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 70,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 36번 지문",
+        "text": {
+          "before": "The rehabilitation program aimed to reduce ",
+          "focus": "recidivism",
+          "after": " by helping former offenders avoid committing crimes after release.",
+          "options": [
+            "reoffending",
+            "imprisonment",
+            "acquittal",
+            "deterrence"
+          ]
+        },
+        "guide": {
+          "word": "recidivism → reoffending · 재범",
+          "ko": "재활 프로그램은 전과자들이 석방 후 범죄를 다시 저지르지 않도록 도와 재범을 줄이는 것을 목표로 했다.",
+          "why": "근거: avoid committing crimes after release — recidivism은 이전에 범죄를 저지른 사람이 다시 범죄를 저지르는 현상이다. aimed to는 결과가 이미 입증되었다는 뜻이 아니다.",
+          "choices": [
+            "reoffending · 재범 — 출소 후 다시 범죄를 저지르는 일을 줄이는 목표이다",
+            "imprisonment · 수감 — 감옥에 갇힌 상태 자체를 뜻한다",
+            "acquittal · 무죄 판결 — 범죄 혐의에 대해 무죄로 판결하는 일이다",
+            "deterrence · 억제·저지 — 범죄 자체를 예방하려는 조치나 효과이다"
+          ]
+        }
+      },
+      {
+        "number": 71,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 37번 선지",
+        "text": {
+          "before": "The engineers installed a secondary pump to ",
+          "focus": "counteract",
+          "after": " the pressure loss caused by the damaged valve.",
+          "options": [
+            "aggravate",
+            "record",
+            "anticipate",
+            "offset"
+          ]
+        },
+        "guide": {
+          "word": "counteract → offset · 상쇄하다",
+          "ko": "기술자들은 손상된 밸브로 인한 압력 손실을 상쇄하기 위해 보조 펌프를 설치했다.",
+          "why": "근거: pressure loss caused by the damaged valve — counteract는 어떤 힘이나 효과에 반대 방향으로 작용해 그 영향을 줄이는 뜻이다. 완전히 제거된 결과를 항상 보장하지 않는다.",
+          "choices": [
+            "aggravate · 악화시키다 — 압력 저하를 더 심하게 만드는 반대 방향이다",
+            "record · 기록하다 — 발생 사실을 남기는 행위다",
+            "anticipate · 예상하다 — 미리 예견하지만 그 효과를 직접 상쇄하지는 않는다",
+            "offset · 상쇄하다 — 손상된 밸브가 일으킨 압력 감소의 효과를 반대로 줄인다"
+          ]
+        }
+      },
+      {
+        "number": 72,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2024 37번 선지",
+        "text": {
+          "before": "Prolonged exposure to excessive noise can be ",
+          "focus": "detrimental",
+          "after": " to concentration, making it harder to focus on a demanding task.",
+          "options": [
+            "conducive",
+            "harmful",
+            "irrelevant",
+            "proportionate"
+          ]
+        },
+        "guide": {
+          "word": "detrimental → harmful · 해로운",
+          "ko": "과도한 소음에 오랫동안 노출되면 집중에 해로울 수 있어서 까다로운 과제에 집중하기가 더 어려워질 수 있다.",
+          "why": "근거: making it harder to focus — detrimental은 특정 대상에 해로운 영향을 끼치는 형용사이며 can be는 가능성만 표현한다.",
+          "choices": [
+            "conducive · 도움이 되는 — 집중을 돕는 반대 방향이다",
+            "harmful · 해로운 — 집중을 더 어렵게 하는 부정적 영향이다",
+            "irrelevant · 무관한 — 집중과 아무 관계가 없다는 뜻이다",
+            "proportionate · 비례하는 — 다른 양이나 기준에 알맞게 대응하는 뜻이다"
           ]
         }
       }
