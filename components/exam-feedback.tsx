@@ -31,6 +31,7 @@ export function ExamFeedback({ view }: { view: 'stats' | 'wrong' | 'result' }) {
   const router = useRouter();
   const [summary, setSummary] = useState<ExamSummary>();
   const [installed, setInstalled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [limit, setLimit] = useState(3);
   const [failed, setFailed] = useState(false);
   useFocusEffect(useCallback(() => {
@@ -68,15 +69,45 @@ export function ExamFeedback({ view }: { view: 'stats' | 'wrong' | 'result' }) {
       if (!rows.has(key)) rows.set(key, { target, label });
     }
   };
+  if (view === 'wrong') add(wrong, '오답');
   add(due, '지금 재확인');
   add(wrong, '오답 다시 풀기');
   add(pending, '정답 미확인');
   add(scheduled, '예정 전 다시 풀기');
   const accessibleRows = [...rows].filter(([, {target}]) => installed || isSchoolVocabularyTarget(target));
   if (view !== 'stats' && !rows.size) return null;
+  if (view === 'wrong') {
+    const first = accessibleRows[0]?.[1];
+    const count = accessibleRows.filter(([, item]) => item.label === '오답').length;
+    return <View style={{ marginBottom: 12, gap: 4 }}>
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+        <Pressable accessibilityRole="button" disabled={!first} onPress={() => first && start(first.target)}
+          style={[action, { flex: 1, backgroundColor: colors.surface }]}>
+          <Text style={{ color: colors.primary, fontWeight: '700' }}>
+            {count ? '기출·예상 오답 ' + count + '개 · 첫 문제 →' : first ? '기출·예상 복습 →' : '기출·예상 복습'}
+          </Text>
+        </Pressable>
+        {!!first && <Pressable accessibilityRole="button" accessibilityState={{ expanded }}
+          onPress={() => setExpanded(value => !value)} style={action}>
+          <Text style={{ color: colors.foreground }}>{expanded ? '접기' : '목록'}</Text>
+        </Pressable>}
+      </View>
+      {rows.size > accessibleRows.length && <Text style={note}>개인 기출은 원문을 저장한 기기에서 풀 수 있습니다.</Text>}
+      {expanded && <>
+        {accessibleRows.slice(0, limit).map(([key, { target, label }]) =>
+          <Pressable accessibilityRole="button" key={key} style={action} onPress={() => start(target)}>
+            <Text style={{color: colors.foreground}}>{label} · {questionLabel(target)} ›</Text>
+          </Pressable>)}
+        {accessibleRows.length > limit && <Pressable accessibilityRole="button" style={action} onPress={() => setLimit(n => n + 8)}>
+          <Text style={note}>더 보기 · {accessibleRows.length - limit}개</Text>
+        </Pressable>}
+        {!!wrong.length && <ExamSenseReview targets={wrong} />}
+      </>}
+    </View>;
+  }
   const next = scheduled[0]?.dueAt;
   const nextText = next ? new Date(next).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-  return <View style={{ marginHorizontal: view === 'wrong' ? 0 : 16, marginBottom: 16, padding: 12, gap: 7,
+  return <View style={{ marginHorizontal: 16, marginBottom: 16, padding: 12, gap: 7,
     borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
     <Text style={{ color: colors.foreground, fontWeight: '700', fontSize: 16 }}>기출·예상 학습{summary.total ? ' · 현재 오답 ' + wrong.length + '문항' : ''}</Text>
     {view === 'stats' && summary.total > 0 && <>

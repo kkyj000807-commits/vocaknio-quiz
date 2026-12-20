@@ -76,3 +76,16 @@ export function getQuizBookReference(word: string, meaning = "", itemId?: string
     .map(part => part.trim()).find(part => glossUnits(part).some(unit => sought.has(unit))) : undefined;
   return { scope, gloss };
 }
+
+/** Printed location, not synonym evidence. A merged or ambiguous sense must
+ * not inherit an unrelated heading just because the spelling matches. */
+export function quizMemoryGroup(word: string, meaning: string, rows: readonly BookRow[] = getStudyVocab()) {
+  const ref = getQuizBookReference(word, meaning, undefined, rows);
+  if (ref.scope !== '301' && ref.scope !== '502') return;
+  const entries = byWord.get(normalizeWord(word))?.filter(e => e.section === 'V' + ref.scope);
+  if (!entries?.length) return;
+  const entry = entries.length === 1 && ref.gloss ? entries[0] : undefined;
+  const title = [entry?.concept?.replace(/^\d+\.\s*/, ''), entry?.chunk]
+    .filter((part, i, list) => part && list.indexOf(part) === i).join(' → ');
+  return { scope: ref.scope, title };
+}

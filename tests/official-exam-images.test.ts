@@ -1,4 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
+import { quizMemoryGroup } from '@/lib/quiz-book-reference';
+import type { BookEntry } from '@/lib/book-edition';
 
 const {disk, failure} = vi.hoisted(()=>({disk:new Map<string,string>(), failure:{write:false}}));
 vi.mock('@/lib/learning-storage',()=>({default:{
@@ -16,6 +18,28 @@ import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, t
   writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
+
+it('keeps book locations separate from the tested sense and distractor evidence',()=>{
+  const row = (section:string): {book:BookEntry} => ({book:{
+    id:section+'-test',order:1,chapter:4,automaticGrading:false,
+    word:'languid',section,appIds:[],concept:'15. 활력/쇠약',chunk:'무기력한',
+    display:{meaning_display:'활기가 없는',annotations:[],examples:[],patterns:[]}
+  }});
+  expect(quizMemoryGroup('languid','기력 없는·활기가 없는',[row('V301')])).toEqual({scope:'301',title:'활력/쇠약 → 무기력한'});
+  expect(quizMemoryGroup('languid','다른 뜻',[row('V301')])?.title).toBe('');
+  expect(quizMemoryGroup('languid','활기가 없는',[row('V301'),row('V502')])).toBeUndefined();
+  expect(quizMemoryGroup('languid','활기가 없는',[row('V101')])).toBeUndefined();
+  const note = (focus:string, option:string) => {
+    const school=SCHOOL_VOCABULARY_SETS.find(s=>s.questions.some(q=>q.text?.focus===focus && q.text.options.includes(option)))!;
+    const question=school.questions.find(q=>q.text?.focus===focus && q.text.options.includes(option))!;
+    return schoolChoiceContrast(school,question,question.text!.options.indexOf(option));
+  };
+  expect(note('languid','restive')?.label).toBe('반대 방향');
+  expect(note('languid','vigilant')?.reason).toContain('경계심');
+  expect(note('partial','hostile')?.label).toBe('근거 부족');
+  expect(note('preordained','unpredictable')?.label).toBe('초점 차이');
+  expect(note('adept','inexperienced')?.reason).toContain('경험');
+});
 
 it('binds exclusions to exact authored options, not correct choices or private copies',()=>{
   let wrong=0,dialogue=0;

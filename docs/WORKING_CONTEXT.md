@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L77 / ed4997ce7597c93115bc7d2ff0b5fe7699976420 / lock 13500 session 70878. 학교 동의어: 본문 근거 우선, 인출 2개는 상세 뒤, 301/502 위치별 연관어, 오답 목록 접기·첫 문항 바로 복습. 80문항 85개 제외 근거 수정. 교재 v1.7.4 조회: 615 중 301/502 위치 연결 506 (450/153 중복 포함), 제목 매칭 206. 기출 원본·채점·기록 변경 없음.
+- components/exam-feedback.tsx, components/official-logic-practice.tsx, data/school-choice-contrasts.json, tests/official-exam-images.test.ts, lib/quiz-book-reference.ts, docs/WORKING_CONTEXT.md. preview, impact 115, ESLint, security, diff exit 0. verify exit 2 test fixture corrected; targeted 20, ESLint, diff, verify-project exit 0: 1053 pass/1 skip. Pending clean Production + browser QA + Pages. Physical devices and video NOT_VERIFIED.
+
+### 2026-12-21 01:34:39 KST L76 DEPLOYED
+- ed4997ce7597c93115bc7d2ff0b5fe7699976420 → 78323a75c080244eb67c804dd082a92ff36f7e7f, Actions 50650938424 success. Production 1.0/1.29 clean, build 01:29:54 KST. https://kkyj000807-commits.github.io/vocaknio-quiz/
+- Red exclusions, direction tags + 39 new explanations. Production audit, local Chrome disposable profiles: light/paper/dark answers, no pre-answer leaks, CAU dialogue feedback and finish, 68 scopes, restore and upgrade V301 across phone, tablet, desktop. Public assets verified; delivered app graded offline in isolated profile. Release command exit 0. Physical devices and independent semantic review of all 1845 exclusions NOT_VERIFIED. No real learner answers.
+
 ### 2026-12-21 L76 · 기출 동의어 오답 방향과 명암 구분
 - Base 2fe933e1e8729bcefe77d874c1b5e8327daebc88, lock PID 35784/session 60409. 정답 초록, 선택 오답 진한 빨강·제외 빨강. 615문항 오답 1845개 분류 {"근거 부족":20,"문맥과 무관":338,"반대 방향":340,"초점 차이":868,"시점·기간":66,"정도 차이":29,"대상·역할":14,"부정 → 긍정":106,"긍정 → 부정":49,"범위·조건":15}. 채점 뒤 해설 전용, 독립 의미 검수나 학습 효과 보장 아님.
 - 학습용 자체 보충: 중앙대 대화 11 및 건국대·공통 convivial 2, 오답 39개 근거 보완. 원문·기존 답안·공개범위·기록 불변. 변경: components/official-logic-practice.tsx, tests/official-exam-images.test.ts, docs/WORKING_CONTEXT.md, lib/official-exam-images.ts, data/school-choice-contrasts.json.

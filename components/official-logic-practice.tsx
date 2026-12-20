@@ -9,7 +9,7 @@ import { ExamSenseReview } from '@/components/exam-sense-review';
 import { ScreenContainer } from '@/components/screen-container';
 import { PronunciationButton } from '@/components/pronunciation-button';
 import type { ExamRecall } from '@/lib/exam-attempts';
-import { getQuizBookReference } from '@/lib/quiz-book-reference';
+import { getQuizBookReference, quizMemoryGroup } from '@/lib/quiz-book-reference';
 import { chapterTone } from '@/lib/chapter-colors';
 import { RecallSwitch } from '@/components/quiz-range-picker';
 import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
@@ -162,6 +162,9 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
 function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAnswerFamily>>}) {
   const c = useColors();
   const [hidden, setHidden] = useState(false);
+  const terms = family.terms.map(term => ({...term, group:quizMemoryGroup(term.word,term.meaning)}))
+    .sort((a,b) => (a.group?.scope ?? 'other').localeCompare(b.group?.scope ?? 'other') ||
+      (a.group?.title ?? '').localeCompare(b.group?.title ?? '', 'ko'));
   return <View style={{borderTopWidth:1,borderTopColor:c.border,marginTop:4,paddingTop:6,gap:6}}>
     <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
       <View style={{flex:1,minWidth:0}}>
@@ -170,12 +173,19 @@ function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAns
       </View>
       <ExamButton label={hidden?'뜻 보기':'뜻 가리기'} action={()=>setHidden(value=>!value)} />
     </View>
-    {family.terms.map(({word,meaning,source})=><View key={word} style={{flexDirection:'row',alignItems:'center',gap:10,paddingVertical:4}}>
+    {terms.map(({word,meaning,source,group},i)=><View key={word}>
+      {(!i || group?.scope!==terms[i-1].group?.scope) && (group || terms[0].group) &&
+        <Text style={{fontSize:12,fontWeight:'700',marginTop:3,color:group ? chapterTone(group.scope,c.background)?.ink ?? c.metadata : c.metadata}}>
+          {group ? '단어장 '+group.scope : '연관 표현'}
+        </Text>}
+      <View style={{flexDirection:'row',alignItems:'center',gap:10,paddingVertical:4}}>
       <View style={{flex:1,minWidth:0}}>
         <Text style={{fontSize:15,lineHeight:21,fontWeight:'600',color:c.foreground}}>{word}</Text>
+        {!hidden && !!group?.title && <Text style={{color:c.metadata,fontSize:12,lineHeight:17}}>{group.title}</Text>}
         {source && <Text style={{fontSize:11,lineHeight:17,color:c.metadata}}>{source} 선지</Text>}
       </View>
       <Text style={{flex:1,minWidth:0,fontSize:14,lineHeight:21,color:hidden?c.metadata:c.foreground}}>{hidden?'···':meaning}</Text>
+      </View>
     </View>)}
   </View>;
 }
@@ -235,6 +245,11 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const pick = q && !retry && !pendingRecap ? progress.picks[q.number] : undefined;
   const covered=compact && hide && !preChoice && pick===undefined;
   const family = pick!==undefined && compact ? schoolAnswerFamily(set,q) : undefined;
+  const meaning = family && q.answer ? schoolChoiceGloss(q,q.answer-1) : '';
+  const headings = family && q.text ? [...new Set([q.text.focus, family.answer].map(word => {
+    const group = quizMemoryGroup(word,meaning);
+    return group && [group.scope,group.title].filter(Boolean).join(' · ');
+  }).filter(Boolean))] : [];
   const feedback = (number: number) => {
     if (pick === undefined || q.answer === undefined) return;
     if (number === q.answer) return { ...tones.correct, label:'✓ 정답' };
@@ -411,12 +426,6 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         {q.answer===undefined ? `선택 ${set.choices[pick-1]} · 공식 정답 미확인` :
           <><Text style={{color:q.answer===pick?tones.correct.ink:tones.wrong.ink}}>{pick===0?'패스 (오답 처리)':q.answer===pick ? '정답' : '오답'}</Text> · <Text style={{color:tones.correct.ink}}>{q.practice ? '연습 정답' : '공식 정답'} {set.choices[q.answer-1]}</Text></>}
       </Text>}
-      {pick!==undefined && compact && q.text && writable && progress.rateable[q.number] && !progress.preChoice?.[q.number] && <View style={row}>
-        <ExamButton label="떠올랐어요" fill selected={progress.ratings[q.number]==='instant'}
-          disabled={busy} action={()=>{void rate('instant');}} />
-        <ExamButton label="안 떠올랐어요" fill selected={progress.ratings[q.number]==='missed'}
-          disabled={busy} action={()=>{void rate('missed');}} />
-      </View>}
       {!q.text && <View style={row}>
         <ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
         <ExamButton label="다음" disabled={busy || position>=list.length-1} action={()=>change(position+1)} />
@@ -431,10 +440,11 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>
           {compact && q.text && <PronunciationButton text={q.text.focus} compact />}
         </View>}
+        {q.guide.why && <><Text style={{color:q.answer===undefined?c.metadata:tones.correct.ink,fontSize:13,fontWeight:'700'}}>정답 근거</Text>
+          <Text style={{color:c.foreground,lineHeight:23,fontSize:15}}>{compact ? q.guide.why.replace(/^근거:\s*/, '') : q.guide.why}</Text></>}
+        {!!headings.length && <Text style={{color:c.metadata,fontSize:13,lineHeight:19}}>{headings.join(' / ')}</Text>}
         {q.guide.ko && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>문장 해석</Text>
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}
-        {q.guide.why && <><Text style={{color:q.answer===undefined?c.metadata:tones.correct.ink,fontSize:13,fontWeight:'700'}}>정답 근거</Text>
-          <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.why}</Text></>}
         {family && <AnswerFamily key={q.number} family={family} />}
         {!!q.guide.choices?.length && <Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>선지별 뜻과 차이</Text>}
         {q.guide.choices?.map((choice,i) => {
@@ -446,6 +456,12 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
             <Text style={{color:tone?.ink??c.foreground,lineHeight:22}}>{set.choices[i]} {detail}</Text>
           </View>;
         })}
+      </View>}
+      {pick!==undefined && compact && q.text && writable && progress.rateable[q.number] && !progress.preChoice?.[q.number] && <View style={row}>
+        <ExamButton label="떠올랐어요" fill selected={progress.ratings[q.number]==='instant'}
+          disabled={busy} action={()=>{void rate('instant');}} />
+        <ExamButton label="안 떠올랐어요" fill selected={progress.ratings[q.number]==='missed'}
+          disabled={busy} action={()=>{void rate('missed');}} />
       </View>}
       {q.text && <View style={row}>
         {!compact && <><ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
