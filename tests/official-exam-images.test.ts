@@ -30,7 +30,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(493);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(511);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -84,7 +84,7 @@ it('partitions only public authored vocabulary by verified origin label without 
     }
     expect(JSON.stringify(s)).toBe(original);
   }
-  expect(dated).toBe(465);
+  expect(dated).toBe(483);
   expect(undated).toBe(28);
   const privateVocab = {...set,kind:'vocabulary' as const};
   expect(schoolVocabularyYearScopes(privateVocab)).toEqual([]);

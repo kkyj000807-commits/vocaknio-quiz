@@ -2310,6 +2310,198 @@
             "expand without limit · 제한 없이 확대하다 — 기준에 맞춰 조정한다는 뜻과 다르다"
           ]
         }
+      },
+      {
+        "number": 73,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 29번 지문",
+        "text": {
+          "before": "The laboratory needs an ",
+          "focus": "uninterrupted",
+          "after": " supply of electricity; even a brief outage would ruin the experiment.",
+          "options": [
+            "sporadic",
+            "continuous",
+            "insufficient",
+            "temporary"
+          ]
+        },
+        "guide": {
+          "word": "uninterrupted → continuous · 끊이지 않는",
+          "ko": "실험실은 끊임없는 전력 공급이 필요하다. 잠깐의 정전도 실험을 망칠 것이다.",
+          "why": "근거: even a brief outage would ruin the experiment — uninterrupted는 중간에 끊어지지 않는다는 뜻으로 양이나 기간의 절대적 길이를 말하지 않는다.",
+          "choices": [
+            "sporadic · 간헐적인 — 공급이 중간중간 끊긴다는 뜻이다",
+            "continuous · 끊이지 않는 — 잠깐의 정전도 허용되지 않으므로 공급이 계속되어야 한다",
+            "insufficient · 불충분한 — 공급량에 관한 말이고 지속 여부와 다르다",
+            "temporary · 일시적인 — 공급의 전체 기간이 짧다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 74,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 27번 지문",
+        "text": {
+          "before": "The job offers several ",
+          "focus": "perks",
+          "after": ", including free transport and complimentary meals in addition to the salary.",
+          "options": [
+            "mandatory duties",
+            "salary deductions",
+            "extra benefits",
+            "legal penalties"
+          ]
+        },
+        "guide": {
+          "word": "perks → extra benefits · 추가 혜택",
+          "ko": "그 일자리는 급여 외에도 무료 교통편과 식사 같은 여러 추가 혜택을 제공한다.",
+          "why": "근거: in addition to the salary — perks는 기본 급여에 덧붙는 직장 혜택을 뜻한다.",
+          "choices": [
+            "mandatory duties · 의무 업무 — 직원이 해야 하는 일이다",
+            "salary deductions · 급여 공제 — 급여에서 빼는 항목이다",
+            "extra benefits · 추가 혜택 — 급여에 더해 제공하는 교통비와 식사 혜택이다",
+            "legal penalties · 법적 제재 — 법 위반을 처벌하는 것이다"
+          ]
+        }
+      },
+      {
+        "number": 75,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 28번 선지",
+        "text": {
+          "before": "After rising sharply for three years, enrollment reached a ",
+          "focus": "plateau",
+          "after": " and remained almost unchanged for the next six months.",
+          "options": [
+            "stable level",
+            "new low",
+            "sudden acceleration",
+            "complete collapse"
+          ]
+        },
+        "guide": {
+          "word": "plateau → stable level · 정체된 수준",
+          "ko": "등록 인원은 3년 동안 급증한 뒤 정체기에 들어가 다음 6개월간 거의 변하지 않았다.",
+          "why": "근거: remained almost unchanged — plateau는 변화하다가 일정 수준에서 평탄해진 상태다. 고점이 무조건 하락했다는 뜻은 아니다.",
+          "choices": [
+            "stable level · 정체된 수준 — 상승 이후 거의 변하지 않는 수준에 도달했다",
+            "new low · 새로운 최저점 — 등록 규모가 급격히 낮아졌다는 뜻이다",
+            "sudden acceleration · 급격한 가속 — 상승 속도가 빨라지는 것이다",
+            "complete collapse · 완전한 붕괴 — 등록 규모가 무너진다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 76,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 28번 선지",
+        "text": {
+          "before": "All laboratories must ",
+          "focus": "adhere to",
+          "after": " the same testing protocol; departures from it invalidate the comparison.",
+          "options": [
+            "modify",
+            "suspend",
+            "disclose",
+            "follow"
+          ]
+        },
+        "guide": {
+          "word": "adhere to → follow · 따르다",
+          "ko": "모든 실험실은 같은 시험 절차를 따라야 한다. 그 절차에서 벗어나면 비교가 무효가 된다.",
+          "why": "근거: departures from it invalidate the comparison — adhere to는 규정이나 원칙을 충실히 따르는 뜻이다.",
+          "choices": [
+            "modify · 수정하다 — 절차를 변경하므로 준수와 다르다",
+            "suspend · 중단하다 — 절차 적용을 멈춘다는 뜻이다",
+            "disclose · 공개하다 — 절차를 사람들에게 알리는 행위다",
+            "follow · 따르다 — 정해진 절차를 그대로 준수해야 한다"
+          ]
+        }
+      },
+      {
+        "number": 77,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 31번 지문",
+        "text": {
+          "before": "Attendance at the safety briefing is ",
+          "focus": "mandatory",
+          "after": "; even senior employees may not choose to skip it.",
+          "options": [
+            "optional",
+            "compulsory",
+            "ceremonial",
+            "confidential"
+          ]
+        },
+        "guide": {
+          "word": "mandatory → compulsory · 의무적인",
+          "ko": "안전 설명회 참석은 의무다. 고위 직원도 불참을 선택할 수 없다.",
+          "why": "근거: may not choose to skip it — mandatory는 규칙에 따라 반드시 해야 하는 의무성을 나타낸다.",
+          "choices": [
+            "optional · 선택적인 — 참석 여부를 자유롭게 선택할 수 있다는 반대 뜻이다",
+            "compulsory · 의무적인 — 누구도 불참을 선택할 수 없어 반드시 참석해야 한다",
+            "ceremonial · 의례적인 — 행사의 성격에 관한 표현이다",
+            "confidential · 기밀의 — 정보 공개 제한에 관한 표현이다"
+          ]
+        }
+      },
+      {
+        "number": 78,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 31번 지문",
+        "text": {
+          "before": "The outdated network was already ",
+          "focus": "at breaking point",
+          "after": "; one more surge in traffic could make the entire system fail.",
+          "options": [
+            "running at low capacity",
+            "under routine inspection",
+            "on the verge of collapse",
+            "protected from overload"
+          ]
+        },
+        "guide": {
+          "word": "at breaking point → on the verge of collapse · 붕괴 직전인",
+          "ko": "노후 네트워크는 이미 한계에 다다랐다. 트래픽이 한 번만 더 급증해도 전체 시스템이 고장 날 수 있었다.",
+          "why": "근거: one more surge in traffic could make the entire system fail — at breaking point는 아직 완전히 붕괴한 것이 아니라 부담을 견딜 수 있는 한계에 가까운 상태다.",
+          "choices": [
+            "running at low capacity · 낮은 용량으로 작동하는 — 처리량에 관한 것이며 붕괴 임박을 뜻하지 않는다",
+            "under routine inspection · 정기 점검 중인 — 점검 절차를 나타낸다",
+            "on the verge of collapse · 붕괴 직전인 — 부하가 조금만 더 커져도 전체 시스템이 고장 날 수 있다",
+            "protected from overload · 과부하로부터 보호되는 — 추가 부하에 취약한 상황과 반대다"
+          ]
+        }
       }
     ]
   },
@@ -4944,6 +5136,198 @@
             "surrounded by crowds · 인파에 둘러싸인 — 사람의 밀집 상태에 관한 말이다"
           ]
         }
+      },
+      {
+        "number": 83,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 30번 지문",
+        "text": {
+          "before": "For the committee, the lasting benefit of the program ",
+          "focus": "outweighs",
+          "after": " its initial cost, so the members voted to approve it.",
+          "options": [
+            "equals in value",
+            "depends entirely on",
+            "conceals",
+            "is more important than"
+          ]
+        },
+        "guide": {
+          "word": "outweighs → is more important than · 중요성에서 능가한다",
+          "ko": "위원회에게 그 사업의 지속적인 이익은 초기 비용보다 중요했으므로 위원들은 사업 승인에 찬성했다.",
+          "why": "근거: voted to approve it — A outweighs B는 A가 중요성이나 영향력에서 B를 능가한다는 비교이며 방향을 바꾸면 의미가 바뀐다.",
+          "choices": [
+            "equals in value · 가치가 같다 — 이익과 비용이 동등하다는 뜻이다",
+            "depends entirely on · 전적으로 의존한다 — 한 요소가 다른 요소에 달려 있다는 관계다",
+            "conceals · 숨긴다 — 비용을 드러내지 않는 행위다",
+            "is more important than · 중요성에서 능가한다 — 장기 이익이 초기 비용보다 더 중요한 판단 근거다"
+          ]
+        }
+      },
+      {
+        "number": 84,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 30번 지문",
+        "text": {
+          "before": "The review board rejected the ",
+          "focus": "frivolous",
+          "after": " complaint about the color of the form because it raised no substantive issue.",
+          "options": [
+            "trivial",
+            "urgent",
+            "well-founded",
+            "mandatory"
+          ]
+        },
+        "guide": {
+          "word": "frivolous → trivial · 사소한",
+          "ko": "심사 위원회는 서식 색상에 관한 사소한 불만이 실질적인 문제를 제기하지 않아 이를 기각했다.",
+          "why": "근거: raised no substantive issue — frivolous는 중요성이나 진지함이 결여된 상태에 대한 부정적 평가다.",
+          "choices": [
+            "trivial · 사소한 — 실질적으로 중요한 문제를 제기하지 않았기 때문이다",
+            "urgent · 긴급한 — 즉시 대응해야 한다는 뜻이다",
+            "well-founded · 근거가 충분한 — 타당한 근거가 있다는 평가다",
+            "mandatory · 의무적인 — 규정에 따라 해야 한다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 85,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 31번 지문",
+        "text": {
+          "before": "The engineers positioned the turbine to face the ",
+          "focus": "prevailing",
+          "after": " wind, which blows from the west on most days.",
+          "options": [
+            "unpredictable",
+            "occasional",
+            "predominant",
+            "artificial"
+          ]
+        },
+        "guide": {
+          "word": "prevailing → predominant · 우세한",
+          "ko": "기술자들은 대부분의 날 서쪽에서 부는 우세한 바람을 마주하도록 터빈을 배치했다.",
+          "why": "근거: on most days — prevailing은 일정 기간이나 장소에서 지배적으로 나타난다는 뜻이다. 항상 동일한 방향을 보장하지는 않는다.",
+          "choices": [
+            "unpredictable · 예측 불가능한 — 풍향을 일정하게 알 수 없다는 뜻이다",
+            "occasional · 간헐적인 — 드물거나 때때로 발생한다는 뜻이다",
+            "predominant · 우세한 — 대부분의 날 서쪽에서 불어오는 가장 흔한 풍향이다",
+            "artificial · 인공적인 — 사람이 만든 바람이라는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 86,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 32번 지문",
+        "text": {
+          "before": "The server suffered from ",
+          "focus": "recurrent",
+          "after": " failures; each time the engineers restored service, the same fault returned within a week.",
+          "options": [
+            "permanent",
+            "repeated",
+            "imaginary",
+            "unrelated"
+          ]
+        },
+        "guide": {
+          "word": "recurrent → repeated · 반복되는",
+          "ko": "서버에는 반복적으로 고장이 발생했다. 기술자들이 서비스를 복구할 때마다 같은 결함이 일주일 이내에 돌아왔다.",
+          "why": "근거: the same fault returned within a week — recurrent는 같은 현상이 되풀이되어 다시 나타남을 강조한다.",
+          "choices": [
+            "permanent · 영구적인 — 서비스가 일시적으로 복구된다는 점을 설명하지 못한다",
+            "repeated · 반복되는 — 복구할 때마다 같은 고장이 다시 발생했다",
+            "imaginary · 상상 속의 — 실제로 고장이 발생했으므로 맞지 않는다",
+            "unrelated · 관련 없는 — 매번 동일한 결함이 반복된다는 단서와 반대다"
+          ]
+        }
+      },
+      {
+        "number": 87,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 32번 지문",
+        "text": {
+          "before": "Charging a late fee after the company's own billing error ",
+          "focus": "adds insult to injury",
+          "after": "; the customer is being penalized for a problem the company caused.",
+          "options": [
+            "offers compensation",
+            "establishes a fair procedure",
+            "corrects the initial error",
+            "makes a bad situation worse"
+          ]
+        },
+        "guide": {
+          "word": "adds insult to injury → makes a bad situation worse · 나쁜 상황을 더욱 악화시킨다",
+          "ko": "회사가 자체 청구 오류를 낸 뒤 연체료까지 부과하는 일은 엎친 데 덮친 격이다. 고객은 회사가 일으킨 문제 때문에 벌을 받는다.",
+          "why": "근거: being penalized for a problem the company caused — add insult to injury는 이미 나쁜 상황에 모욕이나 부당한 불이익을 더한다는 관용 표현이다.",
+          "choices": [
+            "offers compensation · 보상한다 — 고객의 손해를 보전하는 반대 행동이다",
+            "establishes a fair procedure · 공정한 절차를 세운다 — 고객에게 불공정한 부담을 더하는 상황이다",
+            "corrects the initial error · 최초 오류를 바로잡는다 — 청구 오류를 해결하는 대신 추가 벌금을 더했다",
+            "makes a bad situation worse · 나쁜 상황을 더욱 악화시킨다 — 회사의 실수로 피해를 입은 고객에게 추가 불이익까지 가한다"
+          ]
+        }
+      },
+      {
+        "number": 88,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 33번 선지",
+        "text": {
+          "before": "Her remark was ",
+          "focus": "sarcastic",
+          "after": ": she called the broken printer a masterpiece of engineering while pointing at the pile of ruined pages.",
+          "options": [
+            "mockingly ironic",
+            "sincerely admiring",
+            "apologetic",
+            "indifferent"
+          ]
+        },
+        "guide": {
+          "word": "sarcastic → mockingly ironic · 비꼬는",
+          "ko": "그녀의 말은 비꼬는 말이었다. 망친 종이 더미를 가리키면서 고장 난 프린터를 공학의 걸작이라고 불렀다.",
+          "why": "근거: broken printer a masterpiece — sarcastic은 비판 의도를 담아 실제 평가와 다른 표현을 쓰는 말투다.",
+          "choices": [
+            "mockingly ironic · 비꼬는 — 망가진 프린터를 훌륭하다고 말해 실제 비판과 겉말이 반대다",
+            "sincerely admiring · 진심으로 감탄하는 — 기계가 실제로 훌륭하다는 태도다",
+            "apologetic · 사과하는 — 자신의 잘못을 인정하는 발언이다",
+            "indifferent · 무관심한 — 고장에 대하여 평가하거나 관여하지 않는 태도다"
+          ]
+        }
       }
     ]
   },
@@ -7416,6 +7800,198 @@
             "apathetic · 무관심한 — 관여하지 않고 관심을 잃은 상태다",
             "impartial · 공정한 — 한쪽으로 치우치지 않는 평가 태도다",
             "combative · 호전적인 — 타협을 모색하기보다 상대를 위협했다"
+          ]
+        }
+      },
+      {
+        "number": 78,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 34번 지문",
+        "text": {
+          "before": "The author's final collection was published ",
+          "focus": "posthumously",
+          "after": ", several years after her death.",
+          "options": [
+            "during her lifetime",
+            "after her death",
+            "without her permission",
+            "under a pseudonym"
+          ]
+        },
+        "guide": {
+          "word": "posthumously → after her death · 그녀가 죽은 뒤에",
+          "ko": "그 작가의 마지막 작품집은 그녀가 세상을 떠난 몇 년 후 사후에 출간되었다.",
+          "why": "근거: several years after her death — posthumously는 어떤 사람의 사망 이후에 이루어졌다는 시점만 나타낸다. 동의 여부나 출판명의는 별개다.",
+          "choices": [
+            "during her lifetime · 그녀의 생전에 — 사망 전에 이루어지는 반대 시점이다",
+            "after her death · 그녀가 죽은 뒤에 — 출판 시점이 작가의 사망 뒤라는 단서와 일치한다",
+            "without her permission · 그녀의 허락 없이 — 허락 여부이며 시점과 무관하다",
+            "under a pseudonym · 필명으로 — 발표할 때 쓰인 이름에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 79,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 34번 지문",
+        "text": {
+          "before": "The witness admitted that he had ",
+          "focus": "fabricated",
+          "after": " the story, inventing details about an incident he had never seen.",
+          "options": [
+            "verified",
+            "summarized",
+            "made up",
+            "overheard"
+          ]
+        },
+        "guide": {
+          "word": "fabricated → made up · 지어냈다",
+          "ko": "목격자는 자신이 보지 못한 사건의 세부 사항을 지어내 이야기를 날조했다고 인정했다.",
+          "why": "근거: inventing details about an incident he had never seen — fabricate는 이 문맥에서 사실이 아닌 내용을 만들어내는 뜻이다. 물건을 제조한다는 다른 뜻과 구별한다.",
+          "choices": [
+            "verified · 검증했다 — 이야기가 사실인지 확인하는 행동이다",
+            "summarized · 요약했다 — 기존 내용을 짧게 줄이는 행동이다",
+            "made up · 지어냈다 — 보지 못한 일의 세부 정보를 만들어냈다",
+            "overheard · 우연히 들었다 — 다른 사람이 한 말을 우연히 듣는다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 80,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 34번 지문",
+        "text": {
+          "before": "The designer was so ",
+          "focus": "preoccupied with",
+          "after": " a minor flaw that she barely noticed the much larger problem in the prototype.",
+          "options": [
+            "indifferent to",
+            "protected from",
+            "ignorant of",
+            "absorbed in"
+          ]
+        },
+        "guide": {
+          "word": "preoccupied with → absorbed in · ~에 몰두한",
+          "ko": "설계자는 작은 결함에 너무 몰두한 나머지 시제품의 훨씬 큰 문제를 거의 알아차리지 못했다.",
+          "why": "근거: barely noticed the much larger problem — preoccupied with는 주의와 생각이 한 대상에 집중되어 다른 것에 집중하기 어려운 상태를 나타낸다.",
+          "choices": [
+            "indifferent to · ~에 무관심한 — 결함에 관심이 없다는 뜻으로 반대다",
+            "protected from · ~로부터 보호된 — 위험에서 보호되는 상태다",
+            "ignorant of · ~을 모르는 — 작은 결함을 알지 못한다는 뜻이다",
+            "absorbed in · ~에 몰두한 — 작은 결함에 주의가 집중되어 더 큰 문제를 거의 알아차리지 못했다"
+          ]
+        }
+      },
+      {
+        "number": 81,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 34번 지문",
+        "text": {
+          "before": "The survey revealed a sharp ",
+          "focus": "disparity",
+          "after": " between the two districts: one had ten clinics, whereas the other had only one.",
+          "options": [
+            "inequality",
+            "similarity",
+            "agreement",
+            "exchange"
+          ]
+        },
+        "guide": {
+          "word": "disparity → inequality · 불균형·격차",
+          "ko": "조사 결과 두 지역 사이에 큰 격차가 있었다. 한 지역에는 진료소가 열 곳이었지만 다른 지역에는 한 곳뿐이었다.",
+          "why": "근거: one had ten clinics, whereas the other had only one — disparity는 비교 대상 사이의 두드러진 차이를 나타낸다. 이 문장에서 비교 기준은 진료소 수다.",
+          "choices": [
+            "inequality · 불균형·격차 — 두 지역의 시설 수가 열 배 차이가 난다",
+            "similarity · 유사성 — 서로 비슷하다는 반대 의미다",
+            "agreement · 합의 — 의견이 일치한다는 뜻이다",
+            "exchange · 교환 — 서로 주고받는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 82,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The novel portrays her ",
+          "focus": "abnegation",
+          "after": " of personal comforts: she gives up every luxury to support her siblings.",
+          "options": [
+            "pursuit",
+            "renunciation",
+            "entitlement",
+            "preservation"
+          ]
+        },
+        "guide": {
+          "word": "abnegation → renunciation · 포기",
+          "ko": "소설은 그녀가 개인적인 안락함을 포기하는 모습을 그린다. 그녀는 형제자매를 돕기 위해 모든 사치를 버린다.",
+          "why": "근거: gives up every luxury — abnegation은 욕구나 개인적 이익을 부정하고 포기하는 행위를 의미한다.",
+          "choices": [
+            "pursuit · 추구 — 안락함을 얻으려고 노력하는 반대 행동이다",
+            "renunciation · 포기 — 형제자매를 돕기 위해 자신의 안락함을 자발적으로 버린다",
+            "entitlement · 권리 — 안락함을 요구할 자격이나 권리다",
+            "preservation · 보존 — 안락함을 없애지 않고 유지하는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 83,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 36번 선지",
+        "text": {
+          "before": "Once the new documents contradicted every part of his account, the investigator considered his theory ",
+          "focus": "untenable",
+          "after": ".",
+          "options": [
+            "irrefutable",
+            "provisional",
+            "indefensible",
+            "unambiguous"
+          ]
+        },
+        "guide": {
+          "word": "untenable → indefensible · 옹호할 수 없는",
+          "ko": "새 문서가 그의 설명 전체와 모순된 뒤 조사관은 그의 이론을 더 이상 옹호할 수 없다고 판단했다.",
+          "why": "근거: contradicted every part of his account — untenable은 논리나 근거의 부족 때문에 주장을 유지하거나 방어할 수 없다는 뜻이다.",
+          "choices": [
+            "irrefutable · 반박할 수 없는 — 새 자료가 이론 전체를 반박했다는 것과 반대다",
+            "provisional · 잠정적인 — 정식 확정 전이라는 상태에 불과하다",
+            "indefensible · 옹호할 수 없는 — 자료가 주장 전체와 모순되어 이론을 근거로 유지할 수 없다",
+            "unambiguous · 명확한 — 이론이 모호하지 않다는 뜻이며 사실에 의해 뒷받침되는지는 별개다"
           ]
         }
       }
