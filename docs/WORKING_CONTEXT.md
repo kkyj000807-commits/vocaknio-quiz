@@ -1,5 +1,14 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L73 verified source, production pending
+- 19 new vocabulary adaptations (including 9 CAU conversation drills) with 19 source-term matches, 588 public exercises, 206 study groups, 65 source-year/undated views. No exam scans/keys published. Hongik 2017 not obtained. Old years not exhaustive.
+- Added skip with wrong-review scheduling, optional recall on the same graded attempt, chapter display after grading, CAU dialogue filter. Same keys; no record regrading. Original learner data untouched.
+- Base 0638e0630303c9cbfe48d9062ba0f4ea0b262100; preview, related 53 after correcting fixture, ESLint, security:audit, verify-project all exit 0 (1049 passed 1 skip). Next: production audit, browser & Pages gates.
+
+### 2026-12-21 00:21:52 KST L72 DEPLOYED
+- 함께 외울 예상 어휘 / 뜻 가리기: 569 public drills, 187 authored topics, 674 distinct word/gloss pairs, 130 source option labels. Not measured probabilities. Private originals not included.
+- Source 0638e0630303c9cbfe48d9062ba0f4ea0b262100 → gh-pages 235b05e37743694dd95f5d83e8d891c2c81b4b8a, Actions 50643107601 success. Preview, impact 51, ESLint (5 warnings), audit, verify-project (1047 passed 1 skipped), clean production, output audit, Chromium local and live release/9 assets/51 source-year checks exit 0. Real devices unverified. Next: school review controls and source extensions.
+
 ### 2026-12-21 00:16 KST · L72 소스 검증 완료 / 배포 대기
 
 - 기출 동의어 569개 정답 후 범주187종 674표현, 뜻 가리기. 공개 자체 제작, 선지 등장 표기130어휘(정답·출제 전망 아님), 실제 문항·정답 ID 불변. private 10개년 29/30개 학교-연도 확보(홍익대 2017 미확보); 공개 원문 없음. preview0 / 영향51 / eslint 0(기존5경고) / security0 / verify-project 1047 pass 1 skip exit0 222.56s. 다음 신규 Production 및 로컬/운영 확인.

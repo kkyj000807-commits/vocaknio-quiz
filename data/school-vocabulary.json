@@ -9370,6 +9370,166 @@
             "costume · 의상 — 배우가 입는 복장에 관한 말이다"
           ]
         }
+      },
+      {
+        "number": 99,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2017 1번",
+        "text": {
+          "before": "Moisture began to ",
+          "focus": "infiltrate",
+          "after": " the archive through tiny cracks in the roof.",
+          "options": [
+            "seal off",
+            "seep into",
+            "dry out",
+            "illuminate"
+          ]
+        },
+        "guide": {
+          "word": "infiltrate → seep into · 스며들다",
+          "ko": "지붕의 미세한 균열을 통해 습기가 기록 보관소로 스며들기 시작했다.",
+          "why": "근거: through tiny cracks — 균열은 통로이고 습기가 바깥에서 안으로 이동한다. 몰래 침투한다는 뜻이 물질의 침투에도 쓰인다.",
+          "choices": [
+            "seal off · 봉쇄하다 — 통로를 막는 행동",
+            "seep into · 스며들다 — 균열은 통로이고 습기가 바깥에서 안으로 이동한다.",
+            "dry out · 말리다 — 습기를 없애는 반대 방향",
+            "illuminate · 비추다 — 빛의 작용"
+          ]
+        }
+      },
+      {
+        "number": 100,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2018 1번",
+        "text": {
+          "before": "The additive can ",
+          "focus": "neutralize",
+          "after": " the acid, bringing the solution back to pH 7.",
+          "options": [
+            "concentrate",
+            "identify",
+            "store",
+            "counteract"
+          ]
+        },
+        "guide": {
+          "word": "neutralize → counteract · 작용을 상쇄하다",
+          "ko": "첨가제가 산을 중화해 용액을 다시 pH 7로 만들 수 있다.",
+          "why": "근거: back to pH 7 — 산의 작용을 상쇄해 중성으로 되돌린다. 액체를 단순히 옮기는 과정이 아니다.",
+          "choices": [
+            "concentrate · 농축하다 — 농도를 높이는 과정",
+            "identify · 확인하다 — 정체를 알아내는 데 그침",
+            "store · 보관하다 — 작용이 바뀌지 않음",
+            "counteract · 작용을 상쇄하다 — 산의 작용을 상쇄해 중성으로 되돌린다."
+          ]
+        }
+      },
+      {
+        "number": 101,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2019 1번",
+        "text": {
+          "before": "The ",
+          "focus": "molten",
+          "after": " metal flowed into the mold and hardened as it cooled.",
+          "options": [
+            "melted",
+            "rigid",
+            "magnetic",
+            "polished"
+          ]
+        },
+        "guide": {
+          "word": "molten → melted · 녹은",
+          "ko": "녹은 금속은 틀에 흘러 들어가 식으면서 굳었다.",
+          "why": "근거: hardened as it cooled — 식어서 굳었다면 그 직전에는 열로 녹아 흐르는 상태다. 물에 용해됐다는 뜻은 아니다.",
+          "choices": [
+            "melted · 녹은 — 식어서 굳었다면 그 직전에는 열로 녹아 흐르는 상태다.",
+            "rigid · 딱딱한 — 흘러들기 전 상태와 반대",
+            "magnetic · 자성을 띤 — 자석과의 관계는 무관",
+            "polished · 광택이 나는 — 표면 가공이 아님"
+          ]
+        }
+      },
+      {
+        "number": 102,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2020 B형 1번",
+        "text": {
+          "before": "The guide was ",
+          "focus": "invaluable",
+          "after": ": without it, the team could not have located the only safe route.",
+          "options": [
+            "useless",
+            "misleading",
+            "extremely useful",
+            "unavailable"
+          ]
+        },
+        "guide": {
+          "word": "invaluable → extremely useful · 매우 유용한",
+          "ko": "안내서는 더없이 유용했다. 그것 없이는 유일한 안전 경로를 찾을 수 없었다.",
+          "why": "근거: without it — 부정 접두사에 속지 말자. 가치를 매길 수 없을 만큼 도움이 컸다는 뜻이다.",
+          "choices": [
+            "useless · 쓸모없는 — 없으면 경로를 못 찾음",
+            "misleading · 잘못 이끄는 — 안전한 길을 찾게 함",
+            "extremely useful · 매우 유용한 — 부정 접두사에 속지 말자.",
+            "unavailable · 구할 수 없는 — 실제 활용한 자료임"
+          ]
+        }
+      },
+      {
+        "number": 103,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 기출 어휘 변형 · 2021 1번",
+        "text": {
+          "before": "Her account of the evacuation was so ",
+          "focus": "searing",
+          "after": " that several listeners left in tears.",
+          "options": [
+            "soothing",
+            "deeply painful",
+            "amusing",
+            "unremarkable"
+          ]
+        },
+        "guide": {
+          "word": "searing → deeply painful · 몹시 고통스러운",
+          "ko": "대피 당시의 이야기가 너무나 가슴 아파 청중 몇 명은 눈물을 흘리며 자리를 떴다.",
+          "why": "근거: left in tears — 사람의 마음을 태울 듯 아프게 한다는 비유다. 온도가 아니라 이야기의 정서적 충격을 묻는다.",
+          "choices": [
+            "soothing · 마음을 달래는 — 충격과 반대",
+            "deeply painful · 몹시 고통스러운 — 사람의 마음을 태울 듯 아프게 한다는 비유다.",
+            "amusing · 재미있는 — 대피의 고통과 어긋남",
+            "unremarkable · 평범한 — 강한 반응과 맞지 않음"
+          ]
+        }
       }
     ]
   },
@@ -10594,6 +10754,335 @@
             "reputable · 평판 좋은 — 고객을 속이는 행태와 반대다",
             "charitable · 자선적인 — 사익을 위한 기만과 다르다",
             "efficient · 효율적인 — 효율성이 아니라 도덕성의 평가다"
+          ]
+        }
+      },
+      {
+        "number": 39,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2017 생활영어",
+        "text": {
+          "before": "A: Can you cover my shift? B: I’m ",
+          "focus": "snowed under",
+          "after": " with orders. I haven’t even had time for lunch.",
+          "options": [
+            "finished",
+            "bored",
+            "overwhelmed",
+            "unfamiliar"
+          ]
+        },
+        "guide": {
+          "word": "snowed under → overwhelmed · 일에 치인",
+          "ko": "A: 내 근무 대신 해 줄래? B: 주문이 밀려 정신없어. 점심 먹을 시간도 없었어.",
+          "why": "근거: with orders — 눈에 덮이듯 주문이 쌓였다. 날씨가 아니라 일을 감당하기 어려운 상태다.",
+          "choices": [
+            "finished · 끝낸 — 점심도 못 먹을 만큼 밀림",
+            "bored · 지루한 — 지루하다는 근거가 없음",
+            "overwhelmed · 일에 치인 — 눈에 덮이듯 주문이 쌓였다.",
+            "unfamiliar · 익숙하지 않은 — 경험이 아니라 업무량 문제"
+          ]
+        }
+      },
+      {
+        "number": 40,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2018 생활영어",
+        "text": {
+          "before": "A: Why haven’t you signed yet? B: I tend to ",
+          "focus": "drag my feet",
+          "after": " on big decisions. I’ve delayed this one twice.",
+          "options": [
+            "procrastinate",
+            "rush",
+            "agree",
+            "celebrate"
+          ]
+        },
+        "guide": {
+          "word": "drag my feet → procrastinate · 꾸물거리며 미루다",
+          "ko": "A: 왜 아직 서명 안 했어? B: 큰 결정은 자꾸 미루게 돼. 이번에도 두 번이나 미뤘어.",
+          "why": "근거: delayed this one twice — 발을 질질 끌듯 결정을 미룬다. 서명이라는 행동이 늦어졌다는 말이다.",
+          "choices": [
+            "procrastinate · 꾸물거리며 미루다 — 발을 질질 끌듯 결정을 미룬다.",
+            "rush · 서두르다 — 두 차례 미룸",
+            "agree · 동의하다 — 찬성 여부는 미정",
+            "celebrate · 축하하다 — 축하할 사건이 없음"
+          ]
+        }
+      },
+      {
+        "number": 41,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "중앙대 기출 어휘 변형 · 2019 오전 2번",
+        "text": {
+          "before": "Despite knowing the answer, Mira was too ",
+          "focus": "diffident",
+          "after": " to speak, fearing she would sound foolish.",
+          "options": [
+            "arrogant",
+            "indifferent",
+            "eager",
+            "unsure of herself"
+          ]
+        },
+        "guide": {
+          "word": "diffident → unsure of herself · 자신이 없는",
+          "ko": "미라는 답을 알면서도 바보처럼 보일까 봐 자신이 없어 말하지 못했다.",
+          "why": "근거: fearing she would sound foolish — 답을 몰라서가 아니라 자신을 낮게 평가해 나서지 못한다. indifferent와 구별한다.",
+          "choices": [
+            "arrogant · 거만한 — 자신을 과대평가하는 방향",
+            "indifferent · 무관심한 — 남의 평가를 신경 씀",
+            "eager · 열망하는 — 의욕이 아니라 자신감 부족",
+            "unsure of herself · 자신이 없는 — 답을 몰라서가 아니라 자신을 낮게 평가해 나서지 못한다."
+          ]
+        }
+      },
+      {
+        "number": 42,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2020 생활영어",
+        "text": {
+          "before": "A: Do the two reports agree? B: They’re ",
+          "focus": "poles apart",
+          "after": ". One urges expansion; the other demands closure.",
+          "options": [
+            "identical",
+            "completely different",
+            "confidential",
+            "incomplete"
+          ]
+        },
+        "guide": {
+          "word": "poles apart → completely different · 완전히 다른",
+          "ko": "A: 보고서 둘의 의견이 같아? B: 정반대야. 하나는 확장을, 다른 하나는 폐쇄를 요구해.",
+          "why": "근거: expansion — 확장과 폐쇄는 같은 사업을 두고 반대로 내린 처방이다. 두 극점의 거리로 차이를 표현한다.",
+          "choices": [
+            "identical · 동일한 — 처방이 반대임",
+            "completely different · 완전히 다른 — 확장과 폐쇄는 같은 사업을 두고 반대로 내린 처방이다.",
+            "confidential · 기밀인 — 공개 여부가 아님",
+            "incomplete · 미완성인 — 완성도는 알 수 없음"
+          ]
+        }
+      },
+      {
+        "number": 43,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2021 A형 생활영어",
+        "text": {
+          "before": "A: Shall we watch another episode? B: I can barely keep my eyes open. I’m going to ",
+          "focus": "hit the sack",
+          "after": ".",
+          "options": [
+            "start work",
+            "stay awake",
+            "go to bed",
+            "pack a bag"
+          ]
+        },
+        "guide": {
+          "word": "hit the sack → go to bed · 잠자리에 들다",
+          "ko": "A: 한 편 더 볼까? B: 눈이 감겨. 난 자러 갈래.",
+          "why": "근거: barely keep my eyes open — 눈을 뜨고 있기 힘들다는 피로가 단서다. hit을 때리다로 직역하지 않는다.",
+          "choices": [
+            "start work · 일을 시작하다 — 쉬려는 맥락과 반대",
+            "stay awake · 깨어 있다 — 졸음을 이기는 게 아님",
+            "go to bed · 잠자리에 들다 — 눈을 뜨고 있기 힘들다는 피로가 단서다.",
+            "pack a bag · 짐을 싸다 — 여행 이야기가 없음"
+          ]
+        }
+      },
+      {
+        "number": 44,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2022 A형 생활영어",
+        "text": {
+          "before": "A: One more night at your cousin’s? B: No, we promised to leave today. I don’t want to ",
+          "focus": "wear out my welcome",
+          "after": ".",
+          "options": [
+            "overstay my welcome",
+            "leave early",
+            "invite more guests",
+            "cancel my visit"
+          ]
+        },
+        "guide": {
+          "word": "wear out my welcome → overstay my welcome · 반갑지 않을 만큼 오래 머물다",
+          "ko": "A: 사촌 집에서 하루 더 잘래? B: 아니, 오늘 떠나기로 했어. 너무 오래 있어 눈치 보이긴 싫어.",
+          "why": "근거: promised to leave today — 환대가 닳도록 머문다는 비유다. 손님이 지나치게 오래 있어 주인이 불편해지는 상황이다.",
+          "choices": [
+            "overstay my welcome · 반갑지 않을 만큼 오래 머물다 — 환대가 닳도록 머문다는 비유다.",
+            "leave early · 일찍 떠나다 — 머무는 시간이 반대",
+            "invite more guests · 손님을 더 초대하다 — 손님 수가 논점이 아님",
+            "cancel my visit · 방문을 취소하다 — 이미 머무는 중임"
+          ]
+        }
+      },
+      {
+        "number": 45,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2023 생활영어",
+        "text": {
+          "before": "A: Did you need a big loan? B: No, we started the shop ",
+          "focus": "on a shoestring",
+          "after": ", with just enough cash for rent.",
+          "options": [
+            "in secret",
+            "ahead of schedule",
+            "without a plan",
+            "on a tiny budget"
+          ]
+        },
+        "guide": {
+          "word": "on a shoestring → on a tiny budget · 아주 적은 예산으로",
+          "ko": "A: 큰 대출이 필요했어? B: 아니, 임대료만 겨우 낼 정도의 적은 돈으로 가게를 시작했어.",
+          "why": "근거: just enough cash for rent — 임대료를 내면 남는 돈이 거의 없다. 자금의 출처가 아니라 예산의 크기를 말한다.",
+          "choices": [
+            "in secret · 몰래 — 비밀이라는 근거가 없음",
+            "ahead of schedule · 예정보다 일찍 — 시기가 아님",
+            "without a plan · 계획 없이 — 무계획과 소액은 다름",
+            "on a tiny budget · 아주 적은 예산으로 — 임대료를 내면 남는 돈이 거의 없다."
+          ]
+        }
+      },
+      {
+        "number": 46,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2024 생활영어",
+        "text": {
+          "before": "A: Will the old pass stop working tomorrow? B: No, we’ll ",
+          "focus": "phase it out",
+          "after": " over six months, one district at a time.",
+          "options": [
+            "discontinue it gradually",
+            "abolish it overnight",
+            "keep it permanently",
+            "introduce it nationwide"
+          ]
+        },
+        "guide": {
+          "word": "phase it out → discontinue it gradually · 점차 사용을 중단하다",
+          "ko": "A: 내일부터 옛 승차권을 못 써? B: 아니, 6개월에 걸쳐 한 지역씩 단계적으로 없앨 거야.",
+          "why": "근거: one district at a time — 종료 시점만이 아니라 지역별로 나누는 방식이 핵심이다. 한꺼번에 없애는 것과 구별한다.",
+          "choices": [
+            "discontinue it gradually · 점차 사용을 중단하다 — 종료 시점만이 아니라 지역별로 나누는 방식이 핵심이다.",
+            "abolish it overnight · 하룻밤에 폐지하다 — 기간을 무시함",
+            "keep it permanently · 영구히 유지하다 — 폐지와 반대",
+            "introduce it nationwide · 전국에 도입하다 — 도입이 아니라 종료"
+          ]
+        }
+      },
+      {
+        "number": 47,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2025 생활영어",
+        "text": {
+          "before": "A: Can smaller clinics join now? B: Yes. The new rules ",
+          "focus": "paved the way",
+          "after": " for them by removing the minimum staff requirement.",
+          "options": [
+            "raised the barrier",
+            "opened the door",
+            "set a deadline",
+            "increased costs"
+          ]
+        },
+        "guide": {
+          "word": "paved the way → opened the door · 길을 열었다",
+          "ko": "A: 이제 작은 병원도 참여할 수 있어? B: 응. 새 규정이 최소 인원 요건을 없애 참여할 길을 열었어.",
+          "why": "근거: removing the minimum staff requirement — 장애물을 없애 참여가 가능해졌다. 실제로 모두 참여했다는 보장은 없다.",
+          "choices": [
+            "raised the barrier · 장벽을 높였다 — 요건이 사라짐",
+            "opened the door · 길을 열었다 — 장애물을 없애 참여가 가능해졌다.",
+            "set a deadline · 마감일을 정했다 — 날짜가 아님",
+            "increased costs · 비용을 늘렸다 — 비용 정보는 없음"
+          ]
+        }
+      },
+      {
+        "number": 48,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "conversation": true,
+        "origin": "중앙대 기출 어휘 변형 · 2026 생활영어",
+        "text": {
+          "before": "A: How did they learn about the surprise party? B: I ",
+          "focus": "let the cat out of the bag",
+          "after": " when I mentioned the cake by mistake.",
+          "options": [
+            "kept quiet",
+            "changed the subject",
+            "gave away the secret",
+            "called off the party"
+          ]
+        },
+        "guide": {
+          "word": "let the cat out of the bag → gave away the secret · 비밀을 누설했다",
+          "ko": "A: 깜짝 파티를 어떻게 알았대? B: 내가 실수로 케이크 얘기를 꺼내서 비밀을 누설했어.",
+          "why": "근거: by mistake — 깜짝 파티라는 비밀이 의도치 않게 드러났다. 정보를 감추는 방향과 공개하는 방향을 가른다.",
+          "choices": [
+            "kept quiet · 침묵했다 — 케이크를 언급함",
+            "changed the subject · 화제를 바꿨다 — 주제 전환이 아님",
+            "gave away the secret · 비밀을 누설했다 — 깜짝 파티라는 비밀이 의도치 않게 드러났다.",
+            "called off the party · 파티를 취소했다 — 취소 여부는 알 수 없음"
           ]
         }
       }
@@ -14102,6 +14591,134 @@
             "insincere · 진실하지 않은 — 솔직해 보이지만 실제로는 사실이나 의도를 숨기는 태도다.",
             "forthright · 거리낌 없이 정직한 — 사실을 숨기는 것과 반대다",
             "meticulous · 꼼꼼한 — 누락의 의도이지 세심함의 뜻이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "홍익대 기출 어휘 변형 · 2018 1번",
+        "text": {
+          "before": "Although its case shattered, the violin remained ",
+          "focus": "intact",
+          "after": ", without even a scratch.",
+          "options": [
+            "damaged",
+            "missing",
+            "undamaged",
+            "counterfeit"
+          ]
+        },
+        "guide": {
+          "word": "intact → undamaged · 손상되지 않은",
+          "ko": "케이스는 산산조각 났지만 바이올린은 흠집 하나 없이 멀쩡했다.",
+          "why": "근거: without even a scratch — 파손된 것은 케이스다. although 뒤의 손상을 바이올린에 옮기지 않는다.",
+          "choices": [
+            "damaged · 손상된 — 흠집조차 없음",
+            "missing · 사라진 — 악기의 상태를 확인함",
+            "undamaged · 손상되지 않은 — 파손된 것은 케이스다.",
+            "counterfeit · 위조된 — 진위는 논점이 아님"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "홍익대 기출 어휘 변형 · 2019 1번",
+        "text": {
+          "before": "Prices remained ",
+          "focus": "volatile",
+          "after": ", doubling on Monday and falling by half on Tuesday.",
+          "options": [
+            "unstable",
+            "fixed",
+            "uniform",
+            "regulated"
+          ]
+        },
+        "guide": {
+          "word": "volatile → unstable · 불안정한",
+          "ko": "가격은 월요일에 두 배로 뛰었다가 화요일에 절반으로 떨어지는 등 계속 요동쳤다.",
+          "why": "근거: falling by half — 오른 뒤 바로 급락했다. 가격의 높낮이 자체가 아니라 변화 폭이 크다는 말이다.",
+          "choices": [
+            "unstable · 불안정한 — 오른 뒤 바로 급락했다.",
+            "fixed · 고정된 — 이틀 연속 변동함",
+            "uniform · 한결같은 — 오름과 내림이 교차함",
+            "regulated · 규제된 — 규제 여부는 알 수 없음"
+          ]
+        }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "홍익대 기출 어휘 변형 · 2020 2번",
+        "text": {
+          "before": "The crowd’s enthusiasm was ",
+          "focus": "factitious",
+          "after": ": the organizers had paid actors to cheer on cue.",
+          "options": [
+            "genuine",
+            "spontaneous",
+            "unnoticed",
+            "artificial"
+          ]
+        },
+        "guide": {
+          "word": "factitious → artificial · 인위적인",
+          "ko": "관중의 열기는 연출된 것이었다. 주최 측이 배우들에게 돈을 주고 신호에 맞춰 환호하게 했다.",
+          "why": "근거: paid actors — 돈을 받고 신호에 맞춘 반응은 저절로 나온 열광이 아니다. fact와 닮았지만 사실이라는 뜻이 아니다.",
+          "choices": [
+            "genuine · 진심에서 나온 — 반응을 연출함",
+            "spontaneous · 자발적인 — 신호에 따라 행동함",
+            "unnoticed · 눈에 띄지 않은 — 주목 여부가 아님",
+            "artificial · 인위적인 — 돈을 받고 신호에 맞춘 반응은 저절로 나온 열광이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "홍익대 기출 어휘 변형 · 2021 2번",
+        "text": {
+          "before": "Even after a full night’s sleep, she felt such ",
+          "focus": "lassitude",
+          "after": " that lifting a cup seemed exhausting.",
+          "options": [
+            "curiosity",
+            "weariness",
+            "vigor",
+            "irritation"
+          ]
+        },
+        "guide": {
+          "word": "lassitude → weariness · 피로감",
+          "ko": "푹 자고도 기운이 없어 컵 하나 드는 일조차 버겁게 느껴졌다.",
+          "why": "근거: lifting a cup seemed exhausting — 가벼운 동작에도 힘이 든다. 졸린지보다 에너지가 고갈된 상태에 초점을 둔다.",
+          "choices": [
+            "curiosity · 호기심 — 알고 싶은 마음이 아님",
+            "weariness · 피로감 — 가벼운 동작에도 힘이 든다.",
+            "vigor · 활력 — 기력이 넘치는 반대 상태",
+            "irritation · 짜증 — 불쾌감의 근거가 없음"
           ]
         }
       }

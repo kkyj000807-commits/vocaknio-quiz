@@ -1,7 +1,7 @@
 import storage from '@/lib/learning-storage';
 import { readPrivateExamContent, writePrivateExamContent } from '@/lib/local-book-file';
 import { findExamItem, summarizeExams, updateExamItem, type ExamHistory, type ExamIdentity,
-  type ExamKind, type ExamSubmission } from '@/lib/exam-attempts';
+  type ExamKind, type ExamSubmission, type ExamRecall } from '@/lib/exam-attempts';
 import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytics';
 import { withExamHistory } from '@/lib/store';
 import schoolVocabulary from '@/data/school-vocabulary.json';
@@ -9,7 +9,7 @@ import answerFamilies from '@/data/school-answer-families.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
-  origin?: string; task?: string; practice?: boolean;
+  origin?: string; task?: string; practice?: boolean; conversation?: boolean;
   text?: { before: string; focus: string; after: string; options: string[] };
   guide?: { comparison?: number; suggested?: number; word?: string; ko?: string; why?: string; choices?: string[] } };
 export type ScannedExamSet = { school: string; year: number; kind: ExamKind; form: string;
@@ -107,8 +107,15 @@ export async function importExamPack(raw: string) {
 }
 
 export type ExamProgress = { picks: Record<number, number>; revisit: Record<number, boolean>;
+  ratings: Record<number, ExamRecall>; rateable: Record<number, boolean>;
   revisions: Record<number, number>; due: Record<number, number> };
-export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {}, revisions: {}, due: {} });
+export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {}, revisions: {}, due: {}, ratings:{}, rateable:{} });
+function readRating(progress: ExamProgress, number: number, item: ExamHistory['items'][number]) {
+  const last = item.attempts.at(-1);
+  if (last && last.outcome!=='unknown' && isSchoolVocabularyTarget(item.ref)) progress.rateable[number]=true;
+  if (last?.recall) progress.ratings[number]=last.recall;
+  else delete progress.ratings[number];
+}
 export function examSetId(set: ScannedExamSet) {
   return `${set.sourceSha256}:${set.year}:${set.kind}`;
 }
@@ -132,6 +139,7 @@ async function progressFor(set: ScannedExamSet, history: ExamHistory) {
       if (item.revisit) result.revisit[q.number] = true;
       if (item.dueAt !== null) result.due[q.number] = item.dueAt;
       result.revisions[q.number] = item.revision;
+      readRating(result,q.number,item);
       return;
     }
     // Read only the legacy pair belonging to this verified source and number.
@@ -172,16 +180,23 @@ function writeExamChange(set: ScannedExamSet, number: number, change: Parameters
     if (item.dueAt !== null) progress.due[number] = item.dueAt;
     else delete progress.due[number];
     progress.revisions[number] = item.revision;
+    readRating(progress,number,item);
     return progress;
   }, true);
 }
 export function writeExamPick(set: ScannedExamSet, number: number, pick: number, submission?: ExamSubmission) {
+  if (submission?.skip && !SCHOOL_VOCABULARY_SETS.includes(set)) return Promise.reject(new Error('Unsupported skip'));
   return writeExamChange(set, number, {
+    skip:submission?.skip,
     id: submission?.id ?? newExamAttemptId(), expectedRevision: submission?.expectedRevision,
     pick, answer: set.questions.find(q => q.number === number)?.answer, at: Date.now(),
     elapsedMs: validResponseMs(submission?.elapsedMs) || null, revealed: submission?.revealed ?? false,
     wrongDelayMs: REVIEW_SCHEDULE_POLICY.wrongDays * 86_400_000,
   });
+}
+export function writeExamRecall(set: ScannedExamSet, number: number, recall: ExamRecall, expectedRevision: number) {
+  if (!SCHOOL_VOCABULARY_SETS.includes(set)) return Promise.reject(new Error('Unsupported recall'));
+  return writeExamChange(set,number,{recall,expectedRevision});
 }
 export function writeExamRevisit(set: ScannedExamSet, number: number, marked: boolean, expectedRevision?: number) {
   return writeExamChange(set, number, { mark: marked, expectedRevision });

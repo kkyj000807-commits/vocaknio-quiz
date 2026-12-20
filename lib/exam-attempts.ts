@@ -6,11 +6,15 @@ export type ExamIdentity = {
   school: string; year: number; form: string; kind: ExamKind; sourceSha256: string; number: number;
 };
 export type ExamTarget = ExamIdentity & { dueAt: number | null };
-export type ExamSubmission = { id: string; expectedRevision: number; elapsedMs?: number; revealed: boolean };
+export type ExamSubmission = { id: string; expectedRevision: number; elapsedMs?: number; revealed: boolean; skip?: true };
+export const RECALL_LABELS = { instant:'바로 인출', hesitant:'망설임', missed:'못 떠올림' } as const;
+export type ExamRecall = keyof typeof RECALL_LABELS;
+const validRecall = (value: unknown): value is ExamRecall => typeof value==='string' && Object.hasOwn(RECALL_LABELS,value);
 type Grade = { correct: number; graded: number };
 type Counts = { total: number; unknown: number; first: Grade; retry: Grade; delayed: Grade };
 export type ExamSummary = Counts & { wrong: ExamTarget[]; due: ExamTarget[]; scheduled: ExamTarget[]; pending: ExamTarget[] };
 type Attempt = {
+  skip?: true; recall?: ExamRecall;
   id: string; at: number; pick: number; elapsedMs: number | null; revealed: boolean;
   outcome: 'correct' | 'wrong' | 'unknown'; phase: 'first' | 'retry' | 'delayed';
 };
@@ -65,8 +69,11 @@ export function isExamHistory(value: unknown): value is ExamHistory {
       || c.total !== c.unknown + c.first.graded + c.retry.graded + c.delayed.graded) return false;
     const observed = counts();
     for (const [i, a] of attempts.entries()) {
-      if (!fields(a, 'id at pick elapsedMs revealed outcome phase') || !validText(a.id, 1) || ids.has(a.id)
-        || !timestamp(a.at) || !validPick(a.pick, choices) || typeof a.revealed !== 'boolean'
+      const skip = a?.skip === true;
+      const recall = validRecall(a?.recall);
+      if (!fields(a, 'id at pick elapsedMs revealed outcome phase'+(skip?' skip':'')+(recall?' recall':'')) || !validText(a.id, 1) || ids.has(a.id)
+        || ((skip || recall) && (ref.kind !== 'vocabulary' || a.outcome==='unknown'))
+        || !timestamp(a.at) || (skip ? a.pick!==0 || a.outcome!=='wrong' : !validPick(a.pick, choices)) || typeof a.revealed !== 'boolean'
         || (a.elapsedMs !== null && (!integer(a.elapsedMs) || !a.elapsedMs))
         || !['correct', 'wrong', 'unknown'].includes(a.outcome) || !phases.includes(a.phase)
         || (a.phase === 'first') !== (i === 0 && item.legacyPick === null)
@@ -92,7 +99,8 @@ function countAttempt(c: Counts, attempt: Attempt) {
   }
 }
 
-type ExamChange = { mark: boolean; expectedRevision?: number } | {
+type ExamChange = { mark: boolean; expectedRevision?: number } | { recall: ExamRecall; expectedRevision: number } | {
+  skip?: true;
   id: string; expectedRevision?: number; pick: number; answer?: number; at: number; elapsedMs: number | null;
   revealed: boolean; wrongDelayMs: number;
 };
@@ -113,14 +121,21 @@ export function updateExamItem(history: ExamHistory, ref: ExamIdentity, choices:
   if (change.expectedRevision !== undefined && change.expectedRevision !== item.revision)
     throw new Error('Stale exam response');
   if ('mark' in change) item.revisit = change.mark;
+  else if ('recall' in change) {
+    const last = item.attempts.at(-1);
+    if (!last || ref.kind!=='vocabulary' || last.outcome==='unknown' || !validRecall(change.recall)
+      || change.expectedRevision!==item.revision) throw new Error('Invalid recall');
+    last.recall = change.recall;
+  }
   else {
-    if (!validPick(change.pick, choices)) throw new Error('Invalid answer');
     const known = change.answer !== undefined && validPick(change.answer, choices);
+    if (change.skip===true ? change.pick!==0 || ref.kind!=='vocabulary' || !known : !validPick(change.pick, choices))
+      throw new Error('Invalid answer');
     const outcome = !known ? 'unknown' : change.pick === change.answer ? 'correct' : 'wrong';
     const delayed = known && !change.revealed && item.dueAt !== null && change.at >= item.dueAt;
     const phase = item.counts.total === 0 && item.legacyPick === null ? 'first' : delayed ? 'delayed' : 'retry';
     const attempt: Attempt = { id: change.id, at: change.at, pick: change.pick, elapsedMs: change.elapsedMs,
-      revealed: known && change.revealed, outcome, phase };
+      revealed: known && change.revealed, outcome, phase, ...(change.skip ? {skip:true} : {}) };
     countAttempt(item.counts, attempt);
     if (item.attempts.length === DETAIL_LIMIT) item.attempts.splice(1, 1);
     item.attempts.push(attempt);

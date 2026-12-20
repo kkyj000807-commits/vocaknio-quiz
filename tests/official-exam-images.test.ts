@@ -13,7 +13,7 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 }}));
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
-  writeExamPick, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
+  writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
@@ -57,7 +57,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(569);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(588);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -111,7 +111,7 @@ it('partitions only public authored vocabulary by verified origin label without 
     }
     expect(JSON.stringify(s)).toBe(original);
   }
-  expect(dated).toBe(526);
+  expect(dated).toBe(545);
   expect(undated).toBe(43);
   const privateVocab = {...set,kind:'vocabulary' as const};
   expect(schoolVocabularyYearScopes(privateVocab)).toEqual([]);
@@ -183,8 +183,8 @@ it('records each source question and review mark separately and restores only th
   await writeExamPick(set,15,2);
   await writeExamRevisit(set,15,true);
   await writeExamPick(vocab,15,3);
-  expect(await readExamProgress(set)).toEqual({picks:{15:2},revisit:{15:true},revisions:{15:2},due:{15:expect.any(Number)}});
-  expect(await readExamProgress(vocab)).toEqual({picks:{15:3},revisit:{},revisions:{15:1},due:{}});
+  expect(await readExamProgress(set)).toEqual({ratings:{},rateable:{},picks:{15:2},revisit:{15:true},revisions:{15:2},due:{15:expect.any(Number)}});
+  expect(await readExamProgress(vocab)).toEqual({ratings:{},rateable:{},picks:{15:3},revisit:{},revisions:{15:1},due:{}});
   expect(await readExamProgress(otherSchool)).toEqual(emptyExamProgress());
   expect(await readExamProgress({...set,form:'다른 시험지'})).toEqual(emptyExamProgress());
   expect(disk.get('vocaknio_stats')).toBe('existing records');
@@ -228,6 +228,44 @@ it('deduplicates replay after storage failure, rejects stale updates and restore
   await restoreLearningBackup(await inspectLearningBackup(JSON.stringify(backup)));
   expect(disk.get(EXAM_ATTEMPTS_KEY)).toBe(raw);
   expect((await readExamSummary()).wrong).toHaveLength(1);
+});
+
+it('keeps the dialogue subset inside the selected source year and separates missing sources',()=>{
+  for(const s of SCHOOL_VOCABULARY_SETS.filter(s=>['가천대','홍익대','중앙대'].includes(s.school))){
+    for(let year=2017;year<=2026;year++){
+      const qs=schoolVocabularyQuestionsForYear(s,year);
+      expect(qs.length>0).toBe(!(s.school==='홍익대' && year===2017));
+      expect(qs.filter(q=>q.conversation)).toHaveLength(s.school==='중앙대' && year!==2019?1:0);
+    }
+  }
+});
+
+it('preserves a real pass and optional self-rating without inventing a distractor or double scoring',async()=>{
+  disk.set('vocaknio_vocab_storage_version','v1.4');
+  const s=SCHOOL_VOCABULARY_SETS[0], q=s.questions[0], n=q.number;
+  const submit={id:'pass',expectedRevision:0,revealed:false,skip:true as const};
+  await expect(writeExamPick(s,n,0)).rejects.toThrow();
+  await expect(writeExamPick(set,15,0,submit)).rejects.toThrow();
+  await writeExamPick(s,n,0,submit);
+  await writeExamPick(s,n,0,submit);
+  const due=(await readExamProgress(s)).due[n];
+  expect(due).toBeGreaterThan(0);
+  await writeExamRecall(s,n,'missed',1);
+  await expect(writeExamRecall(s,n,'instant',1)).rejects.toThrow('Stale');
+  const backup=await exportLearningBackup();
+  disk.delete(EXAM_ATTEMPTS_KEY);
+  await restoreLearningBackup(await inspectLearningBackup(JSON.stringify(backup)));
+  const restored=await readExamProgress(s);
+  expect(restored.picks[n]).toBe(0);
+  expect(restored.rateable[n]).toBe(true);
+  expect(restored.ratings[n]).toBe('missed');
+  expect((await readExamSummary()).total).toBe(1);
+  expect((await readExamSummary()).wrong).toHaveLength(1);
+  await writeExamPick(s,n,q.answer!,{id:'retry',expectedRevision:2,revealed:true});
+  expect((await readExamProgress(s)).ratings[n]).toBeUndefined();
+  await writeExamRecall(s,n,'hesitant',3);
+  expect((await readExamProgress(s)).due[n]).toBe(due);
+  expect((await readExamSummary()).retry).toEqual({correct:1,graded:1});
 });
 
 it('rejects invalid records and cannot write answers outside that exam form',async()=>{
