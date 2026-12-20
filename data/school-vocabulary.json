@@ -1478,6 +1478,166 @@
             "verified · 검증된 — verified는 검증 여부이며 관점의 성격을 뜻하지 않는다"
           ]
         }
+      },
+      {
+        "number": 47,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "The report described ",
+          "focus": "widespread",
+          "after": " resistance to the policy, recorded in almost every district.",
+          "options": [
+            "isolated",
+            "pervasive",
+            "short-lived",
+            "official"
+          ]
+        },
+        "guide": {
+          "word": "widespread → pervasive · 널리 퍼진",
+          "ko": "그 보고서는 거의 모든 지역에서 나타난 정책에 대한 광범위한 저항을 묘사했다.",
+          "why": "근거: almost every district — widespread는 어떤 현상이 넓은 지역 또는 집단에 퍼져 있다는 범위 표현이다. 일부 사례나 찬반의 강도를 뜻하지 않는다.",
+          "choices": [
+            "isolated · 고립된 — isolated는 제한된 곳에 고립되어 나타남을 뜻한다",
+            "pervasive · 널리 퍼진 — pervasive는 여러 곳에 광범위하게 퍼져 있다는 뜻이다",
+            "short-lived · 단기간의 — short-lived는 지속 시간이 짧음을 뜻한다",
+            "official · 공식적인 — official은 공식 기관의 승인이나 관계를 나타낸다"
+          ]
+        }
+      },
+      {
+        "number": 48,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "The workshop finally became ",
+          "focus": "profitable",
+          "after": " when its revenue consistently exceeded all operating expenses.",
+          "options": [
+            "money-making",
+            "loss-making",
+            "short-lived",
+            "noncommercial"
+          ]
+        },
+        "guide": {
+          "word": "profitable → money-making · 돈을 버는",
+          "ko": "그 작업장은 매출이 운영비 전체를 지속적으로 초과하자 마침내 이윤을 내게 되었다.",
+          "why": "근거: revenue consistently exceeded all operating expenses — profitable은 수입으로 비용을 충당하고 이윤을 남기는 뜻이다. 이 문장에서는 반복적인 흑자가 그 근거이며 반드시 엄청난 마진을 보장하는 것은 아니다.",
+          "choices": [
+            "money-making · 돈을 버는 — money-making은 돈을 버는 뜻으로 이 문맥에서는 흑자를 내는 상태다",
+            "loss-making · 적자를 내는 — loss-making은 비용이 수입보다 많아 손실을 내는 반대 방향이다",
+            "short-lived · 단기간의 — short-lived는 지속 기간만 나타낸다",
+            "noncommercial · 비상업적인 — noncommercial은 상업 목적이 없다는 뜻으로 이윤의 발생 여부와 다르다"
+          ]
+        }
+      },
+      {
+        "number": 49,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "Given her decades of service, the committee considered a formal tribute ",
+          "focus": "fitting",
+          "after": " for the retiring librarian.",
+          "options": [
+            "premature",
+            "inappropriate",
+            "appropriate",
+            "unrelated"
+          ]
+        },
+        "guide": {
+          "word": "fitting → appropriate · 적절한",
+          "ko": "그녀의 수십 년 봉사를 고려해 위원회는 은퇴하는 사서에게 공식적으로 경의를 표하는 것이 적절하다고 보았다.",
+          "why": "근거: Given her decades of service — fitting은 상황·목적·대상에 잘 맞는다는 가치 판단이다. 옷의 치수가 맞는 용법과 달리 여기서는 예우가 상황에 적절함을 의미한다.",
+          "choices": [
+            "premature · 시기상조인 — premature는 때가 너무 이르다는 의미다",
+            "inappropriate · 부적절한 — inappropriate는 부적절하다는 반대 의미다",
+            "appropriate · 적절한 — appropriate는 상황과 목적에 알맞음을 뜻한다",
+            "unrelated · 관련 없는 — unrelated는 관련성이 없다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "The critic noticed a ",
+          "focus": "subtle",
+          "after": " distinction between the two melodies that casual listeners often missed.",
+          "options": [
+            "obvious",
+            "irrelevant",
+            "arbitrary",
+            "fine"
+          ]
+        },
+        "guide": {
+          "word": "subtle → fine · 미묘한",
+          "ko": "평론가는 보통 청중이 자주 놓쳤던 두 선율 사이의 미묘한 차이를 알아차렸다.",
+          "why": "근거: casual listeners often missed — subtle은 차이나 함의가 직접 드러나지 않아 주의 깊게 관찰해야 감지할 수 있는 뜻이다. 약하거나 사소하다는 판단을 자동으로 포함하지 않는다.",
+          "choices": [
+            "obvious · 명백한 — obvious는 쉽게 알아차릴 수 있어 본문의 놓치기 쉬운 차이와 반대다",
+            "irrelevant · 무관한 — irrelevant는 논점과 무관하다는 뜻이다",
+            "arbitrary · 자의적인 — arbitrary는 합리적 기준 없이 정해졌다는 뜻이다",
+            "fine · 미묘한 — fine은 구별하기 어려울 만큼 세밀한 차이를 뜻할 수 있다"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "The committee condemned the ",
+          "focus": "debasing",
+          "after": " slogans for portraying vulnerable workers as less worthy of respect.",
+          "options": [
+            "dignifying",
+            "degrading",
+            "neutral",
+            "reassuring"
+          ]
+        },
+        "guide": {
+          "word": "debasing → degrading · 격하시켜 모욕하는",
+          "ko": "위원회는 취약한 노동자들을 존중할 가치가 덜한 사람들로 묘사한 모욕적인 구호들을 규탄했다.",
+          "why": "근거: less worthy of respect — debasing은 사람이나 대상의 품위·존엄·가치를 떨어뜨리는 방향이다. 통화 가치를 낮추거나 합금을 불순하게 만드는 물질적 용법도 별도로 있다.",
+          "choices": [
+            "dignifying · 존엄성을 높이는 — dignifying은 존엄을 부여하거나 높이는 방향이다",
+            "degrading · 격하시켜 모욕하는 — degrading은 품위나 지위를 떨어뜨린다",
+            "neutral · 중립적인 — neutral은 비하하는 평가가 없는 중립성이다",
+            "reassuring · 안심시키는 — reassuring은 불안을 덜어 주는 뜻이다"
+          ]
+        }
       }
     ]
   },
@@ -3344,6 +3504,134 @@
             "in progress · 진행 중인 — 정답: in progress는 작업이 현재 진행 중임을 나타낸다"
           ]
         }
+      },
+      {
+        "number": 59,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 40번 지문",
+        "text": {
+          "before": "The archive remained ",
+          "focus": "untapped",
+          "after": " as a source of historical evidence because no researcher had yet examined its manuscripts.",
+          "options": [
+            "invaluable",
+            "exhausted",
+            "unexploited",
+            "obsolete"
+          ]
+        },
+        "guide": {
+          "word": "untapped → unexploited · 아직 활용되지 않은",
+          "ko": "어떤 연구자도 아직 원고를 조사하지 않았으므로 그 기록 보관소는 아직 활용되지 않은 역사적 증거 자료원으로 남아 있었다.",
+          "why": "근거: no researcher had yet examined — untapped는 잠재적 자원이나 가능성이 아직 개발·활용되지 않았음을 뜻한다. 자료가 무가치하거나 존재하지 않는다는 뜻은 아니다.",
+          "choices": [
+            "invaluable · 매우 귀중한 — invaluable은 대단히 가치 있다는 평가이지 활용 여부가 아니다",
+            "exhausted · 고갈된 — exhausted는 이미 소진되었다는 반대 방향이다",
+            "unexploited · 아직 활용되지 않은 — unexploited는 아직 이용·개발하지 않았음을 뜻한다",
+            "obsolete · 구식의 — obsolete는 시간이 지나 쓸모가 없어졌다는 평가다"
+          ]
+        }
+      },
+      {
+        "number": 60,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "Heavy snow made the mountain road ",
+          "focus": "impassable",
+          "after": "; not even emergency vehicles could get through.",
+          "options": [
+            "traversable",
+            "crowded",
+            "steep",
+            "blocked"
+          ]
+        },
+        "guide": {
+          "word": "impassable → blocked · 통행이 막힌",
+          "ko": "폭설로 산길을 통과할 수 없게 되었고, 응급 차량조차 지나갈 수 없었다.",
+          "why": "근거: not even emergency vehicles could get through — impassable은 특정 길이나 장벽을 지나갈 수 없다는 뜻이다. 이 문맥에서는 폭설로 통행이 막혔다는 blocked가 맞다. 단순히 접근하기 어렵다는 정도보다 강하다.",
+          "choices": [
+            "traversable · 통과할 수 있는 — traversable은 통과할 수 있다는 반대 의미다",
+            "crowded · 혼잡한 — crowded는 사람이 많거나 혼잡함을 뜻한다",
+            "steep · 가파른 — steep는 경사가 가파르다는 뜻이며 통과 여부를 확정하지 않는다",
+            "blocked · 통행이 막힌 — blocked는 길이 막혀 지나갈 수 없는 상태다"
+          ]
+        }
+      },
+      {
+        "number": 61,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "After weeks of drought, the once-full reservoir was ",
+          "focus": "all but",
+          "after": " empty, holding only a small pool of water at its lowest point.",
+          "options": [
+            "almost",
+            "entirely",
+            "nowhere near",
+            "hardly"
+          ]
+        },
+        "guide": {
+          "word": "all but → almost · 거의",
+          "ko": "몇 주간의 가뭄 뒤 한때 가득 찼던 저수지는 거의 비었고, 가장 낮은 지점에 작은 물웅덩이만 남아 있었다.",
+          "why": "근거: only a small pool of water — all but + 형용사는 여기서 거의 ~한 상태를 뜻하되 완전함은 남겨 둔다. all but two처럼 수량과 쓰인 경우에는 둘을 제외한 전부로 해석하므로 별개다.",
+          "choices": [
+            "almost · 거의 — almost는 완전함에 근접하지만 아직 남은 양이 있다는 뜻이다",
+            "entirely · 완전히 — entirely는 완전히 비었다고 해 남은 물과 충돌한다",
+            "nowhere near · 전혀 ~에 가깝지 않은 — nowhere near는 거의 비지 않았다는 반대 방향이다",
+            "hardly · 거의 ~아닌 — hardly는 거의 비지 않았다는 뜻으로 정도가 뒤집힌다"
+          ]
+        }
+      },
+      {
+        "number": 62,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 39번 지문",
+        "text": {
+          "before": "The coastal town had to expand its housing supply after a sudden ",
+          "focus": "influx",
+          "after": " of seasonal workers.",
+          "options": [
+            "departure",
+            "inflow",
+            "shortage",
+            "dispersion"
+          ]
+        },
+        "guide": {
+          "word": "influx → inflow · 유입",
+          "ko": "해안 마을은 계절 노동자들이 갑작스럽게 유입된 뒤 주택 공급을 늘려야 했다.",
+          "why": "근거: expand its housing supply — influx는 다수의 사람이나 자원이 바깥에서 안으로 들어오는 방향을 나타낸다. 결과로 인한 수요 증가와 유입 자체를 구분한다.",
+          "choices": [
+            "departure · 출발·이탈 — departure는 밖으로 떠나는 방향이다",
+            "inflow · 유입 — inflow는 안으로 들어오는 유입을 뜻한다",
+            "shortage · 부족 — shortage는 양의 부족을 뜻한다",
+            "dispersion · 분산 — dispersion은 여러 곳으로 흩어지는 움직임이다"
+          ]
+        }
       }
     ]
   },
@@ -5080,6 +5368,134 @@
             "field · 분야 — 정답: field는 학문이나 활동의 분야다",
             "restriction · 제한 — restriction은 제한이다",
             "routine · 일상 절차 — routine은 반복하는 일상 절차다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The new surveillance system could ",
+          "focus": "infringe on",
+          "after": " residents' right to privacy by recording what happens inside their homes.",
+          "options": [
+            "safeguard",
+            "clarify",
+            "publicize",
+            "violate"
+          ]
+        },
+        "guide": {
+          "word": "infringe on → violate · 침해하다",
+          "ko": "새 감시 시스템은 집 안에서 일어나는 일을 녹화하여 주민의 사생활 보호권을 침해할 수 있다.",
+          "why": "근거: recording what happens inside their homes — infringe on은 타인의 권리나 영역을 침범하는 뜻이다. 여기서는 사생활 보호권의 침해이며 could는 실제로 반드시 침해한다는 보장이 아니다.",
+          "choices": [
+            "safeguard · 보호하다 — safeguard는 보호하는 반대 방향이다",
+            "clarify · 명확히 하다 — clarify는 권리의 의미를 명확히 하는 행위다",
+            "publicize · 공표하다 — publicize는 권리의 존재를 널리 알리는 행위다",
+            "violate · 침해하다 — violate는 권리를 위반하거나 침해한다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "The biologist observed the ",
+          "focus": "dominant",
+          "after": " wolf controlling access to food and directing the pack's movements.",
+          "options": [
+            "subordinate",
+            "preeminent",
+            "solitary",
+            "vulnerable"
+          ]
+        },
+        "guide": {
+          "word": "dominant → preeminent · 우위에 있는",
+          "ko": "생물학자는 먹이에 대한 접근을 통제하고 무리의 움직임을 지휘하는 우두머리 늑대를 관찰했다.",
+          "why": "근거: controlling access to food — dominant는 집단 안에서 다른 구성원보다 권력·지위·영향력이 우위인 뜻이다. 지배의 원인이 특정 유전자나 힘이라고 단정하지 않는다.",
+          "choices": [
+            "subordinate · 종속적인 — subordinate는 다른 개체보다 낮은 지위의 반대 방향이다",
+            "preeminent · 우위에 있는 — preeminent는 다른 것보다 탁월하거나 우위에 있는 것을 말한다",
+            "solitary · 혼자인 — solitary는 다른 개체와 떨어져 홀로 있는 뜻이다",
+            "vulnerable · 취약한 — vulnerable은 공격 등 위험에 취약함을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The counselor characterized the habit as ",
+          "focus": "maladaptive",
+          "after": " because it made coping with ordinary daily demands more difficult.",
+          "options": [
+            "helpful for adjustment",
+            "harmful to adjustment",
+            "present from birth",
+            "unrelated to coping"
+          ]
+        },
+        "guide": {
+          "word": "maladaptive → harmful to adjustment · 적응을 해치는",
+          "ko": "상담사는 그 습관이 일상의 평범한 요구에 대처하기 더 어렵게 만들기 때문에 부적응적이라고 판단했다.",
+          "why": "근거: made coping with ordinary daily demands more difficult — maladaptive는 환경에 적응하고 기능하는 데 도움이 되지 않고 오히려 방해하는 특성을 뜻한다. 타고난 특성인지 여부나 단순히 불쾌한지 여부는 별개다.",
+          "choices": [
+            "helpful for adjustment · 적응을 돕는 — helpful for adjustment는 적응을 돕는 반대 방향이다",
+            "harmful to adjustment · 적응을 해치는 — harmful to adjustment는 환경에 적응하는 데 해가 됨을 나타낸다",
+            "present from birth · 타고난 — present from birth는 선천성만 말한다",
+            "unrelated to coping · 대처와 무관한 — unrelated to coping은 대처에 미치는 영향을 부정한다"
+          ]
+        }
+      },
+      {
+        "number": 58,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The therapist documented a ",
+          "focus": "relapse",
+          "after": " after months of abstinence, when the patient resumed his former compulsive behavior.",
+          "options": [
+            "remission",
+            "recovery",
+            "recurrence",
+            "prevention"
+          ]
+        },
+        "guide": {
+          "word": "relapse → recurrence · 재발",
+          "ko": "치료사는 몇 달간 문제 행동을 하지 않던 환자가 예전 강박 행동을 다시 시작하자 재발을 기록했다.",
+          "why": "근거: resumed his former compulsive behavior — relapse는 호전되었거나 중단했던 상태에서 과거의 문제 행동·질환으로 되돌아가는 것이다. 완전히 새 질환이 생기는 것을 뜻하지 않는다.",
+          "choices": [
+            "remission · 완화 — remission은 증상이 줄거나 사라지는 방향이다",
+            "recovery · 회복 — recovery는 회복되는 방향이다",
+            "recurrence · 재발 — recurrence는 사라졌던 상태가 다시 나타나는 뜻이다",
+            "prevention · 예방 — prevention은 발생을 막는다는 뜻이다"
           ]
         }
       }
