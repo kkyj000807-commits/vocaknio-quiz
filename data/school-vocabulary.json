@@ -1350,6 +1350,134 @@
             "voluntary · 자발적인 — 자기 의지의 여부를 뜻한다"
           ]
         }
+      },
+      {
+        "number": 43,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The arbitrator found no ",
+          "focus": "clear-cut",
+          "after": " solution; both interpretations of the clause remained plausible.",
+          "options": [
+            "ambiguous",
+            "unequivocal",
+            "temporary",
+            "irrelevant"
+          ]
+        },
+        "guide": {
+          "word": "clear-cut → unequivocal · 명백한",
+          "ko": "중재인은 명확하게 갈리는 해법을 찾지 못했다. 계약 조항의 두 해석이 모두 타당해 보였다.",
+          "why": "근거: both interpretations of the clause remained plausible — clear-cut은 경계나 답이 명확해 두 해석의 여지가 없는 상태다. no가 명확한 해법의 존재를 부정한다.",
+          "choices": [
+            "ambiguous · 모호한 — ambiguous는 모호한 것으로 명확함과 반대다",
+            "unequivocal · 명백한 — 정답: unequivocal은 해석·판단이 명백한 상태를 뜻한다",
+            "temporary · 일시적인 — temporary는 지속 기간의 문제다",
+            "irrelevant · 무관한 — irrelevant는 관련성이 없는 것으로 해석의 명확성과 무관하다"
+          ]
+        }
+      },
+      {
+        "number": 44,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The curator showed only a ",
+          "focus": "passing",
+          "after": " interest in the proposed exhibit, asking one question before turning to other work.",
+          "options": [
+            "sustained",
+            "intense",
+            "hostile",
+            "fleeting"
+          ]
+        },
+        "guide": {
+          "word": "passing → fleeting · 잠깐의",
+          "ko": "큐레이터는 제안된 전시회에 잠깐 관심을 보이며 질문 하나를 한 뒤 다른 업무로 돌아갔다.",
+          "why": "근거: one question before turning to other work — passing interest는 잠깐 스쳐 지나가는 관심이다. 실제 관심은 있었으나 지속적인 몰입이나 적대감은 아니다.",
+          "choices": [
+            "sustained · 지속되는 — sustained는 계속 이어지는 관심이다",
+            "intense · 강렬한 — intense는 관심의 강도가 큼을 나타낸다",
+            "hostile · 적대적인 — hostile은 적대적 태도를 가리킨다",
+            "fleeting · 잠깐의 — 정답: fleeting은 짧게 나타났다 사라지는 상태다"
+          ]
+        }
+      },
+      {
+        "number": 45,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 30번 지문",
+        "text": {
+          "before": "Regular praise can ",
+          "focus": "reinforce",
+          "after": " a child's habit of practicing the piano, making the behavior more likely to recur.",
+          "options": [
+            "strengthen",
+            "suppress",
+            "conceal",
+            "interrupt"
+          ]
+        },
+        "guide": {
+          "word": "reinforce → strengthen · 강화하다",
+          "ko": "정기적인 칭찬은 아이가 피아노를 연습하는 습관을 강화해 그 행동이 다시 일어날 가능성을 높일 수 있다.",
+          "why": "근거: making the behavior more likely to recur — reinforce는 이미 있는 행동을 더 견고하게 만드는 뜻이다. can은 가능한 효과이지 항상 성공한다는 보장이 아니다.",
+          "choices": [
+            "strengthen · 강화하다 — 정답: strengthen은 행동 경향을 더 강하게 한다",
+            "suppress · 억제하다 — suppress는 행동이 덜 나타나도록 억제한다",
+            "conceal · 감추다 — conceal은 드러나지 않게 숨기는 것이다",
+            "interrupt · 중단시키다 — interrupt는 진행 중인 행동을 중간에 끊는 것이다"
+          ]
+        }
+      },
+      {
+        "number": 46,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "The report separated measured temperatures from ",
+          "focus": "subjective",
+          "after": " impressions of comfort, which varied from person to person.",
+          "options": [
+            "numerical",
+            "uniform",
+            "personal",
+            "verified"
+          ]
+        },
+        "guide": {
+          "word": "subjective → personal · 개인적 판단의",
+          "ko": "보고서는 측정된 온도와 사람마다 달랐던 주관적 쾌적함의 인상을 구분했다.",
+          "why": "근거: varied from person to person — subjective는 개인의 경험·판단에 좌우되는 뜻이다. 주관적이라고 반드시 거짓이거나 무가치하다는 결론은 아니다.",
+          "choices": [
+            "numerical · 수치로 표현된 — numerical은 수치 형식이라는 뜻이다",
+            "uniform · 획일적인 — uniform은 사람마다 동일하다는 뜻이다",
+            "personal · 개인적 판단의 — 정답: personal은 각 개인의 관점에 기반함을 나타낸다",
+            "verified · 검증된 — verified는 검증 여부이며 관점의 성격을 뜻하지 않는다"
+          ]
+        }
       }
     ]
   },
@@ -3152,6 +3280,70 @@
             "atlas · 지도책 — 지리 정보를 모은 자료다"
           ]
         }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 34번 지문",
+        "text": {
+          "before": "The researchers observed whether the rescued animals could ",
+          "focus": "procreate",
+          "after": " in captivity and raise healthy young.",
+          "options": [
+            "migrate",
+            "reproduce",
+            "hibernate",
+            "compete"
+          ]
+        },
+        "guide": {
+          "word": "procreate → reproduce · 번식하다",
+          "ko": "연구자들은 구조된 동물들이 사육 환경에서 번식해 건강한 새끼를 키울 수 있는지 관찰했다.",
+          "why": "근거: raise healthy young — procreate는 생물학적으로 자손을 생산하는 행위를 뜻한다. 단순히 성장하거나 새 환경으로 이동하는 것과 다르다.",
+          "choices": [
+            "migrate · 이동하다 — migrate는 서식지 등을 옮기는 행위다",
+            "reproduce · 번식하다 — 정답: reproduce는 자손을 낳아 번식함을 뜻한다",
+            "hibernate · 동면하다 — hibernate는 동면하는 행위다",
+            "compete · 경쟁하다 — compete는 자원 등을 놓고 경쟁하는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 58,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 34번 지문",
+        "text": {
+          "before": "By noon the repairs were already ",
+          "focus": "under way",
+          "after": ", with technicians replacing the damaged cables.",
+          "options": [
+            "on hold",
+            "in doubt",
+            "at an end",
+            "in progress"
+          ]
+        },
+        "guide": {
+          "word": "under way → in progress · 진행 중인",
+          "ko": "정오까지 수리는 이미 진행 중이었으며 기술자들이 손상된 케이블을 교체하고 있었다.",
+          "why": "근거: technicians replacing the damaged cables — under way는 어떤 일이 시작되어 현재 진행 중임을 뜻한다. 완료된 것도, 계획만 있는 것도 아니다.",
+          "choices": [
+            "on hold · 보류 중인 — on hold는 일시 정지·보류 상태다",
+            "in doubt · 불확실한 — in doubt는 확실하지 않다는 판단이다",
+            "at an end · 종료된 — at an end는 이미 끝난 상태다",
+            "in progress · 진행 중인 — 정답: in progress는 작업이 현재 진행 중임을 나타낸다"
+          ]
+        }
       }
     ]
   },
@@ -4792,6 +4984,102 @@
             "proper maintenance · 적절한 관리 — 내구도를 유지하는 활동이다",
             "manufacturing defects · 제조 결함 — 사용자의 사용 정도와 별개다",
             "excessive use · 지나친 사용 — 정상적이거나 적절한 수준을 넘어서 사용하는 뜻이다."
+          ]
+        }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "Operators who bypass the cooling system ",
+          "focus": "run the risk of",
+          "after": " damaging the equipment, though damage is not inevitable.",
+          "options": [
+            "risk",
+            "prevent",
+            "guarantee",
+            "recommend"
+          ]
+        },
+        "guide": {
+          "word": "run the risk of → risk · ~할 위험을 무릅쓰다",
+          "ko": "냉각 시스템을 우회하는 조작자는 장비가 손상될 위험을 감수하게 되지만, 손상이 필연적인 것은 아니다.",
+          "why": "근거: damage is not inevitable — run the risk of doing은 부정적인 결과가 생길 가능성을 감수한다는 뜻이다. 위험의 가능성을 실제 손상 확정으로 바꾸지 않는다.",
+          "choices": [
+            "risk · ~할 위험을 무릅쓰다 — 정답: risk doing은 위험이 있는 행동·조건에 노출됨을 뜻한다",
+            "prevent · 예방하다 — prevent는 손상이 생기지 않도록 막는 방향이다",
+            "guarantee · 보장하다 — guarantee는 결과를 보장해 가능성을 확정으로 강화한다",
+            "recommend · 권장하다 — recommend는 행동을 권하는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "In the survey, poor sleep was ",
+          "focus": "associated with",
+          "after": " lower scores, but the researchers did not establish a causal link.",
+          "options": [
+            "unrelated to",
+            "responsible for",
+            "linked to",
+            "prevented by"
+          ]
+        },
+        "guide": {
+          "word": "associated with → linked to · 관련된",
+          "ko": "조사에서 수면 부족은 낮은 점수와 관련되었지만, 연구자들은 인과 관계를 확립하지 못했다.",
+          "why": "근거: did not establish a causal link — associated with는 함께 나타나는 관련성을 뜻한다. 본문이 인과를 확인하지 않았으므로 responsible for처럼 원인으로 단정하는 선지는 배제한다.",
+          "choices": [
+            "unrelated to · 무관한 — unrelated to는 관련성을 부정한다",
+            "responsible for · 원인이 되는 — responsible for는 원인임을 뜻해 본문의 근거보다 강하다",
+            "linked to · 관련된 — 정답: linked to는 관련성을 나타내고 인과를 확정하지 않는다",
+            "prevented by · ~에 의해 방지된 — prevented by는 낮은 점수가 수면 부족을 막았다는 별개의 역방향 관계다"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "Her training in biology helped her enter a different scientific ",
+          "focus": "discipline",
+          "after": ": computational linguistics.",
+          "options": [
+            "penalty",
+            "field",
+            "restriction",
+            "routine"
+          ]
+        },
+        "guide": {
+          "word": "discipline → field · 분야",
+          "ko": "생물학 훈련은 그녀가 다른 과학 분야인 전산 언어학에 진출하는 데 도움이 되었다.",
+          "why": "근거: computational linguistics — discipline은 훈련·규율이라는 다의어이지만 이 문맥에서는 학문 분야다. 콜론 뒤에 구체적 분야의 명칭이 제시되었다.",
+          "choices": [
+            "penalty · 처벌 — penalty는 처벌이다",
+            "field · 분야 — 정답: field는 학문이나 활동의 분야다",
+            "restriction · 제한 — restriction은 제한이다",
+            "routine · 일상 절차 — routine은 반복하는 일상 절차다"
           ]
         }
       }
