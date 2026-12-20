@@ -9,7 +9,7 @@ import answerFamilies from '@/data/school-answer-families.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
 export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
-  origin?: string; task?: string; practice?: boolean; conversation?: boolean;
+  origin?: string; task?: string; practice?: boolean; conversation?: boolean; prediction?: number;
   text?: { before: string; focus: string; after: string; options: string[] };
   guide?: { comparison?: number; suggested?: number; word?: string; ko?: string; why?: string; choices?: string[] } };
 export type ScannedExamSet = { school: string; year: number; kind: ExamKind; form: string;
@@ -44,7 +44,7 @@ export function isSchoolVocabularyTarget(target: ExamIdentity) {
 
 // Source-year is a presentation-only facet of the public authored set.
 // It must never become set.year, sourceSha256, number, or a new exam identity.
-export type SchoolVocabularyYear = 'all' | 'undated' | number;
+export type SchoolVocabularyYear = 'all' | 'forecast' | 'undated' | number;
 export function schoolVocabularySourceYear(set: ScannedExamSet, q: ExamQuestionImage): number | null {
   if (!SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return null;
   const prefixes = [set.school + ' 기출 어휘 변형 · ', set.school + ' 독해 어휘 변형 · '];
@@ -54,14 +54,16 @@ export function schoolVocabularySourceYear(set: ScannedExamSet, q: ExamQuestionI
 }
 export function schoolVocabularyYearScopes(set: ScannedExamSet): SchoolVocabularyYear[] {
   if (!SCHOOL_VOCABULARY_SETS.includes(set)) return [];
-  const years = set.questions.map(q => schoolVocabularySourceYear(set, q));
+  const years = set.questions.filter(q=>!q.prediction).map(q => schoolVocabularySourceYear(set, q));
+  const forecast = set.questions.some(q=>q.prediction===2027);
   const known = [...new Set(years.filter((year): year is number => year !== null))].sort((a,b) => b-a);
   // Common expected questions have no source year, so don't invent one.
-  return known.length ? ['all', ...known, ...(years.includes(null) ? ['undated' as const] : [])] : [];
+  return known.length || forecast ? ['all', ...(forecast?['forecast' as const]:[]), ...known, ...(years.includes(null) ? ['undated' as const] : [])] : [];
 }
 export function schoolVocabularyQuestionsForYear(set: ScannedExamSet, year: SchoolVocabularyYear) {
   if (year === 'all' || !SCHOOL_VOCABULARY_SETS.includes(set)) return set.questions;
-  return set.questions.filter(q => schoolVocabularySourceYear(set, q) === (year === 'undated' ? null : year));
+  if (year==='forecast') return set.questions.filter(q=>q.prediction===2027);
+  return set.questions.filter(q => !q.prediction && schoolVocabularySourceYear(set, q) === (year === 'undated' ? null : year));
 }
 type ExamPack = { sets: ScannedExamSet[] };
 export const EXAM_FILE_MAX_BYTES = 24 * 1024 ** 2;
@@ -107,14 +109,26 @@ export async function importExamPack(raw: string) {
 }
 
 export type ExamProgress = { picks: Record<number, number>; revisit: Record<number, boolean>;
+  preChoice?: Record<number, ExamSubmission['preChoice']>;
   ratings: Record<number, ExamRecall>; rateable: Record<number, boolean>;
   revisions: Record<number, number>; due: Record<number, number> };
 export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {}, revisions: {}, due: {}, ratings:{}, rateable:{} });
 function readRating(progress: ExamProgress, number: number, item: ExamHistory['items'][number]) {
   const last = item.attempts.at(-1);
+  if(last?.preChoice) (progress.preChoice??={})[number]=last.preChoice;
+  else if(progress.preChoice) delete progress.preChoice[number];
   if (last && last.outcome!=='unknown' && isSchoolVocabularyTarget(item.ref)) progress.rateable[number]=true;
   if (last?.recall) progress.ratings[number]=last.recall;
   else delete progress.ratings[number];
+}
+export function schoolChoiceGloss(q: ExamQuestionImage, index:number) {
+  const word=q.text?.options[index], line=q.guide?.choices?.[index];
+  return word && line?.startsWith(word+' ') ? line.slice(word.length).split(' — ')[0].replace(/^\s*·?\s*/u,'').trim() : '';
+}
+export function needsSchoolReview(q: ExamQuestionImage,p:ExamProgress) {
+  const n=q.number;
+  return q.answer!==undefined && p.picks[n]!==undefined && (p.picks[n]!==q.answer ||
+    p.preChoice?.[n]==='blank' || p.ratings[n]==='hesitant' || p.ratings[n]==='missed');
 }
 export function examSetId(set: ScannedExamSet) {
   return `${set.sourceSha256}:${set.year}:${set.kind}`;
@@ -187,7 +201,7 @@ function writeExamChange(set: ScannedExamSet, number: number, change: Parameters
 export function writeExamPick(set: ScannedExamSet, number: number, pick: number, submission?: ExamSubmission) {
   if (submission?.skip && !SCHOOL_VOCABULARY_SETS.includes(set)) return Promise.reject(new Error('Unsupported skip'));
   return writeExamChange(set, number, {
-    skip:submission?.skip,
+    skip:submission?.skip,preChoice:SCHOOL_VOCABULARY_SETS.includes(set)?submission?.preChoice:undefined,
     id: submission?.id ?? newExamAttemptId(), expectedRevision: submission?.expectedRevision,
     pick, answer: set.questions.find(q => q.number === number)?.answer, at: Date.now(),
     elapsedMs: validResponseMs(submission?.elapsedMs) || null, revealed: submission?.revealed ?? false,

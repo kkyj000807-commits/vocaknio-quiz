@@ -15,7 +15,7 @@ vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivat
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear, schoolAnswerFamily } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, needsSchoolReview } from '@/lib/official-exam-images';
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
@@ -57,7 +57,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(588);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(615);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -71,6 +71,11 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
       expect(q.answer).toBeGreaterThanOrEqual(1);
       expect(q.answer).toBeLessThanOrEqual(4);
       expect(q.guide?.choices).toHaveLength(4);
+      q.text!.options.forEach((_,index)=>{
+        const meaning=schoolChoiceGloss(q,index);
+        expect(meaning).toMatch(/[가-힣]/);
+        expect(meaning).not.toContain(' — ');
+      });
       expect(q.guide?.word).toContain(q.text!.options[q.answer!-1]);
       expect(isSchoolVocabularyTarget({...s,number:q.number})).toBe(true);
     }
@@ -106,6 +111,12 @@ it('partitions only public authored vocabulary by verified origin label without 
       const fromLabel = q.origin?.match(/어휘 변형 · (20\d{2})(?=\s|$)/)?.[1];
       const year = schoolVocabularySourceYear(s,q);
       expect(year).toBe(fromLabel ? Number(fromLabel) : null);
+      if (q.prediction) {
+        expect(year).toBeNull();
+        expect(schoolVocabularyQuestionsForYear(s,'forecast')).toContain(q);
+        expect(schoolVocabularyQuestionsForYear(s,'undated')).not.toContain(q);
+        continue;
+      }
       if (year===null) undated++; else dated++;
       expect(schoolVocabularyQuestionsForYear(s,year??'undated')).toContain(q);
     }
@@ -230,6 +241,20 @@ it('deduplicates replay after storage failure, rejects stale updates and restore
   expect((await readExamSummary()).wrong).toHaveLength(1);
 });
 
+it('separates original forecast sets from past papers, including two CAU conversations',()=>{
+  for(const s of SCHOOL_VOCABULARY_SETS){
+    const qs=schoolVocabularyQuestionsForYear(s,'forecast');
+    expect(qs.length).toBe(({중앙대:9,가천대:8,홍익대:10} as Record<string,number>)[s.school]??0);
+    expect(qs.filter(q=>q.conversation)).toHaveLength(s.school==='중앙대'?2:0);
+    for(const q of qs){
+      expect(q.origin).toContain('2027 예상');
+      expect(q.origin).not.toContain('기출');
+      expect(q.guide!.choices!.every((line,i)=>line.startsWith(q.text!.options[i]+' · '))).toBe(true);
+      expect(q.guide!.why).toContain('근거:');
+    }
+  }
+});
+
 it('keeps the dialogue subset inside the selected source year and separates missing sources',()=>{
   for(const s of SCHOOL_VOCABULARY_SETS.filter(s=>['가천대','홍익대','중앙대'].includes(s.school))){
     for(let year=2017;year<=2026;year++){
@@ -266,6 +291,19 @@ it('preserves a real pass and optional self-rating without inventing a distracto
   await writeExamRecall(s,n,'hesitant',3);
   expect((await readExamProgress(s)).due[n]).toBe(due);
   expect((await readExamSummary()).retry).toEqual({correct:1,graded:1});
+});
+
+it('keeps recognition-only answers in compressed review until recalled on a new attempt',async()=>{
+  const s=SCHOOL_VOCABULARY_SETS[0],q=s.questions[0],n=q.number;
+  expect(needsSchoolReview(q,emptyExamProgress())).toBe(false);
+  await writeExamPick(s,n,q.answer!,{id:'blank',preChoice:'blank',expectedRevision:0,revealed:false});
+  await writeExamRecall(s,n,'instant',1);
+  const p=await readExamProgress(s);
+  expect(needsSchoolReview(q,p)).toBe(true);
+  expect(needsSchoolReview(s.questions[1],p)).toBe(false);
+  await writeExamPick(s,n,q.answer!,{id:'ready',preChoice:'ready',expectedRevision:2,revealed:true});
+  expect(needsSchoolReview(q,await readExamProgress(s))).toBe(false);
+  expect((await readExamSummary()).total).toBe(2);
 });
 
 it('rejects invalid records and cannot write answers outside that exam form',async()=>{

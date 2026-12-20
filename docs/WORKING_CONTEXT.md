@@ -1,5 +1,14 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L74 · 학교별 예상·선지 뜻·오답 구분·압축 복습
+- Base 6fde946af0b465869d670d59cb0ce988aa1ebf97, lock PID 2916/session 51266. 기출 동의어: 중앙대 9(대화 2 포함)·가천대 8·홍익대 10 자체 예상 추가, 원문 및 개인 파일 제외. 2017–26 대표 자료 29개 학교-연도(홍익대 2017 미확인), 실제 출제 예측률 아님.
+- 588→615, 2460 선지 뜻. 정답/내 오답/제외를 두 곳에서 기호·색으로 구분. 기존 저장 경로에 선택 전 인출만 선택적으로 보존. 선지 가리기·압축 복습, 통계 재확인 이동 제거(기록 보존).
+- Preview, 영향 55, ESLint(기존 경고 5), security:audit, verify-project(type + 1051 pass, auth.logout 1 skip) exit 0. Clean build, audit, browser and Pages pending. 실기기 및 SSOT 미확인.
+
+### 2026-12-21 00:38:24 KST L73 DEPLOYED
+- 6fde946af0b465869d670d59cb0ce988aa1ebf97 → 664c83082d8c7a7b0de05ab72c6d057c4cede007; GitHub Actions 50644907590 success. 588 authored exercises (19 added); 206 groups. Three schools 204 drills incl. 9 CAU dialogue. 29 school-years in private archive; Hongik 2017 missing. Not exhaustive. 1088/2352 option occurrences have unambiguous book scope across 413 prompts. Existing IDs, study bytes and private materials preserved.
+- Fresh clean production, output/private audit, 19 local graded explanations, ratings, skip, blind retry, previous data and session upgrade, Chromium phone/tablet rotation/desktop checks exit 0. Live read-only release and 9 assets, 65 source scopes, dialogue subset, 19 additions exit 0. Real devices, full 10-year conversion and master sync not verified. Next: Hongik 2017 if accessible and deeper earlier-year coverage.
+
 ### 2026-12-21 L73 verified source, production pending
 - 19 new vocabulary adaptations (including 9 CAU conversation drills) with 19 source-term matches, 588 public exercises, 206 study groups, 65 source-year/undated views. No exam scans/keys published. Hongik 2017 not obtained. Old years not exhaustive.
 - Added skip with wrong-review scheduling, optional recall on the same graded attempt, chapter display after grading, CAU dialogue filter. Same keys; no record regrading. Original learner data untouched.

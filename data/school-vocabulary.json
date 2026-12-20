@@ -9530,6 +9530,270 @@
             "unremarkable · 평범한 — 강한 반응과 맞지 않음"
           ]
         }
+      },
+      {
+        "number": 104,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "The maps show hundreds of minor changes, but the most ",
+          "focus": "salient",
+          "after": " feature, visible even from across the room, is the disappearance of the lake.",
+          "options": [
+            "recent",
+            "conspicuous",
+            "subtle",
+            "predictable"
+          ]
+        },
+        "guide": {
+          "word": "salient → conspicuous · 두드러진",
+          "ko": "지도에 작은 변화가 수백 개 보이지만, 방 건너편에서도 보일 만큼 가장 두드러지는 특징은 호수가 사라진 것이다.",
+          "why": "근거: visible even from across the room — 수백 개의 잔변화와 멀리서도 눈에 띄는 변화가 대비된다. 중요하다는 뜻 중에서도 눈에 띄는 성질이 앞선다.",
+          "choices": [
+            "recent · 최근의 — 변화 시점은 비교하지 않는다",
+            "conspicuous · 두드러진 — 수백 개의 잔변화와 멀리서도 눈에 띄는 변화가 대비된다.",
+            "subtle · 미묘한 — 눈에 잘 띄지 않는 방향이다",
+            "predictable · 예측 가능한 — 관찰과 예측은 다르다"
+          ]
+        }
+      },
+      {
+        "number": 105,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "A missing signature can ",
+          "focus": "nullify",
+          "after": " the agreement, leaving neither party legally bound even if both have already begun work.",
+          "options": [
+            "invalidate",
+            "extend",
+            "publicize",
+            "ratify"
+          ]
+        },
+        "guide": {
+          "word": "nullify → invalidate · 무효로 만들다",
+          "ko": "서명 하나가 빠지면 이미 양측이 일을 시작했더라도 합의가 무효가 되어 누구도 법적 구속을 받지 않을 수 있다.",
+          "why": "근거: neither party legally bound — 효력이 없어지는 것이 핵심이다. even if 뒤의 착수 사실이 법적 효력을 보장하지는 않는다.",
+          "choices": [
+            "invalidate · 무효로 만들다 — 효력이 없어지는 것이 핵심이다.",
+            "extend · 연장하다 — 유효 기간을 늘리지 않는다",
+            "publicize · 널리 알리다 — 공개 여부와 무관하다",
+            "ratify · 비준하다 — 효력을 인정하는 방향이다"
+          ]
+        }
+      },
+      {
+        "number": 106,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 3 · 자체 제작",
+        "text": {
+          "before": "The editor kept the account of the funeral but cut the ",
+          "focus": "maudlin",
+          "after": " ending in which even the family dog wept over a faded photograph.",
+          "options": [
+            "deliberately cryptic",
+            "strictly factual",
+            "overly sentimental",
+            "openly hostile"
+          ]
+        },
+        "guide": {
+          "word": "maudlin → overly sentimental · 지나치게 감상적인",
+          "ko": "편집자는 장례식 부분은 남겼지만 개마저 빛바랜 사진을 보고 우는 지나치게 감상적인 결말은 잘랐다.",
+          "why": "근거: even the family dog wept — 슬픔 자체를 지운 것이 아니다. 개까지 울리는 과잉 연출에 부정적 평가가 붙는다.",
+          "choices": [
+            "deliberately cryptic · 일부러 난해한 — 뜻을 감추는 문제가 아니다",
+            "strictly factual · 철저히 사실적인 — 감정 과잉을 설명하지 못한다",
+            "overly sentimental · 지나치게 감상적인 — 슬픔 자체를 지운 것이 아니다.",
+            "openly hostile · 노골적으로 적대적인 — 공격 대상이 없다"
+          ]
+        }
+      },
+      {
+        "number": 107,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 4 · 자체 제작",
+        "text": {
+          "before": "For families paid by the hour, the chief ",
+          "focus": "impediment",
+          "after": " to attending the free clinic was not the fee but the loss of a day’s wages.",
+          "options": [
+            "incentive",
+            "alternative",
+            "entitlement",
+            "obstacle"
+          ]
+        },
+        "guide": {
+          "word": "impediment → obstacle · 장애물",
+          "ko": "시급을 받는 가족이 무료 진료소에 가는 데 가장 큰 걸림돌은 진료비가 아니라 하루치 일당을 못 받는 것이었다.",
+          "why": "근거: not the fee but the loss — 무료인데도 방문을 어렵게 하는 요인을 묻는다. not A but B에서 실제 부담은 B다.",
+          "choices": [
+            "incentive · 유인책 — 참여를 촉진하는 방향이다",
+            "alternative · 대안 — 방문을 대체하는 수단이 아니다",
+            "entitlement · 주어진 권리 — 자격 요건이 아니다",
+            "obstacle · 장애물 — 무료인데도 방문을 어렵게 하는 요인을 묻는다."
+          ]
+        }
+      },
+      {
+        "number": 108,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 5 · 자체 제작",
+        "text": {
+          "before": "The trial was too small to establish that the drug worked. The company ",
+          "focus": "nonetheless",
+          "after": " advertised it as a proven cure.",
+          "options": [
+            "accordingly",
+            "likewise",
+            "subsequently",
+            "nevertheless"
+          ]
+        },
+        "guide": {
+          "word": "nonetheless → nevertheless · 그럼에도 불구하고",
+          "ko": "시험 규모가 너무 작아 약효를 입증할 수 없었다. 그런데도 회사는 검증된 치료제라고 광고했다.",
+          "why": "근거: too small to establish — 입증 실패라면 단정적 광고를 삼갈 것으로 기대한다. 실제로는 그 기대를 거슬렀다. 효과가 없다고 입증한 것도 아니다.",
+          "choices": [
+            "accordingly · 따라서 — 앞 판단의 자연스러운 결과가 아니다",
+            "likewise · 마찬가지로 — 동일 주장의 반복이 아니다",
+            "subsequently · 그 뒤에 — 순서만으로 역접을 살릴 수 없다",
+            "nevertheless · 그럼에도 불구하고 — 입증 실패라면 단정적 광고를 삼갈 것으로 기대한다."
+          ]
+        }
+      },
+      {
+        "number": 109,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 6 · 자체 제작",
+        "text": {
+          "before": "The signal was ",
+          "focus": "intermittent",
+          "after": ": a few seconds of clear speech would be followed by silence, then by another burst of speech.",
+          "options": [
+            "continuous",
+            "inaudible",
+            "sporadic",
+            "permanent"
+          ]
+        },
+        "guide": {
+          "word": "intermittent → sporadic · 간헐적인",
+          "ko": "신호가 간헐적이었다. 몇 초간 말소리가 또렷이 들리다가 끊기고 다시 들리곤 했다.",
+          "why": "근거: then by another burst — 침묵 뒤에 다시 소리가 난다. 신호의 세기가 아니라 발생과 중단이 번갈아 나타나는 양상이다.",
+          "choices": [
+            "continuous · 끊김 없는 — 침묵 구간이 있다",
+            "inaudible · 들리지 않는 — 또렷이 들릴 때가 있다",
+            "sporadic · 간헐적인 — 침묵 뒤에 다시 소리가 난다.",
+            "permanent · 영구적인 — 존속 기간을 말하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 110,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 7 · 자체 제작",
+        "text": {
+          "before": "The proposal won the panel’s ",
+          "focus": "approbation",
+          "after": ", as its members rose to applaud it, but the treasurer still refused to release the funds.",
+          "options": [
+            "approval",
+            "rebuke",
+            "funding",
+            "indifference"
+          ]
+        },
+        "guide": {
+          "word": "approbation → approval · 찬성이나 호평",
+          "ko": "위원들이 기립 박수를 보낼 만큼 제안은 호평을 받았지만 회계 담당자는 여전히 자금 집행을 거부했다.",
+          "why": "근거: rose to applaud — 평가 주체는 위원들이다. 뒤에 나온 회계 담당자의 거절을 위원들의 반응에 덮어씌우지 않는다.",
+          "choices": [
+            "approval · 찬성이나 호평 — 평가 주체는 위원들이다.",
+            "rebuke · 질책 — 박수와 반대다",
+            "funding · 자금 지원 — 실제로는 돈을 집행하지 않았다",
+            "indifference · 무관심 — 적극적으로 반응했다"
+          ]
+        }
+      },
+      {
+        "number": 111,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 8 · 자체 제작",
+        "text": {
+          "before": "The model has a ",
+          "focus": "propensity",
+          "after": " to overestimate demand in small towns, although in two of the fifty towns it predicted too little.",
+          "options": [
+            "duty",
+            "tendency",
+            "refusal",
+            "guarantee"
+          ]
+        },
+        "guide": {
+          "word": "propensity → tendency · 경향",
+          "ko": "모형은 소도시의 수요를 과대평가하는 경향이 있지만, 50곳 중 두 곳에서는 너무 낮게 예측했다.",
+          "why": "근거: although in two — 예외가 있어도 전반적인 경향은 성립한다. 늘 그렇게 될 수밖에 없다는 필연과 구분한다.",
+          "choices": [
+            "duty · 의무 — 모형의 의무가 아니다",
+            "tendency · 경향 — 예외가 있어도 전반적인 경향은 성립한다.",
+            "refusal · 거부 — 행동하지 않겠다는 뜻이다",
+            "guarantee · 보장 — 반대 사례 두 곳이 있다"
+          ]
+        }
       }
     ]
   },
@@ -11083,6 +11347,305 @@
             "changed the subject · 화제를 바꿨다 — 주제 전환이 아님",
             "gave away the secret · 비밀을 누설했다 — 깜짝 파티라는 비밀이 의도치 않게 드러났다.",
             "called off the party · 파티를 취소했다 — 취소 여부는 알 수 없음"
+          ]
+        }
+      },
+      {
+        "number": 49,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "The governor was ",
+          "focus": "noncommittal",
+          "after": " about the bill, praising its aims but declining to say whether she would sign it.",
+          "options": [
+            "adamant",
+            "vociferous",
+            "evasive",
+            "partisan"
+          ]
+        },
+        "guide": {
+          "word": "noncommittal → evasive · 확답을 피하는",
+          "ko": "주지사는 법안의 취지는 칭찬했지만 서명할지는 밝히지 않아 입장이 분명하지 않았다.",
+          "why": "근거: declining to say — 칭찬한 대상은 취지다. 실제로 서명하겠다고 약속한 것은 아니다.",
+          "choices": [
+            "adamant · 요지부동인 — 입장을 정해 고수해야 한다",
+            "vociferous · 목청을 높이는 — 발언의 크기가 아니다",
+            "evasive · 확답을 피하는 — 칭찬한 대상은 취지다.",
+            "partisan · 편파적인 — 특정 진영 편을 들지 않았다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "What began as a toast turned into a ",
+          "focus": "tirade",
+          "after": " against the trustees, whom the speaker called thieves and cowards for ten solid minutes.",
+          "options": [
+            "diatribe",
+            "panegyric",
+            "truce",
+            "recantation"
+          ]
+        },
+        "guide": {
+          "word": "tirade → diatribe · 장황하고 신랄한 비난",
+          "ko": "축사로 시작한 말은 이사들을 도둑이자 겁쟁이라며 10분 내내 몰아세우는 독설로 변했다.",
+          "why": "근거: thieves and cowards — 비난의 강도에 ten solid minutes라는 지속 시간까지 합쳐야 한다. 첫 단어 toast에 끌리지 말자.",
+          "choices": [
+            "diatribe · 장황하고 신랄한 비난 — 비난의 강도에 ten solid minutes라는 지속 시간까지 합쳐야 한다.",
+            "panegyric · 찬사 — 축사의 처음에만 어울린다",
+            "truce · 휴전 — 말싸움을 멈춘 것이 아니다",
+            "recantation · 발언 철회 — 기존 주장을 거둔 것이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 3 · 자체 제작",
+        "text": {
+          "before": "Whether the witness was popular is hardly ",
+          "focus": "germane",
+          "after": " to the question of whether she could see the door from her seat.",
+          "options": [
+            "hostile",
+            "incidental",
+            "detrimental",
+            "pertinent"
+          ]
+        },
+        "guide": {
+          "word": "germane → pertinent · 관련 있는",
+          "ko": "증인의 인기는 그 자리에서 문을 볼 수 있었는지와 거의 관련이 없다.",
+          "why": "근거: hardly — 인기와 시야의 관련성을 hardly가 부정한다. 밑줄 자체는 긍정형이므로 부정까지 선지에 옮기면 방향이 뒤집힌다.",
+          "choices": [
+            "hostile · 적대적인 — 증인의 태도가 아니다",
+            "incidental · 부수적인 — hardly와 만나 중요하다는 쪽으로 기운다",
+            "detrimental · 해로운 — 피해를 주었다는 말이 아니다",
+            "pertinent · 관련 있는 — 인기와 시야의 관련성을 hardly가 부정한다."
+          ]
+        }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 4 · 자체 제작",
+        "text": {
+          "before": "The critic was unusually ",
+          "focus": "effusive",
+          "after": " in her praise, exhausting a page of superlatives before she even mentioned the plot.",
+          "options": [
+            "guarded",
+            "taciturn",
+            "caustic",
+            "gushing"
+          ]
+        },
+        "guide": {
+          "word": "effusive → gushing · 감탄을 쏟아내는",
+          "ko": "평론가는 줄거리를 말하기도 전에 최상급 표현으로 한 쪽을 채울 정도로 이례적으로 찬사를 쏟아냈다.",
+          "why": "근거: a page of superlatives — 호평이라는 방향은 praise가 준다. 그 호평을 얼마나 거리낌 없이 드러냈는지가 밑줄의 몫이다.",
+          "choices": [
+            "guarded · 조심스러운 — 표현을 자제한 쪽이다",
+            "taciturn · 말수가 적은 — 한 쪽 가득한 찬사와 맞지 않는다",
+            "caustic · 신랄한 — 공격적 비평에 맞는다",
+            "gushing · 감탄을 쏟아내는 — 호평이라는 방향은 praise가 준다."
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 5 · 자체 제작",
+        "text": {
+          "before": "The ledger helps ",
+          "focus": "substantiate",
+          "after": " the allegation: every payment named by the whistleblower appears in it, down to the cent.",
+          "options": [
+            "retract",
+            "corroborate",
+            "circulate",
+            "discredit"
+          ]
+        },
+        "guide": {
+          "word": "substantiate → corroborate · 증거로 뒷받침하다",
+          "ko": "내부 고발자가 지목한 지급 건이 장부에 한 푼까지 일치해, 장부는 의혹을 뒷받침한다.",
+          "why": "근거: down to the cent — 진술과 별개의 기록이 금액까지 맞는다. 주장을 되풀이하는 것과 증거를 보태는 것을 구분한다.",
+          "choices": [
+            "retract · 철회하다 — 고발을 거두는 방향이다",
+            "corroborate · 증거로 뒷받침하다 — 진술과 별개의 기록이 금액까지 맞는다.",
+            "circulate · 유포하다 — 퍼뜨리는 범위가 논점이 아니다",
+            "discredit · 신빙성을 떨어뜨리다 — 독립된 기록이 일치한다"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 6 · 자체 제작",
+        "text": {
+          "before": "The ordinarily ",
+          "focus": "loquacious",
+          "after": " guide, who could talk for hours about a single vase, fell silent at the entrance to the tomb.",
+          "options": [
+            "voluble",
+            "reticent",
+            "austere",
+            "credulous"
+          ]
+        },
+        "guide": {
+          "word": "loquacious → voluble · 말이 술술 나오는",
+          "ko": "평소 꽃병 하나로도 몇 시간씩 이야기하던 수다스러운 안내인이 무덤 입구에서 입을 다물었다.",
+          "why": "근거: ordinarily — 평소의 성향과 그날의 반응이 대조된다. 관계절은 평소를 설명하므로 마지막 silent의 반대쪽을 고른다.",
+          "choices": [
+            "voluble · 말이 술술 나오는 — 평소의 성향과 그날의 반응이 대조된다.",
+            "reticent · 말을 아끼는 — 무덤 앞의 일시적 반응이다",
+            "austere · 엄격한 — 규율에 관한 말이 아니다",
+            "credulous · 잘 믿는 — 판단의 신중함과 무관하다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "중앙대 2027 예상 · 어휘 7 · 자체 제작",
+        "text": {
+          "before": "Their divorce was surprisingly ",
+          "focus": "amicable",
+          "after": ". They still dine together, though neither wants to remarry the other.",
+          "options": [
+            "acrimonious",
+            "cordial",
+            "protracted",
+            "clandestine"
+          ]
+        },
+        "guide": {
+          "word": "amicable → cordial · 우호적인",
+          "ko": "두 사람은 놀랄 만큼 원만하게 이혼했다. 다시 결혼할 생각은 없지만 여전히 함께 식사한다.",
+          "why": "근거: still dine together — 끝난 것은 혼인이다. 이혼 과정과 이후 관계가 적대적이라는 뜻은 아니다.",
+          "choices": [
+            "acrimonious · 앙심이 가득한 — 함께 식사하는 관계와 반대다",
+            "cordial · 우호적인 — 끝난 것은 혼인이다.",
+            "protracted · 오래 끌린 — 기간이 아니라 분위기를 묻는다",
+            "clandestine · 은밀한 — 공개 여부를 말하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "conversation": true,
+        "origin": "중앙대 2027 예상 · 생활영어 8 · 자체 제작",
+        "text": {
+          "before": "A: Could the shop turn a profit this month? B: A profit? We’re barely managing to ",
+          "focus": "keep our heads above water",
+          "after": ".",
+          "options": [
+            "raise our prices",
+            "expand our business",
+            "stay afloat financially",
+            "lend customers money"
+          ]
+        },
+        "guide": {
+          "word": "keep our heads above water → stay afloat financially · 재정적으로 버티다",
+          "ko": "A: 이번 달엔 가게가 이익을 낼 수 있을까? B: 이익이라고? 겨우 버티고 있는걸.",
+          "why": "근거: barely managing — 물 위로 머리만 내놓듯 파산하지 않을 정도로 버틴다. A의 profit을 B의 성과로 착각하지 말자.",
+          "choices": [
+            "raise our prices · 가격을 올리다 — 가격 정책은 모른다",
+            "expand our business · 사업을 확장하다 — 규모 확대가 아니다",
+            "stay afloat financially · 재정적으로 버티다 — 물 위로 머리만 내놓듯 파산하지 않을 정도로 버틴다.",
+            "lend customers money · 고객에게 돈을 빌려주다 — 대출 이야기가 아니다"
+          ]
+        }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "conversation": true,
+        "origin": "중앙대 2027 예상 · 생활영어 9 · 자체 제작",
+        "text": {
+          "before": "A: Is Lee backing our proposal or theirs? B: Neither. He’s still ",
+          "focus": "sitting on the fence",
+          "after": " until he sees the poll results.",
+          "options": [
+            "avoiding taking sides",
+            "rejecting both for good",
+            "backing both camps",
+            "switching his allegiance"
+          ]
+        },
+        "guide": {
+          "word": "sitting on the fence → avoiding taking sides · 편들기를 미루는",
+          "ko": "A: 리는 우리 안을 지지해, 저쪽 안을 지지해? B: 둘 다 아니야. 여론조사 결과가 나올 때까지 결정을 유보하고 있어.",
+          "why": "근거: until he sees the poll results — 양쪽 사이의 울타리 위에 머문다는 비유다. 지금 선택을 미룬 것이지 두 안을 영구히 거절한 것이 아니다.",
+          "choices": [
+            "avoiding taking sides · 편들기를 미루는 — 양쪽 사이의 울타리 위에 머문다는 비유다.",
+            "rejecting both for good · 양쪽을 영영 거부하는 — 유보 기한이 있다",
+            "backing both camps · 양쪽을 지지하는 — Neither와 모순된다",
+            "switching his allegiance · 지지 대상을 바꾸는 — 기존 지지처도 새 지지처도 없다"
           ]
         }
       }
@@ -14719,6 +15282,336 @@
             "weariness · 피로감 — 가벼운 동작에도 힘이 든다.",
             "vigor · 활력 — 기력이 넘치는 반대 상태",
             "irritation · 짜증 — 불쾌감의 근거가 없음"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "His manners, which the capital’s arbiters of etiquette found ",
+          "focus": "uncouth",
+          "after": ", included interrupting his hosts and spitting on the carpet.",
+          "options": [
+            "deferential",
+            "boorish",
+            "fastidious",
+            "furtive"
+          ]
+        },
+        "guide": {
+          "word": "uncouth → boorish · 무례한",
+          "ko": "그는 집주인의 말을 끊고 양탄자에 침을 뱉었다. 수도의 예절 전문가들은 그런 행동을 무례하다고 여겼다.",
+          "why": "근거: interrupting his hosts — which는 manners를 받는다. 무례하다고 평가받는 쪽은 예절 전문가가 아니라 그의 행동이다.",
+          "choices": [
+            "deferential · 공손한 — 상대에게 예를 갖추지 않았다",
+            "boorish · 무례한 — which는 manners를 받는다.",
+            "fastidious · 까다로운 — 평가자의 눈높이가 아니다",
+            "furtive · 남몰래 하는 — 은폐를 말하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "Having failed to persuade the council to reconsider, the merchants finally agreed to ",
+          "focus": "acquiesce in",
+          "after": " the ruling, though they still thought it unjust.",
+          "options": [
+            "rejoice at",
+            "intervene in",
+            "protest against",
+            "submit to"
+          ]
+        },
+        "guide": {
+          "word": "acquiesce in → submit to · 따르다",
+          "ko": "상인들은 의회에 재고를 요청했으나 실패하자, 여전히 부당하다고 생각하면서도 결국 판정을 받아들이기로 했다.",
+          "why": "근거: still thought it unjust — 판정에 따르는 행동과 옳다고 믿는 태도를 구분한다. acquiesce in은 반대를 거두고 마지못해 수용하는 쪽이다.",
+          "choices": [
+            "rejoice at · 기뻐하다 — 수용이 곧 기쁨은 아니다",
+            "intervene in · 개입하다 — 판정에 개입하려던 시도는 끝났다",
+            "protest against · 반대하다 — 기존 반대를 고집하지 않았다",
+            "submit to · 따르다 — 판정에 따르는 행동과 옳다고 믿는 태도를 구분한다."
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 3 · 자체 제작",
+        "text": {
+          "before": "Asked whether the archive would open, the curator gave an ",
+          "focus": "equivocal",
+          "after": " reply that both sides later quoted as support for opposite predictions.",
+          "options": [
+            "ambiguous",
+            "categorical",
+            "inaudible",
+            "fraudulent"
+          ]
+        },
+        "guide": {
+          "word": "equivocal → ambiguous · 둘 이상으로 해석되는",
+          "ko": "기록 보관소의 개방 여부를 묻자 관장은 양쪽이 서로 반대되는 예측의 근거로 인용할 만큼 모호하게 답했다.",
+          "why": "근거: opposite predictions — 같은 답변이 양쪽 해석을 모두 허용한다. 어느 편이 옳은지나 발언이 거짓인지까지는 결정되지 않는다.",
+          "choices": [
+            "ambiguous · 둘 이상으로 해석되는 — 같은 답변이 양쪽 해석을 모두 허용한다.",
+            "categorical · 단정적인 — 양쪽 해석을 열어 둔 것과 반대다",
+            "inaudible · 들리지 않는 — 발언을 인용했다",
+            "fraudulent · 사기성의 — 의도적인 속임은 입증되지 않았다"
+          ]
+        }
+      },
+      {
+        "number": 57,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 4 · 자체 제작",
+        "text": {
+          "before": "To regain his seat, the dissident was required to ",
+          "focus": "abjure",
+          "after": " publicly the very doctrine he had once defended at great personal cost.",
+          "options": [
+            "disseminate",
+            "espouse",
+            "renounce",
+            "elucidate"
+          ]
+        },
+        "guide": {
+          "word": "abjure → renounce · 공식적으로 포기하다",
+          "ko": "그 반체제 인사는 자리를 되찾기 위해 과거 큰 희생을 감수하며 지켰던 바로 그 교리를 공개적으로 버려야 했다.",
+          "why": "근거: once defended — 과거에 신봉하던 교리를 이제 공식적으로 포기하라는 조건이다. 실제로 포기했다는 결론까지는 낼 수 없다.",
+          "choices": [
+            "disseminate · 퍼뜨리다 — 신념을 전파하는 것이 아니다",
+            "espouse · 지지하다 — 과거 태도 쪽이다",
+            "renounce · 공식적으로 포기하다 — 과거에 신봉하던 교리를 이제 공식적으로 포기하라는 조건이다.",
+            "elucidate · 명확히 설명하다 — 교리를 풀이하는 일이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 58,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 5 · 자체 제작",
+        "text": {
+          "before": "A ",
+          "focus": "disinterested",
+          "after": " appraiser may be intensely interested in the painting; what matters is that she gains nothing from a higher valuation.",
+          "options": [
+            "apathetic",
+            "mercenary",
+            "impartial",
+            "inexperienced"
+          ]
+        },
+        "guide": {
+          "word": "disinterested → impartial · 공정한",
+          "ko": "공정한 감정인도 그림에 지대한 관심을 가질 수 있다. 중요한 것은 감정가가 올라도 본인에게 돌아갈 이익이 없다는 사실이다.",
+          "why": "근거: gains nothing — 첫째 interest는 사적 이해관계, 둘째는 호기심이다. 돈과 무관한 평가자라는 뜻이지 작품에 관심이 없다는 뜻이 아니다.",
+          "choices": [
+            "apathetic · 무관심한 — 관심이 매우 클 수도 있다",
+            "mercenary · 금전적 이익을 좇는 — 이익에서 자유롭다는 조건과 반대다",
+            "impartial · 공정한 — 첫째 interest는 사적 이해관계, 둘째는 호기심이다.",
+            "inexperienced · 경험 없는 — 경력은 기준이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 59,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 6 · 자체 제작",
+        "text": {
+          "before": "The minister’s public denial of any contact was undermined by photographs of a ",
+          "focus": "clandestine",
+          "after": " meeting held under assumed names.",
+          "options": [
+            "covert",
+            "ceremonial",
+            "fortuitous",
+            "overt"
+          ]
+        },
+        "guide": {
+          "word": "clandestine → covert · 은밀한",
+          "ko": "아무 접촉도 없었다는 장관의 공개 부인은 가명을 쓰고 은밀히 만난 사진 때문에 설득력을 잃었다.",
+          "why": "근거: under assumed names — 가명은 신분을 감추는 수단이다. 공개적이었던 것은 부인 발언이지 회동이 아니다.",
+          "choices": [
+            "covert · 은밀한 — 가명은 신분을 감추는 수단이다.",
+            "ceremonial · 의례적인 — 의전 성격이 아니다",
+            "fortuitous · 우연한 — 우연과 은폐는 다르다",
+            "overt · 공개적인 — 가명을 쓴 이유와 반대다"
+          ]
+        }
+      },
+      {
+        "number": 60,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 7 · 자체 제작",
+        "text": {
+          "before": "The engineer initially discarded the ",
+          "focus": "aberrant",
+          "after": " reading: it was the only one of several thousand to fall outside the usual range.",
+          "options": [
+            "representative",
+            "erroneous",
+            "routine",
+            "anomalous"
+          ]
+        },
+        "guide": {
+          "word": "aberrant → anomalous · 이례적인",
+          "ko": "기술자는 처음에 이례적인 측정값을 제외했다. 수천 개 가운데 유일하게 통상 범위를 벗어난 값이었다.",
+          "why": "근거: outside the usual range — 평소 기준에서 벗어난 값이라는 뜻이다. 튀는 값이라고 해서 측정 오류로 확정할 수는 없다.",
+          "choices": [
+            "representative · 대표적인 — 유일한 예외다",
+            "erroneous · 틀린 — 범위 이탈만으로 오류가 되지 않는다",
+            "routine · 통상적인 — 평소 범위 밖이다",
+            "anomalous · 이례적인 — 평소 기준에서 벗어난 값이라는 뜻이다."
+          ]
+        }
+      },
+      {
+        "number": 61,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 8 · 자체 제작",
+        "text": {
+          "before": "A reusable digital certificate would ",
+          "focus": "obviate",
+          "after": " the need to submit a fresh copy of the same document with every application.",
+          "options": [
+            "intensify",
+            "eliminate",
+            "explain",
+            "underscore"
+          ]
+        },
+        "guide": {
+          "word": "obviate → eliminate · 없애다",
+          "ko": "재사용할 수 있는 전자 증명서가 있다면 신청할 때마다 같은 서류를 새로 제출할 필요가 없어진다.",
+          "why": "근거: a fresh copy — 재사용이 없애는 것은 매번 새 사본을 낼 필요다. 최초 증명이나 신청 자체까지 면제된다는 말은 아니다.",
+          "choices": [
+            "intensify · 강화하다 — 필요가 줄어드는 방향이다",
+            "eliminate · 없애다 — 재사용이 없애는 것은 매번 새 사본을 낼 필요다.",
+            "explain · 설명하다 — 사유를 밝히는 것이 아니다",
+            "underscore · 강조하다 — 필요성을 부각하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 62,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 9 · 자체 제작",
+        "text": {
+          "before": "Even a polite request for clarification elicited a ",
+          "focus": "truculent",
+          "after": " response from the spokesman, who challenged the reporter to a fight.",
+          "options": [
+            "conciliatory",
+            "deferential",
+            "contrite",
+            "belligerent"
+          ]
+        },
+        "guide": {
+          "word": "truculent → belligerent · 호전적인",
+          "ko": "정중하게 설명을 부탁했을 뿐인데도 대변인은 기자에게 싸움을 걸 정도로 공격적인 반응을 보였다.",
+          "why": "근거: challenged the reporter to a fight — 요청한 기자와 응답한 대변인을 나눈다. polite는 요청을, 싸움을 거는 행동은 응답을 수식한다.",
+          "choices": [
+            "conciliatory · 달래는 — 갈등을 누그러뜨리지 않았다",
+            "deferential · 공손한 — 요청자의 태도다",
+            "contrite · 뉘우치는 — 사과와 반성이 없다",
+            "belligerent · 호전적인 — 요청한 기자와 응답한 대변인을 나눈다."
+          ]
+        }
+      },
+      {
+        "number": 63,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 10 · 자체 제작",
+        "text": {
+          "before": "The agency published every page of the formula, yet the allocation process remained ",
+          "focus": "opaque",
+          "after": " even to economists who had studied it for months.",
+          "options": [
+            "confidential",
+            "inscrutable",
+            "transparent",
+            "predictable"
+          ]
+        },
+        "guide": {
+          "word": "opaque → inscrutable · 이해하기 힘든",
+          "ko": "기관이 산식 전부를 공개했는데도 몇 달간 연구한 경제학자들에게조차 배분 과정은 여전히 이해하기 어려웠다.",
+          "why": "근거: yet the allocation process — 공개 여부와 이해 가능성은 다르다. 문서는 공개됐으므로 비밀이라는 뜻이 아니라 설명이 잘 통하지 않는다는 뜻이다.",
+          "choices": [
+            "confidential · 기밀인 — 이미 전부 공개됐다",
+            "inscrutable · 이해하기 힘든 — 공개 여부와 이해 가능성은 다르다.",
+            "transparent · 명료한 — yet 뒤의 반전이 없어진다",
+            "predictable · 예측 가능한 — 예측 성공에 대한 말이 아니다"
           ]
         }
       }
