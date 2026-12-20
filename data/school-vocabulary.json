@@ -1158,6 +1158,198 @@
             "cooperated · 협력했다 — 철거에 항의하는 관계다"
           ]
         }
+      },
+      {
+        "number": 37,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 28번 지문",
+        "text": {
+          "before": "A central ",
+          "focus": "tenet",
+          "after": " of the cooperative is that every member has an equal vote.",
+          "options": [
+            "exception",
+            "principle",
+            "prediction",
+            "penalty"
+          ]
+        },
+        "guide": {
+          "word": "tenet → principle · 원칙·신조",
+          "ko": "그 협동조합의 핵심 원칙은 모든 조합원이 동등한 투표권을 가진다는 것이다.",
+          "why": "근거: every member has an equal vote — 조직이 기본적으로 받아들이고 따르는 믿음이나 원칙을 뜻한다.",
+          "choices": [
+            "exception · 예외 — 원칙에서 벗어나는 개별 경우다",
+            "principle · 원칙·신조 — 조직이 기본적으로 받아들이고 따르는 믿음이나 원칙을 뜻한다.",
+            "prediction · 예측 — 미래에 일어날 일을 내다본 말이다",
+            "penalty · 처벌 — 규칙 위반의 결과다"
+          ]
+        }
+      },
+      {
+        "number": 38,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The citizens’ panel adopted a ",
+          "focus": "deliberative",
+          "after": " process, weighing each proposal before reaching a decision.",
+          "options": [
+            "reflective",
+            "impulsive",
+            "ceremonial",
+            "retrospective"
+          ]
+        },
+        "guide": {
+          "word": "deliberative → reflective · 숙고를 거치는",
+          "ko": "시민 패널은 결정을 내리기 전에 각 제안을 검토하는 숙고 과정을 채택했다.",
+          "why": "근거: weighing each proposal — 즉각 결정하지 않고 여러 근거와 선택지를 생각해 판단하는 과정이다.",
+          "choices": [
+            "reflective · 숙고를 거치는 — 즉각 결정하지 않고 여러 근거와 선택지를 생각해 판단하는 과정이다.",
+            "impulsive · 충동적인 — 숙고 없이 즉시 행동한다",
+            "ceremonial · 의식상의 — 판단 전에 검토한다는 뜻과 다르다",
+            "retrospective · 회고적인 — 과거를 돌아보는 것이 핵심이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 39,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 29번 지문",
+        "text": {
+          "before": "The journalist refused to publish ",
+          "focus": "unsubstantiated",
+          "after": " allegations for which no evidence could be found.",
+          "options": [
+            "undisputed",
+            "verified",
+            "confidential",
+            "unsupported"
+          ]
+        },
+        "guide": {
+          "word": "unsubstantiated → unsupported · 근거가 없는",
+          "ko": "기자는 아무 증거도 찾지 못한 근거 없는 의혹을 보도하기를 거부했다.",
+          "why": "근거: no evidence could be found — 사실을 뒷받침할 충분한 근거가 없다는 뜻이며 거짓으로 확정됐다는 뜻은 아니다.",
+          "choices": [
+            "undisputed · 논란이 없는 — 논쟁 여부와 증거 여부는 별개다",
+            "verified · 검증된 — 근거가 확인되었다는 반대 의미다",
+            "confidential · 기밀의 — 공개 범위에 관한 말이다",
+            "unsupported · 근거가 없는 — 사실을 뒷받침할 충분한 근거가 없다는 뜻이며 거짓으로 확정됐다는 뜻은 아니다."
+          ]
+        }
+      },
+      {
+        "number": 40,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 30번 지문",
+        "text": {
+          "before": "After months of practice, the students had ",
+          "focus": "internalized",
+          "after": " the safety rules and followed them without reminders.",
+          "options": [
+            "rejected",
+            "published",
+            "absorbed",
+            "revised"
+          ]
+        },
+        "guide": {
+          "word": "internalized → absorbed · 내면화했다",
+          "ko": "수개월의 연습 뒤 학생들은 안전 규칙을 내면화하여 상기시키지 않아도 따랐다.",
+          "why": "근거: without reminders — 외부의 규칙이나 가치가 자기 사고와 행동에 자리 잡도록 받아들였다는 뜻이다.",
+          "choices": [
+            "rejected · 거부했다 — 행동에 규칙을 적용하는 것과 반대다",
+            "published · 공표했다 — 외부에 알리는 것이 내면화와 다르다",
+            "absorbed · 내면화했다 — 외부의 규칙이나 가치가 자기 사고와 행동에 자리 잡도록 받아들였다는 뜻이다.",
+            "revised · 개정했다 — 규칙 내용을 바꾼다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 41,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "She remained composed even when her opponent deliberately insulted her in an act of ",
+          "focus": "provocation",
+          "after": ".",
+          "options": [
+            "conciliation",
+            "taunting",
+            "consolation",
+            "verification"
+          ]
+        },
+        "guide": {
+          "word": "provocation → taunting · 도발·조롱",
+          "ko": "상대가 도발하려고 일부러 그녀를 모욕했을 때에도 그녀는 침착했다.",
+          "why": "근거: deliberately insulted — 특정 반응, 특히 분노를 일으키려는 말이나 행동이다. 실제로 반응했는지는 별개다.",
+          "choices": [
+            "conciliation · 회유·화해 — 갈등을 완화하는 행위다",
+            "taunting · 도발·조롱 — 특정 반응, 특히 분노를 일으키려는 말이나 행동이다. 실제로 반응했는지는 별개다.",
+            "consolation · 위로 — 괴로운 감정을 덜어준다",
+            "verification · 검증 — 사실을 확인한다"
+          ]
+        }
+      },
+      {
+        "number": 42,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "The researcher distinguished ",
+          "focus": "innate",
+          "after": " responses present from birth from learned behaviors.",
+          "options": [
+            "inborn",
+            "acquired",
+            "temporary",
+            "voluntary"
+          ]
+        },
+        "guide": {
+          "word": "innate → inborn · 선천적인",
+          "ko": "연구자는 태어날 때부터 있는 선천적 반응과 학습된 행동을 구분했다.",
+          "why": "근거: present from birth — 학습 경험으로 새로 습득한 것이 아니라 태어날 때부터 갖춘 특성을 뜻한다.",
+          "choices": [
+            "inborn · 선천적인 — 학습 경험으로 새로 습득한 것이 아니라 태어날 때부터 갖춘 특성을 뜻한다.",
+            "acquired · 후천적으로 얻은 — 출생 후 획득했다는 반대 의미다",
+            "temporary · 일시적인 — 지속 기간은 선천 여부와 별개다",
+            "voluntary · 자발적인 — 자기 의지의 여부를 뜻한다"
+          ]
+        }
       }
     ]
   },
@@ -2638,6 +2830,326 @@
             "opaque · 불투명한 — 빛의 통과 여부와 물의 투과는 다르다",
             "porous · 투과성 있는 — 물질이 통과할 수 있는 물리적 성질이다.",
             "brittle · 부서지기 쉬운 — 파손 성질이 아니라 투과 성질이다"
+          ]
+        }
+      },
+      {
+        "number": 47,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 30번 지문",
+        "text": {
+          "before": "The engineers had to ",
+          "focus": "wrestle with",
+          "after": " a difficult design problem for weeks before they found a solution.",
+          "options": [
+            "dismiss",
+            "benefit from",
+            "account for",
+            "struggle with"
+          ]
+        },
+        "guide": {
+          "word": "wrestle with → struggle with · ~와 씨름하다",
+          "ko": "기술자들은 해법을 찾기까지 수주 동안 어려운 설계 문제와 씨름해야 했다.",
+          "why": "근거: for weeks before they found a solution — 문제를 해결하려 애쓰는 과정을 뜻하며 해결 결과까지 자체적으로 보장하지 않는다.",
+          "choices": [
+            "dismiss · 일축하다 — 문제를 무시하는 행동이다",
+            "benefit from · ~에서 이익을 얻다 — 고투한다는 뜻이 아니다",
+            "account for · ~을 설명하다 — 설명이나 비율의 뜻이다",
+            "struggle with · ~와 씨름하다 — 문제를 해결하려 애쓰는 과정을 뜻하며 해결 결과까지 자체적으로 보장하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 48,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "The ambitious reform initiative was effectively ",
+          "focus": "stillborn",
+          "after": "; it collapsed before any of its measures could take effect.",
+          "options": [
+            "fruitful",
+            "controversial",
+            "abortive",
+            "provisional"
+          ]
+        },
+        "guide": {
+          "word": "stillborn → abortive · 시작부터 실패한",
+          "ko": "야심 찬 개혁 계획은 사실상 시작도 제대로 하기 전에 실패했다. 조치가 시행되기도 전에 무너졌다.",
+          "why": "근거: before any of its measures could take effect — 비유적으로 계획이나 시도가 실현되기 전에 실패함을 나타낸다.",
+          "choices": [
+            "fruitful · 결실 있는 — 성과를 거둔다는 반대 의미다",
+            "controversial · 논쟁적인 — 실현 여부를 뜻하지 않는다",
+            "abortive · 시작부터 실패한 — 비유적으로 계획이나 시도가 실현되기 전에 실패함을 나타낸다.",
+            "provisional · 잠정적인 — 임시라는 말이지 실패는 아니다"
+          ]
+        }
+      },
+      {
+        "number": 49,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "Of the hundreds of applications, three were ",
+          "focus": "singled out",
+          "after": " for special recognition.",
+          "options": [
+            "excluded",
+            "selected",
+            "combined",
+            "duplicated"
+          ]
+        },
+        "guide": {
+          "word": "singled out → selected · 특별히 골라낸",
+          "ko": "수백 건의 지원서 중 세 건이 특별 표창 대상으로 뽑혔다.",
+          "why": "근거: three — 여럿 가운데 특정 대상에만 초점을 맞추어 선택하는 뜻이다.",
+          "choices": [
+            "excluded · 제외된 — 여기서는 표창 대상으로 포함한다",
+            "selected · 특별히 골라낸 — 여럿 가운데 특정 대상에만 초점을 맞추어 선택하는 뜻이다.",
+            "combined · 합쳐진 — 구분하여 고르는 것과 다르다",
+            "duplicated · 복제된 — 동일한 것을 다시 만드는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 32번 지문",
+        "text": {
+          "before": "The technician ",
+          "focus": "cautioned against",
+          "after": " restarting the machine while its casing remained open.",
+          "options": [
+            "warned against",
+            "advocated",
+            "permitted",
+            "anticipated"
+          ]
+        },
+        "guide": {
+          "word": "cautioned against → warned against · ~하지 말라고 경고했다",
+          "ko": "기술자는 기계 외장이 열린 채로 기계를 재시작하지 말라고 경고했다.",
+          "why": "근거: while its casing remained open — 어떤 행위를 삼가도록 위험이나 부정적 결과를 경고하는 뜻이다.",
+          "choices": [
+            "warned against · ~하지 말라고 경고했다 — 어떤 행위를 삼가도록 위험이나 부정적 결과를 경고하는 뜻이다.",
+            "advocated · 옹호했다 — 행동을 지지하는 반대 의미다",
+            "permitted · 허용했다 — 행동을 해도 된다는 뜻이다",
+            "anticipated · 예상했다 — 행동을 미리 예상하는 것과 다르다"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 34번 지문",
+        "text": {
+          "before": "The program promoted ",
+          "focus": "self-reliance",
+          "after": " by teaching students to solve problems without constant assistance.",
+          "options": [
+            "dependency",
+            "obedience",
+            "conformity",
+            "independence"
+          ]
+        },
+        "guide": {
+          "word": "self-reliance → independence · 자립",
+          "ko": "그 프로그램은 학생들에게 계속적인 도움 없이 문제를 해결하도록 가르쳐 자립을 장려했다.",
+          "why": "근거: without constant assistance — 자신의 판단이나 능력에 의지하는 특성이다. 모든 협력의 거부를 뜻하지 않는다.",
+          "choices": [
+            "dependency · 의존 — 다른 사람에게 기대는 반대 의미다",
+            "obedience · 복종 — 명령에 따르는 특성이다",
+            "conformity · 순응 — 사회적 규범에 맞추는 뜻이다",
+            "independence · 자립 — 자신의 판단이나 능력에 의지하는 특성이다. 모든 협력의 거부를 뜻하지 않는다."
+          ]
+        }
+      },
+      {
+        "number": 52,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 34번 지문",
+        "text": {
+          "before": "Although the change appeared serious, its long-term effects were ",
+          "focus": "benign",
+          "after": " and caused no harm.",
+          "options": [
+            "detrimental",
+            "lucrative",
+            "harmless",
+            "inevitable"
+          ]
+        },
+        "guide": {
+          "word": "benign → harmless · 해롭지 않은",
+          "ko": "변화가 심각해 보였지만 장기적인 영향은 해롭지 않았고 피해를 끼치지 않았다.",
+          "why": "근거: caused no harm — 다른 대상에게 해를 가하지 않는 상태를 나타낸다. 반드시 적극적인 혜택을 주어야 하는 것은 아니다.",
+          "choices": [
+            "detrimental · 해로운 — 피해가 없다는 내용과 반대다",
+            "lucrative · 수익성 있는 — 경제적 이익과 무해함은 별개다",
+            "harmless · 해롭지 않은 — 다른 대상에게 해를 가하지 않는 상태를 나타낸다. 반드시 적극적인 혜택을 주어야 하는 것은 아니다.",
+            "inevitable · 불가피한 — 발생 여부의 필연성이다"
+          ]
+        }
+      },
+      {
+        "number": 53,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 35번 지문",
+        "text": {
+          "before": "Public education helped reduce the ",
+          "focus": "stigma",
+          "after": " attached to admitting that one needed help.",
+          "options": [
+            "prestige",
+            "social disgrace",
+            "privilege",
+            "privacy"
+          ]
+        },
+        "guide": {
+          "word": "stigma → social disgrace · 사회적 오명",
+          "ko": "공공 교육은 도움이 필요하다고 인정하는 데 따르던 사회적 오명을 줄이는 데 기여했다.",
+          "why": "근거: attached to admitting — 사회가 어떤 사람이나 행동에 부여하는 부정적인 평판이나 수치다.",
+          "choices": [
+            "prestige · 위신 — 긍정적인 명성과 반대다",
+            "social disgrace · 사회적 오명 — 사회가 어떤 사람이나 행동에 부여하는 부정적인 평판이나 수치다.",
+            "privilege · 특권 — 특별 권리와 무관하다",
+            "privacy · 사생활 — 개인 정보의 경계이다"
+          ]
+        }
+      },
+      {
+        "number": 54,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "The recording was ",
+          "focus": "unintelligible",
+          "after": " because the background noise made every word impossible to understand.",
+          "options": [
+            "incomprehensible",
+            "concise",
+            "eloquent",
+            "unfamiliar"
+          ]
+        },
+        "guide": {
+          "word": "unintelligible → incomprehensible · 이해할 수 없는",
+          "ko": "배경 소음으로 인해 모든 말을 알아들을 수 없어서 녹음은 이해 불가능했다.",
+          "why": "근거: impossible to understand — 소리나 말의 의미를 이해할 수 없는 상태다.",
+          "choices": [
+            "incomprehensible · 이해할 수 없는 — 소리나 말의 의미를 이해할 수 없는 상태다.",
+            "concise · 간결한 — 분량을 뜻하며 이해 가능 여부와 다르다",
+            "eloquent · 유창한 — 명료하고 설득력 있는 표현이다",
+            "unfamiliar · 낯선 — 처음 접하더라도 이해할 수 있다"
+          ]
+        }
+      },
+      {
+        "number": 55,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "The prototype had only a ",
+          "focus": "rudimentary",
+          "after": " control system, with a single switch and no automatic functions.",
+          "options": [
+            "elaborate",
+            "obsolete",
+            "portable",
+            "basic"
+          ]
+        },
+        "guide": {
+          "word": "rudimentary → basic · 기초적인",
+          "ko": "시제품에는 스위치 하나뿐이고 자동 기능이 없는 기초적인 제어 장치만 있었다.",
+          "why": "근거: a single switch and no automatic functions — 가장 기본적인 요소만 갖춘 미발달 상태다.",
+          "choices": [
+            "elaborate · 정교한 — 복잡한 기능을 갖춘 상태다",
+            "obsolete · 구식의 — 기초적이어도 최신일 수 있다",
+            "portable · 휴대 가능한 — 크기와 이동 가능성의 뜻이다",
+            "basic · 기초적인 — 가장 기본적인 요소만 갖춘 미발달 상태다."
+          ]
+        }
+      },
+      {
+        "number": 56,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 36번 지문",
+        "text": {
+          "before": "The linguist compiled a ",
+          "focus": "lexicon",
+          "after": " of words used by the island community.",
+          "options": [
+            "syntax guide",
+            "chronology",
+            "vocabulary list",
+            "atlas"
+          ]
+        },
+        "guide": {
+          "word": "lexicon → vocabulary list · 어휘 목록",
+          "ko": "언어학자는 섬 공동체가 쓰는 어휘 목록을 편찬했다.",
+          "why": "근거: of words used by the island community — 특정 언어나 분야에 속한 어휘의 집합 또는 그 목록을 뜻한다.",
+          "choices": [
+            "syntax guide · 통사 안내서 — 어휘와 단어 배열 규칙은 다르다",
+            "chronology · 연대기 — 사건을 시간순으로 정리한 것이다",
+            "vocabulary list · 어휘 목록 — 특정 언어나 분야에 속한 어휘의 집합 또는 그 목록을 뜻한다.",
+            "atlas · 지도책 — 지리 정보를 모은 자료다"
           ]
         }
       }
@@ -4152,6 +4664,134 @@
             "ignore · 무시하다 — 문제를 직접 다룬다",
             "manage · 능숙하게 처리하다 — 세심한 기술로 곤란한 일을 처리한다.",
             "intensify · 격화시키다 — 대립을 피하는 전략이다"
+          ]
+        }
+      },
+      {
+        "number": 48,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "The startup declined to ",
+          "focus": "put all its eggs in one basket",
+          "after": " and instead sought customers in several industries.",
+          "options": [
+            "spread its risks",
+            "revise its budget",
+            "depend entirely on one option",
+            "recruit more staff"
+          ]
+        },
+        "guide": {
+          "word": "put all its eggs in one basket → depend entirely on one option · 하나의 선택지에 전적으로 의존하다",
+          "ko": "그 스타트업은 하나의 선택지에 전적으로 의존하지 않고 대신 여러 산업에서 고객을 찾았다.",
+          "why": "근거: several industries — 위험이나 기회를 단일 대상에 집중시키는 비유다. 실제 손실이 반드시 발생하는 것은 아니다.",
+          "choices": [
+            "spread its risks · 위험을 분산하다 — 단일 대상 의존과 반대다",
+            "revise its budget · 예산을 수정하다 — 집중 의존의 뜻이 아니다",
+            "depend entirely on one option · 하나의 선택지에 전적으로 의존하다 — 위험이나 기회를 단일 대상에 집중시키는 비유다. 실제 손실이 반드시 발생하는 것은 아니다.",
+            "recruit more staff · 직원을 더 채용하다 — 고객 산업을 다각화한다는 문제와 별개다"
+          ]
+        }
+      },
+      {
+        "number": 49,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "The trial was discontinued ",
+          "focus": "prematurely",
+          "after": ", before enough observations had been collected.",
+          "options": [
+            "gradually",
+            "too early",
+            "deliberately",
+            "permanently"
+          ]
+        },
+        "guide": {
+          "word": "prematurely → too early · 너무 일찍",
+          "ko": "충분한 관찰 자료를 모으기 전에 시험이 너무 일찍 중단되었다.",
+          "why": "근거: before enough observations — 적절하거나 기대되는 시점보다 앞서 행동했다는 뜻이다.",
+          "choices": [
+            "gradually · 점진적으로 — 속도·진행 방식이며 적절한 시점과 다르다",
+            "too early · 너무 일찍 — 적절하거나 기대되는 시점보다 앞서 행동했다는 뜻이다.",
+            "deliberately · 고의로 — 의도 여부를 뜻한다",
+            "permanently · 영구적으로 — 재개 가능성과 지속 기간을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 50,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "Some trainees reported ",
+          "focus": "burning out",
+          "after": " after relentless practice sessions left them emotionally exhausted.",
+          "options": [
+            "becoming exhausted",
+            "gaining confidence",
+            "changing careers",
+            "recovering quickly"
+          ]
+        },
+        "guide": {
+          "word": "burning out → becoming exhausted · 심신이 소진되는",
+          "ko": "일부 훈련생들은 쉴 틈 없는 연습으로 정서적으로 지친 뒤 소진되고 있다고 말했다.",
+          "why": "근거: emotionally exhausted — 지속적인 노력과 스트레스 끝에 에너지와 의욕이 크게 줄어드는 뜻이다.",
+          "choices": [
+            "becoming exhausted · 심신이 소진되는 — 지속적인 노력과 스트레스 끝에 에너지와 의욕이 크게 줄어드는 뜻이다.",
+            "gaining confidence · 자신감을 얻는 — 소진과 반대 방향이다",
+            "changing careers · 진로를 바꾸는 — 소진 뒤에 가능할 뿐 뜻 자체가 아니다",
+            "recovering quickly · 빠르게 회복하는 — 에너지 감소와 반대다"
+          ]
+        }
+      },
+      {
+        "number": 51,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 38번 지문",
+        "text": {
+          "before": "The manual warned that ",
+          "focus": "overuse",
+          "after": " of the device could cause it to wear out sooner.",
+          "options": [
+            "occasional use",
+            "proper maintenance",
+            "manufacturing defects",
+            "excessive use"
+          ]
+        },
+        "guide": {
+          "word": "overuse → excessive use · 지나친 사용",
+          "ko": "설명서는 장치를 지나치게 사용하면 더 빨리 마모될 수 있다고 경고했다.",
+          "why": "근거: wear out sooner — 정상적이거나 적절한 수준을 넘어서 사용하는 뜻이다.",
+          "choices": [
+            "occasional use · 가끔 사용 — 사용 빈도와 정도가 낮다",
+            "proper maintenance · 적절한 관리 — 내구도를 유지하는 활동이다",
+            "manufacturing defects · 제조 결함 — 사용자의 사용 정도와 별개다",
+            "excessive use · 지나친 사용 — 정상적이거나 적절한 수준을 넘어서 사용하는 뜻이다."
           ]
         }
       }
