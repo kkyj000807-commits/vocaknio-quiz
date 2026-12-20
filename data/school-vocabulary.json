@@ -2726,6 +2726,230 @@
             "influenced · 영향받은 — 발표 방식이 위원회의 판단을 움직였다"
           ]
         }
+      },
+      {
+        "number": 86,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 22번 지문",
+        "text": {
+          "before": "The historian questioned the account's ",
+          "focus": "plausibility",
+          "after": " because it described a journey that could not have been completed in the stated time.",
+          "options": [
+            "popularity",
+            "brevity",
+            "believability",
+            "originality"
+          ]
+        },
+        "guide": {
+          "word": "plausibility → believability · 그럴듯함·개연성",
+          "ko": "역사가는 그 설명에 제시된 시간 내에 끝낼 수 없는 여행이 묘사되어 있어 설명의 개연성에 의문을 제기했다.",
+          "why": "근거: could not have been completed in the stated time — plausibility는 사실일 가능성이 있어 보여 믿을 만하다는 정도이지 실제로 참이라고 입증되었다는 의미는 아니다.",
+          "choices": [
+            "popularity · 인기 — 많은 사람이 좋아하거나 받아들였는지에 관한 말이다",
+            "brevity · 간결함 — 서술 길이에 관한 말이다",
+            "believability · 그럴듯함·개연성 — 제시된 시간 내에 여행이 불가능해 믿을 만한 이야기인지 의문이다",
+            "originality · 독창성 — 새롭고 독특한 내용인지에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 87,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 22번 지문",
+        "text": {
+          "before": "The small publisher carved out a ",
+          "focus": "niche",
+          "after": " by producing reference books for an overlooked group of specialist readers.",
+          "options": [
+            "general audience",
+            "specialized segment",
+            "financial shortfall",
+            "temporary obstacle"
+          ]
+        },
+        "guide": {
+          "word": "niche → specialized segment · 특화된 영역",
+          "ko": "작은 출판사는 간과된 전문가 독자 집단을 위한 참고서를 출판함으로써 특화 영역을 개척했다.",
+          "why": "근거: an overlooked group of specialist readers — niche는 넓은 시장이나 활동 영역 안에서 특정한 역할이나 수요를 차지하는 부분을 뜻한다.",
+          "choices": [
+            "general audience · 일반 독자층 — 특정 전문 독자 집단에 집중한다는 뜻과 반대다",
+            "specialized segment · 특화된 영역 — 다른 출판사가 간과한 특정 전문가 독자층을 겨냥했다",
+            "financial shortfall · 재정 부족 — 자금이 필요한 수준에 미달한다는 뜻이다",
+            "temporary obstacle · 일시적 장애물 — 진행을 가로막는 어려움을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 88,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 22번 지문",
+        "text": {
+          "before": "The loss of funding hastened the ",
+          "focus": "demise",
+          "after": " of the long-running journal, which published its last issue that December.",
+          "options": [
+            "revival",
+            "expansion",
+            "renaming",
+            "end"
+          ]
+        },
+        "guide": {
+          "word": "demise → end · 종료",
+          "ko": "자금 지원의 상실로 오랫동안 발행되던 학술지가 더 빨리 폐간되어 그해 12월 마지막 호를 냈다.",
+          "why": "근거: published its last issue — demise는 존재나 활동의 종말을 가리킨다. 여기서는 잡지 발행의 종료다.",
+          "choices": [
+            "revival · 부흥 — 발행 활동이 다시 살아나는 반대 방향이다",
+            "expansion · 확장 — 발행 규모나 범위가 커지는 방향이다",
+            "renaming · 명칭 변경 — 발행을 계속하면서 이름을 바꾸는 행위다",
+            "end · 종료 — 마지막 호를 내고 더 이상 발행하지 않는다는 단서다"
+          ]
+        }
+      },
+      {
+        "number": 89,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 23번 지문",
+        "text": {
+          "before": "Instead of treating the internship as a separate requirement, the department ",
+          "focus": "integrated",
+          "after": " it into the regular curriculum.",
+          "options": [
+            "incorporated",
+            "excluded",
+            "postponed",
+            "advertised"
+          ]
+        },
+        "guide": {
+          "word": "integrated → incorporated · 통합했다",
+          "ko": "학과는 인턴십을 별도 요건으로 취급하지 않고 정규 교육과정에 통합했다.",
+          "why": "근거: Instead of treating the internship as a separate requirement — integrate A into B는 A가 B의 일부가 되도록 결합한다는 구조다.",
+          "choices": [
+            "incorporated · 통합했다 — 별도 요건이 아닌 정규 교육과정의 일부로 포함했다",
+            "excluded · 제외했다 — 교육과정에 포함하지 않는 반대 행위다",
+            "postponed · 연기했다 — 일정을 늦추는 뜻이며 포함 여부와 다르다",
+            "advertised · 홍보했다 — 인턴십을 알리는 행위다"
+          ]
+        }
+      },
+      {
+        "number": 90,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 25번 지문",
+        "text": {
+          "before": "The manufacturer stopped making replacement cartridges for the ",
+          "focus": "obsolete",
+          "after": " device because newer models had completely displaced it.",
+          "options": [
+            "indispensable",
+            "experimental",
+            "outdated",
+            "portable"
+          ]
+        },
+        "guide": {
+          "word": "obsolete → outdated · 구식이 된",
+          "ko": "제조업체는 더 새로운 모델들이 완전히 대체한 구식 기기의 교체용 카트리지 생산을 중단했다.",
+          "why": "근거: newer models had completely displaced it — obsolete는 더 새롭거나 적합한 기술·방법 등으로 대체되어 더 이상 일반적으로 쓰이지 않는 상태를 뜻한다.",
+          "choices": [
+            "indispensable · 필수 불가결한 — 그 기기가 반드시 필요하다는 반대 평가다",
+            "experimental · 실험적인 — 시험 단계에 있다는 뜻이다",
+            "outdated · 구식이 된 — 새 모델이 이전 기기를 완전히 대체했다",
+            "portable · 휴대 가능한 — 이동하며 사용할 수 있는 물리적 특성이다"
+          ]
+        }
+      },
+      {
+        "number": 91,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 26번 지문",
+        "text": {
+          "before": "Accurate timing is ",
+          "focus": "indispensable",
+          "after": " to the experiment; without it, none of the results can be interpreted reliably.",
+          "options": [
+            "optional",
+            "essential",
+            "redundant",
+            "interchangeable"
+          ]
+        },
+        "guide": {
+          "word": "indispensable → essential · 필수적인",
+          "ko": "정확한 시간 측정은 실험에 필수적이다. 그것이 없으면 어떤 결과도 신뢰성 있게 해석할 수 없다.",
+          "why": "근거: without it, none of the results can be interpreted reliably — indispensable은 없으면 목적을 달성할 수 없다는 필요성을 강조한다. 그 요소만 있으면 실험 전체가 성공한다는 충분조건은 아니다.",
+          "choices": [
+            "optional · 선택적인 — 사용하지 않아도 되는 사항이라는 반대 뜻이다",
+            "essential · 필수적인 — 정확한 시간 측정 없이는 결과를 신뢰성 있게 해석할 수 없다",
+            "redundant · 불필요하게 중복된 — 없애도 필요한 기능이 유지되는 것이라는 뜻이다",
+            "interchangeable · 서로 바꿔 쓸 수 있는 — 다른 대상과 교체 가능하다는 성질이다"
+          ]
+        }
+      },
+      {
+        "number": 92,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2026 27번 지문",
+        "text": {
+          "before": "The regional offices became more ",
+          "focus": "autonomous",
+          "after": " when they gained the right to set their own budgets without headquarters' approval.",
+          "options": [
+            "dependent",
+            "uniform",
+            "secretive",
+            "self-governing"
+          ]
+        },
+        "guide": {
+          "word": "autonomous → self-governing · 자율적으로 운영되는",
+          "ko": "지역 사무소들은 본사의 승인 없이 자체 예산을 정할 권리를 얻자 더 자율적으로 운영되었다.",
+          "why": "근거: without headquarters' approval — autonomous는 일정한 의사결정을 외부 통제 없이 스스로 할 수 있음을 뜻한다. 완전히 독립적인 법적 지위를 자동으로 보장하지 않는다.",
+          "choices": [
+            "dependent · 의존적인 — 다른 기관의 결정을 필요로 하는 반대 상태다",
+            "uniform · 획일적인 — 여러 사무소의 방식이 동일하다는 뜻이다",
+            "secretive · 비밀스러운 — 정보 공개를 꺼리는 태도에 관한 말이다",
+            "self-governing · 자율적으로 운영되는 — 본사의 승인 없이 자체 예산을 결정할 수 있다"
+          ]
+        }
       }
     ]
   },
@@ -5776,6 +6000,230 @@
             "strengthened · 강화했다 — 독립 증거가 주장의 근거를 더 강하게 만들었다"
           ]
         }
+      },
+      {
+        "number": 96,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 20번 선지",
+        "text": {
+          "before": "Basic algebra is a ",
+          "focus": "prerequisite",
+          "after": " for the course: students who have not passed it cannot enroll.",
+          "options": [
+            "prior requirement",
+            "optional extension",
+            "final outcome",
+            "unrelated skill"
+          ]
+        },
+        "guide": {
+          "word": "prerequisite → prior requirement · 사전 필수 조건",
+          "ko": "기초 대수학은 그 과목의 선행 필수 조건이다. 대수학을 통과하지 못한 학생은 수강 등록할 수 없다.",
+          "why": "근거: students who have not passed it cannot enroll — prerequisite는 무언가를 하기 전에 충족해야 하는 조건이다. 그 조건 하나만으로 수강이 자동으로 보장된다는 뜻은 아니다.",
+          "choices": [
+            "prior requirement · 사전 필수 조건 — 대수 과목을 통과하지 않으면 수강할 수 없다",
+            "optional extension · 선택 심화 과정 — 원하면 추가로 공부하는 과정이라는 뜻이다",
+            "final outcome · 최종 결과 — 수강 이후 얻게 되는 결과다",
+            "unrelated skill · 무관한 기술 — 과목과 관계없는 능력이라는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 97,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 22번 선지",
+        "text": {
+          "before": "The economist used a ",
+          "focus": "hypothetical",
+          "after": " example involving a fictional country to illustrate how the policy might work.",
+          "options": [
+            "documented",
+            "inevitable",
+            "imagined",
+            "inexplicable"
+          ]
+        },
+        "guide": {
+          "word": "hypothetical → imagined · 가상의",
+          "ko": "경제학자는 정책이 어떻게 작동할 수 있는지 설명하기 위해 허구의 국가를 설정한 가상의 사례를 사용했다.",
+          "why": "근거: involving a fictional country — hypothetical은 설명이나 검토를 위해 가정한 경우를 뜻하며 실제 사실이 확인된 사례가 아니다.",
+          "choices": [
+            "documented · 기록으로 입증된 — 실제로 있었던 사례가 기록됐다는 뜻이다",
+            "inevitable · 불가피한 — 결과가 반드시 일어난다는 뜻이다",
+            "imagined · 가상의 — 실제 국가가 아닌 허구의 국가를 가정했다",
+            "inexplicable · 설명할 수 없는 — 이해하거나 설명하기 어렵다는 평가다"
+          ]
+        }
+      },
+      {
+        "number": 98,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 22번 지문",
+        "text": {
+          "before": "The essay treats the human ",
+          "focus": "faculty",
+          "after": " for abstract reasoning as a capacity that can develop through practice.",
+          "options": [
+            "obligation",
+            "ability",
+            "institution",
+            "preference"
+          ]
+        },
+        "guide": {
+          "word": "faculty → ability · 능력",
+          "ko": "그 에세이는 인간의 추상적 추론 능력을 연습을 통해 발달할 수 있는 역량으로 본다.",
+          "why": "근거: as a capacity that can develop — faculty는 여기서 정신적·신체적으로 무엇을 할 수 있는 능력이라는 뜻이다. 대학 교수진을 가리키는 의미와 구별한다.",
+          "choices": [
+            "obligation · 의무 — 추론을 반드시 해야 한다는 뜻이다",
+            "ability · 능력 — 추상적 추론을 할 수 있는 역량을 말한다",
+            "institution · 기관 — 사람들이 속하는 조직을 가리킨다",
+            "preference · 선호 — 추상 추론을 좋아한다는 취향이다"
+          ]
+        }
+      },
+      {
+        "number": 99,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 22번 지문",
+        "text": {
+          "before": "The engineers ",
+          "focus": "formalized",
+          "after": " their informal observations into a precise set of equations that others could test.",
+          "options": [
+            "discarded completely",
+            "left unorganized",
+            "concealed deliberately",
+            "systematized"
+          ]
+        },
+        "guide": {
+          "word": "formalized → systematized · 체계화했다",
+          "ko": "기술자들은 비공식적인 관찰을 다른 사람들이 검증할 수 있는 정밀한 수식의 형태로 체계화했다.",
+          "why": "근거: into a precise set of equations — formalize는 비공식적인 내용을 명확한 규칙, 체계, 형식 등으로 정리하는 행위를 뜻한다.",
+          "choices": [
+            "discarded completely · 완전히 폐기했다 — 기존 관찰을 없애는 행동이다",
+            "left unorganized · 정리되지 않은 채 두었다 — 관찰을 체계화하지 않는 반대다",
+            "concealed deliberately · 의도적으로 숨겼다 — 다른 사람이 검증하도록 만든다는 단서와 맞지 않는다",
+            "systematized · 체계화했다 — 비공식 관찰을 검증할 수 있는 정밀한 수식으로 체계화했다"
+          ]
+        }
+      },
+      {
+        "number": 100,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 23번 지문",
+        "text": {
+          "before": "Before emailing the photographs, she ",
+          "focus": "compressed",
+          "after": " the image files to reduce the amount of storage they occupied.",
+          "options": [
+            "shrank",
+            "encrypted",
+            "duplicated",
+            "enlarged"
+          ]
+        },
+        "guide": {
+          "word": "compressed → shrank · 크기를 줄였다",
+          "ko": "사진을 이메일로 보내기 전에 그녀는 이미지 파일의 저장 용량을 줄이기 위해 파일을 압축했다.",
+          "why": "근거: reduce the amount of storage they occupied — compress는 이 문맥에서 파일이 차지하는 공간을 작게 만드는 뜻이다. 암호화와는 별개다.",
+          "choices": [
+            "shrank · 크기를 줄였다 — 파일이 차지하는 저장 용량을 줄이려는 행동이다",
+            "encrypted · 암호화했다 — 정보를 읽을 수 없도록 보안을 적용하는 행위다",
+            "duplicated · 복제했다 — 같은 파일의 사본을 생성하는 행위다",
+            "enlarged · 확대했다 — 크기를 키우는 반대 방향이다"
+          ]
+        }
+      },
+      {
+        "number": 101,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 24번 지문",
+        "text": {
+          "before": "The demonstration used a round support as the ",
+          "focus": "fulcrum",
+          "after": " beneath the lever, allowing the bar to turn around that point.",
+          "options": [
+            "load",
+            "handle",
+            "pivot",
+            "counterweight"
+          ]
+        },
+        "guide": {
+          "word": "fulcrum → pivot · 받침점·회전축",
+          "ko": "그 시연은 둥근 받침대를 지렛대 아래의 받침점으로 이용해 막대가 그 지점을 중심으로 회전하게 했다.",
+          "why": "근거: turn around that point — fulcrum은 지렛대가 회전할 수 있도록 지탱하는 지점이다. 움직여야 하는 하중이나 힘을 가하는 부분과 다르다.",
+          "choices": [
+            "load · 하중 — 지렛대로 움직이는 무게나 물체를 말한다",
+            "handle · 손잡이 — 손으로 힘을 가하는 부분이다",
+            "pivot · 받침점·회전축 — 막대가 가운데 지점 주변에서 회전하도록 하는 받침이다",
+            "counterweight · 평형추 — 무게의 균형을 맞추기 위해 사용하는 추다"
+          ]
+        }
+      },
+      {
+        "number": 102,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2026 22번 선지",
+        "text": {
+          "before": "The stage designer created a deliberately ",
+          "focus": "surreal",
+          "after": " landscape in which clocks floated in the air and staircases led nowhere.",
+          "options": [
+            "realistic",
+            "dreamlike",
+            "conventional",
+            "minimal"
+          ]
+        },
+        "guide": {
+          "word": "surreal → dreamlike · 꿈 같은·초현실적인",
+          "ko": "무대 디자이너는 시계가 공중에 떠 있고 계단이 아무 곳으로도 이어지지 않는 의도적으로 초현실적인 풍경을 창조했다.",
+          "why": "근거: clocks floated in the air and staircases led nowhere — surreal은 현실의 정상적인 논리와 다르게 기이하거나 꿈처럼 느껴지는 상태를 뜻한다.",
+          "choices": [
+            "realistic · 사실적인 — 현실과 같은 모습을 표현하는 반대 뜻이다",
+            "dreamlike · 꿈 같은·초현실적인 — 현실에서는 불가능한 사물 배치로 꿈 같은 공간을 만들었다",
+            "conventional · 관습적인 — 일반적인 양식에 따르는 뜻이다",
+            "minimal · 최소한의 — 규모나 구성 요소의 수가 적다는 뜻이다"
+          ]
+        }
       }
     ]
   },
@@ -8664,6 +9112,262 @@
             "withdraw from · ~에서 철수하다 — 조정 절차를 이용하기보다 벗어난다는 뜻이다",
             "prohibit · 금지하다 — 조정 사용을 막는 행동이다",
             "dispense with · ~을 필요 없게 하다 — 조정을 이용하지 않아도 된다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 91,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 27번 지문",
+        "text": {
+          "before": "The manager issued a ",
+          "focus": "peremptory",
+          "after": " order that allowed no discussion or objection from the staff.",
+          "options": [
+            "hesitant and doubtful",
+            "inviting negotiation",
+            "merely informative",
+            "authoritative and final"
+          ]
+        },
+        "guide": {
+          "word": "peremptory → authoritative and final · 단호하고 이의를 허용하지 않는",
+          "ko": "관리자는 직원들의 토론이나 항의를 전혀 허용하지 않는 단호한 명령을 내렸다.",
+          "why": "근거: allowed no discussion or objection — peremptory는 상대가 이의를 제기할 여지를 주지 않는 명령이나 태도를 의미한다. 단순히 목소리가 크다는 뜻은 아니다.",
+          "choices": [
+            "hesitant and doubtful · 망설이고 확신하지 못하는 — 단호한 명령과 반대 태도다",
+            "inviting negotiation · 협상을 유도하는 — 상대의 의견이나 조정을 받아들이는 행동이다",
+            "merely informative · 단지 정보를 전달하는 — 복종을 요구하는 명령이 아니라 설명에 그친다는 뜻이다",
+            "authoritative and final · 단호하고 이의를 허용하지 않는 — 명령을 내리면서 토론이나 항의를 허용하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 92,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 27번 선지",
+        "text": {
+          "before": "The researcher made a ",
+          "focus": "desultory",
+          "after": " attempt to organize the notes, jumping between tasks without any consistent plan.",
+          "options": [
+            "inconsistent and aimless",
+            "systematic and focused",
+            "exhaustive and complete",
+            "urgent and decisive"
+          ]
+        },
+        "guide": {
+          "word": "desultory → inconsistent and aimless · 두서없고 산만한",
+          "ko": "연구자는 일관된 계획 없이 작업을 이리저리 바꾸며 메모를 두서없이 정리하려 했다.",
+          "why": "근거: without any consistent plan — desultory는 행동이 한 방향으로 꾸준히 이어지지 않고 흩어져 있다는 뜻이다.",
+          "choices": [
+            "inconsistent and aimless · 두서없고 산만한 — 계획 없이 작업 사이를 오가며 정리했다",
+            "systematic and focused · 체계적이고 집중된 — 일관된 계획을 가지고 진행하는 반대 방식이다",
+            "exhaustive and complete · 철저하고 완전한 — 누락 없이 모두 처리하는 행동이다",
+            "urgent and decisive · 긴급하고 결단력 있는 — 신속히 결정하는 태도에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 93,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 27번 선지",
+        "text": {
+          "before": "The junior diplomat adopted a ",
+          "focus": "deferential",
+          "after": " tone, speaking respectfully and allowing the senior delegate to present her views first.",
+          "options": [
+            "commanding",
+            "contemptuous",
+            "respectful",
+            "evasive"
+          ]
+        },
+        "guide": {
+          "word": "deferential → respectful · 공손한",
+          "ko": "젊은 외교관은 공손하게 말하고 선임 대표가 먼저 의견을 발표하도록 하는 존중의 말투를 취했다.",
+          "why": "근거: speaking respectfully and allowing the senior delegate to present her views first — deferential은 상대의 지위나 판단을 존중하고 예의를 갖추는 태도를 뜻한다.",
+          "choices": [
+            "commanding · 명령조의 — 상대에게 지시하고 복종을 요구하는 태도다",
+            "contemptuous · 경멸하는 — 상대를 낮추거나 무시하는 반대 태도다",
+            "respectful · 공손한 — 선임 대표에게 예의를 갖추어 먼저 발언하게 했다",
+            "evasive · 회피하는 — 직접적인 답이나 행동을 피하는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 94,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 27번 선지",
+        "text": {
+          "before": "The fictional queen gave an ",
+          "focus": "imperious",
+          "after": " command, expecting every servant to obey immediately without question.",
+          "options": [
+            "apologetic",
+            "domineering",
+            "tentative",
+            "conciliatory"
+          ]
+        },
+        "guide": {
+          "word": "imperious → domineering · 고압적인",
+          "ko": "허구 속 여왕은 모든 하인이 의문 없이 즉시 복종하기를 바라며 고압적인 명령을 내렸다.",
+          "why": "근거: obey immediately without question — imperious는 상대에게 복종을 요구하는 고압적이고 오만한 성격을 나타낸다.",
+          "choices": [
+            "apologetic · 미안해하는 — 잘못을 인정하고 사과하는 태도다",
+            "domineering · 고압적인 — 모든 하인에게 아무 의문 없이 즉각 복종하기를 요구한다",
+            "tentative · 잠정적인 — 확정하거나 단정하지 않는 뜻이다",
+            "conciliatory · 회유적인 — 상대와의 화해나 타협을 도모하는 태도다"
+          ]
+        }
+      },
+      {
+        "number": 95,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 26번 지문",
+        "text": {
+          "before": "The volunteers became ",
+          "focus": "disillusioned",
+          "after": " when the organization's actions contradicted the ideals that had originally inspired them.",
+          "options": [
+            "encouraged",
+            "unaware",
+            "indebted",
+            "disenchanted"
+          ]
+        },
+        "guide": {
+          "word": "disillusioned → disenchanted · 환멸을 느낀",
+          "ko": "자원봉사자들은 조직의 행동이 처음 자신들에게 영감을 준 이상과 모순되자 환멸을 느꼈다.",
+          "why": "근거: contradicted the ideals that had originally inspired them — disillusioned는 이상적 믿음이나 기대가 현실과 다르다는 사실을 알게 되어 실망하는 심리적 변화를 뜻한다.",
+          "choices": [
+            "encouraged · 고무된 — 조직의 행동으로 의욕이 커졌다는 반대 태도다",
+            "unaware · 알지 못하는 — 행동과 이상 사이의 모순을 인식하지 못한 상태다",
+            "indebted · 신세를 진 — 무언가에 빚이나 은혜를 지고 있다는 뜻이다",
+            "disenchanted · 환멸을 느낀 — 처음에 믿었던 이상과 실제 행위 사이의 모순에 실망했다"
+          ]
+        }
+      },
+      {
+        "number": 96,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 26번 지문",
+        "text": {
+          "before": "A ",
+          "focus": "voracious",
+          "after": " reader, she finished several novels each week and constantly sought out more books.",
+          "options": [
+            "insatiable",
+            "reluctant",
+            "inattentive",
+            "selective"
+          ]
+        },
+        "guide": {
+          "word": "voracious → insatiable · 만족할 줄 모르는·왕성한",
+          "ko": "그녀는 매주 여러 권의 소설을 끝내고 끊임없이 더 많은 책을 찾는 왕성한 독서가였다.",
+          "why": "근거: constantly sought out more books — voracious는 비유적으로 무엇을 매우 많이 원하거나 열정적으로 소비하는 상태를 나타낸다.",
+          "choices": [
+            "insatiable · 만족할 줄 모르는·왕성한 — 매주 여러 권을 읽고도 계속 새 책을 찾는다",
+            "reluctant · 꺼리는 — 읽기를 마지못해 한다는 반대 태도다",
+            "inattentive · 부주의한 — 읽는 동안 주의를 기울이지 않는다는 뜻이다",
+            "selective · 선택적인 — 책을 특정 기준으로 골라 읽는다는 뜻이며 읽는 양이나 열의를 나타내지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 97,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 28번 선지",
+        "text": {
+          "before": "The arrogant heir viewed ordinary workers with ",
+          "focus": "disdain",
+          "after": ", openly suggesting that their contributions were beneath his notice.",
+          "options": [
+            "admiration",
+            "gratitude",
+            "contempt",
+            "curiosity"
+          ]
+        },
+        "guide": {
+          "word": "disdain → contempt · 경멸",
+          "ko": "오만한 상속자는 평범한 노동자들을 경멸하며 그들의 기여는 관심을 가질 가치조차 없다고 노골적으로 말했다.",
+          "why": "근거: beneath his notice — disdain은 대상을 자신의 관심이나 존중을 받을 가치가 낮다고 보는 경멸적 태도다.",
+          "choices": [
+            "admiration · 감탄·존경 — 노동자들을 긍정적으로 높이 평가하는 반대 태도다",
+            "gratitude · 감사 — 그들의 도움에 고마움을 표현하는 뜻이다",
+            "contempt · 경멸 — 그들의 기여는 관심을 줄 가치도 없다고 낮추어 평가했다",
+            "curiosity · 호기심 — 더 알고 싶어 하는 관심을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 98,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2026 27번 지문",
+        "text": {
+          "before": "The actor's precise ",
+          "focus": "diction",
+          "after": " made every syllable distinct, even to listeners at the back of the theater.",
+          "options": [
+            "gesture",
+            "articulation",
+            "improvisation",
+            "costume"
+          ]
+        },
+        "guide": {
+          "word": "diction → articulation · 발음·발화의 명료함",
+          "ko": "배우의 정확한 발음 덕분에 극장 맨 뒤에 있는 관객까지 모든 음절을 구별할 수 있었다.",
+          "why": "근거: made every syllable distinct — diction은 여기서 말의 발음과 전달 방식이다. 작가의 어휘 선택을 나타내는 뜻과 구별한다.",
+          "choices": [
+            "gesture · 몸짓 — 신체의 움직임과 표현을 뜻한다",
+            "articulation · 발음·발화의 명료함 — 모든 음절을 멀리서도 구별할 수 있었다",
+            "improvisation · 즉흥 연기 — 미리 정해진 대본 없이 표현하는 방법이다",
+            "costume · 의상 — 배우가 입는 복장에 관한 말이다"
           ]
         }
       }

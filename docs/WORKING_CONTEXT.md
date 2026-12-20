@@ -1,5 +1,35 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-20 23:06 KST · A L69 통합 검증 완료 / Production 대기
+
+- L69 미배포 후보의 소유 5개 파일/manifest/candidate 및 지정9개 입력 해시 동일, 기준1d9583c5bbd4159771293e3b630ea864195546c7 / Pages7c84dc671dc6a0edcad42a508438f611acb91c40 원격·일반 공개 release 일치. lock PID31400/session46966, root dirty 제외. 신규 콘텐츠 추가 작성 없음.
+- 이전 preview exit0·영향50 PASS·ESLint0(기존5 warnings)·security0·verify-project의 8 데이터 감사와 전체 타입 PASS 근거를 그대로 재사용. verify-project 원래 실행은 마지막 회귀 admission에서 exit75였으며 이를 exit0으로 보고하지 않음. 이번 물리4216MiB 회복 후 정확히 동일한 마지막 회귀 단계 runMonitoredNode(['node_modules/vitest/vitest.mjs','run'],{cwd:process.cwd(),label:'전체 회귀 테스트',kind:'test',focused:false}), Vitest 4 worker limits1 실행. admission4047MiB/commit18683MiB, 105 files PASS/1 SKIP, 1045 PASS/1 SKIP(217.42s) exit0, peak private2996MiB. 따라서 통합 검증 10단계 모두 통과(이전9단계, 이번1단계)했고 동일 소유 해시 재대조 모두 일치. 실제 운영은 아직 L68.
+- 후보 고유2966/4933(60.13%)·신규64해설, 학교554(+22)·526 dated/28 undated·51 출처 범위, 보류 큐392. 기존 ID·원뜻·정답·학습 기록 불변. 다음 승인 소스 커밋→새 Production/감사→격리·공개 검증. 물리4349MiB/commit18798MiB. Cloudflare 보류, 실제 기기·음성·SSOT·학습효과 NOT_VERIFIED.
+
+
+### 2026-12-20 22:00 KST · A L69 재개 검증 / 전체 타입 PASS · 회귀 admission BLOCKED
+
+- L69 소유 데이터·테스트·문서 5 SHA256, candidate/manifest 2 SHA, 로컬9개 입력 SHA, 기준1d9583c/Pages7c84dc6 및 실제 release 일치. lock PID9144/session69075, root dirty 제외. 새 콘텐츠·소스 커밋·배포 없음. 영향50·ESLint·security·preview 동일 입력 근거 재사용.
+- 시작 물리3416MiB, verify-project 8 데이터 단계 모두 PASS 및 타입 PASS (admission3213MiB/commit18785MiB, sampled peak private1983MiB). 전체 회귀 직전2981MiB/commit18458MiB <3072MiB, exit75. 3159MiB 회복 관측 후 동일 verify 마지막 단계만 정확히 재개(runMonitoredNode, Vitest run, focused=false, worker1), admission3056MiB/commit18519MiB로 exit75. 추가 반복하지 않음. 검증 명령 전체 exit75이며 새 전체 회귀·Production·브라우저·배포 미실행.
+- L69 후보 22문항/64해설, 고유2966/4933(60.13%); 공개판 L68의 532문항/2902해설 그대로. 다음 정확한 후보/소유 해시 유지 확인 및 충분히 지속되는 가용 물리·commit 각각3072MiB 이상에서 남은 전체 회귀 단계부터 진행(verify 전체 결과는 개별 실행 상태 정확히 구분), 이후 승인 소스 커밋→새 Production/감사→격리/공개 확인. Cloudflare 보류.
+
+
+### 2026-12-20 21:11 KST · A L69 영향검사 완료 / BLOCKED_RESOURCE · 미배포 후보
+
+- 기준 1d9583c5bbd4159771293e3b630ea864195546c7 / Pages 7c84dc671dc6a0edcad42a508438f611acb91c40, lock PID9968/session42295. 건대2026 7·경희2026 7·가천2026 8: 실제 로컬358팩 SHA 일치 원문 3쪽 시각 대조(밑줄3/인쇄 선지7/기타 지문12). 독립 새 문장/유일정답·번역·근거·선지별 배제. 후보 532→554(526 dated/28 undated, 51 출처 범위), 건대86–92/경희96–102/가천91–98. 원문 및 공식정답 승격 없음, 319 공식정답 미확인·한양2024/25 원본 불일치 유지.
+- V501 805/1395(+27)·V601 763/1654(+21)·APPENDIX001 758/800(변경 없음)·002 979/1439(+16), 후보 고유2966/4933(60.13%, 잔여1967), 신규64/64카드, 8898 고유 문장/대체문. 정확한 OEWN sense/POS·원뜻과 대체 표현별 비교/관사/구문 검토. 84 후보 중20 보류(신규18/기존2), 큐392 고유 미연결 linked0. APP1 기존42는 새 근거 없는 동일 검수 반복하지 않음. 이전1146 비교 설명 후보 별도 미완료.
+- Candidate SHA feb2032ed876e1c4c49a817bfb1f612838645edffa2ea49ab357e64032ddb673, manifest b0c14b95ddf43a16635d6cf5e15c199bbf46bda5a916d57febbc8b5d89f808ee. preview exit0, 영향50PASS, ESLint0(기존5 warnings), security0. 전체 verify 첫 8개 데이터/출제 감사 PASS, 전체 타입 admission 물리3042MiB/commit18963MiB로 기준3072MiB 미달 exit75. 물리3140MiB로 개선 확인 후 1회 재시도, 8개 감사 PASS 후 타입 admission3013MiB/commit18980MiB로 exit75. 현재3060MiB; 추가 재시도·전체 회귀·새 Production·브라우저·공개 반영 미실행. 실제 운영은 L68(1d9583c / Pages7c84dc6) 그대로.
+- 현 후보의 소유 데이터/테스트 4파일 SHA256은 A-latest.contextL69Blocked20261220. docs/WORKING_CONTEXT.md는 이 체크포인트 외 사용자 변경 없음; root dirty 제외. 다음에는 정확한 SHA 및 동일 후보를 확인해 물리/commit 각각 3072MiB 이상 지속 확보 시 verify→커밋→새 Production/감사/격리 실제 화면/구세션 복원/Pages. L69 배포 전 새 batch 작성 금지. 배포 후 study-06389/09174/final-word:850000798/850011003 이후. 원뜻/ID·정답 계약/학습 기록/원자료 불변. 실제 Safari/Samsung·음성·SSOT·학습 효과 NOT_VERIFIED, Cloudflare 보류.
+
+
+### 2026-12-20 20:16:56 KST · A L68 DEPLOYED · 우선학교 독해 어휘 변형21 + 문맥 해설62
+
+- 기준 c5a9d32 → source 1d9583c5bbd4159771293e3b630ea864195546c7 → Pages 7c84dc671dc6a0edcad42a508438f611acb91c40, Actions 50617992986 success. 건대·경희·가천2022 각7(실제 출처 3페이지, 선지5/기타지문16; 경희 antiquated/avaricious·가천 speculating on 밑줄 표현은 기존 출제 중복 제외), 독립 새 문장. 511→532(504 dated/28 undated), 51 출처 범위 동일, 채점 뒤 번역/근거/선지별 뜻·배제. 개인358팩·319 공식정답 미확인 유지.
+- V501 778/1395, V601 742/1654, APPENDIX001 758/800, 002 963/1439. 전용 해설 2902/4933 고유 ID(58.83%, 잔여2031), 신규62/62카드, 8706 고유 문장/대체문. 보류22(신규21/기존1), 큐374 고유 미연결. APP1 남은42는 동일 근거의 반복 작업 제외. 원뜻·정답 계약/학습 기록 불변. 기존1146 비교 설명 후보 별도 미완료.
+- 영향50PASS, 전체1045PASS/1SKIP(219.23s), ESLint0(기존5 warnings), security0, clean Production/감사 exit0, 494산출물/468동일, private image358 probe 불포함. 격리360px Chromium 51출처 범위·연도 이동·오답/복습/새로고침·private pack·21문항·62카드 PASS. 이전 V301 세션 복원390×844/800×1280 회전/1280×854 PASS, coldReady1945/1833/1924ms, reload1224/1641/1744ms, sampled JS heap138/138/139MiB. 공개9자산 byte 동일, 51출처·21문항·6카드 읽기전용 PASS. builtAt 2026-12-20T11:10:56.684Z, bundle24779277→24894851bytes(+115574), 원격 및 일반 release 일치.
+- 다음 study-06352/09150/final-word:850000798/850010970 이후, 남은 시험 우선 신규 어휘 출처 범위 중복 제외. APP1 42 새 근거만 재검토. 한양2024/25 원본 불일치, 실제 Safari/Samsung·음성·SSOT·학습 효과 NOT_VERIFIED. Cloudflare 보류.
+
+
 ### 2026-12-20 · L68 영향·통합 검증 완료 / Production 대기
 
 - 기준 c5a9d32467813c7e46e7e75b9168aee30b5aa4ac / Pages 7bf5577fba8e44254a592496c2a1d525894bc923, lock PID27916/session94815. 건대·경희·가천2022 각7: 실제 로컬358팩 SHA 일치 원문 3쪽 시각 대조(기타 지문 16개/인쇄 선지 5개; 경희 antiquated/avaricious·가천 speculating on 기존 출제와 중복이어서 재추가하지 않음). 새 문장/유일정답·번역·근거·선지별 배제, 511→532(504 dated/28 undated, 51 출처 범위), 건대79–85/경희89–95/가천84–90. 원문 및 공식정답 승격 없음, 319 공식정답 미확인·한양2024/25 원본 불일치 유지.
