@@ -30,7 +30,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(554);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(569);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -85,10 +85,28 @@ it('partitions only public authored vocabulary by verified origin label without 
     expect(JSON.stringify(s)).toBe(original);
   }
   expect(dated).toBe(526);
-  expect(undated).toBe(28);
+  expect(undated).toBe(43);
   const privateVocab = {...set,kind:'vocabulary' as const};
   expect(schoolVocabularyYearScopes(privateVocab)).toEqual([]);
   expect(schoolVocabularyQuestionsForYear(privateVocab,2026)).toBe(privateVocab.questions);
+});
+
+it('adds new recurrence-based practice without pretending to be a dated original or duplicating a source question', () => {
+  const common=SCHOOL_VOCABULARY_SETS.find(s=>s.school==='공통 예상')!;
+  const forecasts=common.questions.filter(q=>q.origin?.includes('기출 재등장 어휘'));
+  expect(forecasts).toHaveLength(15);
+  expect(common.questions).toHaveLength(39);
+  for(const q of forecasts){
+    const focus=q.text!.focus.toLowerCase();
+    const observations=SCHOOL_VOCABULARY_SETS.filter(s=>s!==common).flatMap(s=>s.questions
+      .filter(item=>item.text?.focus.toLowerCase()===focus || (focus==='assuage'&&item.text?.focus.toLowerCase()==='assuaged'))
+      .map(item=>s.school+' '+item.origin));
+    expect(new Set(observations).size).toBeGreaterThanOrEqual(2);
+    expect(q.origin).toContain('자체 제작');
+    expect(schoolVocabularySourceYear(common,q)).toBeNull();
+    expect(q.guide!.choices!.every((line,i)=>line.startsWith(q.text!.options[i]+' · '))).toBe(true);
+    expect(q.guide!.why).toContain('근거: ');
+  }
 });
 
 it('retains per-question progress, source identity, and exact review across filtered public years', async () => {

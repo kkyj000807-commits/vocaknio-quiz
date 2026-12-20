@@ -1,5 +1,21 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-20 23:34 KST · L70 기출 동의어 UI 통합 및 재등장 어휘 예상 15문항 (검증 완료 / Production 대기)
+
+- 현재 운영 L69 840425e/PAGES 5e3f835. 공통 예상 세트 24→39, 학교·공통 공개 자체 제작 554→569(526 dated/43 undated; 51 출처연도 범위). 기존 검수 출처 레이블의 서로 다른 원문 위치에서 반복 관찰된 어휘 15개(conspicuous~assuage)를 새 문맥으로 작성. 문제당 정답 하나/오답 3개 개별 뜻 및 배제 이유/번역/결정 근거와 품사·다의어·강도 구분. 출처 중복 제거 후 관찰 근거만 사용하며 예상 확률·적중률을 주장하지 않음. OEWN2025 15 표제어, assuage·convoluted·exponential growth 별도 Cambridge 검수. 비공개 기출 원문·정답 승격 없음, 이전 554문항 내용/ID/정답 불변.
+- 일반 예문 동의어와 같은 카드·번호·진행바·정오답 색/라벨, 학교·연도 가로 스크롤, 문제 이동 고정 하단 버튼, 채점 전후 52px 선지 최소 높이와 테두리 유지. 해설은 정답 표현/본문 해석/정답 근거/선지별 차이, 표제어 기존 발음 버튼 재사용. 저장 journal/기존 기출 이미지 경로/복습키 불변. 기존 문맥 해설 2966/4933 그대로.
+- 관련 테스트 50 PASS, ESLint0(기존5 import/first warnings), security0, preview first exit1(로컬 manifest clue 값에 why 잘못 기재)→정확 clue 수정 exit0, 기존 문항 전체 동일 및 569개 고유 문장 검증. 전체 verify-project exit0: 105files PASS/1SKIP, 1046PASS/1SKIP, 216.80s, peak private2837MiB. lock PID35580/session36591. 다음 깨끗한 소스 커밋→새 Production과 감사→직접 학교/연도·정오답/복원·선지 위치/고정 이동·태블릿 회전 검사→기존 Pages 확인. 실기기/실제 가청 음성/SSOT/시험 적중 효과 NOT_VERIFIED.
+
+
+### 2026-12-20 23:13:42 KST · A L69 DEPLOYED · 우선학교 독해 어휘 변형22 + 문맥 해설64
+
+- 기준 1d9583c → source 840425e734d589c4ac6c8e86de79201a12b7dfa4 → Pages 5e3f835d680c133dd63c4b0542fbb4f9ed6f6ba6, Actions 50635811726 success. 건대2026 7·경희2026 7·가천2026 8, 실제 출처 3쪽(밑줄3/선지7/기타 지문12), 독립 새 문장. 532→554(526 dated/28 undated), 51 출처 범위. 채점 뒤 번역·본문 근거·선지별 뜻·개별 배제. 개인358팩·319 공식정답 미확인 유지, 한양2024/25 원본 불일치 보류.
+- V501 805/1395, V601 763/1654, APPENDIX001 758/800, 002 979/1439. 전용 해설 2966/4933 고유 ID(60.13%, 잔여1967), 신규64/64카드. 보류20(신규18/기존2), 큐392 고유 미연결. APP1 42 및 기존1146 비교 설명 후보 별도 미완료. 기존 ID·원뜻·정답 계약·저장키·학습 기록 불변.
+- 영향50PASS·ESLint0(기존5 warnings)·security0. verify-project 실제 exit75(회귀 자원 admission), 동일 입력 8 데이터 감사+타입 PASS 재사용, 정확한 마지막 회귀 재개 1045PASS/1SKIP(217.42s) exit0, 통합 10단계 PASS. clean Production/감사 exit0, 494산출물/468동일, private image358 probe 불포함. 격리360px Chromium 51출처·오답/복습/새로고침·private pack·22문항·64카드 PASS. 이전 V301 20문항(1응답,2번 위치) 390×844/800×1280 회전/1280×854 복원 PASS; coldReady2076/1925/1862ms, reload1338/1274/1288ms, sampled JS heap139/139/138MiB. 공개9자산 동일, 51출처·22문항·6카드 읽기전용 PASS, controller exit0.
+- builtAt 2026-12-20T14:07:43.896Z, bundle 24894851→25016800bytes(+121949), 원격 stable 및 Pages 및 공개 release 일치; main 오래된 1bf27b9, root dirty d98d4dc(배포 전 원격보다120커밋 뒤) 제외. 보존 web 출력58개·468/494 동일: 반복 비용은 여전히 문제, 동일 입력 PASS 재사용 및 관련 검수 묶음 확대. 실제 실기기 Safari/Samsung·합성 음성·SSOT·학습 효과 NOT_VERIFIED.
+- 다음 study-06389/09174/final-word:850000798/850011003 이후, 시험 우선/원출처 근거 대조, APP1 42 새 근거만. Cloudflare 보류.
+
+
 ### 2026-12-20 23:06 KST · A L69 통합 검증 완료 / Production 대기
 
 - L69 미배포 후보의 소유 5개 파일/manifest/candidate 및 지정9개 입력 해시 동일, 기준1d9583c5bbd4159771293e3b630ea864195546c7 / Pages7c84dc671dc6a0edcad42a508438f611acb91c40 원격·일반 공개 release 일치. lock PID31400/session46966, root dirty 제외. 신규 콘텐츠 추가 작성 없음.

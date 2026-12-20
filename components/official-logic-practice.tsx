@@ -6,6 +6,7 @@ import { useQuestionTimer } from '@/hooks/use-question-timer';
 import { useExamReviewTarget } from '@/components/exam-feedback';
 import { ExamSenseReview } from '@/components/exam-sense-review';
 import { ScreenContainer } from '@/components/screen-container';
+import { PronunciationButton } from '@/components/pronunciation-button';
 import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, availableExamSets,
@@ -15,16 +16,24 @@ import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
 const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
 
-function ExamButton({ label, action, selected = false, disabled = false, children }:
-  { label: string; action: () => void; selected?: boolean; disabled?: boolean; children?: ReactNode }) {
+function ExamButton({ label, action, selected = false, disabled = false, children, primary = false, fill = false }:
+  { label: string; action: () => void; selected?: boolean; disabled?: boolean; children?: ReactNode; primary?: boolean; fill?: boolean }) {
   const c = useColors();
   return <Pressable accessibilityRole="button" accessibilityLabel={label}
     accessibilityState={{ selected, disabled }} disabled={disabled} onPress={action}
     style={({ pressed })=>({ minWidth:44, minHeight:44, paddingHorizontal:12, justifyContent:'center',
-      alignItems:'center', opacity:disabled ? 0.5 : pressed ? 0.8 : 1, borderWidth:1, borderColor:c.border,
-      borderRadius:10, backgroundColor:selected?c.primary:c.surface })}>
-    <Text style={{color:selected?'white':c.foreground}}>{children ?? label}</Text>
+      alignItems:'center', opacity:disabled ? 0.5 : pressed ? 0.8 : 1, borderWidth:1,
+      borderColor:selected||primary?c.primary:c.border, flex:fill?1:undefined,
+      borderRadius:12, backgroundColor:selected||primary?c.primary:c.surface })}>
+    <Text style={{color:selected||primary?'white':c.foreground,fontWeight:primary?'700':'600',fontSize:14}}>{children ?? label}</Text>
   </Pressable>;
+}
+
+function ExamFilterRow({ compact, children }: { compact: boolean; children: ReactNode }) {
+  return compact ? <ScrollView horizontal showsHorizontalScrollIndicator={false}
+    keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:8,paddingVertical:2}}>
+    {children}
+  </ScrollView> : <View style={row}>{children}</View>;
 }
 
 export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?: boolean } = {}) {
@@ -76,9 +85,15 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
     set.kind === target.kind && set.form === target.form && set.sourceSha256 === target.sourceSha256 &&
     set.questions.filter(q => q.number === target.number).length === 1) : [];
   const selected = target ? matches.length === 1 ? matches[0] : undefined : forms.find(set => set.form === form) ?? forms[0];
-  return <ScreenContainer containerClassName="bg-background">
-    <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
-      <Text accessibilityRole="header" style={{fontSize:24,fontWeight:'700',color:c.foreground}}>{directVocabulary ? '기출 동의어' : '대학 기출'}</Text>
+  const compact = !!selected && directVocabulary && selected.questions.length > 0 && selected.questions.every(q=>!!q.text);
+  const setup = <>
+      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+        <Text accessibilityRole="header" style={{fontSize:compact?21:24,fontWeight:'800',color:c.foreground}}>{directVocabulary ? '기출 동의어' : '대학 기출'}</Text>
+        {compact && <Pressable accessibilityRole="button" accessibilityLabel="문풀로 돌아가기"
+          onPress={()=>router.replace('/')} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8}}>
+          <Text style={{color:c.primary,fontWeight:'600'}}>풀이 설정</Text>
+        </Pressable>}
+      </View>
       {Platform.OS === 'web' && !busy && !directVocabulary && <>
         <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={e=>{
           const file = e.currentTarget.files?.[0]; e.currentTarget.value = '';
@@ -96,28 +111,36 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
         <Text style={{color:c.foreground}}>이 기출 자료에서 요청한 원문을 확인하지 못했습니다. 다른 문항으로 대체하지 않았습니다.</Text>
         <ExamButton label="기출 목록 보기" action={() => setTarget(undefined)} />
       </> : <>
-        <View style={row}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
-          action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</View>
-        {(!directVocabulary || years.length > 1) && <View style={row}>{years.map(y => <ExamButton key={y} label={`${y}학년도${directVocabulary && y === 2027 ? ' 대비' : ''}`} selected={y === selectedYear}
-          action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</View>}
+        <ExamFilterRow compact={compact}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
+          action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</ExamFilterRow>
+        {(!directVocabulary || years.length > 1) && <ExamFilterRow compact={compact}>{years.map(y => <ExamButton key={y} label={`${y}학년도${directVocabulary && y === 2027 ? ' 대비' : ''}`} selected={y === selectedYear}
+          action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</ExamFilterRow>}
         {!directVocabulary && <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
           selected={value === selectedKind} action={() => { setTarget(undefined); setKind(value); setForm(''); }} />)}</View>}
         {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={JSON.stringify([examSetId(set), set.form])}
           label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => { setTarget(undefined); setForm(set.form); }} />)}</View>}
-        {selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
-          set={selected} requested={target?.number} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>}
+        {!compact && (selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
+          set={selected} requested={target?.number} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>
+        )}
       </>}
       {sets.length > 0 && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}
       {!directVocabulary && !sets.length && <ExamButton label="파일 없이 예문 동의어 풀기" action={()=>router.replace({
         pathname:'/quiz', params:{ mode:'syn-context', rangeId:'all', count:10 },
       })} />}
       {target && <ExamButton label="복습 목록으로 돌아가기" action={()=>router.canGoBack() ? router.back() : router.replace('/stats')} />}
-      <ExamButton label="문풀로 돌아가기" action={()=>router.replace('/')} />
+      {!compact && <ExamButton label="문풀로 돌아가기" action={()=>router.replace('/')} />}
+  </>;
+  return <ScreenContainer containerClassName="bg-background" edges={compact?['top','left','right','bottom']:undefined} contentMaxWidth={780}>
+    {compact && selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
+      set={selected} requested={target?.number} header={setup} compact /> :
+    <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
+      {setup}
     </ScrollView>
+    }
   </ScreenContainer>;
 }
 
-function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: number}) {
+function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExamSet; requested?: number; header?: ReactNode; compact?: boolean}) {
   const c = useColors();
   const router = useRouter();
   const clock = useQuestionTimer();
@@ -136,6 +159,9 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
   const attempt = useRef<{ id: string; value: number; elapsedMs?: number } | null>(null);
   const [writable,setWritable] = useState(false);
   const writing = useRef(false);
+  const scroll = useRef<ScrollView>(null);
+  const contentY = useRef(0);
+  const questionY = useRef(0);
   useEffect(()=>{
     let active = true;
     void readExamProgress(set).then(record=>{
@@ -149,7 +175,7 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
       .finally(()=>{if (active) { setReady(true); setBusy(false); }});
     return ()=>{active = false;};
   },[set, requested, clock]);
-  if (!ready) return <Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text>;
+  if (!ready) return <View style={{padding:16,gap:10}}>{header}<Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text></View>;
   const sourceYears = schoolVocabularyYearScopes(set);
   const scope = schoolVocabularyQuestionsForYear(set, sourceYear);
   const marked = scope.filter(q=>progress.revisit[q.number] ||
@@ -164,6 +190,7 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
       setLoaded(undefined); setImageError(false); setRetry(null); attempt.current = null;
       clock.reset();
       if (writable) setMessage('');
+      if(compact) scroll.current?.scrollTo({ y:contentY.current+questionY.current, animated:false });
     }
     setIndex(next);
   };
@@ -206,46 +233,70 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
     } catch { setMessage('표시를 저장하지 못했습니다. 다시 눌러 주세요.'); }
     finally { writing.current=false;setBusy(false); }
   };
-  return <View style={{gap:10}}>
+  const footer = q && <View style={{gap:8}}>
+    <View style={{flexDirection:'row',gap:8}}>
+      <ExamButton label="이전" fill disabled={busy || position===0} action={()=>change(position-1)}>← 이전 문제</ExamButton>
+      <ExamButton label="다음" fill primary disabled={busy || position>=list.length-1} action={()=>change(position+1)}>다음 문제 →</ExamButton>
+    </View>
+  </View>;
+  const answeredCount=scope.filter(item=>progress.picks[item.number] !== undefined).length;
+  const correctCount=scope.filter(item=>item.answer!==undefined&&progress.picks[item.number]===item.answer).length;
+  const wrongCount=scope.filter(item=>item.answer!==undefined&&progress.picks[item.number]!==undefined&&progress.picks[item.number]!==item.answer).length;
+  const content = <View style={{gap:10}} onLayout={e=>{if(compact)contentY.current=e.nativeEvent.layout.y;}}>
     <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.questions[0]?.text ? ' 대비' : ''}{set.form ? ` · ${set.form}` : ''} · {scope.length}문항</Text>
     {sourceYears.length > 0 && <View style={{gap:6}}>
       <Text style={{color:c.muted}}>출처 연도 (변형 문항)</Text>
-      <View style={row}>{sourceYears.map(year => <ExamButton key={year}
+      <ExamFilterRow compact={compact}>{sourceYears.map(year => <ExamButton key={year}
         label={year === 'all' ? '출처 전체' : year === 'undated' ? '연도 미표기' : `${year}년 출처`}
         selected={sourceYear === year} disabled={busy}
-        action={()=>chooseSourceYear(year)} />)}</View>
+        action={()=>chooseSourceYear(year)} />)}</ExamFilterRow>
     </View>}
     <View style={row}>
-      <ExamButton label={`전체 · ${scope.filter(item=>progress.picks[item.number] !== undefined).length}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(null);change(0,scope);}} />
+      <ExamButton label={`전체 · ${answeredCount}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{setReview(null);change(0,scope);}} />
       <ExamButton label={`다시 볼 문제 · ${review?.length ?? marked.length}`} selected={!!review} disabled={busy} action={()=>{setReview(marked);change(0,marked);}} />
     </View>
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
-      {q.text ? <Text style={{color:c.muted}}>{position+1} / {list.length}</Text> : <View style={row}>{list.map((item,i)=><ExamButton key={item.number} label={`${item.number}번`} selected={i===position}
+      {q.text ? <View style={{gap:6}}>
+        <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+          <Text style={{color:c.metadata,fontSize:12,fontVariant:['tabular-nums']}}>{position+1} / {list.length}</Text>
+          {compact && <Text style={{color:c.metadata,fontSize:12}}>정답 {correctCount} · 오답 {wrongCount}</Text>}
+        </View>
+        {compact && <View accessibilityRole="progressbar" accessibilityLabel="문제 풀이 진행률"
+          accessibilityValue={{min:0,max:list.length,now:position+1}}
+          style={{height:3,backgroundColor:c.border,borderRadius:2,overflow:'hidden'}}>
+          <View style={{height:3,width:`${100*(position+1)/list.length}%`,backgroundColor:c.primary,borderRadius:2}} />
+        </View>}
+      </View> : <View style={row}>{list.map((item,i)=><ExamButton key={item.number} label={`${item.number}번`} selected={i===position}
         disabled={busy} action={()=>change(i)}>{item.practice ? (item.number >= 200 ? '예상 ' : '변형 ') + item.number % 100 : item.number}{progress.picks[item.number] !== undefined ? ' ✓' : ''}</ExamButton>)}</View>
       }
-      <Text style={{color:c.foreground,fontWeight:'700'}}>{q.origin ?? (q.number + '번 · 기출 원문')}</Text>
-      {set.kind === 'vocabulary' && <Text style={{color:c.foreground}}>{q.task ?? '밑줄과 문맥상 뜻이 가장 가까운 표현은?'}</Text>}
-      {q.text ? <Text style={{fontSize:19,lineHeight:30,color:c.foreground,padding:14,backgroundColor:c.surface,borderRadius:12}}>
+      <View onLayout={e=>{if(compact)questionY.current=e.nativeEvent.layout.y;}}
+        style={compact?{backgroundColor:c.surface,borderWidth:1,borderColor:c.border,borderRadius:14,padding:12,gap:10,minWidth:0}:{gap:10}}>
+      <Text style={{color:compact?c.metadata:c.foreground,fontWeight:'600',fontSize:compact?12:14,lineHeight:18}}>{q.origin ?? (q.number + '번 · 기출 원문')}</Text>
+      {q.text ? <Text style={{fontSize:18,lineHeight:28,color:c.foreground,padding:12,backgroundColor:c.background,borderRadius:10}}>
         {q.text.before}<Text style={{fontWeight:'700',textDecorationLine:'underline'}}>{q.text.focus}</Text>{q.text.after}
       </Text> : <Image key={q.number} accessibilityLabel={`${q.number}번 기출 지문과 선지 원본`} source={{uri:`data:image/jpeg;base64,${q.jpeg}`}}
         onLoad={() => { if (loaded !== q.number) { clock.reset(); setLoaded(q.number); setImageError(false); } }}
         onError={() => { setLoaded(undefined); setImageError(true); }}
         resizeMode="contain" style={{width:'100%',maxWidth:670,alignSelf:'center',aspectRatio:q.w/q.h,backgroundColor:'white'}} />}
       {imageError && <Text accessibilityRole="alert" style={{ color:c.foreground }}>원문 이미지를 표시하지 못해 선택을 중지했습니다.</Text>}
+      {set.kind === 'vocabulary' && <Text style={{color:c.metadata,fontSize:13,lineHeight:19}}>{q.task ?? '밑줄과 문맥상 뜻이 가장 가까운 표현은?'}</Text>}
       {q.text ? <View style={{gap:8}}>{q.text.options.map((option,i)=>{
         const correct = pick !== undefined && q.answer === i+1;
         const wrong = pick === i+1 && !correct;
-        const highlight = correct ? '#16875f' : wrong ? '#b05058' : c.border;
+        const highlight = correct ? c.success : wrong ? c.error : c.border;
         return <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${set.choices[i]} ${option}`}
           accessibilityState={{disabled:busy || pick!==undefined,selected:pick===i+1}}
           disabled={busy || pick!==undefined} onPress={()=>{void choose(i+1);}}
-          style={({pressed})=>({minHeight:52,padding:12,justifyContent:'center',borderRadius:12,borderWidth:correct||wrong?2:1,
-            borderColor:highlight,backgroundColor:c.surface,opacity:pressed?0.8:1})}>
-          <Text style={{color:c.foreground,fontSize:16,lineHeight:23}}>{set.choices[i]}  {option}{correct?' · ✓':wrong?' · ×':''}</Text>
+          style={({pressed})=>({minHeight:52,paddingVertical:8,paddingHorizontal:12,flexDirection:'row',alignItems:'center',gap:12,borderRadius:12,borderWidth:2,
+            borderColor:highlight,backgroundColor:correct?'rgba(52,211,153,0.10)':wrong?'rgba(248,113,113,0.10)':c.card,opacity:pressed?0.8:1})}>
+          <View style={{width:26,height:26,borderRadius:7,alignItems:'center',justifyContent:'center',backgroundColor:correct||wrong?highlight:c.border}}>
+            <Text style={{fontSize:11,fontWeight:'700',color:correct||wrong?'#000':c.dim}}>{set.choices[i]}</Text>
+          </View>
+          <Text style={{flex:1,minWidth:0,color:correct||wrong?highlight:c.foreground,fontSize:16,lineHeight:23}}>{option}</Text>
         </Pressable>;
       })}</View> : <View style={row}>{Array.from(set.choices).map((label,i)=>
         <ExamButton key={label} label={`${label} 선택`} selected={pick===i+1} disabled={busy || loaded !== q.number || pick!==undefined} action={()=>{void choose(i+1);}}>{label}</ExamButton>)}</View>}
-      {pick!==undefined && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>
+      {pick!==undefined && <Text accessibilityLiveRegion="polite" style={{color:q.answer===pick?c.success:q.answer===undefined?c.foreground:c.error,fontWeight:'700',fontSize:13,lineHeight:20}}>
         {q.answer===undefined ? `선택 ${set.choices[pick-1]} · 공식 정답 미확인` :
           `${q.answer===pick ? '정답' : '오답'} · ${q.practice ? '연습 정답' : '공식 정답'} ${set.choices[q.answer-1]}`}
       </Text>}
@@ -255,24 +306,39 @@ function ExamQuestions({set, requested}: {set: ScannedExamSet; requested?: numbe
         {pick!==undefined && <ExamButton label="다시 풀기" disabled={busy} action={()=>{ attempt.current = null; clock.reset(); setRetry('revealed'); }} />}
         <ExamButton label={progress.revisit[q.number]?'표시 해제':'다시 볼 문제 표시'} disabled={busy} action={()=>{void toggleMark();}} />
       </View>}
-      {pick !== undefined && q.guide && <View style={{gap:8}}>
+      {pick !== undefined && q.guide && <View style={{gap:8,backgroundColor:compact?c.background:undefined,borderRadius:12,padding:compact?12:0}}>
         {!q.answer && (q.guide.comparison || q.guide.suggested) && <Text style={{color:c.primary,fontWeight:'700'}}>
           {q.guide.comparison ? '대조표' : '풀이안'} · {set.choices[(q.guide.comparison ?? q.guide.suggested!) - 1]} · 점수 제외
         </Text>}
-        {[q.guide.word, q.guide.ko, q.guide.why].map((line,i) => line ?
-          <Text key={i} style={{color:c.foreground,lineHeight:24}}>{line}</Text> : null)}
-        {q.guide.choices?.map((choice,i) => <Text key={i} style={{color:c.foreground}}>{set.choices[i]} {choice}</Text>)}
+        {q.guide.word && <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+          <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>
+          {compact && q.text && <PronunciationButton text={q.text.focus} compact />}
+        </View>}
+        {q.guide.ko && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>문장 해석</Text>
+          <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}
+        {q.guide.why && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>정답 근거</Text>
+          <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.why}</Text></>}
+        {!!q.guide.choices?.length && <Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>선지별 뜻과 차이</Text>}
+        {q.guide.choices?.map((choice,i) => <Text key={i} style={{color:q.answer===i+1?c.success:pick===i+1?c.error:c.foreground,lineHeight:22}}>{set.choices[i]} {choice}</Text>)}
       </View>}
       {q.text && <View style={row}>
-        <ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
-        <ExamButton label="다음" disabled={busy || position>=list.length-1} action={()=>change(position+1)} />
+        {!compact && <><ExamButton label="이전" disabled={busy || position===0} action={()=>change(position-1)} />
+        <ExamButton label="다음" disabled={busy || position>=list.length-1} action={()=>change(position+1)} /></>}
         {pick!==undefined && <ExamButton label="다시 풀기" disabled={busy} action={()=>{attempt.current=null;clock.reset();setRetry('revealed');}} />}
         <ExamButton label={progress.revisit[q.number]?'표시 해제':'다시 볼 문제 표시'} disabled={busy} action={()=>{void toggleMark();}} />
       </View>}
       {pick !== undefined && !q.text && <ExamSenseReview key={q.number} target={{ school:set.school, year:set.year, form:set.form, kind:set.kind,
         sourceSha256:set.sourceSha256, number:q.number, dueAt:progress.due[q.number] ?? null }} />}
       {pick !== undefined && writable && <ExamButton label="기출 통계·재확인" action={() => router.replace('/stats')} />}
+      </View>
     </>}
     {!!message && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{message}</Text>}
   </View>;
+  return compact ? <View style={{flex:1,minHeight:0}}>
+    <ScrollView ref={scroll} style={{flex:1,minHeight:0}} contentContainerStyle={{padding:12,paddingBottom:20,gap:10}}
+      showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      {header}{content}
+    </ScrollView>
+    {footer && <View style={{paddingHorizontal:12,paddingVertical:8,borderTopWidth:1,borderColor:c.border,backgroundColor:c.background}}>{footer}</View>}
+  </View> : content;
 }
