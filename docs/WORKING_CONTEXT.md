@@ -1,5 +1,20 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-20 · L68 영향·통합 검증 완료 / Production 대기
+
+- 기준 c5a9d32467813c7e46e7e75b9168aee30b5aa4ac / Pages 7bf5577fba8e44254a592496c2a1d525894bc923, lock PID27916/session94815. 건대·경희·가천2022 각7: 실제 로컬358팩 SHA 일치 원문 3쪽 시각 대조(기타 지문 16개/인쇄 선지 5개; 경희 antiquated/avaricious·가천 speculating on 기존 출제와 중복이어서 재추가하지 않음). 새 문장/유일정답·번역·근거·선지별 배제, 511→532(504 dated/28 undated, 51 출처 범위), 건대79–85/경희89–95/가천84–90. 원문 및 공식정답 승격 없음, 319 공식정답 미확인·한양2024/25 원본 불일치 유지.
+- V501 778/1395(+24)·V601 742/1654(+19)·APPENDIX001 758/800(변경 없음)·002 963/1439(+19), 고유2902/4933(58.83%, 잔여2031), 신규62/62카드, 8706 고유 문장/대체문. 정확한 OEWN sense/POS·원뜻과 대체 표현별 비교/관사/대체 구문 검토. 84 후보 중22 보류(신규21/기존1), 큐374(고유 미연결 linked0), APP1의 기존42는 새 근거 없는 동일 항목 재검수 안 함. 기존1146 비교 설명 후보 별도 미완료. 다음 study-06352/09150/final-word:850000798/850010970 이후.
+- Candidate SHA 7de2621288c36d30f1ad6286e23622caa0db653b1c4f3798962d3e4b32765c78, manifest 0990b35253125d69726815cd0c829227afedd005a1c16e20fb56dcb30bdfa305. preview exit0, 영향50PASS, ESLint0(기존5 warnings), security0, 전체 verify-project1045PASS/1SKIP 219.23s(exit0). 다음 깨끗한 Production/감사/격리 실제 화면/구세션 복원/Pages 운영 확인. 기존 학습 ID·MASTER·저장키·원뜻·정답 불변. Physical Safari/Samsung·음성·SSOT·학습 효과 NOT_VERIFIED, Cloudflare 보류.
+
+
+### 2026-12-20 19:12:19 KST · A L67 DEPLOYED · 우선학교 독해 어휘 변형18 + 문맥 해설65
+
+- 기준 945ac1d → source c5a9d32467813c7e46e7e75b9168aee30b5aa4ac → Pages 7bf5577fba8e44254a592496c2a1d525894bc923, Actions 50611752441 success. 건대·경희·가천2022 각6(실제 출처 3페이지, 밑줄3/선지4/기타지문11), 독립 새 문장. 493→511(483 dated/28 undated), 51 출처 범위 동일, 채점 뒤 번역/근거/선지별 뜻·배제. 개인358팩·319 공식정답 미확인 유지. 가천 indefeasible 중복 추가 제외.
+- V501 754/1395, V601 723/1654, APPENDIX001 758/800, 002 944/1439. 전용 해설 2840/4933 고유 ID(57.57%, 잔여2093), 신규65/66카드(공유1), 8520 고유 문장/대체문. APP1 43 보류 재확인, 공유 nostrum 재검수 연결, 남은42. 신규19 보류/큐353 고유 미연결. 원뜻·정답 계약/기록 불변. 기존 1146 비교 설명 후보 별도 미완료.
+- 영향50PASS, 전체1045PASS/1SKIP(219.98s), ESLint0(기존5 warnings), security0, clean Production/감사 exit0, 494산출물/468동일, private image358 probe 불포함. 격리360px Chromium 51출처 범위·연도 이동·오답/복습/새로고침·private pack·18문항·66카드 PASS. 이전 V301 세션 복원390×844/800×1280 회전/1280×854 PASS, coldReady1845/1947/1835ms, reload1264/1239/1245ms, sampled JS heap138/138/138MiB. 공개9자산 byte 동일, 51출처·18문항·8카드 읽기전용 PASS. builtAt 2026-12-20T10:06:21.802Z, bundle24673032→24779277bytes(+106245), 원격 및 일반 release 일치.
+- 다음 study-06316/09126/final-word:850000798/850010940 이후. APP1 남은42는 새 근거가 생긴 경우만 재검토. 한양2024/25 원본 불일치, 실제 Safari/Samsung·음성·SSOT·학습 효과 NOT_VERIFIED. Cloudflare 보류.
+
+
 ### 2026-12-20 · L67 영향·통합 검증 완료 / Production 대기
 
 - 기준 945ac1db18fda848b89c90d62f4e7372a9de059a / Pages 804bcffac07c541564344968a91797d6efe75dc7, lock PID23152/session64839. 건대·경희·가천2022 각6: 실제 로컬358팩 SHA 일치 원문 3쪽 시각 대조(3개 밑줄 표현/4개 선지/11개 기타 지문), 새 문장과 유일정답, 번역/근거/각 선지의 개별 배제. 493→511(483 dated/28 undated, 51 출처 범위), 건대73–78/경희83–88/가천78–83. 원문 및 공식정답 승격 없음; 가천 indefeasible 기존 출제 확인으로 중복 추가 제외, 319 공식정답 미확인·한양2024/25 원본 불일치 유지.

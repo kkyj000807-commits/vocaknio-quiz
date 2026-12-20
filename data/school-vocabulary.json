@@ -2502,6 +2502,230 @@
             "protected from overload · 과부하로부터 보호되는 — 추가 부하에 취약한 상황과 반대다"
           ]
         }
+      },
+      {
+        "number": 79,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 20번 지문",
+        "text": {
+          "before": "Several new strains of weeds can ",
+          "focus": "defy",
+          "after": " the usual control measures; even repeated applications of the treatment fail to affect them.",
+          "options": [
+            "require",
+            "imitate",
+            "resist",
+            "accelerate"
+          ]
+        },
+        "guide": {
+          "word": "defy → resist · 저항하다",
+          "ko": "여러 새로운 잡초 품종은 일반적인 방제 조치에 저항할 수 있다. 반복해서 처리해도 영향을 받지 않는다.",
+          "why": "근거: fail to affect them — defy는 여기서 명령에 불복하는 인간의 태도가 아니라 조치가 효력을 발휘하지 못하도록 버티는 뜻이다.",
+          "choices": [
+            "require · 필요로 하다 — 그 조치가 필요하다는 뜻이다",
+            "imitate · 모방하다 — 조치와 비슷하게 행동하는 것이다",
+            "resist · 저항하다 — 처리해도 잡초에 영향을 주지 못하므로 저항한다",
+            "accelerate · 가속화하다 — 조치의 속도를 빠르게 한다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 80,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 20번 지문",
+        "text": {
+          "before": "The naturalist documented the beetle's ",
+          "focus": "mimicry",
+          "after": " of a wasp: its markings make predators mistake it for the more dangerous insect.",
+          "options": [
+            "avoidance",
+            "imitation",
+            "destruction",
+            "domestication"
+          ]
+        },
+        "guide": {
+          "word": "mimicry → imitation · 모방",
+          "ko": "박물학자는 딱정벌레가 말벌을 모방하는 현상을 기록했다. 무늬 때문에 포식자는 그 딱정벌레를 더 위험한 곤충으로 착각한다.",
+          "why": "근거: make predators mistake it for the more dangerous insect — mimicry는 생물이 다른 생물이나 물체와 비슷한 특징을 보여 혼동을 일으키는 모방이다.",
+          "choices": [
+            "avoidance · 회피 — 벌을 피해 가는 행동을 뜻한다",
+            "imitation · 모방 — 비슷한 무늬로 다른 곤충처럼 보인다",
+            "destruction · 파괴 — 벌을 없애는 행동이다",
+            "domestication · 사육·길들이기 — 동물을 사람이 기르는 과정이다"
+          ]
+        }
+      },
+      {
+        "number": 81,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 23번 지문",
+        "text": {
+          "before": "The technique did not ",
+          "focus": "come into vogue",
+          "after": " until several influential designers started using it and others followed their example.",
+          "options": [
+            "become obsolete",
+            "become forbidden",
+            "remain obscure",
+            "become fashionable"
+          ]
+        },
+        "guide": {
+          "word": "come into vogue → become fashionable · 유행하게 되다",
+          "ko": "그 기법은 영향력 있는 몇몇 디자이너들이 그것을 쓰기 시작하고 다른 이들이 따라 할 때까지 유행하지 않았다.",
+          "why": "근거: others followed their example — come into vogue는 새로운 유행으로 자리 잡기 시작하는 방향이다.",
+          "choices": [
+            "become obsolete · 구식이 되다 — 더 이상 사용되지 않는 방향이다",
+            "become forbidden · 금지되다 — 사용이 허락되지 않는다는 뜻이다",
+            "remain obscure · 잘 알려지지 않은 채로 남다 — 다른 사람들이 따라 사용하기 시작했다는 흐름과 반대다",
+            "become fashionable · 유행하게 되다 — 영향력 있는 디자이너를 다른 사람들이 따라 하면서 유행했다"
+          ]
+        }
+      },
+      {
+        "number": 82,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 23번 선지",
+        "text": {
+          "before": "Using the faint markings on the map, the surveyor managed to ",
+          "focus": "discern",
+          "after": " the narrow passage that was almost invisible beneath the faded ink.",
+          "options": [
+            "detect",
+            "erase",
+            "widen",
+            "misrepresent"
+          ]
+        },
+        "guide": {
+          "word": "discern → detect · 식별하다",
+          "ko": "측량사는 지도 위 희미한 표시로 색이 바랜 잉크 아래 거의 보이지 않는 좁은 통로를 식별했다.",
+          "why": "근거: almost invisible beneath the faded ink — discern은 선명하지 않거나 구별하기 어려운 대상을 주의 깊게 알아차리는 뜻이다.",
+          "choices": [
+            "detect · 식별하다 — 희미한 표시로 거의 보이지 않는 통로를 알아냈다",
+            "erase · 지우다 — 표시를 제거한다는 뜻이다",
+            "widen · 넓히다 — 통로의 폭을 바꾸는 행동이다",
+            "misrepresent · 왜곡하다 — 통로에 대한 정보를 사실과 다르게 전한다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 83,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 24번 지문",
+        "text": {
+          "before": "For the small publisher, frequent printing errors were the ",
+          "focus": "bane",
+          "after": " of its business, ruining its reputation and forcing costly replacements.",
+          "options": [
+            "source of lasting benefit",
+            "means of promotion",
+            "source of persistent trouble",
+            "sign of improvement"
+          ]
+        },
+        "guide": {
+          "word": "bane → source of persistent trouble · 지속적인 골칫거리",
+          "ko": "그 작은 출판사에게 잦은 인쇄 오류는 평판을 망치고 비싼 교체 비용을 발생시키는 골칫거리였다.",
+          "why": "근거: ruining its reputation and forcing costly replacements — bane은 계속해서 해나 곤란을 유발하는 대상을 뜻한다.",
+          "choices": [
+            "source of lasting benefit · 지속적인 이익의 원천 — 손해와 반대 방향이다",
+            "means of promotion · 홍보 수단 — 평판을 높이려는 수단이다",
+            "source of persistent trouble · 지속적인 골칫거리 — 반복되는 인쇄 오류가 평판과 비용에 손해를 준다",
+            "sign of improvement · 개선의 징후 — 오류가 반복되어 손해를 일으키는 흐름과 다르다"
+          ]
+        }
+      },
+      {
+        "number": 84,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 26번 선지",
+        "text": {
+          "before": "The antique paper is highly ",
+          "focus": "susceptible to",
+          "after": " moisture: a small amount of dampness can permanently damage its surface.",
+          "options": [
+            "immune to",
+            "vulnerable to",
+            "responsible for",
+            "independent of"
+          ]
+        },
+        "guide": {
+          "word": "susceptible to → vulnerable to · ~에 취약한",
+          "ko": "오래된 종이는 습기에 매우 취약하다. 약간의 습기만으로도 표면이 영구적으로 손상될 수 있다.",
+          "why": "근거: a small amount of dampness can permanently damage — A is susceptible to B는 A가 B의 영향을 받기 쉽다는 뜻이다. 영향을 주는 주체와 받는 대상을 뒤바꾸면 안 된다.",
+          "choices": [
+            "immune to · ~에 면역인 — 수분의 영향으로 손상되지 않는 반대 상태다",
+            "vulnerable to · ~에 취약한 — 적은 양의 수분도 영구적인 손상을 가할 수 있다",
+            "responsible for · ~의 원인이 되는 — 종이가 수분을 일으킨다는 방향이다",
+            "independent of · ~에 의존하지 않는 — 수분 영향에 대한 취약성을 설명하지 않는다"
+          ]
+        }
+      },
+      {
+        "number": 85,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2022 26번 지문",
+        "text": {
+          "before": "The panel's opinion was ",
+          "focus": "swayed",
+          "after": " by the dramatic presentation, although the new evidence was no stronger than the evidence it had seen before.",
+          "options": [
+            "left unchanged",
+            "recorded",
+            "concealed",
+            "influenced"
+          ]
+        },
+        "guide": {
+          "word": "swayed → influenced · 영향받은",
+          "ko": "새 증거가 이전에 본 증거보다 강하지 않았음에도 위원회의 의견은 극적인 발표에 영향을 받았다.",
+          "why": "근거: by the dramatic presentation — sway는 비유적으로 판단이나 태도를 움직이는 뜻이며 수동태에서 영향을 받은 것은 위원회의 의견이다.",
+          "choices": [
+            "left unchanged · 변하지 않은 채로 남은 — 발표에 의해 판단이 움직였다는 뜻과 반대다",
+            "recorded · 기록된 — 의견을 저장하는 행동이다",
+            "concealed · 숨겨진 — 의견을 공개하지 않는 상태다",
+            "influenced · 영향받은 — 발표 방식이 위원회의 판단을 움직였다"
+          ]
+        }
       }
     ]
   },
@@ -5328,6 +5552,230 @@
             "indifferent · 무관심한 — 고장에 대하여 평가하거나 관여하지 않는 태도다"
           ]
         }
+      },
+      {
+        "number": 89,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 35번 지문",
+        "text": {
+          "before": "The two information systems are fully ",
+          "focus": "interoperable",
+          "after": "; records created in either system can be opened and used by the other without conversion.",
+          "options": [
+            "isolated",
+            "compatible",
+            "obsolete",
+            "proprietary"
+          ]
+        },
+        "guide": {
+          "word": "interoperable → compatible · 상호 호환되는",
+          "ko": "두 정보 시스템은 완전히 상호 운용 가능하다. 어느 쪽에서 만든 기록이든 변환 없이 다른 쪽에서 열어 쓸 수 있다.",
+          "why": "근거: opened and used by the other without conversion — interoperable은 서로 다른 시스템이 데이터를 교환하거나 공동으로 작동할 수 있음을 의미한다.",
+          "choices": [
+            "isolated · 고립된 — 서로 연결되거나 활용되지 않는 상태다",
+            "compatible · 상호 호환되는 — 양쪽 시스템이 서로의 기록을 바로 열어 쓰므로 함께 작동한다",
+            "obsolete · 구식인 — 사용 기술의 시대성을 평가하는 말이다",
+            "proprietary · 독점 소유의 — 시스템의 소유권에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 90,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The architect had a ",
+          "focus": "penchant",
+          "after": " for symmetrical designs, using them repeatedly even when the client left the style entirely up to her.",
+          "options": [
+            "strong liking",
+            "profound aversion",
+            "formal requirement",
+            "lack of interest"
+          ]
+        },
+        "guide": {
+          "word": "penchant → strong liking · 강한 선호",
+          "ko": "그 건축가는 고객이 양식을 전적으로 맡겼을 때에도 대칭 디자인을 반복적으로 사용하는 강한 선호를 보였다.",
+          "why": "근거: even when the client left the style entirely up to her — penchant for는 특정 대상에 끌리는 강한 기호나 성향이다. 외부에서 요구하는 의무와 구별한다.",
+          "choices": [
+            "strong liking · 강한 선호 — 설계 양식을 자유롭게 정할 때 반복적으로 대칭을 택한다",
+            "profound aversion · 깊은 혐오 — 그 양식을 피하려는 반대 방향이다",
+            "formal requirement · 공식 요구 — 외부 규칙이 강제한다는 뜻이다",
+            "lack of interest · 관심 없음 — 대칭을 지속적으로 선택한다는 사실과 반대다"
+          ]
+        }
+      },
+      {
+        "number": 91,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The smaller firms opposed the corporation's market ",
+          "focus": "hegemony",
+          "after": ", arguing that its overwhelming control left competitors with little room to operate.",
+          "options": [
+            "subordination",
+            "neutrality",
+            "dominance",
+            "fragmentation"
+          ]
+        },
+        "guide": {
+          "word": "hegemony → dominance · 지배력",
+          "ko": "작은 회사들은 그 기업의 압도적 통제로 경쟁사의 활동 여지가 거의 없다고 주장하며 시장 지배력에 반대했다.",
+          "why": "근거: its overwhelming control — hegemony는 특정 세력이나 집단의 우월한 지배 또는 주도권을 뜻한다.",
+          "choices": [
+            "subordination · 종속 — 다른 주체에 지배당하는 반대 위치다",
+            "neutrality · 중립 — 특정 세력을 장악하지 않는 태도다",
+            "dominance · 지배력 — 압도적인 시장 통제로 경쟁사가 활동할 여지가 줄었다",
+            "fragmentation · 분열 — 시장이 여러 부분으로 나뉘는 상태다"
+          ]
+        }
+      },
+      {
+        "number": 92,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "Reliable measurements ",
+          "focus": "underpinned",
+          "after": " the entire study; without them, none of the conclusions could have been justified.",
+          "options": [
+            "undermined",
+            "replaced",
+            "duplicated",
+            "supported"
+          ]
+        },
+        "guide": {
+          "word": "underpinned → supported · 뒷받침했다",
+          "ko": "신뢰할 만한 측정 자료가 연구 전체를 뒷받침했다. 자료 없이는 어떤 결론도 정당화할 수 없었다.",
+          "why": "근거: without them, none of the conclusions could have been justified — A underpins B는 A가 B의 기반이 되거나 뒷받침한다는 방향이다.",
+          "choices": [
+            "undermined · 약화했다 — 연구의 기반을 허무는 반대 방향이다",
+            "replaced · 대체했다 — 연구 전체가 측정치로 바뀌었다는 뜻이다",
+            "duplicated · 복제했다 — 연구를 그대로 복사했다는 뜻이다",
+            "supported · 뒷받침했다 — 측정치가 없으면 결론에 근거를 댈 수 없었다"
+          ]
+        }
+      },
+      {
+        "number": 93,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The university expanded its laboratories to accommodate the ",
+          "focus": "burgeoning",
+          "after": " research program, whose enrollment had tripled in only two years.",
+          "options": [
+            "steadily declining",
+            "rapidly growing",
+            "long-established",
+            "heavily restricted"
+          ]
+        },
+        "guide": {
+          "word": "burgeoning → rapidly growing · 급속히 성장하는",
+          "ko": "대학은 2년 만에 등록 인원이 세 배가 된 급성장 연구 프로그램을 수용하기 위해 연구실을 확장했다.",
+          "why": "근거: enrollment had tripled in only two years — burgeoning은 빠르게 규모가 커지거나 발전하는 상태를 나타낸다.",
+          "choices": [
+            "steadily declining · 꾸준히 쇠퇴하는 — 규모가 줄어드는 반대 방향이다",
+            "rapidly growing · 급속히 성장하는 — 등록 인원이 단기간 세 배로 늘어났다",
+            "long-established · 오래 정착된 — 존속 기간에 관한 말이지 최근 성장세가 아니다",
+            "heavily restricted · 강하게 제한된 — 활동 범위 제한을 뜻한다"
+          ]
+        }
+      },
+      {
+        "number": 94,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The seminar covered ",
+          "focus": "esoteric",
+          "after": " techniques understood only by a small circle of specialists familiar with the technical notation.",
+          "options": [
+            "highly specialized",
+            "universally familiar",
+            "strictly forbidden",
+            "physically hazardous"
+          ]
+        },
+        "guide": {
+          "word": "esoteric → highly specialized · 고도로 전문화된",
+          "ko": "세미나는 전문 표기법에 익숙한 극소수의 전문가만 이해하는 난해하고 전문적인 기법을 다뤘다.",
+          "why": "근거: understood only by a small circle of specialists — esoteric은 소수의 특별한 지식이 있는 사람들만 이해하는 난해한 성격을 뜻한다.",
+          "choices": [
+            "highly specialized · 고도로 전문화된 — 소수 전문가만 기법을 이해한다",
+            "universally familiar · 모두에게 친숙한 — 대부분이 알고 있다는 반대 뜻이다",
+            "strictly forbidden · 엄격히 금지된 — 기법 사용이 규칙상 허용되지 않는다는 뜻이다",
+            "physically hazardous · 신체적으로 위험한 — 기법을 사용하는 위험성에 관한 말이다"
+          ]
+        }
+      },
+      {
+        "number": 95,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2022 36번 지문",
+        "text": {
+          "before": "The newly discovered records ",
+          "focus": "bolstered",
+          "after": " her argument by providing independent evidence for its central claim.",
+          "options": [
+            "refuted",
+            "replaced",
+            "concealed",
+            "strengthened"
+          ]
+        },
+        "guide": {
+          "word": "bolstered → strengthened · 강화했다",
+          "ko": "새로 발견된 기록은 핵심 주장에 대한 독립적인 증거를 제시하여 그녀의 논증을 강화했다.",
+          "why": "근거: providing independent evidence — bolster는 기존 주장이나 조직을 더 강하게 지지하는 뜻이다.",
+          "choices": [
+            "refuted · 반박했다 — 주장이 틀렸음을 입증하는 반대 방향이다",
+            "replaced · 대체했다 — 기존 주장 대신 다른 주장을 내세우는 뜻이다",
+            "concealed · 숨겼다 — 주장을 알 수 없게 한다는 뜻이다",
+            "strengthened · 강화했다 — 독립 증거가 주장의 근거를 더 강하게 만들었다"
+          ]
+        }
       }
     ]
   },
@@ -7992,6 +8440,230 @@
             "provisional · 잠정적인 — 정식 확정 전이라는 상태에 불과하다",
             "indefensible · 옹호할 수 없는 — 자료가 주장 전체와 모순되어 이론을 근거로 유지할 수 없다",
             "unambiguous · 명확한 — 이론이 모호하지 않다는 뜻이며 사실에 의해 뒷받침되는지는 별개다"
+          ]
+        }
+      },
+      {
+        "number": 84,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 30번 지문",
+        "text": {
+          "before": "The report's explanation was so ",
+          "focus": "convoluted",
+          "after": " that readers struggled to follow its numerous digressions and tangled chains of reasoning.",
+          "options": [
+            "clear and direct",
+            "brief and concise",
+            "intricate and confusing",
+            "openly hostile"
+          ]
+        },
+        "guide": {
+          "word": "convoluted → intricate and confusing · 복잡하고 이해하기 어려운",
+          "ko": "보고서의 설명은 곁가지와 복잡하게 얽힌 논증이 많아 독자들이 따라가기 힘들 정도로 복잡했다.",
+          "why": "근거: tangled chains of reasoning — convoluted는 단순히 내용이 많다는 뜻보다 복잡하게 얽혀 이해하기 어려운 구조를 가리킨다.",
+          "choices": [
+            "clear and direct · 명확하고 직접적인 — 쉽게 따라갈 수 있다는 반대 성격이다",
+            "brief and concise · 짧고 간결한 — 불필요한 곁가지가 많다는 상황과 반대다",
+            "intricate and confusing · 복잡하고 이해하기 어려운 — 논증이 얽히고 곁가지가 많아 따라가기 힘들다",
+            "openly hostile · 노골적으로 적대적인 — 정서적 평가를 나타낸다"
+          ]
+        }
+      },
+      {
+        "number": 85,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 30번 지문",
+        "text": {
+          "before": "The negotiator's ",
+          "focus": "adroit",
+          "after": " handling of the dispute enabled both parties to reach a compromise without abandoning their principal interests.",
+          "options": [
+            "clumsy",
+            "skillful",
+            "indifferent",
+            "deceptive"
+          ]
+        },
+        "guide": {
+          "word": "adroit → skillful · 능숙한",
+          "ko": "협상가가 분쟁을 능숙하게 처리한 덕분에 양측은 주요 이익을 포기하지 않고 타협에 도달했다.",
+          "why": "근거: reach a compromise without abandoning their principal interests — adroit는 특히 어려운 상황에서 능숙하게 대응하는 능력을 긍정적으로 나타낸다.",
+          "choices": [
+            "clumsy · 서투른 — 상황을 능숙하게 처리하지 못하는 반대 뜻이다",
+            "skillful · 능숙한 — 주요 이익을 유지하며 타협에 성공하도록 협상을 잘 처리했다",
+            "indifferent · 무관심한 — 논쟁에 신경 쓰지 않는다는 태도다",
+            "deceptive · 기만적인 — 다른 사람을 속이는 행위라는 뜻이며 능숙함 자체와 동일하지 않다"
+          ]
+        }
+      },
+      {
+        "number": 86,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 30번 지문",
+        "text": {
+          "before": "The start-up grew by ",
+          "focus": "capitalizing on",
+          "after": " an opportunity its larger rivals had overlooked, turning unused space into affordable storage facilities.",
+          "options": [
+            "taking advantage of",
+            "passing up",
+            "apologizing for",
+            "being deprived of"
+          ]
+        },
+        "guide": {
+          "word": "capitalizing on → taking advantage of · ~을 활용하여",
+          "ko": "그 신생 기업은 더 큰 경쟁사들이 간과한 기회를 활용해 빈 공간을 저렴한 보관 시설로 바꾸면서 성장했다.",
+          "why": "근거: an opportunity its larger rivals had overlooked — capitalize on은 기회나 상황을 이용해 이득을 얻는다는 뜻이다.",
+          "choices": [
+            "taking advantage of · ~을 활용하여 — 경쟁사가 간과한 사업 기회를 활용해 성장했다",
+            "passing up · ~을 놓쳐서 — 기회를 활용하지 않고 지나치는 반대 행동이다",
+            "apologizing for · ~에 대해 사과하여 — 기회에 관해 잘못을 인정하는 행위다",
+            "being deprived of · ~을 빼앗겨서 — 기회를 잃어버린 상태다"
+          ]
+        }
+      },
+      {
+        "number": 87,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 31번 지문",
+        "text": {
+          "before": "In the novel, the entrepreneur risks everything on a speculative venture and may ",
+          "focus": "lose his shirt",
+          "after": " if the business fails.",
+          "options": [
+            "make a handsome profit",
+            "change his attire",
+            "secure a guarantee",
+            "suffer a ruinous financial loss"
+          ]
+        },
+        "guide": {
+          "word": "lose his shirt → suffer a ruinous financial loss · 막대한 재산 손실을 입다",
+          "ko": "소설 속 기업가는 투기적인 사업에 모든 것을 걸며 사업이 실패하면 막대한 재산 손실을 입을 수 있다.",
+          "why": "근거: risks everything on a speculative venture — lose one's shirt는 옷을 잃는 문자적 뜻이 아니라 재산의 상당 부분을 잃는 비격식 관용어다.",
+          "choices": [
+            "make a handsome profit · 큰 수익을 내다 — 손실과 반대 방향이다",
+            "change his attire · 옷차림을 바꾸다 — 실제 의복에 관한 문자 그대로의 행동이다",
+            "secure a guarantee · 보증을 확보하다 — 손실을 보장받는 것이 아니라 사업 실패 위험이다",
+            "suffer a ruinous financial loss · 막대한 재산 손실을 입다 — 사업에 모든 것을 걸었기 때문에 실패하면 심각한 경제 손실을 입는다"
+          ]
+        }
+      },
+      {
+        "number": 88,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 32번 선지",
+        "text": {
+          "before": "After losing their home and savings, the fictional family was left ",
+          "focus": "destitute",
+          "after": " and could not afford even basic necessities.",
+          "options": [
+            "affluent",
+            "self-sufficient",
+            "impoverished",
+            "indecisive"
+          ]
+        },
+        "guide": {
+          "word": "destitute → impoverished · 빈곤한",
+          "ko": "허구 속 가족은 집과 저축을 잃은 뒤 기초 생필품조차 살 수 없는 극심한 빈곤 상태에 놓였다.",
+          "why": "근거: could not afford even basic necessities — destitute는 기본적인 생활 자원조차 부족할 정도로 가난한 상태를 의미한다.",
+          "choices": [
+            "affluent · 부유한 — 재산이 풍부한 반대 상태다",
+            "self-sufficient · 자급자족하는 — 필요한 물품을 스스로 마련할 수 있다는 뜻이다",
+            "impoverished · 빈곤한 — 기초 생필품을 살 수 없을 만큼 재산을 잃었다",
+            "indecisive · 결단력 없는 — 의사결정 태도에 관한 표현이다"
+          ]
+        }
+      },
+      {
+        "number": 89,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 33번 선지",
+        "text": {
+          "before": "The review ",
+          "focus": "extolled",
+          "after": " the singer's technical mastery, describing her performance as an exceptional achievement worthy of admiration.",
+          "options": [
+            "condemned",
+            "praised highly",
+            "questioned",
+            "concealed"
+          ]
+        },
+        "guide": {
+          "word": "extolled → praised highly · 극찬했다",
+          "ko": "평론은 가수의 기술적 숙련도를 극찬하며 그녀의 공연을 감탄할 만한 탁월한 성취라고 묘사했다.",
+          "why": "근거: an exceptional achievement worthy of admiration — extol은 일반적인 칭찬보다 높은 찬사를 보내는 행위를 뜻한다.",
+          "choices": [
+            "condemned · 비난했다 — 부정적으로 평가하는 반대다",
+            "praised highly · 극찬했다 — 공연을 감탄할 만한 탁월한 성취라고 평가했다",
+            "questioned · 의문을 제기했다 — 숙련도에 대한 의심을 나타낸다",
+            "concealed · 숨겼다 — 숙련도를 일부러 드러내지 않는다는 뜻이다"
+          ]
+        }
+      },
+      {
+        "number": 90,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2022 33번 선지",
+        "text": {
+          "before": "If informal efforts to resolve the dispute fail, the tenants can ",
+          "focus": "have recourse to",
+          "after": " mediation through an independent organization.",
+          "options": [
+            "resort to",
+            "withdraw from",
+            "prohibit",
+            "dispense with"
+          ]
+        },
+        "guide": {
+          "word": "have recourse to → resort to · ~에 의지하다",
+          "ko": "비공식적으로 분쟁을 해결하려는 노력이 실패하면 세입자들은 독립 기관의 조정 절차에 의지할 수 있다.",
+          "why": "근거: If informal efforts to resolve the dispute fail — have recourse to는 다른 방법이 필요할 때 어떤 수단이나 도움에 의지한다는 뜻이며 can은 가능성을 나타낸다.",
+          "choices": [
+            "resort to · ~에 의지하다 — 비공식 해결 노력이 실패하면 다른 해결책으로 조정 절차를 이용한다",
+            "withdraw from · ~에서 철수하다 — 조정 절차를 이용하기보다 벗어난다는 뜻이다",
+            "prohibit · 금지하다 — 조정 사용을 막는 행동이다",
+            "dispense with · ~을 필요 없게 하다 — 조정을 이용하지 않아도 된다는 뜻이다"
           ]
         }
       }

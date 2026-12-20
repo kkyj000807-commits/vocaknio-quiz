@@ -53963,6 +53963,1184 @@
       "definition": "decorated with elaborate language or rhetorical devices",
       "literal": "공들인 언어나 수사적 장치로 꾸며진",
       "natural": "화려하게 장식된·화려한 문체의"
+    },
+    {
+      "id": "study-06317",
+      "section": "V501",
+      "word": "spin doctor",
+      "gloss": "언론 플레이에 능한 사람",
+      "pos": "n",
+      "prefix": "The minister's ",
+      "target": "spin doctor",
+      "suffix": " recast the embarrassing delay as evidence of careful planning to avoid unfavorable headlines.",
+      "swaps": [
+        "media strategist",
+        "public relations adviser"
+      ],
+      "ko": "장관의 언론 홍보 전문가는 불리한 기사를 피하기 위해 당혹스러운 지연을 신중한 계획의 증거라고 포장했다.",
+      "why": "“avoid unfavorable headlines”\nmedia strategist는 언론 보도에 영향을 주기 위한 전략을 세우는 사람이다. public relations adviser는 대중과의 소통을 관리하는 조언자라는 넓은 표현이다. spin doctor는 특히 부정적인 사건의 해석을 유리하게 돌리는 역할을 뜻한다.",
+      "definition": "a public relations specialist who presents events in a favorable way to shape coverage",
+      "literal": "보도 방향을 유리하게 만들기 위해 사건을 호의적으로 설명하는 홍보 전문가",
+      "natural": "언론 플레이에 능한 사람"
+    },
+    {
+      "id": "study-06318",
+      "section": "V501",
+      "word": "spin-off",
+      "gloss": "부수효과; 분사(分社) / 1. (산업·기술 개발 등의) 부산물, 파급 효과, 부작용 2. (TV 프로그램의) 속편, 시리즈 프로 / 1. (산업·기술 개발 등의) 부산물, 파급 효과, 부작용 2. (성공적인 영화, 책, TV프로 등의) 후속편 3. 자회사, 계열사 / 기대하지 않은 의외의 유용한 부산물",
+      "pos": "n",
+      "prefix": "An unexpected ",
+      "target": "spin-off",
+      "suffix": " of the materials research was a useful coating for cheaper solar panels.",
+      "swaps": [
+        "by-product",
+        "secondary product"
+      ],
+      "ko": "소재 연구에서 예상치 못하게 나온 부산물은 더 저렴한 태양광 패널에 쓸 수 있는 유용한 코팅제였다.",
+      "why": "“An unexpected”\nby-product는 주된 산물을 만들거나 연구하는 과정에서 함께 생긴 결과물이다. secondary product는 주된 결과물과 구별되는 이차 산물이다. spin-off는 연구의 의도된 주목적과 별도로 얻어진 유용한 결과를 가리킨다.",
+      "definition": "a secondary product resulting from another activity",
+      "literal": "다른 활동의 결과로 부수적으로 생기는 산물",
+      "natural": "부산물·부수효과"
+    },
+    {
+      "id": "study-06320",
+      "section": "V501",
+      "word": "sputter",
+      "gloss": "(탁탁 소리를 내며) 꺼지다",
+      "pos": "v",
+      "prefix": "The old engine began to ",
+      "target": "sputter",
+      "suffix": " before stopping entirely, producing a series of irregular popping sounds.",
+      "swaps": [
+        "splutter",
+        "make popping noises"
+      ],
+      "ko": "낡은 엔진은 불규칙한 파열음을 연속해서 내다가 완전히 멈췄다.",
+      "why": "“irregular popping sounds”\nsplutter는 불규칙하고 짧은 소리를 반복해서 낸다는 뜻이다. make popping noises는 들리는 파열음을 직접 묘사한다. sputter는 소리가 불규칙하게 나는 과정을 나타내며, 꺼지는 결과는 before stopping entirely가 알려 준다.",
+      "definition": "produce a succession of short irregular explosive sounds",
+      "literal": "짧고 불규칙한 파열음을 연속해서 내다",
+      "natural": "탁탁 소리를 내다(꺼지다)"
+    },
+    {
+      "id": "study-06325",
+      "section": "V501",
+      "word": "spot market",
+      "gloss": "현물 시장",
+      "pos": "n",
+      "prefix": "The factory bought copper on the ",
+      "target": "spot market",
+      "suffix": " for delivery that week instead of signing a contract for delivery next year.",
+      "swaps": [
+        "cash market",
+        "near-term delivery market"
+      ],
+      "ko": "공장은 내년에 인도받는 계약을 맺는 대신 그 주에 인도받기 위해 현물 시장에서 구리를 샀다.",
+      "why": "“for delivery that week”\ncash market는 선물 거래와 대비되는 현물 거래 시장을 뜻한다. near-term delivery market는 가까운 시기 인도를 목적으로 한다는 특징을 설명한다. spot market은 거래 대상의 인도 시점이 가까운 시장이며 결제 수단이 현금이라는 뜻만은 아니다.",
+      "definition": "a trading market for goods to be delivered immediately or very soon",
+      "literal": "곧바로 또는 매우 가까운 시기에 인도할 상품을 거래하는 시장",
+      "natural": "현물 시장"
+    },
+    {
+      "id": "study-06326",
+      "section": "V501",
+      "word": "spread",
+      "gloss": "원가와 판매가의 차액",
+      "pos": "n",
+      "prefix": "The retailer tracked the ",
+      "target": "spread",
+      "suffix": " between its purchasing cost and selling price for each product.",
+      "swaps": [
+        "difference",
+        "gap"
+      ],
+      "ko": "소매업체는 각 제품의 구매 원가와 판매 가격의 차액을 추적했다.",
+      "why": "“between its purchasing cost and selling price”\ndifference는 두 수치의 산술적 차이를 일반적으로 가리킨다. gap는 두 값 사이의 차이를 강조한다. spread는 이 문장에서 가격 차액을 뜻하며 모든 비용을 제한 순이익과 같다고 단정할 수 없다.",
+      "definition": "the amount by which two figures differ",
+      "literal": "두 수치가 서로 차이 나는 양",
+      "natural": "원가와 판매가의 차액"
+    },
+    {
+      "id": "study-06330",
+      "section": "V501",
+      "word": "solicit",
+      "gloss": "간청하다; -에게 간청하다 / 간청[요청]하다; 구걸하다",
+      "pos": "v",
+      "prefix": "The organizers continued to ",
+      "target": "solicit",
+      "suffix": " donations from local businesses until they had collected enough to fund the event.",
+      "swaps": [
+        "request",
+        "appeal for"
+      ],
+      "ko": "주최 측은 행사를 치를 만큼 모금할 때까지 지역 기업들에 기부를 요청했다.",
+      "why": "“donations from local businesses”\nrequest는 무엇을 달라고 요구하는 일반적인 동사다. appeal for는 상대에게 도움이나 기여를 호소하는 행위를 뜻한다. solicit은 요청을 먼저 제기해 얻으려는 적극적인 행동을 나타낸다.",
+      "definition": "request something actively or persistently",
+      "literal": "무엇을 적극적으로 또는 끈질기게 요청하다",
+      "natural": "간청하다·요청하다"
+    },
+    {
+      "id": "study-06331",
+      "section": "V501",
+      "word": "solicitous",
+      "gloss": "갈망하는; 염려하는",
+      "pos": "adj",
+      "prefix": "She was unusually ",
+      "target": "solicitous",
+      "suffix": " about her colleague's well-being after noticing how exhausted he looked.",
+      "swaps": [
+        "concerned",
+        "anxious"
+      ],
+      "ko": "동료가 몹시 지쳐 보이자 그녀는 그의 건강을 유달리 염려했다.",
+      "why": "“after noticing how exhausted he looked”\nconcerned는 잘 지내는지 신경 쓰는 태도를 표현한다. anxious는 불안과 걱정을 특히 강조한다. solicitous는 이 문맥에서 상대를 염려하는 뜻이며 간청하는 solicit의 행위를 뜻하지 않는다.",
+      "definition": "showing active concern or anxiety about someone or something",
+      "literal": "누군가나 무언가에 대해 적극적 염려를 보이는",
+      "natural": "염려하는·세심히 신경 쓰는"
+    },
+    {
+      "id": "study-06332",
+      "section": "V501",
+      "word": "anxious",
+      "gloss": "갈망하는; 걱정하는; 걱정스러운 / 1. 걱정하는, 불안해하는 2. 몹시 ~하고 싶어 하는",
+      "pos": "adj",
+      "prefix": "The young researcher was ",
+      "target": "anxious",
+      "suffix": " to present her findings as soon as the conference opened.",
+      "swaps": [
+        "eager",
+        "keen"
+      ],
+      "ko": "젊은 연구원은 학회가 열리자마자 연구 결과를 발표하고 싶어 했다.",
+      "why": "“as soon as the conference opened”\neager는 무언가를 하려는 강한 바람을 나타낸다. keen는 적극적인 관심과 열의를 강조한다. anxious to do는 여기서 하고 싶은 마음을 표현한다. anxious about은 흔히 걱정의 대상과 결합한다.",
+      "definition": "strongly wanting to do or obtain something",
+      "literal": "무엇을 하거나 얻기를 강하게 원하는",
+      "natural": "몹시 하고 싶어 하는·갈망하는"
+    },
+    {
+      "id": "study-06333",
+      "section": "V501",
+      "word": "soul-searching",
+      "gloss": "자기 분석; 자기 성찰",
+      "pos": "n",
+      "prefix": "After the project failed, the team engaged in some ",
+      "target": "soul-searching",
+      "suffix": " about its motives and priorities.",
+      "swaps": [
+        "introspection",
+        "critical self-examination"
+      ],
+      "ko": "프로젝트가 실패하자 팀은 자신들의 동기와 우선순위를 깊이 성찰했다.",
+      "why": "“about its motives and priorities”\nintrospection는 자신의 내면과 생각을 돌아보는 과정이다. critical self-examination는 자신의 행동과 생각을 비판적으로 검토한다는 뜻이다. soul-searching은 중요한 결정이나 실패 뒤의 깊은 성찰을 함축한다.",
+      "definition": "careful examination of one's own motives and beliefs",
+      "literal": "자신의 동기와 신념을 주의 깊게 살피는 일",
+      "natural": "자기 성찰"
+    },
+    {
+      "id": "study-06334",
+      "section": "V501",
+      "word": "sound bite",
+      "gloss": "정치인의 연설문 중 핵심적 내용",
+      "pos": "n",
+      "prefix": "The journalist selected a ten-second ",
+      "target": "sound bite",
+      "suffix": " from the candidate's long speech for the evening broadcast.",
+      "swaps": [
+        "audio excerpt",
+        "quotation"
+      ],
+      "ko": "기자는 후보자의 긴 연설에서 저녁 방송에 쓸 10초짜리 발언을 뽑았다.",
+      "why": "“ten-second”\naudio excerpt는 전체 발언에서 일부 음성을 뽑은 것이다. quotation은 발언 중 일부를 인용한 내용을 넓게 뜻한다. sound bite는 방송에서 전달하기 쉽게 뽑은 짧은 발언을 뜻하며 전체 연설문이 아니다.",
+      "definition": "a short recorded statement suitable for broadcast",
+      "literal": "방송에 쓰기 적합한 짧은 녹음 발언",
+      "natural": "방송용 짧은 발언·핵심 인용"
+    },
+    {
+      "id": "study-06335",
+      "section": "V501",
+      "word": "soup kitchen",
+      "gloss": "영세민을 위한 무료급식 시설",
+      "pos": "n",
+      "prefix": "The community organized a ",
+      "target": "soup kitchen",
+      "suffix": " where residents without enough money could receive hot meals at no charge.",
+      "swaps": [
+        "free-meal center",
+        "charitable dining facility"
+      ],
+      "ko": "지역사회는 돈이 부족한 주민들이 따뜻한 식사를 무료로 받을 수 있는 급식소를 마련했다.",
+      "why": "“hot meals at no charge”\nfree-meal center는 무료로 식사를 제공하는 곳을 직접 표현한다. charitable dining facility는 자선 목적의 식사 시설을 뜻한다. soup kitchen은 반드시 수프만 제공하는 장소가 아니라 도움이 필요한 사람에게 식사를 제공하는 곳이다.",
+      "definition": "a place providing meals to people in need",
+      "literal": "도움이 필요한 사람에게 식사를 제공하는 장소",
+      "natural": "무료 급식소"
+    },
+    {
+      "id": "study-06336",
+      "section": "V501",
+      "word": "spark",
+      "gloss": "촉발하다 / 촉발시키다[off](=set off); 불꽃을 일으키다; 불꽃, 섬광; 재능이 번득임 / n. 1. 불꽃, 불똥; 스파크; (재치가) 번뜩임; 기폭제 2. 멋진 미남자, 멋쟁이 vt. 촉발시키다, 유발하다[off]",
+      "pos": "v",
+      "prefix": "The unexpected announcement could ",
+      "target": "spark",
+      "suffix": " a widespread debate about the policy's fairness.",
+      "swaps": [
+        "trigger",
+        "set off"
+      ],
+      "ko": "예상하지 못한 발표는 정책의 공정성에 관한 광범위한 논쟁을 촉발할 수 있다.",
+      "why": "“a widespread debate”\ntrigger는 반응이 일어나게 하는 계기를 뜻한다. set off는 무언가가 시작되도록 하는 동작을 강조한다. spark는 시작을 유발한다는 인과 방향이다. 실제로 논쟁이 발생했는지는 could가 확정하지 않는다.",
+      "definition": "cause an event or reaction to begin",
+      "literal": "어떤 사건이나 반응을 시작하게 만들다",
+      "natural": "촉발하다·유발하다"
+    },
+    {
+      "id": "study-06337",
+      "section": "V501",
+      "word": "spearhead",
+      "gloss": "창의 끝; 선봉을 맡다; 선봉에 서다(=lead); 진두지휘하다; (공격의) 선봉; 선두",
+      "pos": "v",
+      "prefix": "An experienced researcher agreed to ",
+      "target": "spearhead",
+      "suffix": " the campaign, coordinating every team involved in its launch.",
+      "swaps": [
+        "lead",
+        "head"
+      ],
+      "ko": "경험 많은 연구자가 캠페인의 시작에 참여하는 모든 팀을 조정하며 주도하기로 했다.",
+      "why": "“coordinating every team”\nlead는 사람이나 활동을 이끄는 일반적인 뜻이다. head는 책임자가 되어 활동을 지휘한다는 뜻이다. spearhead는 새 활동의 앞장에 서서 추진하는 역할을 강조한다.",
+      "definition": "take the leading role in organizing an activity",
+      "literal": "활동을 조직하는 데 주도적인 역할을 맡다",
+      "natural": "선봉에 서다·진두지휘하다"
+    },
+    {
+      "id": "study-06339",
+      "section": "V501",
+      "word": "specter",
+      "gloss": "유령; 망령; 요괴; 귀신; 도깨비",
+      "pos": "n",
+      "prefix": "In the play, a mysterious ",
+      "target": "specter",
+      "suffix": " appears at midnight in the abandoned castle, resembling the dead king.",
+      "swaps": [
+        "ghost",
+        "apparition"
+      ],
+      "ko": "연극에서 자정에 버려진 성에 죽은 왕을 닮은 정체 모를 유령이 나타난다.",
+      "why": "“resembling the dead king”\nghost는 죽은 사람의 영혼이 나타난 모습이다. apparition는 갑자기 나타나는 유령 같은 형상을 뜻한다. specter는 여기서 연극의 유령이다. 미래의 위협이라는 비유적 의미와 구분한다.",
+      "definition": "a figure appearing like the spirit of a dead person",
+      "literal": "죽은 사람의 영혼처럼 나타나는 형상",
+      "natural": "유령·망령"
+    },
+    {
+      "id": "study-06340",
+      "section": "V501",
+      "word": "spillover",
+      "gloss": "과잉; 파급효과",
+      "pos": "n",
+      "prefix": "The city examined the ",
+      "target": "spillover",
+      "suffix": " from its library investment, including higher activity at nearby businesses.",
+      "swaps": [
+        "indirect benefit",
+        "secondary effect"
+      ],
+      "ko": "시는 도서관 투자로 인근 상가의 활동이 증가한 것을 포함한 파급효과를 조사했다.",
+      "why": "“including higher activity at nearby businesses”\nindirect benefit는 직접 투자 대상 밖에서 발생한 이익에 초점을 둔다. secondary effect는 주된 사업 이외의 부차적 효과를 드러낸다. spillover는 파급효과 자체로 긍정·부정을 확정하지 않으며 여기서는 활동 증가라는 긍정적 사례다.",
+      "definition": "an indirect economic effect extending beyond the activity that produced it",
+      "literal": "어떤 경제 활동을 넘어 다른 곳으로 퍼지는 간접 효과",
+      "natural": "파급효과"
+    },
+    {
+      "id": "study-06341",
+      "section": "V501",
+      "word": "splinter",
+      "gloss": "분파의 / 쪼개진 조각, 파편; 쪼개다",
+      "pos": "n",
+      "prefix": "A small ",
+      "target": "splinter",
+      "suffix": " of wood lodged under his fingernail when he touched the rough bench.",
+      "swaps": [
+        "sliver",
+        "sharp fragment"
+      ],
+      "ko": "그가 거친 벤치를 만지자 작은 나무 파편이 손톱 아래에 박혔다.",
+      "why": "“of wood lodged under his fingernail”\nsliver는 길고 가는 작은 조각을 뜻한다. sharp fragment는 날카로운 파편이라는 성질을 명시한다. splinter는 여기서 물리적 나무 조각이고 단체에서 분리된 분파와는 다른 의미다.",
+      "definition": "a small thin sharp piece broken from a larger object",
+      "literal": "큰 물체에서 떨어져 나온 작고 얇고 날카로운 조각",
+      "natural": "나무 파편·쪼개진 조각"
+    },
+    {
+      "id": "study-06345",
+      "section": "V501",
+      "word": "springboard",
+      "gloss": "도약대; 출발점",
+      "pos": "n",
+      "prefix": "The internship became a ",
+      "target": "springboard",
+      "suffix": " for her career by introducing her to researchers who later offered her a job.",
+      "swaps": [
+        "launching pad",
+        "starting point"
+      ],
+      "ko": "인턴십은 나중에 그녀에게 일자리를 제안한 연구자들을 소개해 주어 경력의 발판이 되었다.",
+      "why": "“later offered her a job”\nlaunching pad는 더 큰 발전으로 나아갈 수 있게 하는 발판을 비유한다. starting point는 어떤 과정이 시작되는 지점을 일반적으로 표현한다. springboard는 후속 도약을 가능하게 한 기회라는 뉘앙스가 있다.",
+      "definition": "an initial opportunity that makes further progress possible",
+      "literal": "이후의 발전을 가능하게 해 주는 최초의 기회",
+      "natural": "발판·출발점"
+    },
+    {
+      "id": "study-06346",
+      "section": "V501",
+      "word": "spurt",
+      "gloss": "급등; (용암 등이) 분출하다(=gush out); 내뿜다; 용솟음; 분출",
+      "pos": "v",
+      "prefix": "Water began to ",
+      "target": "spurt",
+      "suffix": " from the cracked pipe in a brief, powerful jet.",
+      "swaps": [
+        "gush",
+        "shoot"
+      ],
+      "ko": "갈라진 파이프에서 물이 짧고 힘찬 물줄기로 솟구치기 시작했다.",
+      "why": "“in a brief, powerful jet”\ngush는 액체가 힘차게 흘러나오는 모습을 나타낸다. shoot는 물줄기가 빠르게 튀어나오는 움직임을 강조한다. spurt는 짧고 갑작스러운 분출에 특히 초점을 둔다.",
+      "definition": "come out suddenly and forcefully in a stream",
+      "literal": "줄기를 이루어 갑자기 힘차게 나가다",
+      "natural": "분출하다·솟구치다"
+    },
+    {
+      "id": "study-06347",
+      "section": "V501",
+      "word": "squadron",
+      "gloss": "비행대대; 기병대대",
+      "pos": "n",
+      "prefix": "The museum exhibit identifies the ",
+      "target": "squadron",
+      "suffix": " as an air force unit comprising several flights of fighter aircraft.",
+      "swaps": [
+        "air unit",
+        "formation of military aircraft"
+      ],
+      "ko": "박물관 전시는 그 전투 비행대대를 여러 비행 편대로 구성된 공군 부대로 설명한다.",
+      "why": "“air force unit comprising several flights”\nair unit는 공군 조직의 한 단위를 넓게 나타낸다. formation of military aircraft는 편성된 군용 항공기 집단을 설명한다. squadron은 구체적인 조직 단위이며 일반적인 모든 항공기 편성과 동일한 것은 아니다.",
+      "definition": "an air force unit consisting of several smaller aircraft units",
+      "literal": "여러 하위 비행 편대로 구성된 공군 부대",
+      "natural": "비행대대"
+    },
+    {
+      "id": "study-06348",
+      "section": "V501",
+      "word": "squarely",
+      "gloss": "정면으로; 정정당당히",
+      "pos": "adv",
+      "prefix": "The board must address the conflict ",
+      "target": "squarely",
+      "suffix": " rather than evade the issue with vague assurances.",
+      "swaps": [
+        "directly",
+        "head-on"
+      ],
+      "ko": "이사회는 모호한 약속으로 쟁점을 피하기보다 갈등을 정면으로 다뤄야 한다.",
+      "why": "“rather than evade the issue”\ndirectly는 우회하지 않고 직접 다루는 방식이다. head-on는 문제를 정면에서 마주한다는 비유적 표현이다. squarely는 여기서 회피하지 않는 태도를 나타내며 반드시 물리적으로 사각형이라는 뜻이 아니다.",
+      "definition": "in a direct manner without attempting to avoid an issue",
+      "literal": "문제를 피하지 않고 직접 대면하는 방식으로",
+      "natural": "정면으로·직접적으로"
+    },
+    {
+      "id": "study-06349",
+      "section": "V501",
+      "word": "squash",
+      "gloss": "짓누르다; 진압하다",
+      "pos": "v",
+      "prefix": "The heavy lid could ",
+      "target": "squash",
+      "suffix": " the delicate model if it were lowered onto it.",
+      "swaps": [
+        "crush",
+        "flatten"
+      ],
+      "ko": "무거운 뚜껑을 섬세한 모형 위에 내리면 모형을 짓누를 수 있다.",
+      "why": "“heavy lid”\ncrush는 압력으로 부서지거나 망가지게 만든다는 뜻이다. flatten는 납작해지는 결과를 강조한다. squash는 물리적으로 눌러 형태를 변형하는 뜻이며 진압이라는 비유는 이 문맥에 해당하지 않는다.",
+      "definition": "press something so hard that its shape is spoiled",
+      "literal": "무엇을 강하게 눌러 본래 모양을 망가뜨리다",
+      "natural": "짓누르다"
+    },
+    {
+      "id": "study-06350",
+      "section": "V501",
+      "word": "whopping",
+      "gloss": "어마어마한; 터무니없이 큰",
+      "pos": "adj",
+      "prefix": "The final bill rose by a ",
+      "target": "whopping",
+      "suffix": " forty percent, far more than anyone had anticipated.",
+      "swaps": [
+        "staggering",
+        "tremendous"
+      ],
+      "ko": "최종 청구액은 누구의 예상보다 훨씬 큰 무려 40퍼센트나 올랐다.",
+      "why": "“far more than anyone had anticipated”\nstaggering는 놀라움을 줄 만큼 큰 수치를 강조한다. tremendous는 규모가 매우 큰 것을 나타낸다. whopping은 수치를 크게 느끼게 하는 비격식 강조 표현이다.",
+      "definition": "very large in amount, used informally for emphasis",
+      "literal": "양이 매우 크다는 점을 비격식으로 강조하는",
+      "natural": "어마어마한·엄청난"
+    },
+    {
+      "id": "study-06351",
+      "section": "V501",
+      "word": "stagnant",
+      "gloss": "정체된; 불경기의",
+      "pos": "adj",
+      "prefix": "The firm entered a period of ",
+      "target": "stagnant",
+      "suffix": " sales, with revenue unchanged for six successive quarters.",
+      "swaps": [
+        "flat",
+        "unchanging"
+      ],
+      "ko": "그 회사는 여섯 분기 연속 매출이 그대로인 정체기에 들어섰다.",
+      "why": "“revenue unchanged”\nflat는 수치가 거의 움직이지 않는 경제·사업 문맥의 표현이다. unchanging는 변화가 없다는 상태를 직접 나타낸다. stagnant sales는 성장하지 않는 상태이지 매출이 0이거나 급락했다는 뜻은 아니다.",
+      "definition": "showing no growth, movement, or progress",
+      "literal": "성장이나 변화 또는 발전이 나타나지 않는",
+      "natural": "정체된·성장하지 않는"
+    },
+    {
+      "id": "study-06352",
+      "section": "V501",
+      "word": "stampede",
+      "gloss": "우르르 달아나다; 쇄도(하다) / 1. (놀라서) 우르르 달아나(게 하)다[from] 2. 쇄도하(게 하)다 3. (충동적인 행동을) 취하게 하다[into](=force); 우르르 달아남, 쇄도",
+      "pos": "n",
+      "prefix": "The announcement caused a ",
+      "target": "stampede",
+      "suffix": " toward the ticket office as hundreds of customers rushed there at once.",
+      "swaps": [
+        "mass rush",
+        "headlong rush"
+      ],
+      "ko": "발표가 나오자 수백 명의 고객이 동시에 매표소로 달려가면서 인파가 쇄도했다.",
+      "why": "“hundreds of customers rushed there at once”\nmass rush는 사람들이 집단적으로 한꺼번에 몰리는 것을 나타낸다. headlong rush는 앞뒤를 생각하지 않고 급히 돌진하는 움직임을 강조한다. stampede는 이 문맥에서 동물들의 공포로 인한 도주가 아니라 사람들의 집단적 쇄도다.",
+      "definition": "a sudden uncontrolled rush by a large group",
+      "literal": "큰 집단이 갑자기 통제 없이 돌진하는 일",
+      "natural": "쇄도·우르르 몰림"
+    },
+    {
+      "id": "study-09127",
+      "section": "V601",
+      "word": "marsh",
+      "gloss": "늪; 습지 / 습지(대); 풀밭; 초지",
+      "pos": "n",
+      "prefix": "The boardwalk crossed a ",
+      "target": "marsh",
+      "suffix": " where shallow water surrounded dense stands of reeds.",
+      "swaps": [
+        "reed-covered wetland",
+        "grassy wetland"
+      ],
+      "ko": "판자로 만든 보행로는 얕은 물이 빽빽한 갈대를 둘러싼 습지를 가로질렀다.",
+      "why": "“shallow water surrounded dense stands of reeds”\nreed-covered wetland는 갈대가 우거진 이 문장의 구체적인 습지 모습을 표현한다. grassy wetland는 풀이 있는 습지라는 일반적인 특징을 나타낸다. marsh는 물과 풀이 많은 습지이며 나무가 주로 자라는 습지와 구별되는 경우가 많다.",
+      "definition": "an area of low wet land dominated by grasslike plants",
+      "literal": "풀과 비슷한 식물이 주로 자라는 축축한 저지대",
+      "natural": "늪·습지"
+    },
+    {
+      "id": "study-09128",
+      "section": "V601",
+      "word": "marsupial",
+      "gloss": "유대류 동물(주머니가 있는 동물)",
+      "pos": "n",
+      "prefix": "The children's book identifies the kangaroo as a ",
+      "target": "marsupial",
+      "suffix": ", explaining that its young develop in the mother's pouch.",
+      "swaps": [
+        "pouched mammal",
+        "mammal with a pouch"
+      ],
+      "ko": "어린이 책은 캥거루를 새끼가 어미의 주머니에서 성장하는 유대류라고 설명한다.",
+      "why": "“young develop in the mother's pouch”\npouched mammal은 새끼를 기르는 주머니라는 특징을 간결히 나타낸다. mammal with a pouch는 주머니가 있는 포유동물이라는 설명식 표현이다. marsupial은 동물 분류 이름이며 이 표현들은 문장 속 캥거루의 특징을 설명한다.",
+      "definition": "a mammal whose young typically complete early development in a pouch",
+      "literal": "새끼가 보통 어미의 주머니에서 초기 성장을 마치는 포유류",
+      "natural": "유대류 동물"
+    },
+    {
+      "id": "study-09129",
+      "section": "V601",
+      "word": "martinet",
+      "gloss": "훈련이 엄한 장교; 엄격한 사람",
+      "pos": "n",
+      "prefix": "The new supervisor was a ",
+      "target": "martinet",
+      "suffix": " who penalized every minor departure from the office rules.",
+      "swaps": [
+        "rigid disciplinarian",
+        "strict enforcer of rules"
+      ],
+      "ko": "새 감독자는 사무실 규칙에서 조금이라도 벗어나면 벌을 주는 엄격한 규율주의자였다.",
+      "why": "“penalized every minor departure”\nrigid disciplinarian는 융통성 없이 규율을 강요하는 사람에 초점을 둔다. strict enforcer of rules는 규칙을 엄격하게 집행하는 기능을 명시한다. martinet은 규칙 준수에 지나치게 엄격한 사람이라는 부정적 뉘앙스가 흔하다.",
+      "definition": "someone who insists on absolute obedience to rules",
+      "literal": "규칙을 철저히 지킬 것을 강하게 요구하는 사람",
+      "natural": "엄격한 규율주의자"
+    },
+    {
+      "id": "study-09130",
+      "section": "V601",
+      "word": "martyr",
+      "gloss": "순교자; 박해하다",
+      "pos": "n",
+      "prefix": "The reformer was remembered as a ",
+      "target": "martyr",
+      "suffix": " after accepting severe punishment rather than abandoning his principles.",
+      "swaps": [
+        "sufferer for principle",
+        "victim of persecution"
+      ],
+      "ko": "개혁가는 원칙을 버리는 대신 가혹한 처벌을 감수하여 신념을 위한 희생자로 기억되었다.",
+      "why": "“rather than abandoning his principles”\nsufferer for principle는 원칙 때문에 고통받는 사람이라는 설명이다. victim of persecution는 박해를 받은 사람이라는 점을 나타낸다. martyr는 이 문맥에서 신념 때문에 희생되는 사람이란 뜻이며, 단순한 피해자와 달리 원칙을 지켰다는 단서가 있다.",
+      "definition": "a person who suffers rather than give up a belief or cause",
+      "literal": "신념이나 대의를 포기하기보다 고통을 감수하는 사람",
+      "natural": "신념을 위해 희생하는 사람"
+    },
+    {
+      "id": "study-09132",
+      "section": "V601",
+      "word": "masticate",
+      "gloss": "(음식 등을) 씹다(chew) / (음식 등을) 씹다(=chew)",
+      "pos": "v",
+      "prefix": "The biology teacher asked the students to ",
+      "target": "masticate",
+      "suffix": " a piece of bread thoroughly to observe how chewing changes its texture.",
+      "swaps": [
+        "chew",
+        "bite and grind"
+      ],
+      "ko": "생물 교사는 씹을 때 질감이 어떻게 바뀌는지 관찰하도록 학생들에게 빵 한 조각을 충분히 씹어 보라고 했다.",
+      "why": "“how chewing changes its texture”\nchew는 일상적인 씹기 동작을 뜻한다. bite and grind는 이로 물고 갈아 부수는 과정을 명시한다. masticate는 씹다라는 뜻의 격식 있는 표현이다.",
+      "definition": "break down food by biting and grinding it with the teeth",
+      "literal": "이로 음식물을 물고 갈아 잘게 부수다",
+      "natural": "음식을 씹다"
+    },
+    {
+      "id": "study-09134",
+      "section": "V601",
+      "word": "matriarch",
+      "gloss": "여가장 제도 / 여자 가장, 여족장(↔patriarch)",
+      "pos": "n",
+      "prefix": "The family's ",
+      "target": "matriarch",
+      "suffix": " made the major household decisions and was consulted by every generation.",
+      "swaps": [
+        "female head",
+        "leading woman"
+      ],
+      "ko": "그 가족의 여성 가장은 가정의 주요 결정을 내렸고 모든 세대가 그녀의 의견을 구했다.",
+      "why": "“made the major household decisions”\nfemale head는 집단을 이끄는 여성이라는 지위를 직접 명시한다. leading woman는 주도적인 역할을 하는 여성을 뜻한다. matriarch는 한 사람을 가리킨다. 여성 중심의 사회 제도 자체를 뜻하는 matriarchy와 구분한다.",
+      "definition": "a woman who heads a family or kinship group",
+      "literal": "가족 또는 혈연 집단의 우두머리인 여성",
+      "natural": "여성 가장·여족장"
+    },
+    {
+      "id": "study-09136",
+      "section": "V601",
+      "word": "matriculate",
+      "gloss": "대학 입학을 허가 받다(받은 사람) / (대학) 입학을 허가하다",
+      "pos": "v",
+      "prefix": "The applicants who accepted their offers will ",
+      "target": "matriculate",
+      "suffix": " at the university in September and begin attending classes.",
+      "swaps": [
+        "enroll",
+        "register as students"
+      ],
+      "ko": "합격 제안을 받아들인 지원자들은 9월에 대학에 정식 입학해 수업을 듣기 시작할 것이다.",
+      "why": "“begin attending classes”\nenroll는 학생으로 등록하여 교육을 받기 시작하는 행위를 가리킨다. register as students는 학생이라는 지위를 정식으로 등록하는 절차를 명시한다. matriculate는 이 문맥에서 학생이 주체인 자동사이며 합격 통지를 받는 것만과는 구별된다.",
+      "definition": "formally become a student at an educational institution",
+      "literal": "교육기관의 학생이 되는 공식 절차를 밟다",
+      "natural": "대학에 정식으로 입학하다"
+    },
+    {
+      "id": "study-09137",
+      "section": "V601",
+      "word": "matriculation",
+      "gloss": "대학 입학 허가; 입학식",
+      "pos": "n",
+      "prefix": "The university's ",
+      "target": "matriculation",
+      "suffix": " of new students required proof of their previous academic qualifications.",
+      "swaps": [
+        "formal admission",
+        "official enrollment"
+      ],
+      "ko": "대학이 신입생들을 정식으로 입학시키려면 학생들의 이전 학력 증명이 필요했다.",
+      "why": "“proof of their previous academic qualifications”\nformal admission는 학생들을 공식적으로 받아들이는 행위를 뜻한다. official enrollment는 공식 등록 절차에 초점을 둔다. matriculation은 입학 등록이나 입학을 뜻하며 입학식은 해당 문맥에서 따로 확인해야 한다.",
+      "definition": "the formal admission of someone to a school or university",
+      "literal": "어떤 사람을 학교나 대학에 정식으로 받아들이는 것",
+      "natural": "대학 입학 허가·등록"
+    },
+    {
+      "id": "study-09138",
+      "section": "V601",
+      "word": "matron",
+      "gloss": "여사감; 여죄수 감독관 / 여자관리인; 수간호사; 미망인",
+      "pos": "n",
+      "prefix": "The historical novel describes the ",
+      "target": "matron",
+      "suffix": " as the official supervising female inmates.",
+      "swaps": [
+        "wardress",
+        "female prison officer"
+      ],
+      "ko": "그 역사 소설은 여사감을 여성 수감자를 감독하는 관리로 묘사한다.",
+      "why": "“supervising female inmates”\nwardress는 여성 교도관을 나타내는 전통적인 명칭이다. female prison officer는 여성 교도소 관리라는 직책을 넓게 설명한다. matron은 여기서 교도소 관리인을 가리키며 병원 수간호사나 여성 일반이라는 뜻과 구분한다.",
+      "definition": "a woman responsible for supervising prisoners in a prison",
+      "literal": "교도소 수감자를 감독하는 여성 관리인",
+      "natural": "여죄수 감독관"
+    },
+    {
+      "id": "study-09139",
+      "section": "V601",
+      "word": "mauve",
+      "gloss": "연보라색",
+      "pos": "adj",
+      "prefix": "She painted the room ",
+      "target": "mauve",
+      "suffix": ", choosing a muted shade between pale purple and gray.",
+      "swaps": [
+        "pale purple",
+        "grayish purple"
+      ],
+      "ko": "그녀는 연보라색과 회색 사이의 차분한 색조를 골라 방을 연보라색으로 칠했다.",
+      "why": "“a muted shade between pale purple and gray”\npale purple는 옅은 보라색이라는 넓은 색조를 나타낸다. grayish purple는 회색 기가 도는 보라색이라는 특징을 강조한다. mauve는 차분한 자줏빛 색 이름이며 두 표현은 그 색감을 묘사한다.",
+      "definition": "having a muted pale or medium violet hue",
+      "literal": "흐린 연보라색 또는 중간 정도의 보라색을 띠는",
+      "natural": "연보라색의"
+    },
+    {
+      "id": "study-09140",
+      "section": "V601",
+      "word": "mechanize",
+      "gloss": "기계로 하다; 기계화하다",
+      "pos": "v",
+      "prefix": "The packing process was ",
+      "target": "mechanized",
+      "suffix": ", with machines replacing manual sorting.",
+      "swaps": [
+        "automated",
+        "converted to machine operation"
+      ],
+      "ko": "기계가 수작업 분류를 대체하면서 포장 공정이 기계화되었다.",
+      "why": "“machines replacing manual sorting”\nautomated는 기계가 작업하게 하는 자동화에 초점이 있다. converted to machine operation는 기계 작동 방식으로 전환하는 행동을 설명한다. mechanize는 수작업을 기계가 담당하게 만드는 것이며 항상 완전 무인 자동화를 의미하지는 않는다.",
+      "definition": "change a process so that machines perform the work",
+      "literal": "기계가 작업을 수행하도록 공정을 바꾸다",
+      "natural": "기계화하다"
+    },
+    {
+      "id": "study-09143",
+      "section": "V601",
+      "word": "membrane",
+      "gloss": "얇은 막; 세포막",
+      "pos": "n",
+      "prefix": "The filter uses a ",
+      "target": "membrane",
+      "suffix": " that lets water pass while retaining larger particles.",
+      "swaps": [
+        "flexible sheet",
+        "thin barrier"
+      ],
+      "ko": "필터는 물은 통과시키면서 더 큰 입자는 걸러 내는 얇은 막을 사용한다.",
+      "why": "“lets water pass while retaining larger particles”\nflexible sheet는 유연한 얇은 시트라는 물리적 형태를 나타낸다. thin barrier는 무엇을 분리하는 얇은 장벽이라는 기능에 초점을 둔다. membrane은 막의 형태를 가리키며 이 문장의 선택적 통과 성질은 필터의 맥락이 알려 준다.",
+      "definition": "a thin flexible layer separating areas or materials",
+      "literal": "공간이나 물질을 구분하는 얇고 유연한 층",
+      "natural": "얇은 막"
+    },
+    {
+      "id": "study-09144",
+      "section": "V601",
+      "word": "memento",
+      "gloss": "추억거리; 기념품 / 기념물; 유품; 경고(하는 것)",
+      "pos": "n",
+      "prefix": "He kept the faded ticket as a ",
+      "target": "memento",
+      "suffix": " of his first concert with his grandfather.",
+      "swaps": [
+        "keepsake",
+        "reminder"
+      ],
+      "ko": "그는 할아버지와 처음 함께 간 공연의 추억거리로 색이 바랜 표를 보관했다.",
+      "why": "“of his first concert with his grandfather”\nkeepsake는 특별한 기억 때문에 보관하는 물건이다. reminder는 무언가를 떠올리게 하는 물건이나 단서를 넓게 가리킨다. memento는 추억을 간직하게 해 주는 실물에 자주 쓰인다.",
+      "definition": "an object kept because it reminds someone of a past experience",
+      "literal": "과거 경험을 떠올리기 위해 보관하는 물건",
+      "natural": "추억거리·기념품"
+    },
+    {
+      "id": "study-09145",
+      "section": "V601",
+      "word": "memorialize",
+      "gloss": "기념하다; 청원(탄원)하다",
+      "pos": "v",
+      "prefix": "The community commissioned a statue to ",
+      "target": "memorialize",
+      "suffix": " the relief workers who had lost their lives.",
+      "swaps": [
+        "commemorate",
+        "honor"
+      ],
+      "ko": "지역사회는 목숨을 잃은 구호 활동가들을 추모하기 위해 조각상을 제작하도록 의뢰했다.",
+      "why": "“workers who had lost their lives”\ncommemorate는 기억하고 기념하는 행위를 뜻한다. honor는 존경이나 경의를 표하는 데 초점이 있다. memorialize는 시간이 지나도 기억될 수 있도록 기록이나 기념물을 남기는 의미가 있다.",
+      "definition": "preserve the memory of a person or event",
+      "literal": "사람이나 사건의 기억을 보존하다",
+      "natural": "기념하다·추모하다"
+    },
+    {
+      "id": "study-09146",
+      "section": "V601",
+      "word": "menagerie",
+      "gloss": "(순회) 동물원",
+      "pos": "n",
+      "prefix": "The historical exhibition included a ",
+      "target": "menagerie",
+      "suffix": " of live animals brought together for public viewing.",
+      "swaps": [
+        "collection",
+        "group"
+      ],
+      "ko": "그 역사 전시회에는 공개 관람을 위해 모인 살아 있는 동물들이 포함되어 있었다.",
+      "why": "“of live animals brought together for public viewing”\ncollection은 대상을 모아 놓은 집합을 넓게 뜻한다. group은 여러 대상이 모여 있는 집단을 나타낸다. menagerie는 살아 있는 동물의 수집이나 전시 장소를 뜻하며 단순한 모든 종류의 집합보다 좁다.",
+      "definition": "a collection of live animals kept for viewing or study",
+      "literal": "관람이나 연구를 위해 모아 두는 살아 있는 동물 집단",
+      "natural": "전시 동물 집단·동물원"
+    },
+    {
+      "id": "study-09147",
+      "section": "V601",
+      "word": "mendicant",
+      "gloss": "구걸하는; 거지(pauper); 탁발승",
+      "pos": "n",
+      "prefix": "The medieval chronicle describes a ",
+      "target": "mendicant",
+      "suffix": " who belonged to an order dependent on alms rather than private wealth.",
+      "swaps": [
+        "begging friar",
+        "friar dependent on charity"
+      ],
+      "ko": "중세 연대기는 사유 재산 대신 시주에 의존하는 수도회에 속한 탁발 수도사를 묘사한다.",
+      "why": "“an order dependent on alms”\nbegging friar는 시주로 생활하는 수도사를 표현한다. friar dependent on charity는 자선에 의존하여 생활하는 수도사임을 명시한다. mendicant는 이 문맥에서 종교적 탁발을 뜻하며 빈곤하다는 상태 자체와 같지 않다.",
+      "definition": "a member of a religious community traditionally supported by alms",
+      "literal": "전통적으로 시주에 의존하는 종교 공동체의 일원",
+      "natural": "탁발 수도사"
+    },
+    {
+      "id": "study-09148",
+      "section": "V601",
+      "word": "mesa",
+      "gloss": "메사(꼭대기가 평평하고 주위가 벼랑인 지형)",
+      "pos": "n",
+      "prefix": "The hikers approached a ",
+      "target": "mesa",
+      "suffix": ", recognizing its broad flat summit and steep cliffs.",
+      "swaps": [
+        "flat-topped plateau",
+        "steep-sided tableland"
+      ],
+      "ko": "등산객들은 넓고 평평한 정상과 가파른 벼랑을 보고 메사에 접근했다.",
+      "why": "“broad flat summit and steep cliffs”\nflat-topped plateau는 평평한 꼭대기가 있는 고원을 뜻한다. steep-sided tableland는 측면이 가파른 탁상형 지형임을 강조한다. mesa는 평평한 정상과 가파른 가장자리가 특징인 지형이다.",
+      "definition": "an elevated area with a flat top and steep sides",
+      "literal": "꼭대기가 평평하고 측면이 가파른 고지 지형",
+      "natural": "메사·탁상형 고원"
+    },
+    {
+      "id": "study-09149",
+      "section": "V601",
+      "word": "metallurgy",
+      "gloss": "야금학; 금속공학",
+      "pos": "n",
+      "prefix": "The engineering course in ",
+      "target": "metallurgy",
+      "suffix": " covers the extraction, processing, and properties of metals.",
+      "swaps": [
+        "metal science",
+        "metals engineering"
+      ],
+      "ko": "야금학 공학 과정은 금속의 추출, 가공 및 성질을 다룬다.",
+      "why": "“extraction, processing, and properties of metals”\nmetal science는 금속의 성질과 과학적인 이해에 초점을 둔다. metals engineering는 금속을 가공하고 응용하는 공학적 측면을 강조한다. metallurgy는 금속과 그 제조·가공에 관한 분야의 명칭이다.",
+      "definition": "the science and technology of extracting and processing metals",
+      "literal": "금속 추출 및 가공과 성질을 연구하는 과학 및 기술",
+      "natural": "야금학·금속공학"
+    },
+    {
+      "id": "study-09150",
+      "section": "V601",
+      "word": "metaphysics",
+      "gloss": "형이상학 / 추상론",
+      "pos": "n",
+      "prefix": "The course on ",
+      "target": "metaphysics",
+      "suffix": " examines questions about existence, identity, and the nature of reality.",
+      "swaps": [
+        "fundamental philosophy",
+        "the philosophy of reality"
+      ],
+      "ko": "형이상학 수업은 존재, 동일성, 실재의 본질에 관한 질문을 검토한다.",
+      "why": "“existence, identity, and the nature of reality”\nfundamental philosophy는 근본적인 철학 문제를 다루는 넓은 표현이다. the philosophy of reality는 실재가 무엇인지 탐구하는 학문이라는 설명이다. metaphysics는 실제로 다루는 철학 분야의 이름이며 추상적으로 생각하는 활동 전체와 동일하지 않다.",
+      "definition": "the branch of philosophy concerned with fundamental questions about what exists",
+      "literal": "무엇이 존재하는지에 대한 근본적인 질문을 다루는 철학 분야",
+      "natural": "형이상학"
+    },
+    {
+      "id": "final-word:850010941",
+      "section": "APPENDIX",
+      "word": "orthography",
+      "gloss": "철자법",
+      "pos": "n",
+      "prefix": "The editor checked the manuscript's ",
+      "target": "orthography",
+      "suffix": " to ensure that every word followed the conventions of British English.",
+      "swaps": [
+        "spelling",
+        "writing conventions"
+      ],
+      "ko": "편집자는 모든 단어가 영국 영어 표기 관례를 따르는지 확인하기 위해 원고의 철자법을 점검했다.",
+      "why": "“every word followed the conventions”\nspelling는 단어의 글자 배열에 초점을 둔다. writing conventions는 글로 적을 때의 표기 관례를 넓게 나타낸다. orthography는 한 단어의 철자만이 아니라 언어의 표기 체계를 가리킬 수 있다.",
+      "definition": "the established system for writing the words of a language",
+      "literal": "언어의 단어를 글자로 적는 정립된 체계",
+      "natural": "철자법"
+    },
+    {
+      "id": "final-word:850010942",
+      "section": "APPENDIX",
+      "word": "osseous",
+      "gloss": "뼈의",
+      "pos": "adj",
+      "prefix": "The museum preserved the ",
+      "target": "osseous",
+      "suffix": " fragments of an ancient skeleton separately from the textiles.",
+      "swaps": [
+        "bony",
+        "bone"
+      ],
+      "ko": "박물관은 고대 골격의 뼈 조각을 직물과 별도로 보존했다.",
+      "why": "“fragments of an ancient skeleton”\nbony는 뼈로 된 성질이나 뼈가 많이 드러나는 상태를 표현한다. bone는 뼈라는 재질을 직접 나타낸다. osseous는 뼈에 관한 전문적인 형용사다. 골격 구조를 나타내며 단순히 단단한 모든 물질을 뜻하지 않는다.",
+      "definition": "made of or containing bone",
+      "literal": "뼈로 이루어져 있거나 뼈를 포함하는",
+      "natural": "뼈의·골성의"
+    },
+    {
+      "id": "final-word:850010943",
+      "section": "APPENDIX",
+      "word": "ossify",
+      "gloss": "굳어지다",
+      "pos": "v",
+      "prefix": "In the textbook diagram, cartilage begins to ",
+      "target": "ossify",
+      "suffix": " as new bone tissue takes its place.",
+      "swaps": [
+        "turn into bone",
+        "harden into bone"
+      ],
+      "ko": "교과서 그림에서 새 뼈 조직이 연골을 대체하며 연골의 골화가 시작된다.",
+      "why": "“new bone tissue takes its place”\nturn into bone은 뼈로 변하는 과정을 직접 설명한다. harden into bone은 뼈로 단단해지는 변화에 초점을 둔다. ossify는 이 문맥에서 뼈가 되는 변화이며, 비유적 문맥에서는 관행이나 사고가 굳어지는 뜻도 있다.",
+      "definition": "become bone or bone-like tissue",
+      "literal": "뼈 또는 뼈와 같은 조직으로 변하다",
+      "natural": "골화하다·굳어지다"
+    },
+    {
+      "id": "final-word:850010945",
+      "section": "APPENDIX",
+      "word": "oust",
+      "gloss": "쫓아내다",
+      "pos": "v",
+      "prefix": "The shareholders voted to ",
+      "target": "oust",
+      "suffix": " the director from his position after repeated financial losses.",
+      "swaps": [
+        "remove",
+        "expel"
+      ],
+      "ko": "주주들은 거듭된 재정 손실 후 이사를 자리에서 축출하기로 표결했다.",
+      "why": "“from his position”\nremove는 직무나 자리에서 물러나게 한다는 뜻이다. expel는 집단이나 위치에서 강제로 내보내는 더 강한 표현이다. oust는 특히 직책이나 권력 있는 자리에서 밀어내는 행위를 나타낸다.",
+      "definition": "force someone out of a position or office",
+      "literal": "누군가를 직위에서 강제로 물러나게 하다",
+      "natural": "쫓아내다·축출하다"
+    },
+    {
+      "id": "final-word:850010946",
+      "section": "APPENDIX",
+      "word": "overhaul",
+      "gloss": "전면 개조하다",
+      "pos": "v",
+      "prefix": "The company decided to ",
+      "target": "overhaul",
+      "suffix": " its outdated billing system instead of making minor repairs one by one.",
+      "swaps": [
+        "revamp",
+        "comprehensively revise"
+      ],
+      "ko": "그 회사는 작은 수리를 하나씩 하는 대신 낡은 청구 시스템을 전면 개편하기로 했다.",
+      "why": "“instead of making minor repairs one by one”\nrevamp는 기존 체계를 크게 손질해 개선하는 뜻이다. comprehensively revise는 개정이 전체적인 범위에 걸친다는 점을 명시한다. overhaul은 자잘한 보수보다 전반적인 검토와 정비에 초점을 둔다.",
+      "definition": "repair or improve something through thorough revision",
+      "literal": "무엇을 철저하게 손질하거나 개선하다",
+      "natural": "전면 개조하다·대대적으로 정비하다"
+    },
+    {
+      "id": "final-word:850010948",
+      "section": "APPENDIX",
+      "word": "overwrought",
+      "gloss": "몹시 긴장한",
+      "pos": "adj",
+      "prefix": "The normally calm editor looked ",
+      "target": "overwrought",
+      "suffix": " after hours of distressing news, unable to settle down even when the deadline had passed.",
+      "swaps": [
+        "agitated",
+        "emotionally distraught"
+      ],
+      "ko": "평소 침착한 편집자는 괴로운 소식을 몇 시간 동안 접한 뒤 마감이 끝나도 진정하지 못하고 몹시 동요한 모습이었다.",
+      "why": "“unable to settle down”\nagitated는 흥분하거나 불안해져 마음을 진정하기 어려운 상태다. emotionally distraught는 강한 감정적 괴로움을 강조한다. overwrought는 단순히 일을 많이 했다는 뜻보다 감정이 심하게 동요한 상태를 나타낸다.",
+      "definition": "extremely disturbed or tense because of strong emotion",
+      "literal": "강한 감정으로 인해 극도로 동요하거나 긴장한",
+      "natural": "몹시 긴장한·감정적으로 동요한"
+    },
+    {
+      "id": "final-word:850010949",
+      "section": "APPENDIX",
+      "word": "ovoid",
+      "gloss": "달걀 모양의",
+      "pos": "adj",
+      "prefix": "The artist designed an ",
+      "target": "ovoid",
+      "suffix": " sculpture that was rounded but tapered slightly toward one end like an egg.",
+      "swaps": [
+        "egg-shaped",
+        "elliptically rounded"
+      ],
+      "ko": "예술가는 둥글지만 달걀처럼 한쪽 끝으로 조금씩 좁아지는 조각을 설계했다.",
+      "why": "“toward one end like an egg”\negg-shaped는 달걀과 비슷한 전체 모양을 직접 나타낸다. elliptically rounded는 타원에 가까운 둥근 외형이라는 넓은 기술이다. ovoid는 달걀형을 구체적으로 나타내며 모든 타원형이 한쪽으로 좁아지는 것은 아니다.",
+      "definition": "having a shape resembling an egg",
+      "literal": "달걀과 같은 모양을 가진",
+      "natural": "달걀 모양의"
+    },
+    {
+      "id": "final-word:850010954",
+      "section": "APPENDIX",
+      "word": "palliate",
+      "gloss": "완화하다",
+      "pos": "v",
+      "prefix": "The emergency grant may ",
+      "target": "palliate",
+      "suffix": " the hardship caused by the shutdown, but it cannot address the underlying problem.",
+      "swaps": [
+        "alleviate",
+        "mitigate"
+      ],
+      "ko": "긴급 지원금은 영업 중단으로 인한 어려움을 완화할 수 있지만 근본적인 문제까지 해결할 수는 없다.",
+      "why": "“cannot address the underlying problem”\nalleviate는 고통이나 부담의 강도를 줄이는 뜻이다. mitigate는 심각한 문제의 부정적인 영향을 덜어 준다. palliate는 문제가 덜 심해지게 한다는 뜻이며 원인까지 제거했다는 결론은 허용하지 않는다.",
+      "definition": "reduce the severity or effects of a problem without necessarily removing its cause",
+      "literal": "문제의 원인을 제거하지 않고도 심각성이나 영향을 줄이다",
+      "natural": "완화하다"
+    },
+    {
+      "id": "final-word:850010955",
+      "section": "APPENDIX",
+      "word": "panache",
+      "gloss": "당당한 기품",
+      "pos": "n",
+      "prefix": "The host delivered the speech with such ",
+      "target": "panache",
+      "suffix": " that the audience admired her delivery as much as the message.",
+      "swaps": [
+        "flair",
+        "stylish confidence"
+      ],
+      "ko": "사회자는 멋지고 당당하게 연설하여 청중이 전달 내용만큼이나 연설 방식에도 감탄했다.",
+      "why": "“admired her delivery as much as the message”\nflair는 특유의 재치나 스타일을 강조한다. stylish confidence는 멋과 자신감이 함께 나타나는 태도를 직접 설명한다. panache는 자신감 있는 행동에서 보이는 개성과 기품을 긍정적으로 나타낸다.",
+      "definition": "a distinctive combination of style and confidence",
+      "literal": "두드러진 스타일과 자신감의 결합",
+      "natural": "당당한 기품·멋진 자신감"
+    },
+    {
+      "id": "final-word:850010957",
+      "section": "APPENDIX",
+      "word": "paradigm",
+      "gloss": "전형",
+      "pos": "n",
+      "prefix": "The small cooperative became a ",
+      "target": "paradigm",
+      "suffix": "; other organizations copied its decision-making process.",
+      "swaps": [
+        "model",
+        "standard example"
+      ],
+      "ko": "그 작은 협동조합은 민주적 운영의 전형이 되었다. 다른 조직들이 그 의사결정 과정을 본받았다.",
+      "why": "“other organizations copied its decision-making process”\nmodel은 따라야 하거나 참고할 본보기를 가리킨다. standard example은 대표적이고 표준적인 사례라는 뜻이다. paradigm은 이 문맥에서 대표적인 본보기이며 학문 전체의 관점이나 틀이라는 다른 뜻과 구분한다.",
+      "definition": "a typical example used as a model",
+      "literal": "본보기로 사용되는 전형적인 사례",
+      "natural": "전형·본보기"
+    },
+    {
+      "id": "final-word:850010959",
+      "section": "APPENDIX",
+      "word": "paraphernalia",
+      "gloss": "장비",
+      "pos": "n",
+      "prefix": "The expedition leader packed the climbing ",
+      "target": "paraphernalia",
+      "suffix": ", including ropes, helmets, and harnesses.",
+      "swaps": [
+        "gear",
+        "equipment"
+      ],
+      "ko": "원정대장은 밧줄, 헬멧, 안전 장구 등을 포함한 등반 장비를 챙겼다.",
+      "why": "“including ropes, helmets, and harnesses”\ngear는 활동에 필요한 도구와 장구를 집합적으로 가리킨다. equipment는 작업이나 활동에 사용하는 여러 장비를 뜻한다. paraphernalia는 필요한 여러 도구나 부속품을 한데 묶어 부르는 표현이다.",
+      "definition": "a collection of items needed for a particular activity",
+      "literal": "특정 활동에 필요한 여러 가지 물건의 집합",
+      "natural": "장비·용품 일체"
+    },
+    {
+      "id": "final-word:850010960",
+      "section": "APPENDIX",
+      "word": "pariah",
+      "gloss": "천민",
+      "pos": "n",
+      "prefix": "The fictional politician became a ",
+      "target": "pariah",
+      "suffix": " in his own party after betraying his allies, who refused to associate with him.",
+      "swaps": [
+        "social outcast",
+        "persona non grata"
+      ],
+      "ko": "허구의 정치인은 동료들을 배신한 뒤 그들이 교류를 거부하여 사회적으로 배척당하는 사람이 되었다.",
+      "why": "“refused to associate with him”\nsocial outcast는 집단에서 배제된 사람을 뜻한다. persona non grata는 환영받지 못하고 기피되는 인물이라는 점을 나타낸다. pariah는 현대 비유적 문맥에서 남들이 기피하는 사람을 가리키며 특정 사회 출신만을 의미하지 않는다.",
+      "definition": "a person excluded or shunned by a group",
+      "literal": "집단이 배제하거나 기피하는 사람",
+      "natural": "배척당한 사람·사회적 추방자"
+    },
+    {
+      "id": "final-word:850010961",
+      "section": "APPENDIX",
+      "word": "parochial",
+      "gloss": "편협한",
+      "pos": "adj",
+      "prefix": "The director's ",
+      "target": "parochial",
+      "suffix": " outlook prevented her from considering ideas from beyond her own neighborhood.",
+      "swaps": [
+        "narrow-minded",
+        "insular"
+      ],
+      "ko": "이사의 편협한 관점 때문에 그녀는 자기 동네 밖의 생각을 고려하지 못했다.",
+      "why": "“beyond her own neighborhood”\nnarrow-minded는 다른 생각을 받아들이려 하지 않는 태도를 나타낸다. insular는 외부 집단이나 관점에서 고립된 데 초점을 둔다. parochial은 좁은 지역이나 관심사에 갇힌 시야를 비판하며 단순히 지역에 관계된다는 뜻만은 아니다.",
+      "definition": "limited to a narrow set of interests or perspectives",
+      "literal": "좁은 관심사나 관점의 범위에 제한된",
+      "natural": "편협한·시야가 좁은"
+    },
+    {
+      "id": "final-word:850010962",
+      "section": "APPENDIX",
+      "word": "parquet",
+      "gloss": "조각을 붙여 만든 세공 마루",
+      "pos": "n",
+      "prefix": "The restored hall features ",
+      "target": "parquet",
+      "suffix": " arranged in a geometric pattern from small pieces of wood.",
+      "swaps": [
+        "wood-block flooring",
+        "patterned wooden flooring"
+      ],
+      "ko": "복원된 홀에는 작은 나무 조각들을 기하학적 무늬로 배열한 세공 마루가 깔려 있다.",
+      "why": "“from small pieces of wood”\nwood-block flooring는 작은 나무 조각으로 만든 바닥이라는 재료와 방식을 표현한다. patterned wooden flooring는 무늬를 낸 나무 바닥이라는 특징을 설명한다. parquet는 나무 조각을 무늬로 맞추어 만드는 구체적인 마루 유형이다.",
+      "definition": "a floor made by arranging pieces of wood into a design",
+      "literal": "나무 조각을 배열해 무늬를 만든 바닥",
+      "natural": "조각을 붙인 세공 마루"
+    },
+    {
+      "id": "final-word:850010963",
+      "section": "APPENDIX",
+      "word": "parsimonious",
+      "gloss": "인색한",
+      "pos": "adj",
+      "prefix": "The landlord was so ",
+      "target": "parsimonious",
+      "suffix": " that he refused to pay for essential repairs despite having ample funds.",
+      "swaps": [
+        "stingy",
+        "miserly"
+      ],
+      "ko": "집주인은 충분한 자금이 있었음에도 필수 수리 비용조차 지불하지 않을 만큼 인색했다.",
+      "why": "“refused to pay for essential repairs despite having ample funds”\nstingy는 필요할 때도 돈을 쓰지 않으려는 부정적 태도를 나타낸다. miserly는 구두쇠처럼 지나치게 아끼는 태도를 강조한다. parsimonious는 경제적으로 효율적인 절약과 달리 과도하게 지출을 꺼린다는 평가다.",
+      "definition": "excessively unwilling to spend money or resources",
+      "literal": "돈이나 자원을 지나칠 정도로 쓰려 하지 않는",
+      "natural": "인색한"
+    },
+    {
+      "id": "final-word:850010965",
+      "section": "APPENDIX",
+      "word": "pastiche",
+      "gloss": "모방 작품",
+      "pos": "n",
+      "prefix": "The new novel is a ",
+      "target": "pastiche",
+      "suffix": " of nineteenth-century adventure stories, deliberately reproducing their characteristic narrative style.",
+      "swaps": [
+        "stylistic imitation",
+        "work in the style"
+      ],
+      "ko": "새 소설은 19세기 모험 이야기의 특징적인 서술 양식을 의도적으로 모방한 작품이다.",
+      "why": "“deliberately reproducing their characteristic narrative style”\nstylistic imitation는 기존 양식을 의식적으로 모방한 결과물임을 명시한다. work in the style는 어떤 양식 속에서 창작된 작품이라는 설명이다. pastiche는 양식을 모방한 작품이며 조롱이 목적인 parody와 달리 풍자가 필수적이지 않다.",
+      "definition": "an artwork created by imitating an existing style",
+      "literal": "기존 양식을 모방하여 만든 예술 작품",
+      "natural": "양식 모방 작품"
+    },
+    {
+      "id": "final-word:850010966",
+      "section": "APPENDIX",
+      "word": "patina",
+      "gloss": "녹청",
+      "pos": "n",
+      "prefix": "The curator preserved the green ",
+      "target": "patina",
+      "suffix": " that had formed on the copper sculpture through years of oxidation.",
+      "swaps": [
+        "oxide layer",
+        "surface oxidation coating"
+      ],
+      "ko": "큐레이터는 수년간 산화되어 구리 조각상에 생긴 녹청을 보존했다.",
+      "why": "“copper sculpture through years of oxidation”\noxide layer는 산화된 물질이 만든 층이라는 점을 강조한다. surface oxidation coating는 금속 표면의 산화 피막을 설명한다. patina는 이 문맥에서 오래된 구리 표면에 생긴 녹청을 뜻한다. 다른 재질의 오래된 광택과 구분한다.",
+      "definition": "a coating of oxidation products accumulated on a metal surface over time",
+      "literal": "오랜 시간 금속 표면에 축적된 산화 생성물의 층",
+      "natural": "녹청·금속 표면의 녹층"
+    },
+    {
+      "id": "final-word:850010969",
+      "section": "APPENDIX",
+      "word": "peccadillo",
+      "gloss": "가벼운 잘못",
+      "pos": "n",
+      "prefix": "The club treated his delay in returning a borrowed book as a mere ",
+      "target": "peccadillo",
+      "suffix": ", not a reason to revoke his membership.",
+      "swaps": [
+        "minor fault",
+        "small transgression"
+      ],
+      "ko": "동아리는 빌린 책을 늦게 반납한 것을 회원 자격을 박탈할 이유가 아니라 사소한 잘못으로 여겼다.",
+      "why": "“not a reason to revoke his membership”\nminor fault는 심각하지 않은 결함이라는 뜻이다. small transgression는 규칙에 대한 작은 위반임을 강조한다. peccadillo는 잘못임을 인정하면서 그 심각성이 작다고 평가하는 표현이다.",
+      "definition": "a fault or offense of little seriousness",
+      "literal": "심각성이 낮은 잘못이나 위반",
+      "natural": "가벼운 잘못"
+    },
+    {
+      "id": "final-word:850010970",
+      "section": "APPENDIX",
+      "word": "pecuniary",
+      "gloss": "금전상의",
+      "pos": "adj",
+      "prefix": "The committee rejected the proposal solely for ",
+      "target": "pecuniary",
+      "suffix": " reasons: the organization could not afford the projected costs.",
+      "swaps": [
+        "financial",
+        "monetary"
+      ],
+      "ko": "위원회는 오로지 재정적인 이유로 그 제안을 거절했다. 조직은 예상 비용을 감당할 수 없었다.",
+      "why": "“could not afford the projected costs”\nfinancial는 재정과 비용에 관련된 뜻이다. monetary는 돈이나 금액에 직접 관련된다는 점을 강조한다. pecuniary는 격식 있는 표현이며 금전적 이유를 뜻하지, 반드시 사적인 이익이나 탐욕을 나타내지는 않는다.",
+      "definition": "relating to money or financial resources",
+      "literal": "돈 또는 재정 자원과 관련된",
+      "natural": "금전상의·재정적인"
     }
   ]
 }
