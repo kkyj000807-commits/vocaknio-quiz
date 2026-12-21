@@ -33,7 +33,7 @@ export function schoolChoiceContrast(set: ScannedExamSet, q: ExamQuestionImage, 
 }
 
 // Study-only contrasts. Never infer a synonym or a grading key from membership.
-const familyBindings: Record<string, {focus:string;answer:string;group:number}> = answerFamilies.bindings;
+const familyBindings: Record<string, {focus:string;answer:string;group:number;cue:string}> = answerFamilies.bindings;
 const optionSources: Record<string,string> = answerFamilies.optionSources;
 export function schoolAnswerFamily(set: ScannedExamSet, q: ExamQuestionImage) {
   if (!q.text || !q.answer || !SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return;
@@ -45,7 +45,15 @@ export function schoolAnswerFamily(set: ScannedExamSet, q: ExamQuestionImage) {
   const terms = group.terms.filter(([word])=>!seen.has(word.toLowerCase()))
     .map(([word,meaning])=>({word,meaning,source:optionSources[word]}))
     .sort((a,b)=>Number(!!b.source)-Number(!!a.source));
-  if (terms.length) return {topic:group.topic,terms,answer:binding.answer};
+  // Only the keyed pair and its contextual paraphrase share the concept.
+  // Family terms can include contrasts; never merge them into the answer.
+  const {focus,answer,cue} = binding;
+  const prefix = focus+' → '+answer+' ';
+  const meaning = q.guide?.word?.startsWith(prefix)
+    ? q.guide.word.slice(prefix.length).replace(/^·\s*/u,'').trim() : '';
+  const cluster = meaning && cue && !seen.has(cue.trim().toLowerCase())
+    ? {focus,answer,cue,meaning} : undefined;
+  if (terms.length) return {topic:group.topic,terms,answer,cluster};
 }
 export function availableExamSets(privateSets: ScannedExamSet[], directVocabulary: boolean) {
   return directVocabulary ? [...SCHOOL_VOCABULARY_SETS, ...privateSets.filter(set => set.kind === 'vocabulary')] : privateSets;

@@ -99,6 +99,28 @@ it('binds reviewed study groups to the actual answer sense, never the picked dis
   expect(terms.size).toBeGreaterThanOrEqual(130);
 });
 
+it('keeps the contextual cluster keyed to the actual sense and excludes every distractor',()=>{
+  const senses = new Map<string,string>();
+  let n=0;
+  for (const school of SCHOOL_VOCABULARY_SETS) for (const q of school.questions) {
+    const {focus,answer,cue,meaning}=schoolAnswerFamily(school,q)!.cluster!;
+    expect(focus).toBe(q.text!.focus);
+    expect(answer).toBe(q.text!.options[q.answer!-1]);
+    expect(meaning).toMatch(/[가-힣]/u);
+    expect(cue).toMatch(/[a-z]/i);
+    expect([focus,...q.text!.options].map(w=>w.toLowerCase())).not.toContain(cue.toLowerCase());
+    expect(q.guide!.word!.endsWith(meaning)).toBe(true);
+    expect(schoolAnswerFamily(school,{...q})).toBeUndefined();
+    senses.set(focus+' / '+answer,cue);
+    n++;
+  }
+  expect(n).toBeGreaterThanOrEqual(627);
+  expect(senses.get('florid / ruddy')).toBe('flushed');
+  expect(senses.get('florid / overly ornate')).toBe('excessively elaborate');
+  expect(senses.get('languid / sluggish')).toBe('listless');
+  expect(senses.get('let the cat out of the bag / gave away the secret')).toBe('spilled the beans');
+});
+
 it('opens playable school vocabulary on a fresh browser, not an import gate', () => {
   const publicSets = availableExamSets([],true);
   expect(publicSets).toBeDefined();

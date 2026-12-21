@@ -163,13 +163,14 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
 function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAnswerFamily>>}) {
   const c = useColors();
   const [hidden, setHidden] = useState(false);
-  const terms = family.terms.map(term => ({...term, group:quizMemoryGroup(term.word,term.meaning)}))
+  const terms = family.terms.filter(term => term.word.toLowerCase()!==family.cluster?.cue.toLowerCase())
+    .map(term => ({...term, group:quizMemoryGroup(term.word,term.meaning)}))
     .sort((a,b) => (a.group?.scope ?? 'other').localeCompare(b.group?.scope ?? 'other') ||
       (a.group?.title ?? '').localeCompare(b.group?.title ?? '', 'ko'));
   return <View style={{borderTopWidth:1,borderTopColor:c.border,marginTop:4,paddingTop:6,gap:6}}>
     <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
       <View style={{flex:1,minWidth:0}}>
-        <Text style={{fontWeight:'700',fontSize:12,color:c.metadata}}>함께 외울 예상 어휘</Text>
+        <Text style={{fontWeight:'700',fontSize:12,color:c.metadata}}>비교 어휘 · 뜻의 차이</Text>
         <Text style={{fontWeight:'700',fontSize:15,lineHeight:22,color:c.foreground}}>{family.answer} · {family.topic}</Text>
       </View>
       <ExamButton label={hidden?'뜻 보기':'뜻 가리기'} action={()=>setHidden(value=>!value)} />
@@ -256,11 +257,14 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const pick = q && !retry ? roundPick(q.number) : undefined;
   const covered=compact && hide && !preChoice && pick===undefined;
   const family = pick!==undefined && compact ? schoolAnswerFamily(set,q) : undefined;
-  const meaning = family && q.answer ? schoolChoiceGloss(q,q.answer-1) : '';
-  const headings = family && q.text ? [...new Set([q.text.focus, family.answer].map(word => {
-    const group = quizMemoryGroup(word,meaning);
-    return group && [group.scope,group.title].filter(Boolean).join(' · ');
-  }).filter(Boolean))] : [];
+  const cluster = family?.cluster;
+  const headings = new Map<string,string[]>();
+  if (cluster) for (const word of [cluster.focus,cluster.answer,cluster.cue]) {
+    const group = quizMemoryGroup(word,cluster.meaning);
+    if (!group) continue;
+    const label = [group.scope,group.title].filter(Boolean).join(' · ');
+    headings.set(label, [...(headings.get(label) ?? []),word]);
+  }
   const feedback = (number: number) => {
     if (pick === undefined || q.answer === undefined) return;
     if (number === q.answer) return { ...tones.correct, label:'✓ 정답' };
@@ -498,13 +502,19 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           });
         }}>
         {q.guide.word && <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
-          <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>
+          {cluster ? <View style={{flex:1,minWidth:0,gap:3}}>
+            <Text style={{fontSize:14,lineHeight:21,fontWeight:'700',color:c.foreground}}>문맥 동의어 · {cluster.meaning}</Text>
+            <Text selectable style={{fontWeight:'700',fontSize:16,lineHeight:23,color:c.primary}}>
+              {cluster.focus} ≈ <Text style={{color:tones.correct.ink}}>{cluster.answer}</Text> ≈ {cluster.cue}
+            </Text>
+          </View> : <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>}
           {compact && q.text && <PronunciationButton text={q.text.focus} compact />}
         </View>}
         {q.guide.why && <><Text style={{color:q.answer===undefined?c.metadata:tones.correct.ink,fontSize:13,fontWeight:'700'}}>정답 근거</Text>
           <Text style={{color:c.foreground,lineHeight:23,fontSize:15}}>{compact ? q.guide.why.replace(/^근거:\s*/, '') : q.guide.why}</Text></>}
         </View>
-        {!!headings.length && <Text style={{color:c.metadata,fontSize:13,lineHeight:19}}>{headings.join(' / ')}</Text>}
+        {[...headings].sort(([a],[b])=>a.localeCompare(b,'ko')).map(([label,words])=>
+          <Text key={label} style={{color:c.metadata,fontSize:13,lineHeight:19}}>{label} · {words.join(', ')}</Text>)}
         {q.guide.ko && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>문장 해석</Text>
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}
         {family && <AnswerFamily key={q.number} family={family} />}

@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L82 · 문맥 동의어 / lock 28708 session 39431
+- 355425938e3e6dfe04401ed49f9ed9de927cc5ac 기준. 학교별·공통 예상/변형 627개 기존 문항의 밑줄·정답·추가 영어 풀이(고유 599개)와 공통 뜻을 채점 후 묶음으로 표시. 301·502 근거 있는 제목 / 비교 어휘 별도. 추가 표현은 문맥 참고용, 모든 문장에 문법적으로 호환됨을 뜻하지 않음. 원문·정답·개인기록 변경 없음.
+- components/official-logic-practice.tsx, data/school-answer-families.json, lib/official-exam-images.ts, tests/official-exam-images.test.ts. preview 627 / 3000 unchanged, 영향 118, ESLint 0 errors 5 warnings, security, diff, verify-project 1055 PASS 1 SKIP (auth.logout) exit 0. Production 및 운영은 별도 검증.
+
+### 2026-12-21 12:17:21 KST L81 DEPLOYED · 연도/문제 수·압축 복습 후 처음부터·선지 위치
+- 355425938e3e6dfe04401ed49f9ed9de927cc5ac → 3ea7e12453089ec7a378c1197864a31739393b2a Actions 50719984622 success. Clean 1.0/1.29 Production + audit + private probes 358. Local Chrome 70 scopes + 5 items, wrong/recap/fresh start/previous/reload & V301 upgrade ×3; live release+9 assets and public disposable read-only scope/count navigation. Physical devices, SSOT NOT_VERIFIED. Next: contextual focus/answer synonyms.
+
 ### 2026-12-21 L81 · 연도·문항 수·새 회차·선지 범주 / lock 28708 session 39431
 - c22f3ca16fc6361d3d29bb4b963c6a859ebf62dd 기준. 기출 동의어 연도 펼침, 선택 범위 앞 5/10/20/30 또는 전체, 압축 복습 후 원래 범위 첫 문항부터 답 가리기. 새 회차 표시와 저장된 오답·복습일 분리. 채점 후 전체 교재·숙어·APPENDIX 표제어 위치, 미수록은 범주제외. 문항·채점·저장키 불변.
 - components/official-logic-practice.tsx, components/quiz-choice-meta.tsx, lib/official-exam-images.ts, lib/quiz-book-reference.ts, tests/learning-evidence-ui.test.tsx, tests/official-exam-images.test.ts. 영향 117, ESLint 0 errors/5 warnings, security, diff, verify-project 1054 PASS/1 SKIP, preview 627/3000 unchanged exit 0. Production/격리/공개 검증 별도.
