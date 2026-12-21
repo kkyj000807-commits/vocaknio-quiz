@@ -1,5 +1,18 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L88 · L86 문맥 15건 재개 / lock 29064 session 1344
+- 402b2cd2c6c58be035d81ac4a49544749230110a 기준. L86 5개 해시/HEAD/원격 일치. data/context-swaps.json, tests/public-book-v301.test.ts, docs/WORKING_CONTEXT.md만. 501·601·APP002 각 5, 고유 3030/4933(잔여 1903). L86 preview/영향 68/ESLint/security exit 0 동일 입력, verify-project 1055 PASS 1 SKIP exit 0 재개 성공. Production 및 운영 검증 별도.
+- 문항 627개 불변. output/dec21-L88-school-draft.json 별도 비공개: 건국·경희·가천 지문 어휘 기반 새 문장 6건(선지 24개, ID/본문 중복·근거·정답 연결 확인 exit 0) 앱 미연결. 다음: 후보 6건 의미 재검토·앱 연결 및 06427/09198/850011036. 출제 의도 표시 승인 대기 별도.
+
+### 2026-12-21 19:16:34 KST L86 · BLOCKED / lock 4212 session 42026
+- 2026-12-21 19:29:04 KST L87 재확인 · LOCK 27464/74815. L86 기준 402b2cd2, 후보 해시 5/5·원격 두 SHA·운영 release/quiz/JS 일치(exit 0). 입력 NO_CHANGE, 물리 627/commit 14080 MiB → BLOCKED_RESOURCE. 검사·빌드·배포 미실행, 양쪽 3072 MiB 이상 시 dec21L86Pending부터 재개.
+- 기존 운영 402b2cd2c6c58be035d81ac4a49544749230110a → b0fa83b472db840ccb4f2499a95503d7d3c061aa (3015/4933). 일시 오류 후 일반/캐시 우회 release 및 index·quiz·JS 200 확인. 미배포 후보는 A 소유 data/context-swaps.json, tests/public-book-v301.test.ts, 이 문서. V501 828/1395, V601 783/1654, APP001 758/800, APP002 1000/1439. 15건 추가 → 고유 3030/4933. 627문항 불변. output/dec21-L86-{manifest,context-candidate}.json 참조.
+- preview 15 sense/9090 문장/실제 카드, 영향 68, ESLint·security·diff exit 0. verify 시작 전 RAM 보호 exit 12 (재측정 물리 1325/commit 14251 MiB). 양쪽 3072 이상일 때 A-latest.dec21L86Pending 입력 해시·HEAD·원격 확인 → 단일 worker 전체 검증/빌드/감사/격리 Chrome/배포. 브라우저·운영 후보 NOT_VERIFIED. 다음 06427/09198/850011036.
+- 별도 output/dec21-L86-intent-draft.json: 출제 의도 추론 초안 627개 문항 키·밑줄·정답·기존 묶음 일치 검사 exit 0. 외부/공식 의도 검증 아님. UI 확인 대기, 배포 제외.
+
+### 2026-12-21 17:58:53 KST L85 DEPLOYED · 교재 문맥 해설 15건
+- 402b2cd2c6c58be035d81ac4a49544749230110a → b0fa83b472db840ccb4f2499a95503d7d3c061aa Actions 50764941637 success. Clean 1.0/1.29 Production + audit + private probes 358. Local Chromium 15/15 lessons, 70 scopes + 5 items, wrong/recap/fresh start/previous/reload & V301 upgrade ×3; live release+9 assets, 70 scopes and six lesson samples read-only. Physical devices, SSOT NOT_VERIFIED. L84 resolved; next 06411/09187/850011021. 627 intent UI separate.
+
 ### 2026-12-21 L85 · 문맥 해설 15건 · lock 7604 session 52879
 - 60027a4c7007c6fa07f82a14b66725d78cee6b65 기준. L84 초안 편집 후 study-only. V501 823/1395, V601 778/1654, APP001 758/800, APP002 995/1439. 고유 3015/4933(+15; 잔여1918), 학교·공통 문항 627 불변. 다음: study-06411, study-09187, final-word:850011021. APP001 근거 미확인 42 보류. UI 출제 의도 별도.
 - data/context-swaps.json, tests/public-book-v301.test.ts. content-preview 최초 moil 명세 불일치 exit 1 → 명세를 뜻에 맞춰 정정 후 15 sense/9045 문장/실제 카드 일치 exit 0. 영향 68, ESLint, security, diff --check, verify-project 1055 PASS 1 SKIP (auth.logout) exit 0. Production/운영은 별도 검증.
