@@ -1,4 +1,10 @@
 {
+  "건국대|95|collapse|2|hold firm|cave in|rise up|dry out": [["반대 방향"],null,["반대 방향"],["문맥과 무관"]],
+  "건국대|96|mainstay|4|weak point|minor detail|sole source|chief support": [["반대 방향"],["정도 차이"],["범위·조건"],null],
+  "경희대|105|exacerbate|1|aggravate|eliminate|document|alleviate": [null,["반대 방향"],["초점 차이"],["반대 방향"]],
+  "경희대|106|trade-off|3|perfect balance|coincidence|compromise|time gap": [["근거 부족"],["관계 변경"],null,["초점 차이"]],
+  "가천대|114|lag|4|overlap|shortage|dispute|delay": [["시점·기간"],["문맥과 무관"],["근거 부족"],null],
+  "가천대|115|speculated|2|proved|conjectured|denied|regretted": [["확실성 차이"],null,["반대 방향"],["초점 차이"]],
   "건국대|93|tangential|3|essential|conclusive|peripheral|fraudulent": [["반대 방향"],["초점 차이"],null,["대상·역할"]],
   "건국대|94|tally|1|agree|conflict|interfere|alternate": [null,["반대 방향"],["근거 부족"],["시점·기간"]],
   "경희대|103|portend|4|prevent|conceal|repair|foreshadow": [["반대 방향"],["반대 방향"],["대상·역할"],null],

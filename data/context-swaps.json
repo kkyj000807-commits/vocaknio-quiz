@@ -56680,6 +56680,329 @@
       "definition": "using money or resources with reckless disregard for waste",
       "literal": "낭비를 개의치 않고 돈이나 자원을 쓰는",
       "natural": "앞뒤 가리지 않고 낭비하는"
+    },
+    {
+      "id": "study-06395",
+      "section": "V501",
+      "word": "synagogue",
+      "gloss": "유대교회당",
+      "pos": "n",
+      "prefix": "When the roof of the local ",
+      "target": "synagogue",
+      "suffix": " began to leak, the Jewish congregation held services in a school hall.",
+      "swaps": [
+        "Jewish house of worship",
+        "Jewish house of prayer"
+      ],
+      "ko": "동네 유대교 회당 지붕이 새기 시작하자 신도들은 학교 강당에서 예배를 드렸다.",
+      "why": "“held services in a school hall”\nJewish house of worship은 예배 장소라는 기능을, Jewish house of prayer는 기도하는 공간임을 드러낸다. roof가 있으니 건물이다. 장소를 옮긴 신도 집단은 congregation이다.",
+      "definition": "a building where a Jewish community gathers for worship",
+      "literal": "유대교 공동체가 예배를 위해 모이는 건물",
+      "natural": "유대교 회당"
+    },
+    {
+      "id": "study-06400",
+      "section": "V501",
+      "word": "tax cut",
+      "gloss": "세금[세율]인하",
+      "pos": "n",
+      "prefix": "The proposed ",
+      "target": "tax cut",
+      "suffix": " would lower the sales tax rate from eight percent to six percent.",
+      "swaps": [
+        "reduction in taxation",
+        "decrease in the tax rate"
+      ],
+      "ko": "제안된 감세안이 시행되면 판매세율이 8%에서 6%로 내려간다.",
+      "why": "“from eight percent to six percent”\nreduction in taxation은 세 부담을 줄이는 조치 전반을, decrease in the tax rate는 이 사례의 수단인 세율 인하를 뜻한다. proposed와 would가 있으므로 이미 세율이 내렸다는 말은 아니다.",
+      "definition": "a reduction in the amount of tax imposed",
+      "literal": "부과하는 세금의 액수를 줄이는 조치",
+      "natural": "세금 인하"
+    },
+    {
+      "id": "study-06407",
+      "section": "V501",
+      "word": "tax return",
+      "gloss": "세금명세서; 소득신고서",
+      "pos": "n",
+      "prefix": "She listed her freelance earnings on her ",
+      "target": "tax return",
+      "suffix": " but received no refund.",
+      "swaps": [
+        "income tax form",
+        "tax declaration"
+      ],
+      "ko": "그녀는 프리랜서 수입을 세금 신고서에 기재했지만 환급받은 돈은 없었다.",
+      "why": "“listed her freelance earnings”\nincome tax form은 작성하는 서식, tax declaration은 당국에 제출하는 신고 내용에 초점을 둔다. on 뒤에는 수입을 적은 문서가 온다. return을 돌려받은 돈으로 읽으면 뒤의 refund와 혼동한다.",
+      "definition": "a form used to report income and tax information to the authorities",
+      "literal": "당국에 소득과 세금 정보를 신고하는 서식",
+      "natural": "소득 등을 신고하는 세금 신고서"
+    },
+    {
+      "id": "study-06414",
+      "section": "V501",
+      "word": "casting vote",
+      "gloss": "찬반동수에서 의장이 던지는 표",
+      "pos": "n",
+      "prefix": "With the board split five to five, the chair used her ",
+      "target": "casting vote",
+      "suffix": " to approve the merger.",
+      "swaps": [
+        "deciding vote",
+        "tie-breaking vote"
+      ],
+      "ko": "이사회 표결이 5대 5로 갈리자 의장이 결정표를 행사해 합병안을 통과시켰다.",
+      "why": "“split five to five”\ndeciding vote는 결과를 가른 한 표, tie-breaking vote는 동수를 깬 한 표다. 앞선 표결이 동수이고 의장이 행사했으므로 둘 다 이 장면에 맞는다. 결정표 자체가 늘 찬성표인 것은 아니다.",
+      "definition": "a vote used by the chair to decide a tie",
+      "literal": "동수를 가르기 위해 의장이 행사하는 한 표",
+      "natural": "찬반 동수일 때 의장이 던지는 결정표"
+    },
+    {
+      "id": "study-06429",
+      "section": "V501",
+      "word": "tenuous",
+      "gloss": "얇은; 희박한 / 가는; 빈약한, 부족한; 보잘 것 없는",
+      "pos": "adj",
+      "prefix": "The link between the two incidents is ",
+      "target": "tenuous",
+      "suffix": ": the only thing they share is the date.",
+      "swaps": [
+        "weak",
+        "poorly supported"
+      ],
+      "ko": "두 사건의 연관성은 희박하다. 공통점이라고는 날짜뿐이다.",
+      "why": "“the only thing they share is the date”\nweak는 연결의 강도가 낮다는 말이고 poorly supported는 그 연결을 뒷받침할 증거가 부족하다는 뜻이다. 날짜가 같다는 단서 하나만으로 인과를 입증할 수도, 아무 관계가 없다고 확정할 수도 없다.",
+      "definition": "too weak to give a claim much support",
+      "literal": "주장을 충분히 뒷받침하기에는 너무 약한",
+      "natural": "근거가 빈약한"
+    },
+    {
+      "id": "study-06430",
+      "section": "V501",
+      "word": "tepid",
+      "gloss": "미온적인; (물이) 미지근한; (태도가) 미온적인; 감정이나 반응이 뜨뜻미지근한",
+      "pos": "adj",
+      "prefix": "The plan drew a ",
+      "target": "tepid",
+      "suffix": " response: few members objected, but only one volunteered to help.",
+      "swaps": [
+        "lukewarm",
+        "halfhearted"
+      ],
+      "ko": "계획에 대한 반응은 미지근했다. 반대한 사람은 적었지만 돕겠다고 나선 사람은 한 명뿐이었다.",
+      "why": "“only one volunteered to help”\nlukewarm은 열기가 약한 반응, halfhearted는 적극적으로 마음을 쏟지 않는 태도다. 반대가 적다는 사실만 보고 열렬한 지지로 읽으면 but 뒤의 참여 부족을 놓친다.",
+      "definition": "showing little enthusiasm for something",
+      "literal": "무언가에 열의를 거의 보이지 않는",
+      "natural": "반응이 미지근한"
+    },
+    {
+      "id": "study-09176",
+      "section": "V601",
+      "word": "mnemonics",
+      "gloss": "기억술",
+      "pos": "n",
+      "prefix": "The tutor taught ",
+      "target": "mnemonics",
+      "suffix": " such as linking each new name to a vivid image.",
+      "swaps": [
+        "memory techniques",
+        "recall strategies"
+      ],
+      "ko": "강사는 새로 들은 이름마다 생생한 이미지를 연결하는 등의 기억술을 가르쳤다.",
+      "why": "“linking each new name to a vivid image”\nmemory techniques는 기억하는 방법을 넓게 가리키고 recall strategies는 나중에 꺼내는 과정에 초점을 둔다. such as 뒤는 한 가지 예다. 기억술을 반드시 그림을 쓰는 방법으로 한정하지 않는다.",
+      "definition": "techniques that make information easier to recall",
+      "literal": "정보를 더 쉽게 떠올리도록 하는 기법들",
+      "natural": "기억을 돕는 방법인 기억술"
+    },
+    {
+      "id": "study-09181",
+      "section": "V601",
+      "word": "molt",
+      "gloss": "탈피(하다); 털갈이(하다)",
+      "pos": "v",
+      "prefix": "These birds ",
+      "target": "molt",
+      "suffix": " after breeding, replacing worn feathers with new ones.",
+      "swaps": [
+        "shed their old feathers",
+        "renew their plumage"
+      ],
+      "ko": "이 새들은 번식 후 낡은 깃털을 새 깃털로 갈아 깃갈이를 한다.",
+      "why": "“replacing worn feathers with new ones”\nshed their old feathers는 기존 깃털을 떨어뜨리는 과정, renew their plumage는 깃털이 새로 바뀌는 결과를 강조한다. 새가 주어이고 번식 후의 변화라서 명사 탈피가 아니라 동사다.",
+      "definition": "to shed an outer covering as part of a natural cycle",
+      "literal": "자연적인 주기의 일부로 겉을 덮은 것을 벗다",
+      "natural": "털이나 깃털을 갈다"
+    },
+    {
+      "id": "study-09186",
+      "section": "V601",
+      "word": "moor",
+      "gloss": "황야; 배를 붙잡아 매다; 고정시키다 / (배를) 잡아매다, 정박시키다; 황무지; 무어 사람, 흑인",
+      "pos": "v",
+      "prefix": "Before the storm, the crew used two ropes to ",
+      "target": "moor",
+      "suffix": " the boat to the pier.",
+      "swaps": [
+        "tie",
+        "secure"
+      ],
+      "ko": "폭풍이 오기 전 선원들은 밧줄 두 개로 배를 부두에 매어 두었다.",
+      "why": "“used two ropes”\ntie는 묶는 동작, secure는 움직이지 않게 고정한 결과에 초점을 둔다. the boat가 목적어이고 to the pier가 고정할 지점이다. 황무지라는 명사 뜻이나 닻을 내리는 장면이 아니다.",
+      "definition": "to hold a boat in place with ropes or cables",
+      "literal": "밧줄이나 쇠줄로 배를 한곳에 붙들어 두다",
+      "natural": "배를 매어 두다"
+    },
+    {
+      "id": "study-09188",
+      "section": "V601",
+      "word": "mortification",
+      "gloss": "고행; 굴욕 / 치욕",
+      "pos": "n",
+      "prefix": "To his ",
+      "target": "mortification",
+      "suffix": ", the host forgot the guest of honor's name in front of a packed hall.",
+      "swaps": [
+        "deep embarrassment",
+        "intense chagrin"
+      ],
+      "ko": "사회자는 청중이 가득한 자리에서 주빈의 이름을 잊어 몹시 창피했다.",
+      "why": "“in front of a packed hall”\ndeep embarrassment는 남들 앞에서 느끼는 창피함, intense chagrin은 자기 실수가 못내 부끄럽고 분한 마음이다. to his 뒤에는 사건 때문에 든 감정이 온다. 수치심을 느낀 사람은 주빈이 아니라 사회자다.",
+      "definition": "an intense feeling of embarrassment",
+      "literal": "몹시 당혹스럽고 부끄러운 감정",
+      "natural": "얼굴이 화끈거릴 만큼 큰 수치심"
+    },
+    {
+      "id": "study-09189",
+      "section": "V601",
+      "word": "muffle",
+      "gloss": "천을 감다; 소리를 줄이다; 목도리로 감싸다 → (감정을) 억제하다",
+      "pos": "v",
+      "prefix": "Thick curtains ",
+      "target": "muffle",
+      "suffix": " the street noise, but we can still hear the buses.",
+      "swaps": [
+        "dampen",
+        "deaden"
+      ],
+      "ko": "두꺼운 커튼이 거리 소음을 줄여 주지만 버스 소리는 여전히 들린다.",
+      "why": "“we can still hear the buses”\ndampen은 소리의 세기를 낮추고 deaden은 울림이나 선명함을 죽인다는 뜻이다. still hear가 있으므로 완전히 차단한 것은 아니다. 소음의 발생원이 아니라 전달된 소리가 약해졌다.",
+      "definition": "to make a sound quieter and less distinct",
+      "literal": "소리를 더 작고 덜 뚜렷하게 만들다",
+      "natural": "소리를 죽이다"
+    },
+    {
+      "id": "study-09195",
+      "section": "V601",
+      "word": "munificence",
+      "gloss": "너그러움; 후함; 관대함",
+      "pos": "n",
+      "prefix": "Thanks to the donor's ",
+      "target": "munificence",
+      "suffix": ", every student received a full scholarship rather than a small grant.",
+      "swaps": [
+        "generosity",
+        "largesse"
+      ],
+      "ko": "기부자가 아낌없이 베푼 덕분에 모든 학생이 소액 지원금 대신 전액 장학금을 받았다.",
+      "why": "“every student received a full scholarship”\ngenerosity는 후한 성품이나 행동을 넓게 이르고 largesse는 거액의 기부처럼 실제로 크게 베푼 것에 초점을 둔다. every와 full이 규모를 보여 준다. 후함의 주체는 기부자이고 혜택을 받은 쪽은 학생들이다.",
+      "definition": "exceptional generosity in giving to others",
+      "literal": "다른 사람에게 베푸는 남다른 후함",
+      "natural": "아낌없이 베푸는 후한 마음"
+    },
+    {
+      "id": "final-word:850011006",
+      "section": "APPENDIX",
+      "word": "podiatrist",
+      "gloss": "발 전문의",
+      "pos": "n",
+      "prefix": "The runner consulted a ",
+      "target": "podiatrist",
+      "suffix": " about persistent pain in her heel.",
+      "swaps": [
+        "foot specialist",
+        "specialist in foot care"
+      ],
+      "ko": "달리기 선수는 계속되는 발뒤꿈치 통증 때문에 발 전문의를 찾았다.",
+      "why": "“pain in her heel”\nfoot specialist는 전문 부위를, specialist in foot care는 발을 진료하고 관리하는 일을 풀어 쓴다. 환자가 운동선수라는 사실보다 통증이 있는 부위가 직업의 뜻을 좁혀 준다.",
+      "definition": "a specialist who treats problems of the feet",
+      "literal": "발에 생긴 문제를 치료하는 전문가",
+      "natural": "발 질환 전문의"
+    },
+    {
+      "id": "final-word:850011007",
+      "section": "APPENDIX",
+      "word": "poignancy",
+      "gloss": "가슴 아픔",
+      "pos": "n",
+      "prefix": "The empty chair gave the family photograph a special ",
+      "target": "poignancy",
+      "suffix": " after her death.",
+      "swaps": [
+        "sadness",
+        "emotional weight"
+      ],
+      "ko": "그녀가 세상을 떠난 뒤 가족사진 속 빈 의자가 유독 가슴을 먹먹하게 했다.",
+      "why": "“after her death”\nsadness는 슬픔이라는 감정 자체, emotional weight는 마음에 남는 무게를 가리킨다. 사별 뒤 빈자리가 주는 아픔 때문에 두 표현이 여기서 겹친다. 사진을 찍던 당시부터 슬펐다는 뜻은 아니다.",
+      "definition": "the quality of stirring deep sadness or tenderness",
+      "literal": "깊은 슬픔이나 애틋함을 불러일으키는 성질",
+      "natural": "가슴을 저미는 애틋함"
+    },
+    {
+      "id": "final-word:850011026",
+      "section": "APPENDIX",
+      "word": "prescience",
+      "gloss": "예지력",
+      "pos": "n",
+      "prefix": "Her ",
+      "target": "prescience",
+      "suffix": " became apparent when the shortage she had predicted years earlier finally occurred.",
+      "swaps": [
+        "foresight",
+        "ability to see what was coming"
+      ],
+      "ko": "몇 년 전 그녀가 예측한 물자 부족이 실제로 일어나자 앞을 내다본 능력이 드러났다.",
+      "why": "“predicted years earlier”\nforesight는 앞을 내다보는 안목, ability to see what was coming은 일이 닥치기 전에 알아차리는 능력을 풀어 쓴다. 예측이 먼저이고 실제 부족 사태가 나중이다. 지금 와서 결과를 설명하는 hindsight와 구분한다.",
+      "definition": "the ability to anticipate what will happen",
+      "literal": "앞으로 일어날 일을 미리 내다보는 능력",
+      "natural": "앞일을 내다보는 예지력"
+    },
+    {
+      "id": "final-word:850011032",
+      "section": "APPENDIX",
+      "word": "procrastinate",
+      "gloss": "미루다",
+      "pos": "v",
+      "prefix": "Even with all the figures ready, I tend to ",
+      "target": "procrastinate",
+      "suffix": " until the night before the report is due.",
+      "swaps": [
+        "put things off",
+        "delay getting started"
+      ],
+      "ko": "수치가 다 준비돼 있어도 나는 보고서 마감 전날 밤까지 일을 미루곤 한다.",
+      "why": "“all the figures ready”\nput things off는 해야 할 일을 뒤로 넘기는 행동이고 delay getting started는 착수 자체를 늦추는 데 초점을 둔다. 자료가 없어서 못 하는 것이 아니다. tend to는 습관적 경향이지 매번 그렇다는 말은 아니다.",
+      "definition": "to delay a task without a good reason",
+      "literal": "마땅한 이유 없이 일을 늦추다",
+      "natural": "해야 할 일을 차일피일 미루다"
+    },
+    {
+      "id": "final-word:850011043",
+      "section": "APPENDIX",
+      "word": "proponent",
+      "gloss": "지지자",
+      "pos": "n",
+      "prefix": "Once a critic of the proposal, she became a vocal ",
+      "target": "proponent",
+      "suffix": " of it after the trial succeeded.",
+      "swaps": [
+        "advocate",
+        "supporter"
+      ],
+      "ko": "한때 그 제안을 비판했던 그녀는 시험 운영이 성공하자 적극적으로 지지하는 쪽으로 돌아섰다.",
+      "why": "“Once a critic”\nadvocate는 공개적으로 옹호하는 사람, supporter는 지지하는 사람 전반을 가리킨다. vocal이 있으므로 단순한 동의를 넘어 목소리를 내는 상황이다. 과거의 critic을 현재 입장으로 착각하지 않는다.",
+      "definition": "someone who publicly argues in favor of an idea",
+      "literal": "어떤 생각에 찬성해 공개적으로 주장하는 사람",
+      "natural": "주장이나 정책을 지지하는 사람"
     }
   ]
 }

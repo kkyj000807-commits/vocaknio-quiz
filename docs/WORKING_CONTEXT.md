@@ -1,5 +1,23 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L80 · 검증 재개 / lock 28708 session 39431
+- 기준 f007c387b2f90c8f1a0b5dec64169a5dca967b78. 검증 입력 해시 13/13 동일. 아래 L80의 preview/영향 71/ESLint/security 재사용. 물리 가용 3315 MiB, commit 여유 16044 MiB. 단일 worker node scripts/verify-project.mjs exit 0, 1053 PASS / 1 SKIP. 이전 자원 차단 해소. 빌드/웹/배포는 별도 확인.
+
+- L80 최근 자원 확인: 2026-12-21 10:25:12 KST · lock 22436 session 64004 · 물리 615 / commit 16165 MiB. BLOCKED. 입력·운영 불변, 각 3072MiB 이상에서 전체 검사부터 재개. A-latest.passagePracticeL80ResourceLatest.
+
+### 2026-12-21 04:08:02 KST L80 BLOCKED · lock 29212 session 85075
+- L80 입력 13/13 및 L79 운영 SHA 불변. 가용 물리 2334 / commit 여유 16406 MiB. 전체 검사·빌드·화면·배포 미실행. 두 수치 3072MiB 이상에서 아래 L80 검증부터 재개. A-latest.passagePracticeL80Resource20261221_0406.
+- 2026-12-21 05:13:32 KST 재확인 · lock 6204 session 38596. 물리 1524 / commit 15892 MiB, 같은 차단·재개 조건. L80 해시 13/13 일치, L79 운영 유지. A-latest.passagePracticeL80Resource20261221_0513.
+
+### 2026-12-21 L80 · 독해 어휘 변형 6 / 문맥 해설 17 · lock 20248 session 94227
+- 기준 f007c387b2f90c8f1a0b5dec64169a5dca967b78 (Pages 0caeb39e59015ec1447b8e1da2d0f1ac25448430). 건국대 2025 38번, 경희대 2023 31번, 가천대 2025 31번 지문 어휘 각 2개로 새 문장과 오답 근거 작성. 621→627. 개인 원문 13교 52회차 358 및 별도 44 보존. 후보 38 중 건국 38·경희 31/36 원문 확인, 원답 승격 없음. 기출 지문·사진·개인 기록 미포함. 오답 노트 기본 접힘 및 채점 근거 우선 노출은 기존 L77/78 유지.
+- V501 818/1395, V601 773/1654, APP001 758/800, APP002 990/1439. 고유 3000/4933(+17, 잔여1933), 기존 ID/정답/저장 키 불변. 다음: study-06398, study-09180, final-word:850011008. 06394/06397 및 APP001 잔여 42 근거 확인 전 보류. 실기기·SSOT·학습 효과 NOT_VERIFIED.
+- data/{school-vocabulary,school-choice-contrasts,school-answer-families,context-swaps}.json, tests/{official-exam-images,public-book-v301}.test.ts. preview/impact 71/ESLint/security/diff exit 0. 3GiB 미만으로 전체 검사 시작 전 안전 중단(exit 12).
+- BLOCKED 가용 물리 2925 MiB / commit 여유 16508 MiB. L79 운영 유지. 전체 verify·Production·감사·Chrome·배포 미실행. 다음: output/dec21-L80-manifest.json 및 context-candidate, 외부 A-latest.passagePracticeL80Pending20261221 해시/HEAD/원격 대조 후 두 수치 각 3072MiB 이상에서 단일 작업자 verify-project → 검증 7파일만 commit → clean Production / content-pages.cjs approved 검증 후 기존 Pages. 내용 추가 전 이 묶음부터 완료.
+
+### 2026-12-21 02:30:37 KST L79 DEPLOYED · 기출 동의어 예상 6 / 교재 해설 17
+- f007c387b2f90c8f1a0b5dec64169a5dca967b78 → 0caeb39e59015ec1447b8e1da2d0f1ac25448430 Actions 50656919828 success. Clean 1.0 / 1.29 Production + audit + private 358 probes pass. Controller exit 1 first: QA expected redundant 근거: prefix; exact heading/body check split per L77 UI. Same artifact recheck exit 0, local Chrome 70 scopes, 6/6 answers/exclusions/retry + 17/17 swaps, compact wrong and footer visibility. V301 upgrade 20 questions restored across 3 viewports. Public release + assets match, 6/6 prompts, 6 sample cards read-only. Next see L79 below.
+
 ### 2026-12-21 L79 · 학교 예상 어휘 및 교재 문맥 / lock 9772 session 84743
 - c4d66fe9ac0610c32e04c7cf1bc8cff73c6ac4d5 → 건국대·경희대·가천대 2027 자체 예상 2개씩(615→621, 출처·예상 범위 68→70). 6개 모두 교재의 문맥 해설과 같은 뜻으로 별도 장면을 작성. 공개 원문 아님·빈도/적중률 주장 없음. 원문 13교 52회차 358개 별도 보존, 후보 38개 미승격.
 - V501 812/1395, V601 767/1654, APP001 758/800, APP002 985/1439. 고유 2983/4933(+17, 잔여1950), 기존 ID/정답/저장 불변. 다음: study-06394(미연결)·06395, study-09176, final-word:850011006. APP1 잔여42 근거 확보 시. 실기기, SSOT, 학습 효과 NOT_VERIFIED.

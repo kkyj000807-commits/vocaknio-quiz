@@ -234,9 +234,18 @@
     {"topic":"호전적 태도","terms":[["pugnacious","싸우기 좋아하는"],["combative","공격적인"],["placatory","달래려는"]]},
     {"topic":"명료성","terms":[["obscure","뜻이 불분명한"],["impenetrable","이해하기 어려운"],["lucid","명쾌한"]]},
     {"topic":"기록의 일치와 불일치","terms":[["correspond to","서로 대응하다"],["coincide with","정확히 일치하다"],["be consistent with","모순되지 않다"],["discrepancy","기록 사이의 차이"]]},
-    {"topic":"낭비와 절약","terms":[["extravagant","지나치게 돈을 쓰는"],["squander","헛되이 써 버리다"],["frugal","검소한"],["thrifty","알뜰한"]]}
+    {"topic":"낭비와 절약","terms":[["extravagant","지나치게 돈을 쓰는"],["squander","헛되이 써 버리다"],["frugal","검소한"],["thrifty","알뜰한"]]},
+    {"topic":"핵심 지지대","terms":[["pillar","주축"],["backbone","중추"],["cornerstone","초석"]]},
+    {"topic":"선택의 득실","terms":[["at the expense of","~을 희생하여"],["sacrifice","희생하다"],["offset","상쇄하다"]]},
+    {"topic":"시간 간격","terms":[["interval","두 사건 사이의 간격"],["time lapse","시간의 경과"],["postponement","미루기"]]}
   ],
   "bindings": {
+    "건국대:95": {"focus":"collapse","answer":"cave in","group":67},
+    "건국대:96": {"focus":"mainstay","answer":"chief support","group":235},
+    "경희대:105": {"focus":"exacerbate","answer":"aggravate","group":114},
+    "경희대:106": {"focus":"trade-off","answer":"compromise","group":236},
+    "가천대:114": {"focus":"lag","answer":"delay","group":237},
+    "가천대:115": {"focus":"speculated","answer":"conjectured","group":116},
     "건국대:93": {"focus":"tangential","answer":"peripheral","group":208},
     "건국대:94": {"focus":"tally","answer":"agree","group":233},
     "경희대:103": {"focus":"portend","answer":"foreshadow","group":80},

@@ -3016,6 +3016,70 @@
             "alternate · 번갈아 나타나다 — 두 자료의 일치 여부를 시간에 따른 교대로 바꿨다."
           ]
         }
+      },
+      {
+        "number": 95,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 38번 지문 · 자체 제작",
+        "text": {
+          "before": "Without two temporary supports, the roof would ",
+          "focus": "collapse",
+          "after": " under the weight of the snow and bury the equipment below.",
+          "options": [
+            "hold firm",
+            "cave in",
+            "rise up",
+            "dry out"
+          ]
+        },
+        "guide": {
+          "word": "collapse → cave in · 안쪽으로 무너지다",
+          "ko": "임시 지지대 두 개가 없다면 지붕은 눈의 무게를 견디지 못해 무너져 아래 장비를 덮칠 것이다.",
+          "why": "근거: bury the equipment below — 장비가 묻히려면 위의 지붕이 아래로 무너져야 한다. without과 would가 만든 가정이므로 실제로 붕괴했다는 뜻은 아니다.",
+          "choices": [
+            "hold firm · 굳건히 버티다 — 버틴다면 아래 장비를 덮치는 결과가 이어지지 않는다.",
+            "cave in · 안쪽으로 무너지다 — 위에서 누르는 무게 때문에 구조물이 아래로 꺼진다는 방향이 같다.",
+            "rise up · 위로 솟다 — 장비를 덮는 아래 방향의 움직임을 위로 바꾼다.",
+            "dry out · 바싹 마르다 — 수분이 빠지는 변화는 지지대가 버티는 하중과 다른 문제다."
+          ]
+        }
+      },
+      {
+        "number": 96,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "건국대 독해 어휘 변형 · 2025 38번 지문 · 자체 제작",
+        "text": {
+          "before": "Although ticket sales fluctuate, annual subscriptions remain the ",
+          "focus": "mainstay",
+          "after": " of the theater's finances, covering nearly all its fixed costs.",
+          "options": [
+            "weak point",
+            "minor detail",
+            "sole source",
+            "chief support"
+          ]
+        },
+        "guide": {
+          "word": "mainstay → chief support · 주된 버팀목",
+          "ko": "입장권 판매량은 들쭉날쭉하지만 연간 구독료는 고정비의 거의 전부를 충당하는 극장 재정의 버팀목이다.",
+          "why": "근거: covering nearly all its fixed costs — 변동하는 것은 입장권 판매다. 주어인 연간 구독료는 고정비 대부분을 떠받친다. nearly all은 핵심 수입원이라는 근거이지 유일한 수입원이라는 뜻은 아니다.",
+          "choices": [
+            "weak point · 취약점 — 재정을 지탱하는 수입원을 오히려 취약한 부분으로 바꾼다.",
+            "minor detail · 사소한 부분 — 고정비 대부분을 충당하는 역할을 사소한 것으로 축소한다.",
+            "sole source · 유일한 원천 — 입장권 판매 수입도 있다. 주된 원천과 유일한 원천은 다르다.",
+            "chief support · 주된 버팀목 — 재정을 주로 떠받치는 기능을 보존한다."
+          ]
+        }
       }
     ]
   },
@@ -6354,6 +6418,70 @@
             "dominance · 지배적 우위 — 경쟁사는 존재하되 이 항공사가 압도적으로 앞선다는 뜻이다.",
             "monopoly · 독점 — 다른 회사도 승객을 나른다. 우세하다고 유일한 공급자인 것은 아니다.",
             "neutrality · 중립성 — 어느 편도 들지 않는 태도는 승객 수로 판단하는 시장 지위와 다르다."
+          ]
+        }
+      },
+      {
+        "number": 105,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 31번 지문 · 자체 제작",
+        "text": {
+          "before": "The new checkout system could ",
+          "focus": "exacerbate",
+          "after": " existing delays: in the pilot stores, the average wait doubled.",
+          "options": [
+            "aggravate",
+            "eliminate",
+            "document",
+            "alleviate"
+          ]
+        },
+        "guide": {
+          "word": "exacerbate → aggravate · 악화시키다",
+          "ko": "새 결제 시스템은 기존 지연을 더 심하게 만들 수 있다. 시범 매장에서는 평균 대기 시간이 두 배로 늘었다.",
+          "why": "근거: the average wait doubled — existing은 이미 지연이 있었음을, doubled는 그 정도가 커졌음을 알려 준다. 시범 결과를 모든 매장의 확정적 결과로 확대하지 않는다.",
+          "choices": [
+            "aggravate · 악화시키다 — 이미 있는 문제의 정도를 한층 키운다는 뜻이다.",
+            "eliminate · 없애다 — 대기 시간이 두 배가 됐으니 지연이 사라졌다는 해석과 어긋난다.",
+            "document · 기록하다 — 지연을 기록하는 일과 지연 자체를 늘리는 일은 다르다.",
+            "alleviate · 완화하다 — 지연을 줄인다면 대기 시간이 짧아져야 한다."
+          ]
+        }
+      },
+      {
+        "number": 106,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "origin": "경희대 독해 어휘 변형 · 2023 31번 지문 · 자체 제작",
+        "text": {
+          "before": "There is a ",
+          "focus": "trade-off",
+          "after": " between speed and accuracy here: the faster the scanner runs, the more errors it makes.",
+          "options": [
+            "perfect balance",
+            "coincidence",
+            "compromise",
+            "time gap"
+          ]
+        },
+        "guide": {
+          "word": "trade-off → compromise · 한쪽을 얻으려 다른 쪽을 일부 양보하는 절충",
+          "ko": "여기서는 속도와 정확성을 맞바꿔야 한다. 스캐너를 더 빨리 돌릴수록 오류가 더 늘어난다.",
+          "why": "근거: the more errors it makes — 속도가 오르면 오류도 늘지만 정확성은 떨어진다. 같은 방향으로 변하는 두 수치를 보고 속도와 정확성까지 함께 오른다고 착각하지 않는다.",
+          "choices": [
+            "perfect balance · 완벽한 균형 — 두 목표를 적절히 맞춘 최적점은 제시하지 않았다.",
+            "coincidence · 우연의 일치 — 한쪽을 높일수록 다른 쪽이 낮아진다는 규칙적인 관계를 우연으로 바꾼다.",
+            "compromise · 한쪽을 얻으려 다른 쪽을 일부 양보하는 절충 — 더 빨리 처리하려면 정확성을 일부 희생해야 한다.",
+            "time gap · 시간차 — 두 성능이 얼마나 늦게 나타나는지가 아니라 하나를 얻을 때 무엇을 잃는지를 묻는다."
           ]
         }
       }
@@ -9990,6 +10118,70 @@
             "mandatory · 의무적인 — 시가 비용을 냈다는 사실은 법이나 규정이 강제했다는 증거가 아니다.",
             "wasteful · 낭비가 심한 — 쓰지 않는 경기장에 밤새 조명비를 들이는 비효율을 정확히 짚는다.",
             "temporary · 일시적인 — all night는 불을 켜 둔 시간이다. 정책이 얼마 동안 시행되는지는 알 수 없다."
+          ]
+        }
+      },
+      {
+        "number": 114,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 31번 지문 · 자체 제작",
+        "text": {
+          "before": "A three-day ",
+          "focus": "lag",
+          "after": " between payment and delivery meant that customers who paid on Monday received their orders on Thursday.",
+          "options": [
+            "overlap",
+            "shortage",
+            "dispute",
+            "delay"
+          ]
+        },
+        "guide": {
+          "word": "lag → delay · 시간적 지연",
+          "ko": "결제와 배송 사이에 사흘의 시차가 있어 월요일에 결제한 고객은 목요일에 주문품을 받았다.",
+          "why": "근거: paid on Monday received their orders on Thursday — 월요일 결제가 먼저이고 목요일 배송이 뒤다. lag는 두 사건 사이의 지체를 가리킨다. 약속한 배송일을 넘겼다는 판단까지는 할 수 없다.",
+          "choices": [
+            "overlap · 겹치는 기간 — 결제와 배송이 사흘 동안 동시에 진행됐다는 말이 아니다.",
+            "shortage · 부족 — 주문품이 몇 개 모자라는지가 아니라 두 사건의 날짜를 비교한다.",
+            "dispute · 분쟁 — 기다린 시간이 있었다고 고객과 판매자가 다퉜다고 볼 수 없다.",
+            "delay · 시간적 지연 — 먼저 일어난 결제와 나중의 배송 사이에 시간이 걸렸다는 뜻이다."
+          ]
+        }
+      },
+      {
+        "number": 115,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "origin": "가천대 독해 어휘 변형 · 2025 31번 지문 · 자체 제작",
+        "text": {
+          "before": "With no surviving records of the vote, historians ",
+          "focus": "speculated",
+          "after": " that the proposal had failed by a single ballot.",
+          "options": [
+            "proved",
+            "conjectured",
+            "denied",
+            "regretted"
+          ]
+        },
+        "guide": {
+          "word": "speculated → conjectured · 추측했다",
+          "ko": "투표 기록이 남아 있지 않아 역사가들은 그 제안이 한 표 차로 부결됐을 것이라고 추측했다.",
+          "why": "근거: no surviving records of the vote — 한 표 차라는 구체적인 숫자도 that절 안에 있어 추측의 대상이다. 수치가 정밀하다고 근거까지 확실한 것은 아니다.",
+          "choices": [
+            "proved · 입증했다 — 의견을 가능한 설명으로 제시한 것을 사실로 증명한 일로 강화한다.",
+            "conjectured · 추측했다 — 증거가 완전하지 않은 상태에서 가능한 설명을 내놓았다는 뜻이다.",
+            "denied · 부인했다 — 한 표 차 부결을 가능성으로 제시한 것과 그 내용을 부정하는 것은 다르다.",
+            "regretted · 유감스러워했다 — 표결 결과에 대한 감정을 드러낸 것이 아니라 증거가 부족한 상황에서 그 결과를 추론한 것이다."
           ]
         }
       }

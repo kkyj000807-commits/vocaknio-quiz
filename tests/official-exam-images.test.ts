@@ -60,7 +60,7 @@ it('binds exclusions to exact authored options, not correct choices or private c
       wrong++;
     });
   }
-  expect(wrong).toBeGreaterThanOrEqual(1863);
+  expect(wrong).toBeGreaterThanOrEqual(1881);
   expect(dialogue).toBeGreaterThanOrEqual(33);
 });
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
@@ -104,7 +104,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(621);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(627);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -169,7 +169,7 @@ it('partitions only public authored vocabulary by verified origin label without 
     }
     expect(JSON.stringify(s)).toBe(original);
   }
-  expect(dated).toBe(545);
+  expect(dated).toBe(551);
   expect(undated).toBe(43);
   const privateVocab = {...set,kind:'vocabulary' as const};
   expect(schoolVocabularyYearScopes(privateVocab)).toEqual([]);
