@@ -1,6 +1,6 @@
 import type { BookEntry } from "@/lib/book-edition";
 import { getIdiomBookPlacement } from "@/lib/idiom-book-order";
-import { getStudyRevision, getStudyVocab, getVocabHeadwordRows, normalizeWord, type VocabItem } from "@/lib/vocab";
+import { getRangeItems, getStudyRevision, getStudyVocab, getVocabHeadwordRows, normalizeWord, RANGES, type VocabItem } from "@/lib/vocab";
 
 type BookRow = Pick<VocabItem, "book">;
 let indexedRows: readonly BookRow[] | undefined;
@@ -37,6 +37,31 @@ function indexBook(rows: readonly BookRow[]) {
       else byWord.set(key, [book]);
     }
   }
+}
+
+// Display-only headword locations, independent of the active quiz range and
+// of the sense used to grade. The two supplementary lists share some IDs.
+let supplements: Map<string, string[]> | undefined;
+export function choiceBookLocations(word: string, rows: readonly BookRow[] = getStudyVocab()) {
+  if (!word.trim()) return "";
+  indexBook(rows);
+  if (!supplements) {
+    supplements = new Map();
+    for (const range of RANGES.filter(r => r.id.startsWith("final-"))) {
+      for (const item of getRangeItems(range)) {
+        const key = normalizeWord(item.w);
+        supplements.set(key, [...(supplements.get(key) ?? []), range.label]);
+      }
+    }
+  }
+  const key = normalizeWord(word);
+  const locations = new Set<string>();
+  for (const entry of byWord.get(key) ?? []) {
+    const section = printedScope(entry);
+    if (section) locations.add(entry.section === "숙어" && section !== "추가 숙어" ? "숙어 " + section : section);
+  }
+  for (const name of supplements.get(key) ?? []) locations.add(name);
+  return [...locations].join(" · ") || "범주제외";
 }
 
 /** Only assign a location, never substitute a new answer or a learning ID.

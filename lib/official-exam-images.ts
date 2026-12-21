@@ -127,6 +127,13 @@ export type ExamProgress = { picks: Record<number, number>; revisit: Record<numb
   ratings: Record<number, ExamRecall>; rateable: Record<number, boolean>;
   revisions: Record<number, number>; due: Record<number, number> };
 export const emptyExamProgress = (): ExamProgress => ({ picks: {}, revisit: {}, revisions: {}, due: {}, ratings:{}, rateable:{} });
+// A new pass hides historical answers without erasing attempts, due dates or marks.
+export function schoolRound(items: ExamQuestionImage[], progress: ExamProgress, restart = false) {
+  const first = items.findIndex(item => progress.picks[item.number] === undefined);
+  return restart || first < 0
+    ? { index: 0, pending: new Set(items.map(item => item.number)) }
+    : { index: first, pending: null };
+}
 function readRating(progress: ExamProgress, number: number, item: ExamHistory['items'][number]) {
   const last = item.attempts.at(-1);
   if(last?.preChoice) (progress.preChoice??={})[number]=last.preChoice;

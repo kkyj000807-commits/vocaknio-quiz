@@ -2,7 +2,7 @@ import React, { useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { chapterTone } from "@/lib/chapter-colors";
-import { getQuizBookReference } from "@/lib/quiz-book-reference";
+import { choiceBookLocations, getQuizBookReference } from "@/lib/quiz-book-reference";
 import { getStudyRevision, subscribeStudyVocab } from "@/lib/vocab";
 import { AnswerPronunciation } from "@/components/word-pronunciation";
 import { KoreanReveal } from "@/components/korean-reveal";
@@ -20,10 +20,11 @@ export function QuizChoiceMeta({ word, meaning, gloss, answered, scopeOnly, item
   const colors = useColors();
   const reference = useQuizBookReference(word, meaning, answered, itemId);
   const text = scopeOnly ? "" : reference?.gloss || gloss;
-  if (!text && !reference?.scope) return null;
+  const scope = answered ? choiceBookLocations(word) : "";
+  if (!text && !scope) return null;
   return <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 17 }}>
-    {text}{reference?.scope ? <Text style={{ color: chapterTone(reference.scope, colors.background)?.ink ?? colors.primary }}>
-      {text ? " · " : ""}단어장 {reference.scope}
+    {text}{scope ? <Text style={{ color: chapterTone(scope, colors.background)?.ink ?? colors.muted }}>
+      {text ? " · " : ""}{scope === "범주제외" ? scope : "단어장 " + scope}
     </Text> : null}
   </Text>;
 }
@@ -50,14 +51,14 @@ export function MeaningChoiceLocations({ choices }: { choices: readonly QuizChoi
   const colors = useColors();
   useSyncExternalStore(subscribeStudyVocab, getStudyRevision, getStudyRevision);
   const locations = choices.flatMap((choice, index) => {
-    const scope = getQuizBookReference(choice.word, choice.meaning)?.scope;
+    const scope = choiceBookLocations(choice.word);
     return scope ? [{ id: choice.id, word: choice.word, scope, number: index + 1 }] : [];
   });
   if (!locations.length) return null;
   return <KoreanReveal label="선지의 단어장 위치">
     <View style={{ gap: 4 }}>
       {locations.map(row => <Text key={row.id} style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>
-        {row.number}. {row.word} · <Text style={{ color: chapterTone(row.scope, colors.background)?.ink ?? colors.primary }}>단어장 {row.scope}</Text>
+        {row.number}. {row.word} · <Text style={{ color: chapterTone(row.scope, colors.background)?.ink ?? colors.muted }}>{row.scope}</Text>
       </Text>)}
     </View>
   </KoreanReveal>;

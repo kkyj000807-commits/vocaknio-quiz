@@ -9,10 +9,11 @@ import { ExamSenseReview } from '@/components/exam-sense-review';
 import { ScreenContainer } from '@/components/screen-container';
 import { PronunciationButton } from '@/components/pronunciation-button';
 import type { ExamRecall } from '@/lib/exam-attempts';
-import { getQuizBookReference, quizMemoryGroup } from '@/lib/quiz-book-reference';
+import { choiceBookLocations, quizMemoryGroup } from '@/lib/quiz-book-reference';
+import { COUNTS } from '@/lib/vocab';
 import { chapterTone } from '@/lib/chapter-colors';
 import { RecallSwitch } from '@/components/quiz-range-picker';
-import { emptyExamProgress, examSetId, type ExamKind, type ScannedExamSet,
+import { emptyExamProgress, examSetId, schoolRound, type ExamKind, type ScannedExamSet,
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, writeExamRecall, availableExamSets,
   isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
@@ -197,7 +198,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const tones = feedbackColors[useThemeContext().colorScheme === 'dark' ? 'dark' : 'bright'];
   const [hide,setHide]=useState(false);
   const [preChoice,setPreChoice]=useState<'ready'|'blank'>();
-  const [recap,setRecap]=useState<Set<number>|null>(null);
+  const [pendingRound,setPendingRound]=useState<Set<number>|null>(null);
+  const [limit,setLimit]=useState(0);
   const clock = useQuestionTimer();
   const [progress,setProgress] = useState(emptyExamProgress);
   const [busy,setBusy] = useState(true);
@@ -220,6 +222,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const evidence = useRef<View>(null);
   const contentY = useRef(0);
   const questionY = useRef(0);
+  const focusAfterLayout = useRef(false);
+  const hideBeforeRecap = useRef(false);
   useEffect(()=>{
     let active = true;
     void readExamProgress(set).then(record=>{
@@ -228,23 +232,28 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       setProgress(record);
       clock.reset();
       const pending = set.questions.findIndex(q=>record.picks[q.number] === undefined);
-      if (requested === undefined) setIndex(Math.max(0, pending));
+      if (requested === undefined) {
+        setIndex(Math.max(0, pending));
+        if (compact) setPendingRound(schoolRound(set.questions,record).pending);
+      }
     }).catch(()=>{if (active) setMessage('저장된 답안을 읽지 못했습니다. 기존 답안은 덮어쓰지 않습니다.');})
       .finally(()=>{if (active) { setReady(true); setBusy(false); }});
     return ()=>{active = false;};
-  },[set, requested, clock]);
+  },[set, requested, clock, compact]);
   if (!ready) return <View style={{padding:16,gap:10}}>{header}<Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text></View>;
   const sourceYears = schoolVocabularyYearScopes(set);
   const yearQuestions = schoolVocabularyQuestionsForYear(set, sourceYear);
   const dialogues = yearQuestions.filter(item=>item.conversation);
-  const scope = conversation ? dialogues : yearQuestions;
+  const pool = conversation ? dialogues : yearQuestions;
+  const scope = limit ? pool.slice(0,limit) : pool;
+  const recap = !!review && !!pendingRound;
   const weak = scope.filter(item=>needsSchoolReview(item,progress));
   const marked = scope.filter(item=>progress.revisit[item.number] || needsSchoolReview(item,progress));
   const list = review ?? scope;
   const position = Math.min(index, Math.max(0,list.length-1));
   const q = list[position];
-  const pendingRecap=!!q && !!recap?.has(q.number);
-  const pick = q && !retry && !pendingRecap ? progress.picks[q.number] : undefined;
+  const roundPick = (number: number) => pendingRound?.has(number) ? undefined : progress.picks[number];
+  const pick = q && !retry ? roundPick(q.number) : undefined;
   const covered=compact && hide && !preChoice && pick===undefined;
   const family = pick!==undefined && compact ? schoolAnswerFamily(set,q) : undefined;
   const meaning = family && q.answer ? schoolChoiceGloss(q,q.answer-1) : '';
@@ -271,16 +280,29 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
     }
     setIndex(next);
   };
+  const begin = (next: typeof scope, restart = false) => {
+    if (busy || writing.current || !next.length) return;
+    const pass = schoolRound(next,progress,restart);
+    if (recap) setHide(hideBeforeRecap.current);
+    setPendingRound(pass.pending);
+    setReview(null);
+    setShowResult(false);
+    setIndex(pass.index);
+    pendingEvidence.current=null;
+    setPreChoice(undefined);setRetry(null);attempt.current=null;clock.reset();
+    if (restart) {
+      if (showResult) focusAfterLayout.current = true;
+      else scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false});
+    }
+  };
   const chooseSourceYear = (year: SchoolVocabularyYear, dialogueOnly=conversation) => {
     if (busy || writing.current || (year === sourceYear && dialogueOnly===conversation)) return;
     const next = schoolVocabularyQuestionsForYear(set, year).filter(item=>!dialogueOnly || item.conversation);
     if (!next.length) return;
     setConversation(dialogueOnly);
     setSourceYear(year);
-    setRecap(null);
-    setReview(null);
-    // Only the view changes; the shared progress snapshot and all writes still use set.
-    change(Math.max(0, next.findIndex(item => progress.picks[item.number] === undefined)), next);
+    setLimit(0);
+    begin(next);
   };
   const choose = async (value: number) => {
     if (busy || writing.current || pick !== undefined || (!q.text && loaded !== q.number)) return;
@@ -293,11 +315,11 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         }
         const { id, elapsedMs } = attempt.current;
         setProgress(await writeExamPick(set,q.number,value,{ id, elapsedMs, skip:value===0?true:undefined, expectedRevision: progress.revisions[q.number] ?? 0,
-          preChoice, revealed: (pendingRecap || retry === 'revealed') && q.answer !== undefined }));
+          preChoice, revealed: (recap || retry === 'revealed') && q.answer !== undefined }));
         setMessage('');
       } else setProgress(before=>({...before,picks:{...before.picks,[q.number]:value}}));
       if (compact && q.text && q.guide?.why) pendingEvidence.current = q.number;
-      if (pendingRecap) setRecap(current=>{const remaining=new Set(current);remaining.delete(q.number);return remaining;});
+      if (pendingRound?.has(q.number)) setPendingRound(current=>{const remaining=new Set(current);remaining.delete(q.number);return remaining;});
       setRetry(null);
     } catch { setMessage('저장을 확인하지 못했습니다. 같은 답을 다시 누르거나 기록을 다시 열어 주세요.'); }
     finally { writing.current=false;setBusy(false); }
@@ -326,13 +348,16 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const startRecap = () => {
     if (busy || writing.current || !weak.length) return;
     setShowResult(false);
-    setReview(weak);setRecap(new Set(weak.map(item=>item.number)));setHide(true);
+    if (!recap) hideBeforeRecap.current=hide;
+    pendingEvidence.current=null;
+    if (showResult) focusAfterLayout.current=true;
+    setReview(weak);setPendingRound(new Set(weak.map(item=>item.number)));setHide(true);
     setPreChoice(undefined);setRetry(null);setIndex(0);attempt.current=null;clock.reset();
     scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false});
   };
   // A pending recap still has a historical pick. A pass (0) is a completed response.
   const remaining = list.findIndex((item,i)=> i === position ? pick === undefined :
-    recap?.has(item.number) || progress.picks[item.number] === undefined);
+    roundPick(item.number) === undefined);
   const atEnd = position === list.length-1;
   const goToSetup = () => {
     setShowResult(false);
@@ -348,28 +373,39 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         : <ExamButton label="문제 보기" fill disabled={busy} action={()=>scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false})} />}
     </View>
   </View>;
-  const answeredCount=scope.filter(item=>progress.picks[item.number] !== undefined).length;
-  const correctCount=scope.filter(item=>item.answer!==undefined&&progress.picks[item.number]===item.answer).length;
-  const wrongCount=scope.filter(item=>item.answer!==undefined&&progress.picks[item.number]!==undefined&&progress.picks[item.number]!==item.answer).length;
+  const answeredCount=scope.filter(item=>(review ? progress.picks[item.number] : roundPick(item.number)) !== undefined).length;
+  const correctCount=list.filter(item=>item.answer!==undefined&&roundPick(item.number)===item.answer).length;
+  const wrongCount=list.filter(item=>item.answer!==undefined&&roundPick(item.number)!==undefined&&roundPick(item.number)!==item.answer).length;
   const content = <View style={{gap:10}} onLayout={e=>{if(compact)contentY.current=e.nativeEvent.layout.y;}}>
     <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.questions[0]?.text ? ' 대비' : ''}{set.form ? ` · ${set.form}` : ''} · {scope.length}문항</Text>
     {sourceYears.length > 0 && <View style={{gap:6}}>
-      <Text style={{color:c.muted}}>{sourceYears.includes('forecast')?'예상 문제 · 기출 변형':'출처 연도 (변형 문항)'}</Text>
-      <ExamFilterRow compact={compact}>{sourceYears.map(year => <ExamButton key={year}
+      <Text style={{color:c.muted}}>출제 연도 · 예상 및 변형</Text>
+      <View style={row}>{sourceYears.map(year => <ExamButton key={year}
         label={year === 'all' ? '출처 전체' : year === 'forecast' ? '2027 예상' : year === 'undated' ? '연도 미표기' : `${year}년 출처`}
         selected={sourceYear === year} disabled={busy || (conversation && !schoolVocabularyQuestionsForYear(set,year).some(item=>item.conversation))}
-        action={()=>chooseSourceYear(year)} />)}</ExamFilterRow>
+        action={()=>chooseSourceYear(year)}>{typeof year==='number'?String(year):year==='all'?'전체':year==='forecast'?'2027 예상':'연도 미표기'}</ExamButton>)}</View>
+    </View>}
+    {compact && pool.length > COUNTS[0] && <View style={{gap:6}}>
+      <Text style={{color:c.muted}}>문제 수</Text>
+      <View style={{flexDirection:'row',gap:6}}>
+        {[0,...COUNTS.filter(n=>n<pool.length)].map(n=><ExamButton key={n} fill
+          label={n?n+'문제':'모든 문제'} selected={limit===n} disabled={busy}
+          action={()=>{if(n!==limit){setLimit(n);begin(n?pool.slice(0,n):pool);}}}>{n||'전체'}</ExamButton>)}
+      </View>
     </View>}
     <View style={row}>
       {set.questions.some(item=>item.conversation) && <ExamButton label="생활영어" selected={conversation} disabled={busy || !dialogues.length}
         action={()=>chooseSourceYear(sourceYear,!conversation)} />}
-      <ExamButton label={`전체 · ${answeredCount}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{setRecap(null);setReview(null);change(0,scope);}} />
-      <ExamButton label={`다시 볼 문제 · ${recap?marked.length:review?.length ?? marked.length}`} selected={!!review&&!recap} disabled={busy} action={()=>{setRecap(null);setReview(marked);change(0,marked);}} />
+      <ExamButton label={`전체 · ${answeredCount}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{if(compact && (review || answeredCount===scope.length)) begin(scope);else {setReview(null);change(0,scope);}}} />
+      <ExamButton label={`다시 볼 문제 · ${recap?marked.length:review?.length ?? marked.length}`} selected={!!review&&!recap} disabled={busy} action={()=>{if(recap)setHide(hideBeforeRecap.current);setPendingRound(null);setReview(marked);change(0,marked);}} />
     </View>
     {compact && <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
       <View style={{flex:1}}><RecallSwitch recallFirst={hide} onToggle={()=>{if(!busy){setHide(!hide);setPreChoice(undefined);}}} /></View>
       <ExamButton label={`압축 복습 · ${weak.length}개`} selected={!!recap} disabled={busy||!weak.length} action={startRecap}/>
     </View>}
+    {compact && <ExamButton label="처음부터 풀기" primary disabled={busy} action={()=>begin(scope,true)}>
+      {answeredCount || review ? '처음부터 풀기' : '문제 풀기'} · {scope.length}문제 →
+    </ExamButton>}
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
       {q.text ? <View style={{gap:6}}>
         <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
@@ -384,7 +420,14 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       </View> : <View style={row}>{list.map((item,i)=><ExamButton key={item.number} label={`${item.number}번`} selected={i===position}
         disabled={busy} action={()=>change(i)}>{item.practice ? (item.number >= 200 ? '예상 ' : '변형 ') + item.number % 100 : item.number}{progress.picks[item.number] !== undefined ? ' ✓' : ''}</ExamButton>)}</View>
       }
-      <View onLayout={e=>{if(compact)questionY.current=e.nativeEvent.layout.y;}}
+      <View onLayout={e=>{
+        if (!compact) return;
+        questionY.current=e.nativeEvent.layout.y;
+        if (focusAfterLayout.current) {
+          focusAfterLayout.current=false;
+          requestAnimationFrame(()=>scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false}));
+        }
+      }}
         style={compact?{backgroundColor:c.surface,borderWidth:1,borderColor:c.border,borderRadius:14,padding:12,gap:10,minWidth:0}:{gap:10}}>
       <Text style={{color:compact?c.metadata:c.foreground,fontWeight:'600',fontSize:compact?12:14,lineHeight:18}}>{q.origin ?? (q.number + '번 · 기출 원문')}</Text>
       {q.text ? <Text style={{fontSize:18,lineHeight:28,color:c.foreground,padding:12,backgroundColor:c.background,borderRadius:10}}>
@@ -404,7 +447,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       </View> : q.text ? <View style={{gap:8}}>{q.text.options.map((option,i)=>{
         const tone = feedback(i+1);
         const gloss = pick!==undefined ? schoolChoiceGloss(q,i) : '';
-        const section = pick!==undefined ? getQuizBookReference(option,gloss).scope : undefined;
+        const section = pick!==undefined ? choiceBookLocations(option) : undefined;
         return <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${set.choices[i]} ${option}${gloss?', '+gloss:''}${tone ? ', '+tone.label : ''}${section?', 단어장 '+section:''}`}
           accessibilityState={{disabled:busy || pick!==undefined,selected:pick===i+1}}
           disabled={busy || pick!==undefined} onPress={()=>{void choose(i+1);}}
@@ -419,7 +462,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           </View>
           <View style={{width:60,alignItems:'flex-end'}}>
             {tone && <Text style={{fontSize:12,lineHeight:18,fontWeight:'700',color:tone.ink}}>{tone.label}</Text>}
-            {section && <Text style={{fontSize:12,lineHeight:14,color:chapterTone(section,c.background)?.ink??c.metadata}}>{section}</Text>}
+            {section && <Text style={{fontSize:12,lineHeight:15,textAlign:'right',color:chapterTone(section,c.background)?.ink??c.metadata}}>{section.replaceAll('APPENDIX ','A')}</Text>}
           </View>
         </Pressable>;
       })}</View> : <View style={row}>{Array.from(set.choices).map((label,i)=>
@@ -515,7 +558,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       </View>
       {!!message && <Text style={{color:c.foreground}}>{message}</Text>}
       {!!weak.length && <ExamButton label={`선택 범위 압축 복습 · ${weak.length}개`} primary action={startRecap} />}
-      <ExamButton label="다른 학교·연도 선택" primary={!weak.length} action={goToSetup} />
+      <ExamButton label="처음부터 다시 풀기" primary={!weak.length || recap} action={()=>begin(scope,true)} />
+      <ExamButton label="다른 학교·연도 선택" action={goToSetup} />
       <ExamButton label="문풀 홈" action={()=>router.replace('/')} />
       <ExamButton label="해설로 돌아가기" action={()=>setShowResult(false)} />
     </ScrollView>;

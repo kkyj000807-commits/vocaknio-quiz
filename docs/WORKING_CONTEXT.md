@@ -1,5 +1,12 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L81 · 연도·문항 수·새 회차·선지 범주 / lock 28708 session 39431
+- c22f3ca16fc6361d3d29bb4b963c6a859ebf62dd 기준. 기출 동의어 연도 펼침, 선택 범위 앞 5/10/20/30 또는 전체, 압축 복습 후 원래 범위 첫 문항부터 답 가리기. 새 회차 표시와 저장된 오답·복습일 분리. 채점 후 전체 교재·숙어·APPENDIX 표제어 위치, 미수록은 범주제외. 문항·채점·저장키 불변.
+- components/official-logic-practice.tsx, components/quiz-choice-meta.tsx, lib/official-exam-images.ts, lib/quiz-book-reference.ts, tests/learning-evidence-ui.test.tsx, tests/official-exam-images.test.ts. 영향 117, ESLint 0 errors/5 warnings, security, diff, verify-project 1054 PASS/1 SKIP, preview 627/3000 unchanged exit 0. Production/격리/공개 검증 별도.
+
+### 2026-12-21 11:47:00 KST L80 DEPLOYED · 독해 어휘 변형 6 / 교재 해설 17
+- c22f3ca16fc6361d3d29bb4b963c6a859ebf62dd → 07ec8daf6b114f78fa4efa8a5c7ba381bd80c572 Actions 50716508319 success. Clean Production 1.0 / 1.29, audit, private 358 probes, local Chrome 70 scopes + new 6 answers/retries, 17/17 new lessons, V301 upgrade ×3, public release + 9 assets, 70 scopes and 6 prompts + 6 lesson samples read-only exit 0. Physical devices, SSOT NOT_VERIFIED.
+
 ### 2026-12-21 L80 · 검증 재개 / lock 28708 session 39431
 - 기준 f007c387b2f90c8f1a0b5dec64169a5dca967b78. 검증 입력 해시 13/13 동일. 아래 L80의 preview/영향 71/ESLint/security 재사용. 물리 가용 3315 MiB, commit 여유 16044 MiB. 단일 worker node scripts/verify-project.mjs exit 0, 1053 PASS / 1 SKIP. 이전 자원 차단 해소. 빌드/웹/배포는 별도 확인.
 

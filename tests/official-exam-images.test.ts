@@ -16,7 +16,7 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
-  SCHOOL_VOCABULARY_SETS, examSetId, schoolVocabularySourceYear, schoolVocabularyYearScopes,
+  SCHOOL_VOCABULARY_SETS, examSetId, schoolRound, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
 it('keeps book locations separate from the tested sense and distractor evidence',()=>{
@@ -142,6 +142,26 @@ it('restores authored vocabulary answers through the existing journal without me
   const target = {...authored,number:q.number};
   expect(isSchoolVocabularyTarget(target)).toBe(true);
   expect(isSchoolVocabularyTarget({...target,sourceSha256:set.sourceSha256})).toBe(false);
+});
+
+it('restarts the selected year blind after completion without deleting a miss, a pass, a mark or a due date', () => {
+  const bank = SCHOOL_VOCABULARY_SETS.find(s => s.school === '건국대')!;
+  const items = schoolVocabularyQuestionsForYear(bank,2025).slice(0,5);
+  expect(items).toHaveLength(5);
+  const record=emptyExamProgress();
+  const n=items[0].number;
+  record.picks[n]=0;
+  record.revisit[n]=true;
+  record.due[n]=12345678;
+  expect(schoolRound(items,record)).toEqual({index:1,pending:null});
+  expect(schoolRound(items,record,true).pending?.size).toBe(5);
+  for (const item of items.slice(1)) record.picks[item.number]=item.answer===1?2:1;
+  const before=JSON.stringify(record);
+  const next=schoolRound(items,record);
+  expect(next.index).toBe(0);
+  expect([...next.pending!]).toEqual(items.map(q=>q.number));
+  next.pending!.delete(n);
+  expect(JSON.stringify(record)).toBe(before);
 });
 
 it('partitions only public authored vocabulary by verified origin label without changing any set or question identity', () => {
