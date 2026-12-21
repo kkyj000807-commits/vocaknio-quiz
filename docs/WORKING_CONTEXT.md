@@ -1,5 +1,16 @@
 # FINETUNE 현행 스냅샷
 
+### 2026-12-21 L85 · 문맥 해설 15건 · lock 7604 session 52879
+- 60027a4c7007c6fa07f82a14b66725d78cee6b65 기준. L84 초안 편집 후 study-only. V501 823/1395, V601 778/1654, APP001 758/800, APP002 995/1439. 고유 3015/4933(+15; 잔여1918), 학교·공통 문항 627 불변. 다음: study-06411, study-09187, final-word:850011021. APP001 근거 미확인 42 보류. UI 출제 의도 별도.
+- data/context-swaps.json, tests/public-book-v301.test.ts. content-preview 최초 moil 명세 불일치 exit 1 → 명세를 뜻에 맞춰 정정 후 15 sense/9045 문장/실제 카드 일치 exit 0. 영향 68, ESLint, security, diff --check, verify-project 1055 PASS 1 SKIP (auth.logout) exit 0. Production/운영은 별도 검증.
+
+### 2026-12-21 14:22:36 KST L84 문맥 15건 후보만 · BLOCKED / lock 22740 session 88496
+- 60027a4c7007c6fa07f82a14b66725d78cee6b65 운영 일치. output/dec21-L84-{context-candidate,manifest}.json. 미연결 V501 5/V601 5/APP002 5, 기존 카드 ID·뜻·OEWN·문장 9045 중복·학교 627 고유 지문 검사 exit 0. 운영 3000 그대로. 정답·소스 데이터·앱·학습 기록 변경 없음.
+- 물리 2012 / commit 15681 MiB. 각 3072 이상에서 편집 검토·실제 연결·릴리스 검사 필요. 다음 06411/09187/850011021. 출제 의도 표시 확인 대기 별도. A-latest.dec21L84CandidatePending.
+
+### 2026-12-21 13:10:54 KST L82 DEPLOYED · 밑줄·정답·문맥 동의어
+- 60027a4c7007c6fa07f82a14b66725d78cee6b65 → cf08d458cce7fc11704e09e983ba1f3002f25d93 Actions 50726075577 success. Clean 1.0/1.29 Production + audit + private probes 358. Local Chrome 70 scopes + 5 items, wrong/recap/fresh start/previous/reload & V301 upgrade ×3; solitary/languid cluster reveal + 301 evidence above footer. Live release+9 assets; disposable Chrome scope/count read-only; delivered cluster checked offline, no network writes. Main JS +13,365 B. Physical devices, SSOT, independent review of every paraphrase NOT_VERIFIED. Next: remaining L80 content gaps.
+
 ### 2026-12-21 L82 · 문맥 동의어 / lock 28708 session 39431
 - 355425938e3e6dfe04401ed49f9ed9de927cc5ac 기준. 학교별·공통 예상/변형 627개 기존 문항의 밑줄·정답·추가 영어 풀이(고유 599개)와 공통 뜻을 채점 후 묶음으로 표시. 301·502 근거 있는 제목 / 비교 어휘 별도. 추가 표현은 문맥 참고용, 모든 문장에 문법적으로 호환됨을 뜻하지 않음. 원문·정답·개인기록 변경 없음.
 - components/official-logic-practice.tsx, data/school-answer-families.json, lib/official-exam-images.ts, tests/official-exam-images.test.ts. preview 627 / 3000 unchanged, 영향 118, ESLint 0 errors 5 warnings, security, diff, verify-project 1055 PASS 1 SKIP (auth.logout) exit 0. Production 및 운영은 별도 검증.

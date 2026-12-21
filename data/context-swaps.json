@@ -57003,6 +57003,291 @@
       "definition": "someone who publicly argues in favor of an idea",
       "literal": "어떤 생각에 찬성해 공개적으로 주장하는 사람",
       "natural": "주장이나 정책을 지지하는 사람"
+    },
+    {
+      "id": "study-06398",
+      "section": "V501",
+      "word": "tax break",
+      "gloss": "세금 우대 조치",
+      "pos": "n",
+      "prefix": "The city offered a ",
+      "target": "tax break",
+      "suffix": " to shops that hired apprentices, letting them pay less tax for a year.",
+      "swaps": [
+        "tax concession",
+        "tax benefit"
+      ],
+      "ko": "시는 견습생을 채용한 가게에 1년간 세금을 덜 내도록 세제 혜택을 줬다.",
+      "why": "“pay less tax for a year”\ntax concession은 부담을 낮춰 주는 조치를, tax benefit은 상점이 받는 혜택을 강조한다. 덜 냈으므로 감면이지 전액 면제라고 할 수는 없다.",
+      "definition": "a reduction in tax offered to encourage a particular activity",
+      "literal": "특정 활동을 장려하기 위해 제공되는 세금의 경감",
+      "natural": "특정 활동을 유도하는 세제 혜택"
+    },
+    {
+      "id": "study-06399",
+      "section": "V501",
+      "word": "tax credit",
+      "gloss": "세액 공제",
+      "pos": "n",
+      "prefix": "The ",
+      "target": "tax credit",
+      "suffix": " brought the bill down from $900 to $700 without changing taxable income.",
+      "swaps": [
+        "credit against tax",
+        "reduction in tax owed"
+      ],
+      "ko": "세액 공제를 받자 과세 소득은 그대로인데 납부할 세금이 900달러에서 700달러로 줄었다.",
+      "why": "“without changing taxable income”\ncredit against tax는 차감 대상이 세금임을, reduction in tax owed는 납부액이 줄어드는 결과를 보여 준다. 소득 공제와 달리 이미 계산한 세금에서 뺀다.",
+      "definition": "an amount taken directly off the tax a person owes",
+      "literal": "사람이 내야 할 세금에서 직접 빼는 금액",
+      "natural": "세금 자체에서 빼 주는 금액"
+    },
+    {
+      "id": "study-06402",
+      "section": "V501",
+      "word": "tax haven",
+      "gloss": "세율이 낮아 투자하기 좋은 나라나 지역",
+      "pos": "n",
+      "prefix": "The island became a ",
+      "target": "tax haven",
+      "suffix": " when it lowered its corporate tax rate and foreign firms began registering there.",
+      "swaps": [
+        "low-tax jurisdiction",
+        "low-tax territory"
+      ],
+      "ko": "그 섬이 법인세율을 낮추자 외국 기업들이 그곳에 법인을 등록하기 시작했고, 섬은 조세 피난처가 되었다.",
+      "why": "“foreign firms began registering there”\nlow-tax jurisdiction은 세법이 적용되는 관할권에, low-tax territory는 지역에 초점을 둔다. 섬이라는 장소를 가리킬 뿐 등록 행위가 불법이라는 말은 없다.",
+      "definition": "a country or territory that attracts money by keeping taxes low",
+      "literal": "세금을 낮게 유지하여 자금을 끌어들이는 국가나 지역",
+      "natural": "낮은 세율로 자금을 유치하는 조세 피난처"
+    },
+    {
+      "id": "study-06408",
+      "section": "V501",
+      "word": "tax shelter",
+      "gloss": "세금회피 수단",
+      "pos": "n",
+      "prefix": "The partners used the investment as a ",
+      "target": "tax shelter",
+      "suffix": " rather than as a source of immediate income.",
+      "swaps": [
+        "tax-saving device",
+        "means of reducing their tax burden"
+      ],
+      "ko": "동업자들은 그 투자를 당장 수익을 내는 수단이 아니라 절세 수단으로 활용했다.",
+      "why": "“used the investment as”\ntax-saving device는 세금을 아끼는 수단을, means of reducing their tax burden은 그 목적을 풀어 쓴다. 세율이 낮은 장소인 tax haven과 달리 여기서는 투자 방식이다.",
+      "definition": "an arrangement that reduces the tax due on current earnings",
+      "literal": "현재 소득에 부과되는 세금을 줄이는 장치",
+      "natural": "소득에 붙는 세금을 줄이는 절세 수단"
+    },
+    {
+      "id": "study-06410",
+      "section": "V501",
+      "word": "think-tank",
+      "gloss": "전문 연구기관; 두뇌 집단",
+      "pos": "n",
+      "prefix": "The council hired a ",
+      "target": "think-tank",
+      "suffix": " to compare housing policies and publish a report on rents.",
+      "swaps": [
+        "policy research institute",
+        "policy research team"
+      ],
+      "ko": "의회는 주택 정책을 비교하고 임대료 보고서를 발간할 전문 연구기관에 일을 맡겼다.",
+      "why": "“compare housing policies”\npolicy research institute는 기관의 성격을, policy research team은 연구하는 집단을 가리킨다. 분석을 맡은 쪽이지 연구를 의뢰한 의회가 아니다.",
+      "definition": "an organization that studies public issues and publishes its findings",
+      "literal": "공공 문제를 연구하고 그 결과를 발표하는 기관",
+      "natural": "정책을 연구해 분석 결과를 내놓는 전문 기관"
+    },
+    {
+      "id": "study-09180",
+      "section": "V601",
+      "word": "moil",
+      "gloss": "열심히 일하다; 악착같이 일하다(=lucubrate); 힘든 일; 고역",
+      "pos": "v",
+      "prefix": "Before machines arrived, crews had to ",
+      "target": "moil",
+      "suffix": " for hours to clear a few meters of rock.",
+      "swaps": [
+        "toil",
+        "labor"
+      ],
+      "ko": "기계가 들어오기 전에는 작업자들이 바위를 몇 미터만 걷어 내는 데도 몇 시간씩 고된 노동을 해야 했다.",
+      "why": "“for hours to clear”\ntoil은 일의 고됨을 살리고 labor는 힘을 쓰는 노동에 초점을 둔다. had to 뒤에 온 동사이며 밤에 일했다는 뜻까지는 없다.",
+      "definition": "to work with great effort",
+      "literal": "많은 힘을 들여 일하다",
+      "natural": "고되게 일하다"
+    },
+    {
+      "id": "study-09182",
+      "section": "V601",
+      "word": "monastery",
+      "gloss": "수도원",
+      "pos": "n",
+      "prefix": "The monks returned to their ",
+      "target": "monastery",
+      "suffix": " for evening prayers and slept in small rooms there.",
+      "swaps": [
+        "monastic residence",
+        "religious house"
+      ],
+      "ko": "수도사들은 저녁 기도를 드리러 수도원으로 돌아가 그곳의 작은 방에서 잠을 잤다.",
+      "why": "“slept in small rooms there”\nmonastic residence는 수도사의 거처임을, religious house는 종교 공동체의 집임을 나타낸다. 예배뿐 아니라 잠도 자는 공간이다.",
+      "definition": "a place where a community of monks lives and worships",
+      "literal": "수도사 공동체가 생활하고 예배하는 곳",
+      "natural": "수도사들이 함께 지내며 기도하는 수도원"
+    },
+    {
+      "id": "study-09183",
+      "section": "V601",
+      "word": "monocle",
+      "gloss": "외알 안경; 렌즈가 하나인 안경",
+      "pos": "n",
+      "prefix": "He fitted his ",
+      "target": "monocle",
+      "suffix": " over his right eye to read the fine print, leaving his left eye uncovered.",
+      "swaps": [
+        "single eyeglass",
+        "single corrective lens"
+      ],
+      "ko": "그는 작은 글씨를 읽으려고 오른쪽 눈썹 밑에 외알안경을 끼웠다. 왼쪽 눈에는 아무것도 대지 않았다.",
+      "why": "“leaving his left eye uncovered”\nsingle eyeglass는 안경의 형태를, single corrective lens는 렌즈 수와 용도를 드러낸다. 양쪽 눈에 걸치는 안경이 아니다.",
+      "definition": "a single corrective lens held in place around one eye",
+      "literal": "한쪽 눈 둘레에 고정해 쓰는 시력 교정용 렌즈 하나",
+      "natural": "한쪽 눈에만 끼우는 외알안경"
+    },
+    {
+      "id": "study-09184",
+      "section": "V601",
+      "word": "monopolization",
+      "gloss": "독점",
+      "pos": "n",
+      "prefix": "The inquiry examined the firm's ",
+      "target": "monopolization",
+      "suffix": " of local shipping after it barred rivals from every dock.",
+      "swaps": [
+        "exclusive control",
+        "complete takeover"
+      ],
+      "ko": "조사단은 그 회사가 경쟁사들의 모든 부두 이용을 막은 뒤 지역 해운을 독점한 일을 조사했다.",
+      "why": "“barred rivals from every dock”\nexclusive control은 다른 업체가 배제된 상태, complete takeover는 장악하는 과정에 초점을 둔다. 시장 점유율이 높다는 것만으로는 부족하다.",
+      "definition": "the process of gaining sole control of a market by excluding competitors",
+      "literal": "경쟁자를 배제해 시장을 혼자 지배하게 되는 과정",
+      "natural": "경쟁자를 밀어내고 시장을 독차지하는 일"
+    },
+    {
+      "id": "study-09185",
+      "section": "V601",
+      "word": "monotheism",
+      "gloss": "일신교; 일신론",
+      "pos": "n",
+      "prefix": "The text defends ",
+      "target": "monotheism",
+      "suffix": " by denying that any other gods exist.",
+      "swaps": [
+        "belief in one God",
+        "belief in a single deity"
+      ],
+      "ko": "그 글은 다른 신들의 존재를 부정함으로써 일신론을 옹호한다.",
+      "why": "“denying that any other gods exist”\nbelief in one God의 one과 belief in a single deity의 single은 모두 신의 수를 하나로 한정한다. 여러 신의 존재를 인정하면서 하나만 섬기는 경우와 구별한다.",
+      "definition": "the belief that only one god exists",
+      "literal": "오직 하나의 신만이 존재한다는 믿음",
+      "natural": "신은 오직 하나라고 믿는 일신론"
+    },
+    {
+      "id": "final-word:850011008",
+      "section": "APPENDIX",
+      "word": "polemic",
+      "gloss": "논쟁",
+      "pos": "n",
+      "prefix": "A bitter ",
+      "target": "polemic",
+      "suffix": " erupted between the editors over whether newspapers should endorse candidates.",
+      "swaps": [
+        "controversy",
+        "dispute"
+      ],
+      "ko": "신문이 후보 지지를 표명해야 하는지를 놓고 편집자들 사이에 격렬한 논쟁이 벌어졌다.",
+      "why": "“between the editors over whether”\ncontroversy는 의견이 나뉜 사안에, dispute는 양쪽이 맞서는 데 초점을 둔다. between이 가리키는 것은 편집자 사이의 논쟁이지 한 사람이 쓴 비판문이 아니다.",
+      "definition": "a dispute over a belief or position",
+      "literal": "어떤 신념이나 입장을 두고 벌이는 논쟁",
+      "natural": "특정 견해를 둘러싼 논쟁"
+    },
+    {
+      "id": "final-word:850011012",
+      "section": "APPENDIX",
+      "word": "posture",
+      "gloss": "자세",
+      "pos": "n",
+      "prefix": "The coach corrected my ",
+      "target": "posture",
+      "suffix": " by asking me to straighten my back and lower my shoulders.",
+      "swaps": [
+        "body position",
+        "body alignment"
+      ],
+      "ko": "코치는 등을 펴고 어깨를 내리라고 하며 내 자세를 바로잡았다.",
+      "why": "“straighten my back”\nbody position은 몸을 둔 자세를, body alignment는 등과 어깨가 이루는 배열을 강조한다. 의견이나 입장을 고친 것이 아니다.",
+      "definition": "the way the parts of the body are positioned",
+      "literal": "신체 각 부분이 놓여 있는 방식",
+      "natural": "몸을 두는 자세"
+    },
+    {
+      "id": "final-word:850011013",
+      "section": "APPENDIX",
+      "word": "poultice",
+      "gloss": "찜질약",
+      "pos": "n",
+      "prefix": "In the old novel, the nurse crushed leaves to make a warm ",
+      "target": "poultice",
+      "suffix": ", spread it on a cloth, and laid it over the swollen knee.",
+      "swaps": [
+        "herbal paste",
+        "soft medicinal paste"
+      ],
+      "ko": "옛 소설 속 간호사는 잎을 찧어 만든 따뜻한 찜질약을 천에 펴 바르고 부어오른 무릎에 댔다.",
+      "why": "“laid it over the swollen knee”\nherbal paste는 잎을 찧어 만든 재료에, soft medicinal paste는 약의 질감과 용도에 초점을 둔다. 찜질약이 반드시 식물성인 것은 아니다. 이 장면에서는 먹지 않고 피부에 댄다.",
+      "definition": "a soft moist preparation applied to the skin on a piece of cloth",
+      "literal": "천에 얹어 피부에 대는 부드럽고 축축한 제제",
+      "natural": "천에 펴서 피부에 대는 습포제"
+    },
+    {
+      "id": "final-word:850011019",
+      "section": "APPENDIX",
+      "word": "precis",
+      "gloss": "요약문",
+      "pos": "n",
+      "prefix": "Instead of copying all forty pages, Mina submitted a one-page ",
+      "target": "precis",
+      "suffix": " of the argument.",
+      "swaps": [
+        "summary",
+        "synopsis"
+      ],
+      "ko": "미나는 마흔 쪽을 전부 옮겨 적는 대신 주장의 요지를 한 쪽으로 정리해 제출했다.",
+      "why": "“Instead of copying all forty pages”\nsummary는 핵심을 간추린 글이고 synopsis는 전체 흐름을 한눈에 보게 한 개요다. a one-page 뒤의 명사로, 정확하다는 형용사 precise와 다르다.",
+      "definition": "a short account of the main points of a longer text",
+      "literal": "더 긴 글의 요점을 적은 짧은 글",
+      "natural": "원문의 핵심만 추린 요약문"
+    },
+    {
+      "id": "final-word:850011020",
+      "section": "APPENDIX",
+      "word": "precise",
+      "gloss": "정확한",
+      "pos": "adj",
+      "prefix": "The detective needed the ",
+      "target": "precise",
+      "suffix": " location for the search, not just the name of a vast forest.",
+      "swaps": [
+        "exact",
+        "clearly defined"
+      ],
+      "ko": "형사에게는 광활한 숲의 이름만이 아니라 수색할 정확한 위치가 필요했다.",
+      "why": "“not just the name of a vast forest”\nexact는 어림잡은 위치가 아니라는 점을, clearly defined는 위치가 분명히 특정된다는 점을 강조한다. 숲의 이름이 맞더라도 수색 지점까지 좁혀 주지는 못한다.",
+      "definition": "specified so exactly that there is little room for uncertainty",
+      "literal": "불확실할 여지가 거의 없도록 정확히 지정된",
+      "natural": "모호하지 않고 정확한"
     }
   ]
 }
