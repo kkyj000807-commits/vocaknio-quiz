@@ -16,7 +16,7 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
   writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
-  SCHOOL_VOCABULARY_SETS, examSetId, schoolRound, schoolVocabularySourceYear, schoolVocabularyYearScopes,
+  SCHOOL_VOCABULARY_SETS, examSetId, schoolRound, drawSchoolBatch, schoolYearPool, toggleSchoolYear, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
 it('keeps book locations separate from the tested sense and distractor evidence',()=>{
@@ -126,7 +126,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(627);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(649);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -283,7 +283,7 @@ it('records each source question and review mark separately and restores only th
   await writeExamPick(set,15,2);
   await writeExamRevisit(set,15,true);
   await writeExamPick(vocab,15,3);
-  expect(await readExamProgress(set)).toEqual({ratings:{},rateable:{},picks:{15:2},revisit:{15:true},revisions:{15:2},due:{15:expect.any(Number)}});
+  expect(await readExamProgress(set)).toEqual({ratings:{},rateable:{},picks:{15:2},revisit:{15:true},revisions:{15:2},wrongAt:{15:expect.any(Number)},due:{15:expect.any(Number)}});
   expect(await readExamProgress(vocab)).toEqual({ratings:{},rateable:{},picks:{15:3},revisit:{},revisions:{15:1},due:{}});
   expect(await readExamProgress(otherSchool)).toEqual(emptyExamProgress());
   expect(await readExamProgress({...set,form:'다른 시험지'})).toEqual(emptyExamProgress());
@@ -333,7 +333,7 @@ it('deduplicates replay after storage failure, rejects stale updates and restore
 it('separates original forecast sets from past papers, including two CAU conversations',()=>{
   for(const s of SCHOOL_VOCABULARY_SETS){
     const qs=schoolVocabularyQuestionsForYear(s,'forecast');
-    expect(qs.length).toBe(({건국대:2,경희대:2,중앙대:9,가천대:10,홍익대:10} as Record<string,number>)[s.school]??0);
+    expect(qs.length).toBe(({건국대:2,경희대:2,중앙대:9,가천대:17,홍익대:17,단국대:8} as Record<string,number>)[s.school]??0);
     expect(qs.filter(q=>q.conversation)).toHaveLength(s.school==='중앙대'?2:0);
     for(const q of qs){
       expect(q.origin).toContain('2027 예상');
@@ -428,5 +428,89 @@ it.each([true, false])('only reports persistence after the verified file is save
     expect(disk.size).toBe(0);
   } finally {
     vi.unstubAllGlobals();
+  }
+});
+
+
+it('never expands an exact review into school-wide practice, including a missing or repeated number',()=>{
+  for(const s of [...SCHOOL_VOCABULARY_SETS,set]){
+    for(const q of s.questions){
+      const only=schoolYearPool(s,[],q.number);
+      expect(only).toEqual([q]);
+      expect(drawSchoolBatch(only,emptyExamProgress(),30)).toEqual([q]);
+      expect(schoolYearPool(s,['forecast'],q.number)).toEqual([]);
+      expect(schoolYearPool({...s,questions:[q,q]},[],q.number)).toEqual([]);
+    }
+    expect(schoolYearPool(s,[],-1)).toEqual([]);
+  }
+});
+it('shows actual wrong-choice times only; a pass, correction and reopening do not invent a timestamp',async()=>{
+  const s=SCHOOL_VOCABULARY_SETS.find(s=>s.school==='홍익대')!;
+  const q=s.questions[0], n=q.number, wrong=q.answer===1?2:1;
+  const clock=vi.spyOn(Date,'now');
+  try{
+    const at=Date.UTC(2026,11,22,3);
+    clock.mockReturnValue(at);
+    const submit=async(pick:number,rev:number,id:string)=>writeExamPick(s,n,pick,{id,expectedRevision:rev,revealed:false,...(pick===0?{skip:true as const}:{})});
+    expect((await submit(0,0,'pass')).wrongAt?.[n]).toBeUndefined();
+    clock.mockReturnValue(at+1000);
+    expect((await submit(wrong,1,'wrong')).wrongAt?.[n]).toBe(at+1000);
+    clock.mockReturnValue(at+2000);
+    await submit(wrong,1,'wrong');
+    expect((await submit(q.answer!,2,'correct')).wrongAt?.[n]).toBe(at+1000);
+    const fresh=await readExamProgress(s);
+    expect(fresh.wrongAt?.[n]).toBe(at+1000);
+    expect(fresh.revisions[n]).toBe(3);
+    expect(needsSchoolReview(q,fresh)).toBe(false);
+    expect((await submit(wrong,3,'again')).wrongAt?.[n]).toBe(at+2000);
+  } finally {clock.mockRestore();}
+});
+it('toggles years and forecasts and samples unseen before applying the cap',()=>{
+  const bank=SCHOOL_VOCABULARY_SETS.find(s=>s.school==='단국대')!;
+  const before=bank.questions.slice();
+  const filter=toggleSchoolYear(toggleSchoolYear([],2025),'forecast');
+  const pool=schoolYearPool(bank,filter);
+  expect(pool.length).toBeGreaterThan(10);
+  expect(pool.every(q=>q.prediction===2027 || schoolVocabularySourceYear(bank,q)===2025)).toBe(true);
+  expect(schoolYearPool(bank,toggleSchoolYear(filter,2025))).toHaveLength(8);
+  expect(toggleSchoolYear(toggleSchoolYear(filter,2025),'forecast')).toEqual([]);
+  expect(toggleSchoolYear(filter,'all')).toEqual([]);
+  expect(schoolYearPool(bank,[1999])).toEqual([]);
+  const progress=emptyExamProgress();
+  const first=drawSchoolBatch(pool,progress,5,()=>0);
+  expect(first).not.toEqual(pool.slice(0,5));
+  for(const q of first) progress.picks[q.number]=0;
+  const next=drawSchoolBatch(pool,progress,5,()=>0);
+  expect(new Set([...first,...next]).size).toBe(10);
+  for(const q of pool.slice(0,-1)) progress.picks[q.number]=2;
+  delete progress.picks[pool.at(-1)!.number];
+  expect(drawSchoolBatch(pool,progress,5)).toEqual([pool.at(-1)]);
+  expect(drawSchoolBatch([],progress,5)).toEqual([]);
+  progress.picks[pool.at(-1)!.number]=1;
+  expect(drawSchoolBatch(pool,progress,5)).toHaveLength(5);
+  expect(bank.questions).toEqual(before);
+});
+
+it("isolates the new Gachon and Hongik practice items from original years and grades",()=>{
+  const sets=SCHOOL_VOCABULARY_SETS;
+  const all=sets.flatMap(s=>s.questions);
+  for(const [school,n] of [["가천대",117],["홍익대",65]] as const){
+    const s=sets.find(s=>s.school===school)!;
+    const batch=schoolVocabularyQuestionsForYear(s,"forecast").filter(q=>q.number>=n);
+    expect(batch.map(q=>q.number)).toEqual([0,1,2,3,4,5].map(i=>i+n));
+    for(const q of batch){
+      const t=q.text!,g=q.guide!;
+      expect(q.practice).toBe(true);
+      expect(q.prediction).toBe(2027);
+      expect(q.jpeg).toBe("");
+      expect(all.filter(other=>other.text?.focus.toLowerCase()===t.focus.toLowerCase())).toHaveLength(1);
+      expect(s.questions.filter(other=>other.number===q.number)).toHaveLength(1);
+      expect(new Set(t.options).size).toBe(4);
+      expect(t.before+t.focus+t.after).toContain(g.why!.split(" — ")[0].slice(4));
+      expect(g.choices).toHaveLength(4);
+      expect(g.ko).toMatch(/[가-힣]/);
+      expect(schoolAnswerFamily(s,q)?.cluster?.answer).toBe(t.options[q.answer!-1]);
+      for(let y=2017;y<=2026;y++)expect(schoolVocabularyQuestionsForYear(s,y)).not.toContain(q);
+    }
   }
 });

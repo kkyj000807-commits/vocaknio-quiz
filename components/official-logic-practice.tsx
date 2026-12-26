@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/use-colors';
 import { useThemeContext } from '@/lib/theme-provider';
@@ -17,9 +17,9 @@ import { emptyExamProgress, examSetId, schoolRound, type ExamKind, type ScannedE
   EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
   newExamAttemptId, writeExamPick, writeExamRevisit, writeExamRecall, availableExamSets,
   isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
-  schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
+  schoolVocabularyQuestionsForYear, toggleSchoolYear, schoolYearPool, drawSchoolBatch, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
-const preferredSchools = ['중앙대','가천대','동국대','한양대','건국대'];
+const preferredSchools = ['단국대','가천대','홍익대','세종대','숭실대','인하대','서강대','한양대','중앙대','아주대','한성대','광운대','명지대','한국외대'];
 const row = { flexDirection:'row', flexWrap:'wrap', gap:8 } as const;
 
 // Keep answer text legible on both paper and dark surfaces.
@@ -60,10 +60,12 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
   const c = useColors(), router = useRouter();
   const [target, setTarget] = useExamReviewTarget();
   const [directVocabulary] = useState(synonymsOnly || (!!target && isSchoolVocabularyTarget(target)));
-  const [school, setSchool] = useState(target?.school ?? (directVocabulary ? '건국대' : preferredSchools[0]));
+  const [school, setSchool] = useState(target?.school ?? preferredSchools[0]);
   const [year, setYear] = useState(target?.year ?? (directVocabulary ? 2027 : 2026));
   const [kind, setKind] = useState<ExamKind>(target?.kind ?? 'vocabulary');
   const [form, setForm] = useState(target?.form ?? '');
+  const [schoolPicker, setSchoolPicker] = useState(false);
+  const [recentSchools, setRecentSchools] = useState<string[]>([]);
   const [packSets, setSets] = useState<ScannedExamSet[]>([]);
   const sets = availableExamSets(packSets, directVocabulary);
   const [busy, setBusy] = useState(Platform.OS === 'web' && (!directVocabulary || (!!target && !isSchoolVocabularyTarget(target))));
@@ -92,7 +94,7 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
     } finally { if (mounted.current) setBusy(false); }
   };
   const availableSchools = new Set(sets.map(set => set.school));
-  const schools = [...new Set(directVocabulary ? ['건국대','경희대','가천대','중앙대',...availableSchools] : [...preferredSchools,...availableSchools])].filter(name => availableSchools.has(name));
+  const schools = [...new Set([...preferredSchools,...availableSchools])].filter(name => availableSchools.has(name));
   const selectedSchool = schools.includes(school) ? school : schools[0];
   const schoolSets = sets.filter(set => set.school === selectedSchool);
   const years = [...new Set(schoolSets.map(set => set.year))].sort((a,b) => b-a);
@@ -131,8 +133,29 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
         <Text style={{color:c.foreground}}>이 기출 자료에서 요청한 원문을 확인하지 못했습니다. 다른 문항으로 대체하지 않았습니다.</Text>
         <ExamButton label="기출 목록 보기" action={() => setTarget(undefined)} />
       </> : <>
-        <ExamFilterRow compact={compact}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
-          action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</ExamFilterRow>
+        {compact ? <>
+          <Pressable accessibilityRole="button" accessibilityLabel="대학 선택" onPress={()=>setSchoolPicker(true)}
+            style={{minHeight:48,paddingHorizontal:14,borderWidth:1,borderColor:c.border,borderRadius:12,justifyContent:'center'}}>
+            <Text style={{color:c.foreground,fontWeight:'700',fontSize:16}}>{selectedSchool}  ▾</Text>
+          </Pressable>
+          <Modal visible={schoolPicker} transparent animationType="fade" onRequestClose={()=>setSchoolPicker(false)}>
+            <View style={{flex:1,justifyContent:'flex-end',backgroundColor:'rgba(0,0,0,0.48)'}}>
+              <Pressable accessibilityLabel="대학 선택 닫기" onPress={()=>setSchoolPicker(false)} style={{flex:1}} />
+              <View style={{backgroundColor:c.surface,borderTopLeftRadius:20,borderTopRightRadius:20,padding:16,paddingBottom:28,maxHeight:'75%',gap:10}}>
+                <Text accessibilityRole="header" style={{fontSize:20,fontWeight:'700',color:c.foreground}}>대학 선택</Text>
+                <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:4}}>
+                  {[...new Set([...recentSchools,...schools.slice().sort((a,b)=>a.localeCompare(b,'ko'))])].filter(name=>schools.includes(name)).map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:name===selectedSchool}}
+                    onPress={()=>{setRecentSchools(old=>[name,...old.filter(v=>v!==name)].slice(0,3));setTarget(undefined);setSchool(name);setYear(0);setForm('');setSchoolPicker(false);}}
+                    style={{minHeight:48,justifyContent:'center',paddingHorizontal:12,borderRadius:8,backgroundColor:name===selectedSchool?c.primary:c.surface}}>
+                    <Text style={{color:name===selectedSchool?'white':c.foreground,fontWeight:'600'}}>{name} · {sets.filter(s=>s.school===name).reduce((n,s)=>n+s.questions.length,0)}문항{name===selectedSchool?' ✓':''}</Text>
+                  </Pressable>)}
+                </ScrollView>
+                <ExamButton label="닫기" action={()=>setSchoolPicker(false)} />
+              </View>
+            </View>
+          </Modal>
+        </> : <ExamFilterRow compact={false}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
+          action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</ExamFilterRow>}
         {(!directVocabulary || years.length > 1) && <ExamFilterRow compact={compact}>{years.map(y => <ExamButton key={y} label={`${y}학년도${directVocabulary && y === 2027 ? ' 대비' : ''}`} selected={y === selectedYear}
           action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</ExamFilterRow>}
         {!directVocabulary && <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
@@ -195,6 +218,7 @@ function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAns
 function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExamSet; requested?: number; header?: ReactNode; compact?: boolean}) {
   const c = useColors();
   const router = useRouter();
+  const [started,setStarted] = useState(!compact || requested !== undefined);
   const [showResult,setShowResult] = useState(false);
   const tones = feedbackColors[useThemeContext().colorScheme === 'dark' ? 'dark' : 'bright'];
   const [hide,setHide]=useState(false);
@@ -206,12 +230,13 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const [busy,setBusy] = useState(true);
   const [ready,setReady] = useState(false);
   const [message,setMessage] = useState('');
-  const [sourceYear,setSourceYear] = useState<SchoolVocabularyYear>('all');
+  const [years,setYears] = useState<SchoolVocabularyYear[]>([]);
+  const [batch,setBatch] = useState<typeof set.questions | null>(null);
   const [conversation,setConversation] = useState(false);
   // Freeze this pass. Correcting or unmarking an item must not move the
   // selected question onto the next row before its feedback is read.
   const [review,setReview] = useState<typeof set.questions | null>(null);
-  const [index,setIndex] = useState(() => requested === undefined ? 0 : set.questions.findIndex(q => q.number === requested));
+  const [index,setIndex] = useState(0);
   const [retry,setRetry] = useState<'blind' | 'revealed' | null>(requested === undefined ? null : 'blind');
   const [loaded,setLoaded] = useState<number>();
   const [imageError,setImageError] = useState(false);
@@ -235,21 +260,27 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       const pending = set.questions.findIndex(q=>record.picks[q.number] === undefined);
       if (requested === undefined) {
         setIndex(Math.max(0, pending));
-        if (compact) setPendingRound(schoolRound(set.questions,record).pending);
+        if (compact) {
+          const initial=drawSchoolBatch(set.questions,record,0);
+          setBatch(initial);
+          setIndex(0);
+          setPendingRound(schoolRound(initial,record).pending);
+        }
       }
     }).catch(()=>{if (active) setMessage('저장된 답안을 읽지 못했습니다. 기존 답안은 덮어쓰지 않습니다.');})
       .finally(()=>{if (active) { setReady(true); setBusy(false); }});
     return ()=>{active = false;};
   },[set, requested, clock, compact]);
   if (!ready) return <View style={{padding:16,gap:10}}>{header}<Text style={{ color:c.muted }}>풀이 기록 확인 중…</Text></View>;
-  const sourceYears = schoolVocabularyYearScopes(set);
-  const yearQuestions = schoolVocabularyQuestionsForYear(set, sourceYear);
+  const sourceYears = requested === undefined ? schoolVocabularyYearScopes(set) : [];
+  const yearQuestions = schoolYearPool(set, years, requested);
   const dialogues = yearQuestions.filter(item=>item.conversation);
   const pool = conversation ? dialogues : yearQuestions;
-  const scope = limit ? pool.slice(0,limit) : pool;
+  const scope = batch ?? pool;
+  const unseen=pool.filter(item=>progress.picks[item.number]===undefined).length;
   const recap = !!review && !!pendingRound;
-  const weak = scope.filter(item=>needsSchoolReview(item,progress));
-  const marked = scope.filter(item=>progress.revisit[item.number] || needsSchoolReview(item,progress));
+  const weak = (showResult ? (review ?? scope) : pool).filter(item=>needsSchoolReview(item,progress));
+  const marked = pool.filter(item=>progress.revisit[item.number] || needsSchoolReview(item,progress));
   const list = review ?? scope;
   const position = Math.min(index, Math.max(0,list.length-1));
   const q = list[position];
@@ -288,6 +319,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
     if (busy || writing.current || !next.length) return;
     const pass = schoolRound(next,progress,restart);
     if (recap) setHide(hideBeforeRecap.current);
+    setBatch(next);
     setPendingRound(pass.pending);
     setReview(null);
     setShowResult(false);
@@ -299,14 +331,18 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       else scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false});
     }
   };
-  const chooseSourceYear = (year: SchoolVocabularyYear, dialogueOnly=conversation) => {
-    if (busy || writing.current || (year === sourceYear && dialogueOnly===conversation)) return;
-    const next = schoolVocabularyQuestionsForYear(set, year).filter(item=>!dialogueOnly || item.conversation);
+  const draw = (items: typeof scope, count=limit) => {
+    if (busy || writing.current || !items.length) return;
+    setLimit(count);
+    begin(drawSchoolBatch(items,progress,count));
+  };
+  const configure = (filters: SchoolVocabularyYear[], dialogueOnly=conversation) => {
+    if (busy || writing.current) return;
+    const next = schoolYearPool(set,filters,requested).filter(item=>!dialogueOnly || item.conversation);
     if (!next.length) return;
     setConversation(dialogueOnly);
-    setSourceYear(year);
-    setLimit(0);
-    begin(next);
+    setYears(filters);
+    draw(next);
   };
   const choose = async (value: number) => {
     if (busy || writing.current || pick !== undefined || (!q.text && loaded !== q.number)) return;
@@ -355,6 +391,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
     if (!recap) hideBeforeRecap.current=hide;
     pendingEvidence.current=null;
     if (showResult) focusAfterLayout.current=true;
+    setStarted(true);
     setReview(weak);setPendingRound(new Set(weak.map(item=>item.number)));setHide(true);
     setPreChoice(undefined);setRetry(null);setIndex(0);attempt.current=null;clock.reset();
     scroll.current?.scrollTo({y:contentY.current+questionY.current,animated:false});
@@ -364,6 +401,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
     roundPick(item.number) === undefined);
   const atEnd = position === list.length-1;
   const goToSetup = () => {
+    if (compact && requested === undefined) setStarted(false);
+    if (compact && requested !== undefined) { router.replace('/'); return; }
     setShowResult(false);
     scroll.current?.scrollTo({y:0,animated:false});
   };
@@ -381,35 +420,46 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   const correctCount=list.filter(item=>item.answer!==undefined&&roundPick(item.number)===item.answer).length;
   const wrongCount=list.filter(item=>item.answer!==undefined&&roundPick(item.number)!==undefined&&roundPick(item.number)!==item.answer).length;
   const content = <View style={{gap:10}} onLayout={e=>{if(compact)contentY.current=e.nativeEvent.layout.y;}}>
+    {(!compact || !started) && <>
     <Text style={{color:c.foreground,fontWeight:'700'}}>{set.school} {set.year}학년도{set.questions[0]?.text ? ' 대비' : ''}{set.form ? ` · ${set.form}` : ''} · {scope.length}문항</Text>
     {sourceYears.length > 0 && <View style={{gap:6}}>
-      <Text style={{color:c.muted}}>출제 연도 · 예상 및 변형</Text>
+      <Text style={{color:c.muted}}>출처 연도 · 복수 선택</Text>
       <View style={row}>{sourceYears.map(year => <ExamButton key={year}
         label={year === 'all' ? '출처 전체' : year === 'forecast' ? '2027 예상' : year === 'undated' ? '연도 미표기' : `${year}년 출처`}
-        selected={sourceYear === year} disabled={busy || (conversation && !schoolVocabularyQuestionsForYear(set,year).some(item=>item.conversation))}
-        action={()=>chooseSourceYear(year)}>{typeof year==='number'?String(year):year==='all'?'전체':year==='forecast'?'2027 예상':'연도 미표기'}</ExamButton>)}</View>
+        selected={year==='all'?!years.length:years.includes(year)} disabled={busy || (conversation && !schoolVocabularyQuestionsForYear(set,year).some(item=>item.conversation))}
+        action={()=>configure(toggleSchoolYear(years,year))}>{typeof year==='number'?String(year):year==='all'?'전체':year==='forecast'?'2027 예상':'연도 미표기'}</ExamButton>)}</View>
     </View>}
-    {compact && pool.length > COUNTS[0] && <View style={{gap:6}}>
+    {compact && (limit>0 || pool.length > COUNTS[0]) && <View style={{gap:6}}>
       <Text style={{color:c.muted}}>문제 수</Text>
       <View style={{flexDirection:'row',gap:6}}>
-        {[0,...COUNTS.filter(n=>n<pool.length)].map(n=><ExamButton key={n} fill
+        {[0,...COUNTS.filter(n=>n<pool.length || n===limit)].map(n=><ExamButton key={n} fill
           label={n?n+'문제':'모든 문제'} selected={limit===n} disabled={busy}
-          action={()=>{if(n!==limit){setLimit(n);begin(n?pool.slice(0,n):pool);}}}>{n||'전체'}</ExamButton>)}
+          action={()=>{if(n!==limit){draw(pool,n);}}}>{n||'전체'}</ExamButton>)}
       </View>
     </View>}
     <View style={row}>
-      {set.questions.some(item=>item.conversation) && <ExamButton label="생활영어" selected={conversation} disabled={busy || !dialogues.length}
-        action={()=>chooseSourceYear(sourceYear,!conversation)} />}
-      <ExamButton label={`전체 · ${answeredCount}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{if(compact && (review || answeredCount===scope.length)) begin(scope);else {setReview(null);change(0,scope);}}} />
-      <ExamButton label={`다시 볼 문제 · ${recap?marked.length:review?.length ?? marked.length}`} selected={!!review&&!recap} disabled={busy} action={()=>{if(recap)setHide(hideBeforeRecap.current);setPendingRound(null);setReview(marked);change(0,marked);}} />
+      {requested===undefined && set.questions.some(item=>item.conversation) && <ExamButton label="생활영어" selected={conversation} disabled={busy || !dialogues.length}
+        action={()=>configure(years,!conversation)} />}
+      {requested===undefined && <ExamButton label={`전체 · ${answeredCount}/${scope.length} 풀이`} selected={!review} disabled={busy} action={()=>{if(compact && (review || answeredCount===scope.length)) draw(pool);else {setReview(null);change(0,scope);}}} />}
+      {requested===undefined && <ExamButton label={`다시 볼 문제 · ${marked.length}`} selected={!!review&&!recap} disabled={busy||!marked.length} action={()=>{
+        if(recap)setHide(hideBeforeRecap.current);
+        setPendingRound(null);setReview(marked);change(0,marked);
+        if(compact){setStarted(true);scroll.current?.scrollTo({y:0,animated:false});}
+      }} />}
     </View>
     {compact && <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
       <View style={{flex:1}}><RecallSwitch recallFirst={hide} onToggle={()=>{if(!busy){setHide(!hide);setPreChoice(undefined);}}} /></View>
       <ExamButton label={`압축 복습 · ${weak.length}개`} selected={!!recap} disabled={busy||!weak.length} action={startRecap}/>
     </View>}
-    {compact && <ExamButton label="처음부터 풀기" primary disabled={busy} action={()=>begin(scope,true)}>
-      {answeredCount || review ? '처음부터 풀기' : '문제 풀기'} · {scope.length}문제 →
+    {compact && requested===undefined && <ExamButton label="문제 풀기" primary disabled={busy || !pool.length} action={()=>{
+      if (review || answeredCount===scope.length) draw(pool);
+      setStarted(true);clock.reset();
+      scroll.current?.scrollTo({y:0,animated:false});
+    }}>
+      {review || answeredCount===scope.length ? (unseen?'다음 미풀이':'랜덤 복습') : answeredCount?'이어서 풀기':'문제 풀기'} · {review || answeredCount===scope.length ? Math.min(limit||Infinity,unseen||pool.length) : scope.length}문제 →
     </ExamButton>}
+    </>}
+    {(!compact || started) && <>
     {!q ? <Text style={{color:c.muted}}>다시 볼 문제를 표시하면 여기에 모입니다.</Text> : <>
       {q.text ? <View style={{gap:6}}>
         <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
@@ -433,7 +483,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
         }
       }}
         style={compact?{backgroundColor:c.surface,borderWidth:1,borderColor:c.border,borderRadius:14,padding:12,gap:10,minWidth:0}:{gap:10}}>
-      <Text style={{color:compact?c.metadata:c.foreground,fontWeight:'600',fontSize:compact?12:14,lineHeight:18}}>{q.origin ?? (q.number + '번 · 기출 원문')}</Text>
+      <Text style={{color:compact?c.metadata:c.foreground,fontWeight:'600',fontSize:compact?12:14,lineHeight:18}}>{q.origin ?? (q.number + '번 · 기출 원문')}{progress.wrongAt?.[q.number] ? '  ·  오답 기록 '+new Date(progress.wrongAt[q.number]).toLocaleString('ko-KR',{year:'2-digit',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}) : ''}</Text>
       {q.text ? <Text style={{fontSize:18,lineHeight:28,color:c.foreground,padding:12,backgroundColor:c.background,borderRadius:10}}>
         {q.text.before}<Text style={{fontWeight:'700',textDecorationLine:'underline'}}>{q.text.focus}</Text>{q.text.after}
       </Text> : <Image key={q.number} accessibilityLabel={`${q.number}번 기출 지문과 선지 원본`} source={{uri:`data:image/jpeg;base64,${q.jpeg}`}}
@@ -546,13 +596,14 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       {pick!==undefined && compact && !!weak.length && <ExamButton label={`압축 복습 시작 · ${weak.length}개`} disabled={busy} action={startRecap} />}
       </View>
     </>}
+    </>}
     {!!message && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{message}</Text>}
   </View>;
   if (compact && showResult && q && remaining<0) {
     const right=list.filter(item=>item.answer!==undefined&&progress.picks[item.number]===item.answer).length;
     const unknown=list.filter(item=>item.answer===undefined).length;
     const passed=list.filter(item=>item.answer!==undefined&&progress.picks[item.number]===0).length;
-    const yearLabel=sourceYear==='forecast'?'2027 예상':sourceYear==='all'?'출처 전체':sourceYear==='undated'?'연도 미표기':sourceYear+'년';
+    const yearLabel=years.map(y=>y==='forecast'?'2027 예상':y==='undated'?'연도 미표기':y+'년').join(' · ')||'출처 전체';
     return <ScrollView key="summary" contentContainerStyle={{padding:16,gap:12}}>
       <Text accessibilityRole="header" style={{color:c.foreground,fontSize:22,fontWeight:'800'}}>
         {recap?'압축 복습':review?'다시 볼 문제':'풀이'} 완료
@@ -568,7 +619,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
       </View>
       {!!message && <Text style={{color:c.foreground}}>{message}</Text>}
       {!!weak.length && <ExamButton label={`선택 범위 압축 복습 · ${weak.length}개`} primary action={startRecap} />}
-      <ExamButton label="처음부터 다시 풀기" primary={!weak.length || recap} action={()=>begin(scope,true)} />
+      {requested===undefined && <ExamButton label={unseen?'다음 미풀이':'랜덤 복습'} primary action={()=>{focusAfterLayout.current=true;draw(pool);}} />}
+      <ExamButton label="이번 묶음 다시 풀기" action={()=>begin(list,true)} />
       <ExamButton label="다른 학교·연도 선택" action={goToSetup} />
       <ExamButton label="문풀 홈" action={()=>router.replace('/')} />
       <ExamButton label="해설로 돌아가기" action={()=>setShowResult(false)} />
@@ -577,8 +629,8 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
   return compact ? <View style={{flex:1,minHeight:0}}>
     <ScrollView ref={scroll} style={{flex:1,minHeight:0}} contentContainerStyle={{padding:12,paddingBottom:20,gap:10}}
       showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-      {header}{content}
+      {!started && header}{content}
     </ScrollView>
-    {footer && <View style={{paddingHorizontal:12,paddingVertical:8,borderTopWidth:1,borderColor:c.border,backgroundColor:c.background}}>{footer}</View>}
+    {started && footer && <View style={{paddingHorizontal:12,paddingVertical:8,borderTopWidth:1,borderColor:c.border,backgroundColor:c.background}}>{footer}</View>}
   </View> : content;
 }

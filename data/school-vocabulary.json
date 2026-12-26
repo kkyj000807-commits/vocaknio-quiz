@@ -10184,6 +10184,237 @@
             "regretted · 유감스러워했다 — 표결 결과에 대한 감정을 드러낸 것이 아니라 증거가 부족한 상황에서 그 결과를 추론한 것이다."
           ]
         }
+      },
+      {
+        "number": 116,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 11 · 자체 제작",
+        "text": {
+          "before": "A clean test can ",
+          "focus": "rule out",
+          "after": " one cause of the fault, but it cannot tell us which of the other causes is responsible.",
+          "options": [
+            "confirm",
+            "exclude",
+            "create",
+            "disguise"
+          ]
+        },
+        "guide": {
+          "word": "rule out → exclude · 배제하다",
+          "ko": "검사에서 이상이 없으면 고장 원인 하나는 배제할 수 있지만 다른 원인 중 무엇이 문제인지는 알 수 없다.",
+          "why": "근거: one cause — 후보 하나를 지우는 것과 남은 후보 중 정답을 확정하는 것은 다르다. but 뒤에서 한계를 밝힌다.",
+          "choices": [
+            "confirm · 확정하다 — 원인 후보를 없애는 것과 원인으로 확정하는 것은 반대다.",
+            "exclude · 배제하다 — 가능한 원인 중 하나를 후보에서 제외한다.",
+            "create · 만들다 — 검사로 새로운 고장을 일으켰다는 말이 아니다.",
+            "disguise · 위장하다 — 원인의 실체를 감춰 속이려는 상황이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 117,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 12 · 자체 제작",
+        "text": {
+          "before": "The panel agreed to ",
+          "focus": "dispense with",
+          "after": " the interview; applicants would now be judged on their portfolios alone.",
+          "options": [
+            "arrange",
+            "postpone",
+            "forgo",
+            "record"
+          ]
+        },
+        "guide": {
+          "word": "dispense with → forgo · 생략하다",
+          "ko": "위원회는 면접을 없애기로 했다. 이제 지원자는 포트폴리오만으로 평가받는다.",
+          "why": "근거: portfolios alone — 포트폴리오만으로 → 면접을 아예 생략한다. dispense는 나눠 주다이지만 with가 붙으면 여기서는 절차 없이 진행한다.",
+          "choices": [
+            "arrange · 일정을 잡다 — 면접을 실시할 계획을 세우는 것이 아니라 절차에서 뺀다.",
+            "postpone · 미루다 — 나중에 면접을 한다면 평가 자료가 포트폴리오 하나가 아니다.",
+            "forgo · 생략하다 — 면접 없이 진행하므로 평가 절차 하나가 빠진다.",
+            "record · 녹화하다 — 진행된 면접을 영상으로 남기는 상황이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 118,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 13 · 자체 제작",
+        "text": {
+          "before": "To reconstruct the vanished dialect, linguists had to ",
+          "focus": "draw on",
+          "after": " letters in which emigrants had spelled words as they sounded.",
+          "options": [
+            "make use of",
+            "get rid of",
+            "send out",
+            "make copies of"
+          ]
+        },
+        "guide": {
+          "word": "draw on → make use of · 활용하다",
+          "ko": "사라진 방언을 복원하려고 언어학자들은 이주민이 소리 나는 대로 낱말을 적은 편지를 활용해야 했다.",
+          "why": "근거: as they sounded — 들리는 대로 → 철자에 발음 단서가 남았다. 언어학자가 그 기록을 자료로 쓴다는 관계다.",
+          "choices": [
+            "make use of · 활용하다 — 편지의 철자를 발음 복원의 근거로 삼는다.",
+            "get rid of · 처분하다 — 발음 단서가 담긴 자료를 없앤다는 방향이 아니다.",
+            "send out · 발송하다 — 연구자는 기존 편지를 쓰는 쪽이지 발송하는 쪽이 아니다.",
+            "make copies of · 복제하다 — 철자를 분석하는 데 편지를 복사할 필요까지는 없다."
+          ]
+        }
+      },
+      {
+        "number": 119,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 14 · 자체 제작",
+        "text": {
+          "before": "The city will ",
+          "focus": "phase out",
+          "after": " diesel buses, retiring a tenth of the original fleet each year until none remain.",
+          "options": [
+            "replace immediately",
+            "retain indefinitely",
+            "inspect regularly",
+            "withdraw gradually"
+          ]
+        },
+        "guide": {
+          "word": "phase out → withdraw gradually · 단계적으로 철수시키다",
+          "ko": "시는 원래 보유하던 경유 버스의 10분의 1씩을 매년 퇴역시켜 모두 없앨 예정이다.",
+          "why": "근거: each year until none remain — 하나도 남지 않을 때까지 해마다 → 점진적인 과정과 최종 폐지를 모두 보존해야 한다.",
+          "choices": [
+            "replace immediately · 즉시 교체하다 — 한 번에 끝내는 방식은 연차별 퇴역과 어긋난다.",
+            "retain indefinitely · 무기한 유지하다 — 결국 한 대도 남지 않는다는 종착점과 반대다.",
+            "inspect regularly · 정기 점검하다 — 주기는 맞아도 검사와 퇴역은 서로 다른 조치다.",
+            "withdraw gradually · 단계적으로 철수시키다 — 해마다 일부를 운행에서 빼서 최종적으로 전부 없앤다."
+          ]
+        }
+      },
+      {
+        "number": 120,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 15 · 자체 제작",
+        "text": {
+          "before": "The treatment can ",
+          "focus": "arrest",
+          "after": " the progression of the disease, but it cannot repair tissue already damaged.",
+          "options": [
+            "document",
+            "halt",
+            "accelerate",
+            "forecast"
+          ]
+        },
+        "guide": {
+          "word": "arrest → halt · 멈추다",
+          "ko": "치료로 병의 진행을 멈출 수 있지만 이미 손상된 조직을 복구하지는 못한다.",
+          "why": "근거: cannot repair — 복구하지 못한다 → 앞으로의 진행을 막는 것과 과거의 손상을 되돌리는 것은 별개다. 목적어는 사람이 아니라 진행이다.",
+          "choices": [
+            "document · 기록하다 — 병의 경과를 적는 일은 진행 자체에 영향을 주지 않는다.",
+            "halt · 멈추다 — 더 진행되지 않게 한다는 뜻이며 완치까지 보장하지 않는다.",
+            "accelerate · 앞당기다 — 진행 속도를 높이면 병이 더 빨리 악화되는 쪽이다.",
+            "forecast · 예측하다 — 향후 경과를 내다보는 것과 진행을 막는 것은 다르다."
+          ]
+        }
+      },
+      {
+        "number": 121,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 16 · 자체 제작",
+        "text": {
+          "before": "The publisher managed to ",
+          "focus": "weather",
+          "after": " the slump without closing a single branch, although its profits fell sharply.",
+          "options": [
+            "withstand",
+            "trigger",
+            "anticipate",
+            "prolong"
+          ]
+        },
+        "guide": {
+          "word": "weather → withstand · 견뎌 내다",
+          "ko": "출판사는 이익이 급감했지만 지점 한 곳도 닫지 않고 불황을 견뎌 냈다.",
+          "why": "근거: without closing a single branch — 지점 하나도 닫지 않고 → 타격은 받았지만 버텼다. 불황이 없었거나 이익을 냈다는 판단은 필요 없다.",
+          "choices": [
+            "withstand · 견뎌 내다 — 이익 감소에도 영업망을 유지했다는 결과와 맞는다.",
+            "trigger · 촉발하다 — 출판사는 불황을 겪는 쪽이지 불황의 원인으로 제시되지 않았다.",
+            "anticipate · 예상하다 — 불황 이전의 전망보다 실제로 어떻게 버텼는지가 핵심이다.",
+            "prolong · 연장하다 — 지점 유지가 불황의 지속 기간을 늘렸다는 근거는 없다."
+          ]
+        }
+      },
+      {
+        "number": 122,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "가천대 2027 예상 · 어휘 17 · 자체 제작",
+        "text": {
+          "before": "The editor asked me to ",
+          "focus": "qualify",
+          "after": " my claim by replacing “all patients” with “patients in this trial.”",
+          "options": [
+            "withdraw",
+            "broaden",
+            "limit",
+            "translate"
+          ]
+        },
+        "guide": {
+          "word": "qualify → limit · 한정하다",
+          "ko": "편집자는 ‘모든 환자’를 ‘이 시험에 참여한 환자’로 바꿔 주장의 적용 범위를 좁히라고 했다.",
+          "why": "근거: patients in this trial — 이 시험 안의 환자들 → 대상 집단에 제한을 둔다. qualify for처럼 자격을 얻는 구조가 아니다.",
+          "choices": [
+            "withdraw · 철회하다 — 주장 전체를 거두지 않고 적용 대상을 남긴다.",
+            "broaden · 넓히다 — 모든 환자에서 시험 참가자로 바꾸면 대상이 줄어든다.",
+            "limit · 한정하다 — 근거가 있는 집단에만 결론이 적용되게 고친다.",
+            "translate · 번역하다 — 언어가 아니라 범위를 나타내는 표현이 바뀌었다."
+          ]
+        }
       }
     ]
   },
@@ -13968,6 +14199,270 @@
             "urgent warnings · 긴급 경고 — 위험을 알리는 말이다"
           ]
         }
+      },
+      {
+        "number": 61,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 1 · 자체 제작",
+        "text": {
+          "before": "The barriers helped ",
+          "focus": "stem",
+          "after": " the loss of topsoil: after the next storm, far less soil washed away.",
+          "options": [
+            "trace",
+            "curb",
+            "accelerate",
+            "predict"
+          ]
+        },
+        "guide": {
+          "word": "stem → curb · 억제하다",
+          "ko": "차단벽은 표토 유실을 줄이는 데 도움이 됐다. 다음 폭풍 뒤에 쓸려 나간 흙이 훨씬 적었다.",
+          "why": "근거: far less soil washed away — 차단벽이 주체이고 줄어든 대상은 흙의 유실이다. stem from과 달리 바로 목적어가 오면 여기서는 흐름을 억제한다. 유실이 0이 됐다는 뜻은 아니다.",
+          "choices": [
+            "trace · 추적하다 — 유실된 흙의 행방을 추적한 것이 아니다.",
+            "curb · 억제하다 — 유실량을 줄인 차단벽의 효과를 나타낸다.",
+            "accelerate · 가속하다 — 유실을 더 빠르게 하면 흙이 덜 쓸렸다는 결과와 반대다.",
+            "predict · 예측하다 — 앞으로의 유실량을 전망한 것이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 62,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 2 · 자체 제작",
+        "text": {
+          "before": "The jury could not ",
+          "focus": "discount",
+          "after": " the witness’s account merely because she was young; a recording confirmed every detail.",
+          "options": [
+            "translate",
+            "endorse",
+            "summarize",
+            "disregard"
+          ]
+        },
+        "guide": {
+          "word": "discount → disregard · 무시하다",
+          "ko": "배심원단은 증인이 어리다는 이유만으로 증언을 무시할 수 없었다. 녹음이 세부 내용까지 뒷받침했다.",
+          "why": "근거: a recording confirmed every detail — 가격이 아니라 증언의 신빙성을 판단한다. not은 증언을 무시한다는 행동을 부정하며, merely는 나이만으로는 배척할 수 없다는 제한이다.",
+          "choices": [
+            "translate · 번역하다 — 어느 언어로 옮기는지는 쟁점이 아니다.",
+            "endorse · 지지하다 — 지지할 수 없다는 말은 뒷문장의 증거와 방향이 어긋난다.",
+            "summarize · 요약하다 — 증언을 짧게 줄이는 작업에 대한 내용이 아니다.",
+            "disregard · 무시하다 — 증언에 무게를 두지 않고 넘긴다는 뜻이다."
+          ]
+        }
+      },
+      {
+        "number": 63,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 3 · 자체 제작",
+        "text": {
+          "before": "The date on the invitation is ",
+          "focus": "tentative",
+          "after": "; it may change if the venue is unavailable.",
+          "options": [
+            "provisional",
+            "irrevocable",
+            "illegible",
+            "overdue"
+          ]
+        },
+        "guide": {
+          "word": "tentative → provisional · 잠정적인",
+          "ko": "초대장에 적힌 날짜는 잠정적이다. 장소를 쓸 수 없으면 날짜가 바뀔 수도 있다.",
+          "why": "근거: may change — 이미 적혀 있다는 사실과 확정됐다는 판단을 구분한다. may는 변경 가능성만 남기며 변경이 확정됐다는 뜻도 아니다.",
+          "choices": [
+            "provisional · 잠정적인 — 현재 정했지만 조건에 따라 바뀔 수 있다.",
+            "irrevocable · 취소할 수 없는 — 바뀔 여지를 없애므로 may change와 충돌한다.",
+            "illegible · 읽을 수 없는 — 글씨가 흐려서 못 읽는 상황이 아니다.",
+            "overdue · 기한이 지난 — 예정일이 이미 지났다는 단서가 없다."
+          ]
+        }
+      },
+      {
+        "number": 64,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 4 · 자체 제작",
+        "text": {
+          "before": "Even the fiercest critics had to ",
+          "focus": "concede",
+          "after": " that the new system cut delays, though they still opposed its cost.",
+          "options": [
+            "deny",
+            "forget",
+            "admit",
+            "conceal"
+          ]
+        },
+        "guide": {
+          "word": "concede → admit · 인정하다",
+          "ko": "가장 거센 비판자들도 새 시스템이 지연을 줄였다는 점은 인정해야 했다. 그래도 비용에는 여전히 반대했다.",
+          "why": "근거: though they still opposed its cost — that절은 인정하는 효과이고 though절은 유지되는 반대 입장이다. 효과를 인정하는 것과 제도 전체를 지지하는 것은 다르다.",
+          "choices": [
+            "deny · 부인하다 — 효과까지 부인하면 뒤의 양보 관계가 사라진다.",
+            "forget · 잊다 — 기억에서 사라지는지를 묻는 내용이 아니다.",
+            "admit · 인정하다 — 달갑지 않아도 효과만큼은 사실로 받아들인다.",
+            "conceal · 숨기다 — 정보를 감추는 행동이 아니라 사실을 받아들이는 태도다."
+          ]
+        }
+      },
+      {
+        "number": 65,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 5 · 자체 제작",
+        "text": {
+          "before": "The audit did little to ",
+          "focus": "dispel",
+          "after": " doubts about the figures; several receipts were still missing.",
+          "options": [
+            "remove",
+            "reinforce",
+            "record",
+            "forecast"
+          ]
+        },
+        "guide": {
+          "word": "dispel → remove · 불식하다",
+          "ko": "감사로도 수치에 대한 의혹이 거의 풀리지 않았다. 영수증 여러 장이 여전히 빠져 있었다.",
+          "why": "근거: did little to — 의혹을 없애는 작용 자체는 감소 방향이다. did little to가 그 효과를 거의 없다고 제한한다. 남은 의혹과 밑줄 단어의 뜻을 뒤집지 않는다.",
+          "choices": [
+            "remove · 없애다 — 불확실한 생각을 마음에서 걷어 내는 작용이다.",
+            "reinforce · 강화하다 — 의혹이 남았다는 결과와 의혹을 더 키운다는 행위는 다르다.",
+            "record · 기록하다 — 의혹을 문서에 남겼는지가 쟁점은 아니다.",
+            "forecast · 예측하다 — 미래에 발생할 의혹을 전망하는 상황이 아니다."
+          ]
+        }
+      },
+      {
+        "number": 66,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 6 · 자체 제작",
+        "text": {
+          "before": "To protect the child, the newspaper decided to ",
+          "focus": "withhold",
+          "after": " her name while publishing the rest of the story.",
+          "options": [
+            "reveal",
+            "invent",
+            "keep private",
+            "translate"
+          ]
+        },
+        "guide": {
+          "word": "withhold → keep private · 공개하지 않다",
+          "ko": "신문사는 아이를 보호하기 위해 이름은 밝히지 않고 나머지 내용은 보도하기로 했다.",
+          "why": "근거: the rest of the story — 공개하지 않는 대상은 이름뿐이다. while 뒤의 보도를 보고 이름까지 공개한다고 읽으면 목적어의 범위를 놓친다.",
+          "choices": [
+            "reveal · 밝히다 — 이름까지 공개하면 나머지만 보도한다는 대조가 사라진다.",
+            "invent · 지어내다 — 가명을 새로 만들었다는 단서는 제시되지 않았다.",
+            "keep private · 비공개로 두다 — 이름에 한해 공개 범위에서 뺀다는 말이다.",
+            "translate · 번역하다 — 언어를 바꾸는 일은 신원 보호의 단서와 관련이 없다."
+          ]
+        }
+      },
+      {
+        "number": 67,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 7 · 자체 제작",
+        "text": {
+          "before": "Although the conclusion was unpopular, the reviewers found the reasoning ",
+          "focus": "sound",
+          "after": " because each step followed from verified facts.",
+          "options": [
+            "audible",
+            "flawed",
+            "fashionable",
+            "valid"
+          ]
+        },
+        "guide": {
+          "word": "sound → valid · 타당한",
+          "ko": "결론은 인기가 없었지만 추론의 각 단계가 검증된 사실에서 도출됐기에 심사자들은 논리가 타당하다고 보았다.",
+          "why": "근거: followed from verified facts — 결론에 대한 호감과 논리의 타당성은 평가 기준이 다르다. found의 목적어 reasoning을 설명하므로 소리가 아니라 논증의 질을 묻는다.",
+          "choices": [
+            "audible · 들리는 — 소리가 들리는지와 논증이 타당한지는 무관하다.",
+            "flawed · 결함이 있는 — 각 단계가 사실에서 도출됐다는 긍정 근거를 거스른다.",
+            "fashionable · 유행하는 — 검증된 사실은 유행 여부를 판정하는 기준이 아니다.",
+            "valid · 타당한 — 앞뒤 추론이 근거에 맞게 이어진다는 뜻이다."
+          ]
+        }
+      },
+      {
+        "number": 68,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "단국대 2027 예상 · 어휘 8 · 자체 제작",
+        "text": {
+          "before": "The crowd remained in the square, but the noise began to ",
+          "focus": "subside",
+          "after": " until only a murmur could be heard.",
+          "options": [
+            "intensify",
+            "die down",
+            "resume",
+            "spread"
+          ]
+        },
+        "guide": {
+          "word": "subside → die down · 잦아들다",
+          "ko": "사람들은 광장에 그대로 있었지만 소음은 잦아들기 시작해 결국 웅성거림만 들렸다.",
+          "why": "근거: only a murmur — but 앞은 인원 이동이 없다는 말이고 뒤는 소리의 강도가 낮아졌다는 말이다. 웅성거림이 남아 완전한 침묵은 아니다.",
+          "choices": [
+            "intensify · 강해지다 — 소리가 더 커지는 것은 뒤의 약한 웅성거림과 반대다.",
+            "die down · 잦아들다 — 소리의 세기가 점차 줄어든다는 뜻이다.",
+            "resume · 재개되다 — 소음이 멎었다가 다시 시작했다는 단서는 없다.",
+            "spread · 퍼지다 — 소리가 퍼지는 범위가 아니라 크기가 달라졌다."
+          ]
+        }
       }
     ]
   },
@@ -16002,6 +16497,237 @@
             "inscrutable · 이해하기 힘든 — 공개 여부와 이해 가능성은 다르다.",
             "transparent · 명료한 — yet 뒤의 반전이 없어진다",
             "predictable · 예측 가능한 — 예측 성공에 대한 말이 아니다"
+          ]
+        }
+      },
+      {
+        "number": 64,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 11 · 자체 제작",
+        "text": {
+          "before": "The argument was ",
+          "focus": "specious",
+          "after": ": it seemed convincing until a reader noticed that its conclusion merely repeated its premise.",
+          "options": [
+            "conclusive",
+            "inaudible",
+            "irrelevant",
+            "deceptively plausible"
+          ]
+        },
+        "guide": {
+          "word": "specious → deceptively plausible · 그럴듯하지만 허술한",
+          "ko": "그 주장은 겉으로만 그럴듯했다. 결론이 전제를 되풀이했을 뿐이라는 점을 독자가 알아차리기 전까지는 설득력 있어 보였다.",
+          "why": "근거: merely repeated its premise — seemed는 첫인상이고 until 뒤는 그 인상을 뒤집는 근거다. 결론을 뒷받침할 새 근거가 없어 겉보기와 논리적 타당성이 갈린다.",
+          "choices": [
+            "conclusive · 결정적인 — 같은 전제를 반복해서는 결정적인 증명이 되지 않는다.",
+            "inaudible · 들리지 않는 — 독자가 읽은 논증이므로 소리의 크기는 쟁점이 아니다.",
+            "irrelevant · 무관한 — 근거가 빈약하다는 말과 주제에서 벗어났다는 말은 다르다.",
+            "deceptively plausible · 겉으로만 그럴듯한 — 처음의 설득력과 나중에 드러난 결함을 함께 보존한다."
+          ]
+        }
+      },
+      {
+        "number": 65,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 12 · 자체 제작",
+        "text": {
+          "before": "The committee was ",
+          "focus": "punctilious",
+          "after": " about protocol, even checking whether each guest had been addressed by the proper title.",
+          "options": [
+            "lax",
+            "resentful",
+            "evasive",
+            "meticulous"
+          ]
+        },
+        "guide": {
+          "word": "punctilious → meticulous · 세심한",
+          "ko": "위원회는 손님마다 올바른 호칭으로 불렀는지까지 확인할 정도로 의전 절차를 꼼꼼히 지켰다.",
+          "why": "근거: proper title — 합당한 호칭 → 직함 하나까지 규칙에 맞는지 확인했다. 시간 엄수보다 격식의 세부 사항을 챙긴다는 뜻이다.",
+          "choices": [
+            "lax · 느슨한 — 작은 호칭까지 검사한 태도를 규정에 느슨하다고 할 수 없다.",
+            "resentful · 분개하는 — 규칙에 불만을 품었다는 감정 단서는 없다.",
+            "evasive · 회피하는 — 답변이나 책임을 피하는 상황이 아니라 절차를 지키는 태도다.",
+            "meticulous · 세심한 — 의전의 작은 규칙도 빠짐없이 살피는 모습과 맞는다."
+          ]
+        }
+      },
+      {
+        "number": 66,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 1,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 13 · 자체 제작",
+        "text": {
+          "before": "Far from being vague, her ",
+          "focus": "trenchant",
+          "after": " critique exposed the precise assumption on which the entire argument rested.",
+          "options": [
+            "incisive",
+            "obscure",
+            "deferential",
+            "rambling"
+          ]
+        },
+        "guide": {
+          "word": "trenchant → incisive · 예리한",
+          "ko": "그녀의 비평은 모호하기는커녕 논증 전체가 기대고 있던 전제를 정확히 짚어 낼 만큼 예리했다.",
+          "why": "근거: the precise assumption — 바로 그 전제 → 논증의 핵심을 찌른다. 비난의 감정이 강하다는 뜻으로만 읽지 않는다.",
+          "choices": [
+            "incisive · 예리한 — 겉도는 말 없이 논증을 떠받치는 전제를 드러낸다.",
+            "obscure · 불분명한 — 첫 구절부터 모호하다는 해석을 명시적으로 배제한다.",
+            "deferential · 공손한 — 비평의 정확성이 쟁점이며 상대를 존대했는지는 알 수 없다.",
+            "rambling · 두서없는 — 말의 전개가 산만하다는 뜻은 핵심을 짚는 능력과 다르다."
+          ]
+        }
+      },
+      {
+        "number": 67,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 14 · 자체 제작",
+        "text": {
+          "before": "Even after three rounds of mediation, the dispute remained ",
+          "focus": "intractable",
+          "after": "; neither side would yield an inch.",
+          "options": [
+            "easy to settle",
+            "hard to resolve",
+            "open to the public",
+            "likely to recur"
+          ]
+        },
+        "guide": {
+          "word": "intractable → hard to resolve · 해결하기 어려운",
+          "ko": "세 차례 중재에도 어느 쪽도 한 치도 물러서지 않아 분쟁은 여전히 풀기 어려웠다.",
+          "why": "근거: neither side would yield — 어느 쪽도 양보하지 않았다 → 해결을 위한 시도가 거듭 실패했다. 영원히 해결할 수 없다는 단정은 아니다.",
+          "choices": [
+            "easy to settle · 쉽게 타결되는 — 여러 차례 중재하고도 교착된 상황과 반대다.",
+            "hard to resolve · 해결하기 어려운 — 중재를 거듭해도 타협이 안 되는 상태를 나타낸다.",
+            "open to the public · 일반에 공개된 — 공개 범위가 아니라 해결 가능성을 다룬다.",
+            "likely to recur · 재발할 법한 — 이미 끝난 뒤의 재발이 아니라 아직 해결되지 않은 상태다."
+          ]
+        }
+      },
+      {
+        "number": 68,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 3,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 15 · 자체 제작",
+        "text": {
+          "before": "The curator would ",
+          "focus": "brook",
+          "after": " no interference: even the museum’s largest donor was denied a say in the selection.",
+          "options": [
+            "detect",
+            "document",
+            "tolerate",
+            "predict"
+          ]
+        },
+        "guide": {
+          "word": "brook → tolerate · 용납하다",
+          "ko": "담당 학예사는 어떤 간섭도 용납하지 않았다. 최대 기부자조차 작품 선정에 발언권이 없었다.",
+          "why": "근거: no interference — 어떤 간섭도 안 됨 → 부정은 no에 있다. 동사 자체를 ‘거부하다’로 외우면 방향이 뒤집힌다.",
+          "choices": [
+            "detect · 감지하다 — 간섭을 알아차렸는지가 아니라 허용했는지가 쟁점이다.",
+            "document · 기록하다 — 개입을 문서화했는지와 발언권은 별개다.",
+            "tolerate · 용납하다 — no와 결합해 개입을 전혀 받아들이지 않는다는 뜻이다.",
+            "predict · 예측하다 — 앞일을 전망한 것이 아니라 실제로 발언권을 주지 않았다."
+          ]
+        }
+      },
+      {
+        "number": 69,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 2,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 16 · 자체 제작",
+        "text": {
+          "before": "The error was ",
+          "focus": "negligible",
+          "after": ": correcting it changed the estimated cost by less than a cent on a million-dollar project.",
+          "options": [
+            "deliberate",
+            "trivial",
+            "substantial",
+            "irreversible"
+          ]
+        },
+        "guide": {
+          "word": "negligible → trivial · 사소한",
+          "ko": "백만 달러 사업에서 오류를 고쳐도 예상 비용이 1센트도 달라지지 않을 만큼 오차는 미미했다.",
+          "why": "근거: less than a cent — 1센트 미만 → 사업 규모에 비해 영향이 작다. 오류가 없다는 뜻도 담당자가 부주의했다는 뜻도 아니다.",
+          "choices": [
+            "deliberate · 고의적인 — 오차의 크기는 알지만 누군가의 의도는 알 수 없다.",
+            "trivial · 사소한 — 전체 예산에 미친 영향이 무시할 만큼 작다.",
+            "substantial · 상당한 — 큰 비용 차이가 났다는 평가는 수치와 반대다.",
+            "irreversible · 되돌릴 수 없는 — 이미 오류를 바로잡은 결과를 제시했다."
+          ]
+        }
+      },
+      {
+        "number": 70,
+        "page": 0,
+        "w": 0,
+        "h": 0,
+        "jpeg": "",
+        "answer": 4,
+        "practice": true,
+        "prediction": 2027,
+        "origin": "홍익대 2027 예상 · 어휘 17 · 자체 제작",
+        "text": {
+          "before": "The ruler’s decisions were ",
+          "focus": "capricious",
+          "after": ": on identical evidence he might pardon one prisoner and condemn another, depending solely on his mood.",
+          "options": [
+            "impartial",
+            "irrevocable",
+            "unanimous",
+            "whimsical"
+          ]
+        },
+        "guide": {
+          "word": "capricious → whimsical · 변덕스러운",
+          "ko": "통치자의 판단은 변덕스러웠다. 같은 증거로도 오직 기분에 따라 한 사람은 사면하고 다른 사람은 유죄로 몰 수 있었다.",
+          "why": "근거: solely on his mood — 오직 기분에 따라 → 판단 기준이 일정하지 않다. 처벌이 항상 혹독하다는 뜻은 아니다.",
+          "choices": [
+            "impartial · 공정한 — 증거가 같아도 사적 기분만으로 처분이 갈린다.",
+            "irrevocable · 취소할 수 없는 — 결정을 내린 뒤 번복할 수 있는지는 제시되지 않았다.",
+            "unanimous · 만장일치의 — 여러 판단자의 합의가 아니라 한 사람의 기분이 변수다.",
+            "whimsical · 변덕스러운 — 여기서는 엉뚱하고 재미있다는 뜻이 아니라 순간의 기분에 좌우된다는 뜻이다."
           ]
         }
       }

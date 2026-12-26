@@ -130,7 +130,7 @@ export async function importExamPack(raw: string) {
   }
 }
 
-export type ExamProgress = { picks: Record<number, number>; revisit: Record<number, boolean>;
+export type ExamProgress = { wrongAt?: Record<number, number>; picks: Record<number, number>; revisit: Record<number, boolean>;
   preChoice?: Record<number, ExamSubmission['preChoice']>;
   ratings: Record<number, ExamRecall>; rateable: Record<number, boolean>;
   revisions: Record<number, number>; due: Record<number, number> };
@@ -143,6 +143,10 @@ export function schoolRound(items: ExamQuestionImage[], progress: ExamProgress, 
     : { index: first, pending: null };
 }
 function readRating(progress: ExamProgress, number: number, item: ExamHistory['items'][number]) {
+  // Only retained, graded wrong choices carry a timestamp. Never infer one from a due date.
+  const wrong = item.attempts.slice().reverse().find(a => a.outcome === 'wrong' && !a.skip);
+  if (wrong) (progress.wrongAt ??= {})[number] = wrong.at;
+  else if (progress.wrongAt) delete progress.wrongAt[number];
   const last = item.attempts.at(-1);
   if(last?.preChoice) (progress.preChoice??={})[number]=last.preChoice;
   else if(progress.preChoice) delete progress.preChoice[number];
@@ -243,4 +247,30 @@ export function writeExamRecall(set: ScannedExamSet, number: number, recall: Exa
 }
 export function writeExamRevisit(set: ScannedExamSet, number: number, marked: boolean, expectedRevision?: number) {
   return writeExamChange(set, number, { mark: marked, expectedRevision });
+}
+
+// A source year is a filter, never part of an attempt identity.
+export function toggleSchoolYear(active: SchoolVocabularyYear[], value: SchoolVocabularyYear) {
+  if (value === 'all') return [];
+  return active.includes(value) ? active.filter(y => y !== value) : [...active, value];
+}
+export function schoolYearPool(set: ScannedExamSet, years: SchoolVocabularyYear[], requested?: number) {
+  if (requested !== undefined) {
+    const exact = set.questions.filter(q => q.number === requested);
+    return !years.length && exact.length === 1 ? exact : [];
+  }
+  if (!years.length || years.includes('all')) return set.questions;
+  if (!SCHOOL_VOCABULARY_SETS.includes(set)) return [];
+  const chosen = new Set(years.flatMap(y => schoolVocabularyQuestionsForYear(set,y)));
+  return set.questions.filter(q => chosen.has(q));
+}
+export function drawSchoolBatch(items: ExamQuestionImage[], record: ExamProgress,
+    limit: number, random = Math.random) {
+  const fresh = items.filter(q => record.picks[q.number] === undefined);
+  const copy = fresh.length ? fresh : items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return limit > 0 ? copy.slice(0,limit) : copy;
 }
