@@ -259,7 +259,11 @@
     {"topic":"해결의 난도","terms":[["thorny","다루기 까다로운"],["knotty","복잡하게 얽힌"]]},
     {"topic":"용인과 거부","terms":[["abide","참아 내다"],["countenance","묵인하다"]]},
     {"topic":"영향의 크기","terms":[["minimal","극히 적은"],["inconsequential","중요한 결과를 낳지 않는"]]},
-    {"topic":"판단의 일관성","terms":[["erratic","종잡을 수 없는"],["arbitrary","자의적인"]]}
+    {"topic":"판단의 일관성","terms":[["erratic","종잡을 수 없는"],["arbitrary","자의적인"]]},
+    {"topic":"사실 확인","terms":[["corroborate","증거로 뒷받침하다"],["assume","확인 없이 전제하다"]]},
+    {"topic":"진술과 사실의 충돌","terms":[["at cross purposes","서로 다른 목적을 가진"],["in accord with","~와 부합하는"]]},
+    {"topic":"논거의 보강","terms":[["substantiate","증거로 입증하다"],["undermine","약화하다"]]},
+    {"topic":"식음의 절제","terms":[["self-indulgent","욕구를 절제하지 않는"],["gluttonous","탐식하는"]]}
   ],
   "bindings": {
     "건국대:95": {"focus":"collapse","answer":"cave in","group":67,"cue":"give way"},
@@ -910,7 +914,11 @@
     "홍익대:67": {"focus":"intractable","answer":"hard to resolve","cue":"resistant to settlement","group":256},
     "홍익대:68": {"focus":"brook","answer":"tolerate","cue":"put up with","group":257},
     "홍익대:69": {"focus":"negligible","answer":"trivial","cue":"insignificant","group":258},
-    "홍익대:70": {"focus":"capricious","answer":"whimsical","cue":"fickle","group":259}
+    "홍익대:70": {"focus":"capricious","answer":"whimsical","cue":"fickle","group":259},
+    "가천대:123": {"focus":"ascertain","answer":"determine","cue":"find out","group":260},
+    "가천대:124": {"focus":"at odds with","answer":"in conflict with","cue":"in disagreement with","group":261},
+    "홍익대:71": {"focus":"buttress","answer":"bolster","cue":"give support to","group":262},
+    "홍익대:72": {"focus":"abstemious","answer":"temperate","cue":"moderate in consumption","group":263}
   },
   "optionSources": {
     "compunction": "가천대 2024",

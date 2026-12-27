@@ -6,6 +6,7 @@ import { REVIEW_SCHEDULE_POLICY, validResponseMs } from '@/lib/learning-analytic
 import { withExamHistory } from '@/lib/store';
 import schoolVocabulary from '@/data/school-vocabulary.json';
 import answerFamilies from '@/data/school-answer-families.json';
+import directSwaps from '@/data/school-direct-swaps.json';
 import choiceContrasts from '@/data/school-choice-contrasts.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
@@ -35,6 +36,7 @@ export function schoolChoiceContrast(set: ScannedExamSet, q: ExamQuestionImage, 
 // Study-only contrasts. Never infer a synonym or a grading key from membership.
 const familyBindings: Record<string, {focus:string;answer:string;group:number;cue:string}> = answerFamilies.bindings;
 const optionSources: Record<string,string> = answerFamilies.optionSources;
+const swapsBySense: Record<string,{terms:string[][];note?:string}> = directSwaps;
 export function schoolAnswerFamily(set: ScannedExamSet, q: ExamQuestionImage) {
   if (!q.text || !q.answer || !SCHOOL_VOCABULARY_SETS.includes(set) || !set.questions.includes(q)) return;
   const binding = familyBindings[set.school+':'+q.number];
@@ -51,8 +53,15 @@ export function schoolAnswerFamily(set: ScannedExamSet, q: ExamQuestionImage) {
   const prefix = focus+' → '+answer+' ';
   const meaning = q.guide?.word?.startsWith(prefix)
     ? q.guide.word.slice(prefix.length).replace(/^·\s*/u,'').trim() : '';
+  const swaps = swapsBySense[focus+'|'+answer];
+  const direct = (swaps?.terms ?? []).filter(([word,gloss])=>{
+    const key = word.trim().toLowerCase();
+    if (!key || !gloss.trim() || seen.has(key) || key===cue.toLowerCase()) return false;
+    seen.add(key);
+    return true;
+  }).slice(0,5);
   const cluster = meaning && cue && !seen.has(cue.trim().toLowerCase())
-    ? {focus,answer,cue,meaning} : undefined;
+    ? {focus,answer,cue,meaning,direct,note:swaps?.note} : undefined;
   if (terms.length) return {topic:group.topic,terms,answer,cluster};
 }
 export function availableExamSets(privateSets: ScannedExamSet[], directVocabulary: boolean) {

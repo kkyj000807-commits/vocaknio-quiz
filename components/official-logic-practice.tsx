@@ -186,11 +186,17 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
 function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAnswerFamily>>}) {
   const c = useColors();
   const [hidden, setHidden] = useState(false);
-  const terms = family.terms.filter(term => term.word.toLowerCase()!==family.cluster?.cue.toLowerCase())
+  const [expanded,setExpanded] = useState(false);
+  const toggle = <ExamButton label={expanded?'관련어·대조 접기':'관련어·대조 보기'} action={()=>setExpanded(value=>!value)} />;
+  if (!expanded) return toggle;
+  const terms = family.terms.filter(term => term.word.toLowerCase()!==family.cluster?.cue.toLowerCase() &&
+    !family.cluster?.direct.some(([word])=>word.toLowerCase()===term.word.toLowerCase()))
     .map(term => ({...term, group:quizMemoryGroup(term.word,term.meaning)}))
     .sort((a,b) => (a.group?.scope ?? 'other').localeCompare(b.group?.scope ?? 'other') ||
       (a.group?.title ?? '').localeCompare(b.group?.title ?? '', 'ko'));
   return <View style={{borderTopWidth:1,borderTopColor:c.border,marginTop:4,paddingTop:6,gap:6}}>
+    {toggle}
+    {!hidden && !!family.cluster?.note && <Text style={{fontSize:14,lineHeight:22,color:c.foreground}}>{family.cluster.note}</Text>}
     <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
       <View style={{flex:1,minWidth:0}}>
         <Text style={{fontWeight:'700',fontSize:12,color:c.metadata}}>비교 어휘 · 뜻의 차이</Text>
@@ -557,6 +563,9 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
             <Text selectable style={{fontWeight:'700',fontSize:16,lineHeight:23,color:c.primary}}>
               {cluster.focus} ≈ <Text style={{color:tones.correct.ink}}>{cluster.answer}</Text> ≈ {cluster.cue}
             </Text>
+            {cluster.direct.length>0 && <Text selectable style={{fontSize:15,lineHeight:23,color:c.foreground}}>
+              {cluster.direct.map(([word,gloss])=>word+'('+gloss+')').join(' · ')}
+            </Text>}
           </View> : <Text style={{flex:1,minWidth:0,color:compact?c.primary:c.foreground,fontWeight:'700',fontSize:16,lineHeight:24}}>{q.guide.word}</Text>}
           {compact && q.text && <PronunciationButton text={q.text.focus} compact />}
         </View>}
@@ -567,7 +576,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           <Text key={label} style={{color:c.metadata,fontSize:13,lineHeight:19}}>{label} · {words.join(', ')}</Text>)}
         {q.guide.ko && <><Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>문장 해석</Text>
           <Text style={{color:c.foreground,lineHeight:24}}>{q.guide.ko}</Text></>}
-        {family && <AnswerFamily key={q.number} family={family} />}
+        {family && <AnswerFamily key={set.school+':'+q.number} family={family} />}
         {!!q.guide.choices?.length && <Text style={{color:c.metadata,fontSize:12,fontWeight:'600'}}>선지별 뜻과 차이</Text>}
         {q.guide.choices?.map((choice,i) => {
           const tone = feedback(i+1);

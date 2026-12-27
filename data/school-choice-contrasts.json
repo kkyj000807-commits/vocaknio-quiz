@@ -1,4 +1,8 @@
 {
+  "가천대|123|ascertain|2|conceal|determine|dictate|ignore": [["반대 방향","감추려는 사람이 아니라 증거를 대조하는 검사관이다."],null,["주객 혼재","이미 벌어진 일을 명령으로 정할 수 없다."],["반대 방향","검사관은 봉인 상태를 일부러 살핀다."]],
+  "가천대|124|at odds with|4|consistent with|independent of|identical to|in conflict with": [["반대 방향","그날 가게에 없었다는 진술과 두 시의 현장 영상은 맞지 않는다."],["초점 차이","자료가 독립적으로 작성됐는지는 쟁점이 아니다."],["반대 방향","방문 유무가 정반대다."],null],
+  "홍익대|71|buttress|1|bolster|retract|paraphrase|circulate": [null,["반대 방향","기존 주장을 거두지 않는다."],["초점 차이","장부는 표현을 바꾸는 수단이 아니라 증거다."],["근거 부족","주장을 누구에게 전했는지 나오지 않는다."]],
+  "홍익대|72|abstemious|3|ravenous|gregarious|temperate|abstinent": [["근거 부족","먹은 양만으로 배고픔의 강도는 알 수 없다."],["문맥과 무관","연회는 장소일 뿐 사람과 어울리는 태도는 나오지 않는다."],null,["정도 차이","반 잔을 마셨으므로 완전한 금주는 아니다."]],
   "건국대|95|collapse|2|hold firm|cave in|rise up|dry out": [["반대 방향"],null,["반대 방향"],["문맥과 무관"]],
   "건국대|96|mainstay|4|weak point|minor detail|sole source|chief support": [["반대 방향"],["정도 차이"],["범위·조건"],null],
   "경희대|105|exacerbate|1|aggravate|eliminate|document|alleviate": [null,["반대 방향"],["초점 차이"],["반대 방향"]],
