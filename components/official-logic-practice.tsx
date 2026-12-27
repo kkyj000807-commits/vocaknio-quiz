@@ -14,7 +14,7 @@ import { COUNTS } from '@/lib/vocab';
 import { chapterTone } from '@/lib/chapter-colors';
 import { RecallSwitch } from '@/components/quiz-range-picker';
 import { emptyExamProgress, examSetId, schoolRound, type ExamKind, type ScannedExamSet,
-  EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress,
+  EXAM_FILE_MAX_BYTES, importExamPack, loadExamPack, readExamProgress, readRecentExamSchools, orderExamSchools,
   newExamAttemptId, writeExamPick, writeExamRevisit, writeExamRecall, availableExamSets,
   isSchoolVocabularyTarget, type SchoolVocabularyYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, toggleSchoolYear, schoolYearPool, drawSchoolBatch, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
@@ -60,21 +60,35 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
   const c = useColors(), router = useRouter();
   const [target, setTarget] = useExamReviewTarget();
   const [directVocabulary] = useState(synonymsOnly || (!!target && isSchoolVocabularyTarget(target)));
-  const [school, setSchool] = useState(target?.school ?? preferredSchools[0]);
+  const [school, setSchool] = useState<string | undefined>(target?.school);
   const [year, setYear] = useState(target?.year ?? (directVocabulary ? 2027 : 2026));
   const [kind, setKind] = useState<ExamKind>(target?.kind ?? 'vocabulary');
   const [form, setForm] = useState(target?.form ?? '');
   const [schoolPicker, setSchoolPicker] = useState(false);
   const [recentSchools, setRecentSchools] = useState<string[]>([]);
+  const [historyReady,setHistoryReady] = useState(false);
+  const rememberSchool = (name:string) => setRecentSchools(old =>
+    old[0]===name ? old : [name,...old.filter(v=>v!==name)]);
+  useEffect(()=>{
+    let active = true;
+    void readRecentExamSchools().then(names=>{
+      if (active) setRecentSchools(old=>[...new Set([...old,...names])]);
+    }).catch(()=>{ /* The quiz already handles unavailable history; keep the picker usable. */ })
+      .finally(()=>{if(active)setHistoryReady(true);});
+    return ()=>{active=false;};
+  },[]);
   const [packSets, setSets] = useState<ScannedExamSet[]>([]);
-  const sets = availableExamSets(packSets, directVocabulary);
+  const canSwitch = directVocabulary && !target && packSets.some(s=>s.kind==='logic');
+  const logicOnly = canSwitch && kind==='logic';
+  const sets = logicOnly ? packSets.filter(s=>s.kind==='logic') : availableExamSets(packSets, directVocabulary);
   const [busy, setBusy] = useState(Platform.OS === 'web' && (!directVocabulary || (!!target && !isSchoolVocabularyTarget(target))));
   const [notice, setNotice] = useState('');
   const mounted = useRef(false);
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     mounted.current = true;
-    if (Platform.OS === 'web') void loadExamPack(directVocabulary)
+    if (Platform.OS === 'web') void loadExamPack()
+      .catch(error=>{if(directVocabulary)return loadExamPack(true);throw error;})
       .then(pack=>{ if (mounted.current && pack) setSets(pack.sets); })
       .catch(()=>{ if (mounted.current && !directVocabulary) setNotice('이 기기에 저장된 기출을 열지 못했습니다. 아래에서 다시 불러올 수 있습니다.'); })
       .finally(()=>{ if (mounted.current) setBusy(false); });
@@ -95,7 +109,9 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
   };
   const availableSchools = new Set(sets.map(set => set.school));
   const schools = [...new Set([...preferredSchools,...availableSchools])].filter(name => availableSchools.has(name));
-  const selectedSchool = schools.includes(school) ? school : schools[0];
+  const orderedSchools = orderExamSchools(schools,recentSchools);
+  const selectedSchool = school && availableSchools.has(school) ? school :
+    recentSchools.find(name=>availableSchools.has(name)) ?? schools[0];
   const schoolSets = sets.filter(set => set.school === selectedSchool);
   const years = [...new Set(schoolSets.map(set => set.year))].sort((a,b) => b-a);
   const selectedYear = years.includes(year) ? year : years[0];
@@ -110,7 +126,7 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
   const compact = !!selected && directVocabulary && selected.questions.length > 0 && selected.questions.every(q=>!!q.text);
   const setup = <>
       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-        <Text accessibilityRole="header" style={{fontSize:compact?21:24,fontWeight:'800',color:c.foreground}}>{directVocabulary ? '기출 동의어' : '대학 기출'}</Text>
+        <Text accessibilityRole="header" style={{fontSize:compact?21:24,fontWeight:'800',color:c.foreground}}>{logicOnly ? '기출 논리완성' : directVocabulary ? '기출 동의어' : '대학 기출'}</Text>
         {compact && <Pressable accessibilityRole="button" accessibilityLabel="문풀로 돌아가기"
           onPress={()=>router.replace('/')} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8}}>
           <Text style={{color:c.primary,fontWeight:'600'}}>풀이 설정</Text>
@@ -124,7 +140,7 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
         {sets.length > 0 && <ExamButton label="기출 자료 갱신" action={()=>fileInput.current?.click()} />}
       </>}
       {!sets.length && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}
-      {busy ? <Text accessibilityLiveRegion="polite" style={{color:c.muted}}>기출을 불러오는 중입니다.</Text> : !sets.length ? <>
+      {busy || !historyReady ? <Text accessibilityLiveRegion="polite" style={{color:c.muted}}>기출을 불러오는 중입니다.</Text> : !sets.length ? <>
         <Text style={{color:c.foreground}}>{Platform.OS === 'web'
           ? '이 브라우저에는 기출이 없습니다. FINETUNE 기출 자료(.json)를 불러오면 학교별 어휘·논리 문제를 풀 수 있습니다.'
           : '기출 원본은 FINETUNE 웹에서 열 수 있습니다.'}</Text>
@@ -133,7 +149,11 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
         <Text style={{color:c.foreground}}>이 기출 자료에서 요청한 원문을 확인하지 못했습니다. 다른 문항으로 대체하지 않았습니다.</Text>
         <ExamButton label="기출 목록 보기" action={() => setTarget(undefined)} />
       </> : <>
-        {compact ? <>
+        {canSwitch && <View style={row}>
+          <ExamButton fill label="어휘·동의어" selected={!logicOnly} action={()=>{if(logicOnly){setKind('vocabulary');setYear(2027);setForm('');}}} />
+          <ExamButton fill label="논리완성" selected={logicOnly} action={()=>{if(!logicOnly){setKind('logic');setYear(0);setForm('');}}} />
+        </View>}
+        {directVocabulary ? <>
           <Pressable accessibilityRole="button" accessibilityLabel="대학 선택" onPress={()=>setSchoolPicker(true)}
             style={{minHeight:48,paddingHorizontal:14,borderWidth:1,borderColor:c.border,borderRadius:12,justifyContent:'center'}}>
             <Text style={{color:c.foreground,fontWeight:'700',fontSize:16}}>{selectedSchool}  ▾</Text>
@@ -144,26 +164,26 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
               <View style={{backgroundColor:c.surface,borderTopLeftRadius:20,borderTopRightRadius:20,padding:16,paddingBottom:28,maxHeight:'75%',gap:10}}>
                 <Text accessibilityRole="header" style={{fontSize:20,fontWeight:'700',color:c.foreground}}>대학 선택</Text>
                 <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:4}}>
-                  {[...new Set([...recentSchools,...schools.slice().sort((a,b)=>a.localeCompare(b,'ko'))])].filter(name=>schools.includes(name)).map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:name===selectedSchool}}
-                    onPress={()=>{setRecentSchools(old=>[name,...old.filter(v=>v!==name)].slice(0,3));setTarget(undefined);setSchool(name);setYear(0);setForm('');setSchoolPicker(false);}}
+                  {orderedSchools.map((name,index)=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:name===selectedSchool}}
+                    onPress={()=>{if(name!==selectedSchool){setTarget(undefined);setSchool(name);setYear(0);setForm('');}setSchoolPicker(false);}}
                     style={{minHeight:48,justifyContent:'center',paddingHorizontal:12,borderRadius:8,backgroundColor:name===selectedSchool?c.primary:c.surface}}>
-                    <Text style={{color:name===selectedSchool?'white':c.foreground,fontWeight:'600'}}>{name} · {sets.filter(s=>s.school===name).reduce((n,s)=>n+s.questions.length,0)}문항{name===selectedSchool?' ✓':''}</Text>
+                    <Text style={{color:name===selectedSchool?'white':c.foreground,fontWeight:'600'}}>{name} · {sets.filter(s=>s.school===name).reduce((n,s)=>n+s.questions.length,0)}문항{name===selectedSchool?' ✓':''}{index<3 && recentSchools.includes(name) ? '  · 최근' : ''}</Text>
                   </Pressable>)}
                 </ScrollView>
                 <ExamButton label="닫기" action={()=>setSchoolPicker(false)} />
               </View>
             </View>
           </Modal>
-        </> : <ExamFilterRow compact={false}>{schools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
+        </> : <ExamFilterRow compact={false}>{orderedSchools.map(name => <ExamButton key={name} label={name} selected={name === selectedSchool}
           action={() => { setTarget(undefined); setSchool(name); setYear(0); setForm(''); }} />)}</ExamFilterRow>}
-        {(!directVocabulary || years.length > 1) && <ExamFilterRow compact={compact}>{years.map(y => <ExamButton key={y} label={`${y}학년도${directVocabulary && y === 2027 ? ' 대비' : ''}`} selected={y === selectedYear}
+        {(!directVocabulary || logicOnly || years.length > 1) && <ExamFilterRow compact={compact}>{years.map(y => <ExamButton key={y} label={`${y}학년도${directVocabulary && y === 2027 ? ' 대비' : ''}`} selected={y === selectedYear}
           action={() => { setTarget(undefined); setYear(y); setForm(''); }} />)}</ExamFilterRow>}
-        {!directVocabulary && <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리'}
+        {!directVocabulary && <View style={row}>{kinds.map(value => <ExamButton key={value} label={value === 'vocabulary' ? '어휘' : '논리완성'}
           selected={value === selectedKind} action={() => { setTarget(undefined); setKind(value); setForm(''); }} />)}</View>}
         {forms.length > 1 && <View style={row}>{forms.map((set, index) => <ExamButton key={JSON.stringify([examSetId(set), set.form])}
           label={set.form || `시험지 ${index + 1}`} selected={set === selected} action={() => { setTarget(undefined); setForm(set.form); }} />)}</View>}
         {!compact && (selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
-          set={selected} requested={target?.number} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>
+          set={selected} requested={target?.number} onAnswered={rememberSchool} /> : <Text style={{color:c.muted}}>이 회차에 등록된 문제가 없습니다.</Text>
         )}
       </>}
       {sets.length > 0 && !!notice && <Text accessibilityLiveRegion="polite" style={{color:c.foreground}}>{notice}</Text>}
@@ -174,8 +194,8 @@ export function OfficialLogicPractice({ synonymsOnly = false }: { synonymsOnly?:
       {!compact && <ExamButton label="문풀로 돌아가기" action={()=>router.replace('/')} />}
   </>;
   return <ScreenContainer containerClassName="bg-background" edges={compact?['top','left','right','bottom']:undefined} contentMaxWidth={780}>
-    {compact && selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
-      set={selected} requested={target?.number} header={setup} compact /> :
+    {historyReady && compact && selected ? <ExamQuestions key={JSON.stringify([examSetId(selected), selected.school, selected.form, target?.number])}
+      set={selected} requested={target?.number} header={setup} compact onAnswered={rememberSchool} /> :
     <ScrollView contentContainerStyle={{ width:'100%', maxWidth:780, alignSelf:'center', padding:16, paddingBottom:88, gap:12 }}>
       {setup}
     </ScrollView>
@@ -221,7 +241,7 @@ function AnswerFamily({family}: {family: NonNullable<ReturnType<typeof schoolAns
   </View>;
 }
 
-function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExamSet; requested?: number; header?: ReactNode; compact?: boolean}) {
+function ExamQuestions({set, requested, header, compact=false,onAnswered}: {set: ScannedExamSet; requested?: number; header?: ReactNode; compact?: boolean; onAnswered:(school:string)=>void}) {
   const c = useColors();
   const router = useRouter();
   const [started,setStarted] = useState(!compact || requested !== undefined);
@@ -364,6 +384,7 @@ function ExamQuestions({set, requested, header, compact=false}: {set: ScannedExa
           preChoice, revealed: (recap || retry === 'revealed') && q.answer !== undefined }));
         setMessage('');
       } else setProgress(before=>({...before,picks:{...before.picks,[q.number]:value}}));
+      onAnswered(set.school);
       if (compact && q.text && q.guide?.why) pendingEvidence.current = q.number;
       if (pendingRound?.has(q.number)) setPendingRound(current=>{const remaining=new Set(current);remaining.delete(q.number);return remaining;});
       setRetry(null);

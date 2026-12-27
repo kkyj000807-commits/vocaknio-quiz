@@ -218,6 +218,28 @@ export function readExamProgress(set: ScannedExamSet) {
 export function readExamSummary(now = Date.now()) {
   return withExamHistory(history => summarizeExams(history, now));
 }
+
+// School recency spans vocabulary and logic, never mere visits or bookmark edits.
+export function readRecentExamSchools() {
+  return withExamHistory(history => {
+    const latest = new Map<string, number>();
+    for (const { ref, attempts } of history.items) {
+      const at = attempts.at(-1)?.at;
+      if (at && at > (latest.get(ref.school) ?? 0)) latest.set(ref.school, at);
+    }
+    return [...latest].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],'ko')).map(([name]) => name);
+  });
+}
+
+export function orderExamSchools(names: string[], recent: string[]) {
+  const rest = new Set(names);
+  const first: string[] = [];
+  for (const name of recent) {
+    if (rest.delete(name)) first.push(name);
+    if (first.length === 3) break;
+  }
+  return [...first,...[...rest].sort((a,b)=>a.localeCompare(b,'ko'))];
+}
 export function newExamAttemptId(): string {
   return globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
 }

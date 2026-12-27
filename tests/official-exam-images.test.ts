@@ -15,7 +15,7 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 }}));
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
-  writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, availableExamSets, isSchoolVocabularyTarget,
+  writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, readRecentExamSchools, orderExamSchools, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolRound, drawSchoolBatch, schoolYearPool, toggleSchoolYear, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
@@ -71,6 +71,32 @@ import {loadExamPack} from '@/lib/official-exam-images';
 const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
 beforeEach(()=>disk.clear());
+
+it('orders available schools by actual responses across vocabulary and logic',async()=>{
+  const [a,b,c,d,e] = SCHOOL_VOCABULARY_SETS.filter(s=>s.school.endsWith('대'));
+  expect(await readRecentExamSchools()).toEqual([]);
+  const now = vi.spyOn(Date,'now');
+  try {
+    for(const [i,school] of [a,b,c,d,b].entries()){
+      now.mockReturnValue(1770000000000+i*1000);
+      await writeExamPick(school,school.questions[0].number,1);
+    }
+    await writeExamRevisit(e,e.questions[0].number,true);
+    now.mockReturnValue(1770000005000);
+    await writeExamPick({...set,school:a.school},15,1);
+    now.mockReturnValue(1770000006000);
+    await writeExamPick({...set,school:'목록외'},15,1);
+    const saved = disk.get(EXAM_ATTEMPTS_KEY);
+    const recent = await readRecentExamSchools();
+    expect(recent).toEqual(['목록외',a.school,b.school,d.school,c.school]);
+    const names=[e.school,b.school,c.school,d.school,a.school];
+    const sorted=[...names].sort((x,y)=>x.localeCompare(y,'ko'));
+    expect(orderExamSchools(names,[])).toEqual(sorted);
+    expect(orderExamSchools(names,recent)).toEqual([a.school,b.school,d.school,
+      ...[e.school,c.school].sort((x,y)=>x.localeCompare(y,'ko'))]);
+    expect(disk.get(EXAM_ATTEMPTS_KEY)).toBe(saved);
+  } finally { now.mockRestore(); }
+});
 
 it('binds reviewed study groups to the actual answer sense, never the picked distractor or a private lookalike',()=>{
   const terms = new Set<string>(),topics = new Set<string>();
