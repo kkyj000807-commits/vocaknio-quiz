@@ -10,7 +10,7 @@ import directSwaps from '@/data/school-direct-swaps.json';
 import choiceContrasts from '@/data/school-choice-contrasts.json';
 
 export type { ExamKind, ExamSummary, ExamTarget, ExamSubmission } from '@/lib/exam-attempts';
-export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; answer?: number;
+export type ExamQuestionImage = { number: number; page: number; w: number; h: number; jpeg: string; imageRef?: { slot: `vocab:${string}`; paper:number; item:number }; originalSha256?:string; answer?: number;
   origin?: string; task?: string; practice?: boolean; conversation?: boolean; prediction?: number;
   text?: { before: string; focus: string; after: string; options: string[] };
   guide?: { comparison?: number; suggested?: number; word?: string; ko?: string; why?: string; choices?: string[] } };
@@ -105,37 +105,138 @@ const PRIVATE_EXAM_SHA256 = new Set([
   'cf1d64107b7afe0850f2f095ab7a0045a35120acae22b99092b83eab88b85ffa',
 ]);
 
-async function verifyExamPack(raw: string): Promise<ExamPack> {
+// One slot per checked local add-on. No question text, remote fetch or learner data here.
+const ADD_ONS = new Map<string, `vocab:${string}`>([
+  ['1a595eafd04fece83a4a4e0e61d50ec18fccf04de82cb72ba67564ff06ef38a3', 'vocab:personal-v1'],
+  ['f0be6415ab89fc83dd8df88e1eec3dc988ed318545a2979620959e61422fb6e7', 'vocab:HY-v1'],
+  ['99255124fedcd6ad4516767f3965a468cf0880dcfcf127753f9b5ba556236896', 'vocab:CAU-v1'],
+  ['9f044166043471015a6d341ebe1bc5e788bbf0ddcd7d7551487d971a208c1644', 'vocab:KHU-v1'],
+  ['6fbbc5dbfeb51017dfba648a0af895f10236f71798d727f323c14524586fa7f0', 'vocab:DKU-v1'],
+  ['cc88c7faf43223f6702e186a35a1e3168217ba83bd9bd1d2aa21efd6890e9fb2', 'vocab:HONGIK-v1'],
+  ['8ce5c0d89df33d91fefd187ec78438440e3fcd5ad0fedf194adba9f62b95cd92', 'vocab:EX-01'],
+  ['564d6bfab1952785911d8749ddcd972ceac3edd5d9402e7815374f9a21eadfcd', 'vocab:EX-02'],
+  ['0e448a1bf96d276651e71360657c4dfa0aaba0fba58a48bd3e1080276c74ad4b', 'vocab:EX-03'],
+  ['5e5834bc455a3ca102237355623ccb0025dda1c60036363aa745b7c594558a84', 'vocab:EX-04'],
+  ['6c3b2c2c56b63751a3a3d999d52912ae85c5fbc6eb9ac672fb1dbcf83674b253', 'vocab:EX-05'],
+  ['29f0a4c839be14193736d3a9963478ea74c8b00e062ea34832df2657ee222a89', 'vocab:EX-06'],
+  ['a85f55baa5defcdc220501ffd64d4b4babe7505a8368d91a8e0781702c7b06af', 'vocab:EX-07'],
+  ['372d648381a0eff5bcf6e9366cb7b2132039fdd2025ae217bbe771915ef72973', 'vocab:EX-08'],
+  ['2becb006ca541e46250d0e275908a2d8044dedc62d4d9da991a8e08a4d3cef7e', 'vocab:EX-09'],
+  ['4d461cb0a384a251013e7b517fe28eb8643f1f50e19e0eca3316d79f924e900e', 'vocab:EX-10'],
+  ['6e1dd90943560e15825c5e33c776a57aafab5f9f73023e940d600d7a852febe0', 'vocab:EX-11'],
+  ['928f626685e020373cd414085e7a47ec0fc17598b14271ac29bb3f9aeb2c2bc3', 'vocab:EX-12'],
+]);
+
+// Only previously matched re-scans. Use the legacy progress identity while
+// retaining the source of each supplementary image on the question.
+const vocabularyAliases = new Map<string,[string,string]>([
+  ['6e75ee05abf39208c476c379a37208630a418a8118c6cd72cd09603494811959',['6e75ee05abf39208c476c379a37208630a418a8118c6cd72cd09603494811959','']],
+  ['f12fb8426b544e1491e0e000851862da0423e99053381e8d7fab3333c4451f55',['f12fb8426b544e1491e0e000851862da0423e99053381e8d7fab3333c4451f55','']],
+  ['e8fbbcb511176b44e244ff6be96ec0faf6dd968fceeefb5f48f5ce8d6f3a8b7c',['e8fbbcb511176b44e244ff6be96ec0faf6dd968fceeefb5f48f5ce8d6f3a8b7c','']],
+  ['5a030cd13e4de746baf5ce8ecf22bb92be66fab67ef07d6d566a7bba55f821c1',['a7d2b16a07663a3d6252241773d0c3e873c9859199741a1f8da850bc2bbcafa4','인문']],
+  ['73a98f60ac163cfee4248dd99ccb6c4e968d448c50a8a63cce3222224c82f838',['73a98f60ac163cfee4248dd99ccb6c4e968d448c50a8a63cce3222224c82f838','']],
+  ['5e48b4194e917dfbcc2f67450a2f81bb761d47f7081d9254daa314d7d4c1f596',['5e48b4194e917dfbcc2f67450a2f81bb761d47f7081d9254daa314d7d4c1f596','']],
+  ['db3a128c47b5dd018648485c6e0cd587ffefa1aeffabbae1edbe37478ca000cb',['db3a128c47b5dd018648485c6e0cd587ffefa1aeffabbae1edbe37478ca000cb','']],
+  ['96a4e98b7ad27c216a13eaacad5ff5d0c2c1779f0e1141010d00d5d08b6c4d11',['69029c5adbc31c1953b583ec1e738357916046822933a1ddce7840f2a4b9d960','인문']],
+  ['d6754521ebda36257bc3b1d36ce877564d3af9998e7c1c7901aca500d966bdc5',['fdbac5353fb83c232d3c0b2412dc445f46a8ac604aeaf89cc409c0badc31c38a','인문']],
+  ['63d2ff008bddcfc6acee3f42837736ed297377d5a622290612ed9a2cdb93f486',['63d2ff008bddcfc6acee3f42837736ed297377d5a622290612ed9a2cdb93f486','인문']],
+  ['33d86205caa217614a733a13ff16279b7bc8135a7d9fe02de4b2dc2f19999e50',['6c1499773a1ba216b5035529f360d6f3dcfd51c99bec190e5435d37a8585035d','인문·체육 A형']],
+  ['d986fb79f303a4aff695197e4ea8696a6d5fb88c7b27d0dcb4fca0952e58b7e0',['adb18627840166a03df692fbe7174ff1dceb899328b074b69fe041de65ee6966','인문·체육 A형']],
+  ['1aeb25f040f889f7ce4f578eab2712a808765af2b049868ea5897b07733da4d0',['c1732a28e8ddf50592b84a76a6c29baa6289869e605edd6c397504c24f6a9dd2','인문·체육 A형']],
+  ['ce2b4668f4e4741448903fc97f6057a93b4ba7c0c80b570a7a666f0d4aa13bfb',['f7af6b06adcdb2d9f8a91ee14c8a745cec07c1c4a8d328d37f3fe884b6ef375c','인문']],
+  ['f747aeae75e1ace11f80869c3c2f74d5f3b4f2b95ce8e4ba60178a3219af0eab',['ce80cd1aa3f103592fd906c5ffdcb68365ff4546aad40bbbb537935e66ba6545','인문']],
+  ['4f2ecbab372e8753adeb0e208752607f19e5ce8a6ba8fdd252346b18f2a4bb53',['5a248777c8a46242767ca2ea1f924b1dc3b9f053ecc78c378e96dd6656cbb445','인문']],
+  ['99d382a70c1243a42c7d92555a2666ac4f843f836f6c4a2ec5e6e49aa2f01915',['8e26c5dccc64f283f9e213b9f6d6da9a48e209379d22245316e6792d519c5e2d','오전']],
+  ['38d5eda7f9fc4bf463ffb2f29118f81b0ce50d75d107a02b60376b59d6f6bf85',['c83d7e7a68a1da5349ca7f5c59fe6c34e2964efff0978fca2ea71afad6e94366','인문 A형']],
+  ['5da7f573c0b446700de393a194d88f01f555a1dc66c01626d9dc15bee4d91e6c',['7341eda0c7f9142e71c64be1ef65f1165668da87345e464cc96dcff6cf416d1b','인문 A형']],
+]);
+
+function localIndex(pack:ExamPack, slot?:`vocab:${string}`): ExamPack {
+  if (!slot) return pack;
+  const lazy=slot.startsWith('vocab:EX-');
+  return {sets:pack.sets.map((s,paper)=>{
+    const alias=s.kind==='vocabulary' && vocabularyAliases.get(s.sourceSha256);
+    return {...s, ...(alias ? {sourceSha256:alias[0],form:alias[1]} : {}),
+      questions:s.questions.map((q,item)=>({...q,originalSha256:s.sourceSha256,
+        ...(lazy ? {jpeg:'',imageRef:{slot,paper,item}} : {})}))};
+  })};
+}
+
+export async function examImage(q:ExamQuestionImage) {
+  if (!q.imageRef) return q.jpeg;
+  const {slot,paper,item}=q.imageRef;
+  const raw=await readPrivateExamContent(slot);
+  if (!raw) throw new Error('Missing original');
+  const checked=await verifyExamPack(raw);
+  const s=checked.pack.sets[paper], source=s?.questions[item];
+  if (checked.slot!==slot || s?.sourceSha256!==q.originalSha256 || source?.number!==q.number || !source.jpeg)
+    throw new Error('Original changed');
+  return source.jpeg;
+}
+
+async function verifyExamPack(raw: string) {
   if (raw.length > EXAM_FILE_MAX_BYTES || !globalThis.crypto?.subtle) throw new Error('Exam verification unavailable');
   const bytes = new TextEncoder().encode(raw);
   if (bytes.byteLength > EXAM_FILE_MAX_BYTES) throw new Error('Exam file too large');
   const hash = Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes)))
     .map(value => value.toString(16).padStart(2, '0')).join('');
-  if (!PRIVATE_EXAM_SHA256.has(hash)) throw new Error('Exam file checksum mismatch');
-  return JSON.parse(raw) as ExamPack;
+  const slot = ADD_ONS.get(hash);
+  if (!slot && !PRIVATE_EXAM_SHA256.has(hash)) throw new Error('Exam file checksum mismatch');
+  return { pack: JSON.parse(raw) as ExamPack, slot };
+}
+
+// A partially overlapping paper must keep its previously saved items and keys.
+export function mergeExamSets(groups: ScannedExamSet[][]) {
+  const result = new Map<string,ScannedExamSet>();
+  for (const sets of groups) for (const s of sets) {
+    const key = JSON.stringify([examSetId(s),s.school,s.form]);
+    const old = result.get(key);
+    if (!old) { result.set(key,s); continue; }
+    if (old.choices !== s.choices) throw new Error('Exam choice format changed');
+    const items = new Map(old.questions.map(q=>[q.number,q]));
+    for (const q of s.questions) {
+      const prev = items.get(q.number);
+      if (!prev) items.set(q.number,q);
+      else if (prev.answer !== undefined && q.answer !== undefined && prev.answer !== q.answer)
+        throw new Error('Conflicting exam key');
+      else if (prev.answer === undefined && q.answer !== undefined && (prev.jpeg === q.jpeg || !!q.originalSha256))
+        items.set(q.number,{...prev,...q,guide:prev.guide??q.guide});
+      else if (prev.originalSha256 && !q.originalSha256 && !prev.guide && q.guide)
+        items.set(q.number,{...prev,guide:q.guide});
+    }
+    result.set(key,{...old,questions:[...items.values()].sort((a,b)=>a.number-b.number)});
+  }
+  return [...result.values()];
 }
 
 export async function loadExamPack(vocabularyOnly = false) {
-  const vocab = await readPrivateExamContent(true);
-  if (vocabularyOnly && vocab) return verifyExamPack(vocab);
-  const raw = await readPrivateExamContent();
-  if (!vocab) return raw === undefined ? null : verifyExamPack(raw);
-  const pack = await verifyExamPack(vocab);
-  if (!raw) return pack;
-  const legacy = await verifyExamPack(raw);
-  const ids = new Set(pack.sets.map(examSetId));
-  return { sets: [...pack.sets, ...legacy.sets.filter(s => !ids.has(examSetId(s)))] };
+  let merged: ScannedExamSet[] = [];
+  let failures=0;
+  const slots: (boolean | `vocab:${string}`)[] = [true,false,...ADD_ONS.values()];
+  for (const slot of slots) {
+    try {
+      const raw = await readPrivateExamContent(slot);
+      if (!raw) continue;
+      const checked = await verifyExamPack(raw);
+      if (typeof slot === 'string' && checked.slot !== slot) throw new Error('Wrong supplement slot');
+      if (typeof slot === 'boolean' && checked.slot) throw new Error('Unexpected supplement');
+      const sets = localIndex(checked.pack,checked.slot).sets.filter(s=>!vocabularyOnly || s.kind==='vocabulary');
+      if (sets.length) merged=mergeExamSets([merged,sets]);
+    } catch { failures++; }
+  }
+  if (!merged.length && failures) throw new Error('Cannot open private exams');
+  if (!merged.length) return null;
+  return { sets:merged, failures };
 }
 export async function importExamPack(raw: string) {
-  const pack = await verifyExamPack(raw);
+  const {pack,slot} = await verifyExamPack(raw);
   try {
-    if (pack.sets.length && pack.sets.every(s => s.kind === 'vocabulary')) await writePrivateExamContent(raw, true);
+    if (slot) await writePrivateExamContent(raw,slot);
+    else if (pack.sets.length && pack.sets.every(s => s.kind === 'vocabulary')) await writePrivateExamContent(raw, true);
     else await writePrivateExamContent(raw);
-    return { pack, persisted: true };
+    return { pack:localIndex(pack,slot), persisted: true };
   } catch {
-    // The checked original is usable even if this browser cannot retain it.
-    // Do not retry or change learner storage on a content write failure.
-    return { pack, persisted: false };
+    return { pack:slot ? localIndex({...pack,sets:pack.sets},slot.startsWith('vocab:EX-') ? undefined : slot) : pack, persisted: false };
   }
 }
 
@@ -211,6 +312,26 @@ async function progressFor(set: ScannedExamSet, history: ExamHistory) {
     if (revisit === '1') result.revisit[q.number] = true;
   }));
   return result;
+}
+export function originalRound(sets:ScannedExamSet[],limit:number,ordered:boolean) {
+  return withExamHistory(async history=>{
+    const pool:{set:ScannedExamSet;number:number;seen:boolean;rank:number}[]=[];
+    const ids=new Set<string>();
+    for(const set of sets){
+      const record=ordered ? undefined : await progressFor(set,history);
+      for(const q of set.questions){
+        const id=JSON.stringify([set.school,examSetId(set),set.form,q.number]);
+        if(q.practice || q.prediction || q.text || ids.has(id))continue;
+        ids.add(id);
+        pool.push({set,number:q.number,seen:record?.picks[q.number]!==undefined,rank:ordered?0:Math.random()});
+      }
+    }
+    pool.sort((a,b)=>ordered
+      ? a.set.school.localeCompare(b.set.school,'ko') || b.set.year-a.set.year ||
+        a.set.form.localeCompare(b.set.form,'ko') || a.number-b.number
+      : Number(a.seen)-Number(b.seen) || a.rank-b.rank);
+    return pool.slice(0,limit>0?limit:pool.length);
+  });
 }
 export function readExamProgress(set: ScannedExamSet) {
   return withExamHistory(history => progressFor(set, history));

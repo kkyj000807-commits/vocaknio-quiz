@@ -146,14 +146,23 @@ export async function writeRevisedBookContent(raw: string) {
 
 const PRIVATE_EXAM_KEY = 'verified-private-exam-images:2024-2026:v1';
 const VOCABULARY_EXAM_KEY = 'verified-private-vocabulary:2022-2026:v1';
+type ExamSlot = boolean | `vocab:${string}`;
+function examKey(slot: ExamSlot) {
+  return typeof slot === 'string' ? 'verified-private-extra:' + slot : slot ? VOCABULARY_EXAM_KEY : PRIVATE_EXAM_KEY;
+}
 /** A navigation hint only. Opening a paper still requires full hash verification. */
 export async function hasPrivateExamContent() {
-  return (await contentTransaction('exists', undefined, VOCABULARY_EXAM_KEY)) === VOCABULARY_EXAM_KEY ||
-    (await contentTransaction('exists', undefined, PRIVATE_EXAM_KEY)) === PRIVATE_EXAM_KEY;
+  const slots: ExamSlot[] = [true,false,'vocab:personal-v1','vocab:HY-v1','vocab:CAU-v1','vocab:KHU-v1','vocab:DKU-v1','vocab:HONGIK-v1',
+    'vocab:EX-01','vocab:EX-02','vocab:EX-03','vocab:EX-04','vocab:EX-05','vocab:EX-06','vocab:EX-07','vocab:EX-08','vocab:EX-09','vocab:EX-10','vocab:EX-11','vocab:EX-12'];
+  for (const slot of slots) {
+    const key=examKey(slot);
+    if (await contentTransaction('exists',undefined,key) === key) return true;
+  }
+  return false;
 }
-export function readPrivateExamContent(vocabularyOnly = false) {
-  return contentTransaction('readonly', undefined, vocabularyOnly ? VOCABULARY_EXAM_KEY : PRIVATE_EXAM_KEY);
+export function readPrivateExamContent(vocabularyOnly: ExamSlot = false) {
+  return contentTransaction('readonly', undefined, examKey(vocabularyOnly));
 }
-export async function writePrivateExamContent(raw: string, vocabularyOnly = false) {
-  await contentTransaction('readwrite', raw, vocabularyOnly ? VOCABULARY_EXAM_KEY : PRIVATE_EXAM_KEY);
+export async function writePrivateExamContent(raw: string, vocabularyOnly: ExamSlot = false) {
+  await contentTransaction('readwrite', raw, examKey(vocabularyOnly));
 }

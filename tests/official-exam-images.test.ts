@@ -66,7 +66,7 @@ it('binds exclusions to exact authored options, not correct choices or private c
 import { EXAM_ATTEMPTS_KEY } from '@/lib/exam-attempts';
 import { exportLearningBackup, inspectLearningBackup, restoreLearningBackup } from '@/lib/store';
 import {readPrivateExamContent, writePrivateExamContent} from '@/lib/local-book-file';
-import {loadExamPack} from '@/lib/official-exam-images';
+import {loadExamPack,mergeExamSets} from '@/lib/official-exam-images';
 
 const set: ScannedExamSet = {school:'가천대',year:2026,kind:'logic',sourceSha256:'a'.repeat(64),form:'영어',
   choices:'①②③④',questions:[{number:15,page:4,w:400,h:600,jpeg:'unused',answer:3}]};
@@ -563,4 +563,14 @@ it('separates direct replacements from distractors, related terms and antonyms',
     }
   }
   expect(count).toBe(115);
+});
+
+it('keeps extra papers, distinct forms and original numbers across repeated imports',()=>{
+  const a={...set,kind:'vocabulary' as const};
+  const b={...a,questions:[{...a.questions[0],number:17}]};
+  const c={...a,form:'B'};
+  const combined=mergeExamSets([[a],[a,b,c],[b]]);
+  expect(combined.map(s=>s.questions.map(q=>q.number))).toEqual([[15,17],[15]]);
+  expect(a.questions).toHaveLength(1);
+  expect(()=>mergeExamSets([[a],[{...a,questions:[{...a.questions[0],answer:1}]}]])).toThrow();
 });
