@@ -152,7 +152,7 @@ it('opens playable school vocabulary on a fresh browser, not an import gate', ()
   expect(publicSets).toBeDefined();
   expect(publicSets.map(s=>s.school)).toEqual(expect.arrayContaining(['건국대','경희대','가천대','중앙대','단국대','홍익대','한양대','동국대','숭실대','서강대','광운대','명지대','한국외대']));
   expect(new Set(publicSets.map(s=>s.sourceSha256)).size).toBe(publicSets.length);
-  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(653);
+  expect(publicSets.flatMap(s=>s.questions)).toHaveLength(708);
   for (const s of publicSets) {
     expect(s.kind).toBe('vocabulary');
     expect(new Set(s.questions.map(q=>q.number)).size).toBe(s.questions.length);
@@ -359,7 +359,8 @@ it('deduplicates replay after storage failure, rejects stale updates and restore
 it('separates original forecast sets from past papers, including two CAU conversations',()=>{
   for(const s of SCHOOL_VOCABULARY_SETS){
     const qs=schoolVocabularyQuestionsForYear(s,'forecast');
-    expect(qs.length).toBe(({건국대:2,경희대:2,중앙대:9,가천대:19,홍익대:19,단국대:8} as Record<string,number>)[s.school]??0);
+    expect(qs.length).toBe(({건국대:2,경희대:2,중앙대:14,가천대:19,홍익대:19,단국대:8,
+      세종대:5,숭실대:5,인하대:5,서강대:5,한양대:5,아주대:5,한성대:5,광운대:5,명지대:5,한국외대:5} as Record<string,number>)[s.school]??0);
     expect(qs.filter(q=>q.conversation)).toHaveLength(s.school==='중앙대'?2:0);
     for(const q of qs){
       expect(q.origin).toContain('2027 예상');
@@ -561,5 +562,5 @@ it('separates direct replacements from distractors, related terms and antonyms',
       expect(gloss).toMatch(/[가-힣]/);
     }
   }
-  expect(count).toBe(60);
+  expect(count).toBe(115);
 });

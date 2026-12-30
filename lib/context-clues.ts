@@ -75,6 +75,20 @@ export function reviewedCardPair(entryId: string): readonly [string, string] | u
 // Original Korean readings of evidence in authored drills. Never part of
 // a saved question, answer key, or book-to-sense association.
 const readings = new Map<string, string>([
+  ["ctx-dec31-insatiable-v1","여전히 더 원했다"],
+  ["ctx-dec31-profusion-v1","수천 송이가 언덕을 뒤덮었다"],
+  ["ctx-dec31-tautological-v1","유효한 허가증"],
+  ["ctx-dec31-dilatory-v1","표결을 늦추려고 불필요한 휴회를 잇달아 요청하는"],
+  ["ctx-dec31-emissary-v1","자신을 대신해 발언하도록"],
+  ["ctx-dec31-lionize-v1","구조자를 국민적 영웅으로 치켜세우며"],
+  ["ctx-dec31-chide-v1","정정 공지를 무시했다는 이유로"],
+  ["ctx-dec31-paramount-v1","속도와 비용 모두보다 앞섰다"],
+  ["ctx-dec31-pithy-v1","여섯 단어로 논쟁 전체를 포착했다"],
+  ["ctx-dec31-reconvene-v1","같은 청문회를 재개하기 위해"],
+  ["ctx-dec31-demystify-v1","전문 용어를 일상어로 풀어"],
+  ["ctx-dec31-brusque-v1","“안 돼”라고 쏘아붙이고 문을 닫았다"],
+  ["ctx-dec31-probity-v1","아무도 눈치채지 못한 초과 지급액까지 전부 돌려줘"],
+  ["ctx-dec31-painstaking-v1","모든 수치를 영수증 원본과 두 번씩 대조했다"],
   ['ctx-season26-indigenous-v1', '선원들이 소나무를 들여왔다'],
   ['ctx-season26-invective-v1', '겁쟁이이자 사기꾼'],
   ['ctx-season26-feasible-v1', '기존 인력과 장비'],

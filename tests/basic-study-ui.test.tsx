@@ -71,8 +71,11 @@ it("pairs each authored clue with its reading and speech only after grading", ()
   const entries = [...CONTEXT_DRILLS, ...SENSE_QUESTIONS.filter(q =>
     ["capricious.unpredictable-mood.v1", "blind-alley.fruitless-course.v1", "all-but.almost.v1",
       "sanction.authorize.v1", "sanction.penalize.v1"].includes(q.id))];
-  expect(new Set(entries.map(q => q.id)).size).toBe(194);
-  expect(entries.map(q => q.origin).filter(Boolean).sort()).toEqual([
+  expect(new Set(entries.map(q => q.id)).size).toBe(208);
+  const forecast = entries.filter(q => q.id.startsWith('ctx-dec31-'));
+  expect(forecast).toHaveLength(14);
+  expect(forecast.every(q => q.origin?.includes('2027 예상') && !q.origin.includes('기출'))).toBe(true);
+  expect(entries.filter(q => !forecast.includes(q)).map(q => q.origin).filter(Boolean).sort()).toEqual([
     "건대 기출 변형 · 2026", "중대 예상 문제", "중대 기출 변형 · 2026", "시사 변형", "시사 변형", "GRE 유형 변형",
   ].sort());
   for (const sense of entries) {
