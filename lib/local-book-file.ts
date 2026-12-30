@@ -153,7 +153,7 @@ function examKey(slot: ExamSlot) {
 /** A navigation hint only. Opening a paper still requires full hash verification. */
 export async function hasPrivateExamContent() {
   const slots: ExamSlot[] = [true,false,'vocab:personal-v1','vocab:HY-v1','vocab:CAU-v1','vocab:KHU-v1','vocab:DKU-v1','vocab:HONGIK-v1',
-    'vocab:EX-01','vocab:EX-02','vocab:EX-03','vocab:EX-04','vocab:EX-05','vocab:EX-06','vocab:EX-07','vocab:EX-08','vocab:EX-09','vocab:EX-10','vocab:EX-11','vocab:EX-12'];
+    'vocab:EX-01','vocab:EX-02','vocab:EX-03','vocab:EX-04','vocab:EX-05','vocab:EX-06','vocab:EX-07','vocab:EX-08','vocab:EX-09','vocab:EX-10','vocab:EX-11','vocab:EX-12','vocab:EX-13'];
   for (const slot of slots) {
     const key=examKey(slot);
     if (await contentTransaction('exists',undefined,key) === key) return true;

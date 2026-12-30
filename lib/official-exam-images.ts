@@ -125,6 +125,7 @@ const ADD_ONS = new Map<string, `vocab:${string}`>([
   ['4d461cb0a384a251013e7b517fe28eb8643f1f50e19e0eca3316d79f924e900e', 'vocab:EX-10'],
   ['6e1dd90943560e15825c5e33c776a57aafab5f9f73023e940d600d7a852febe0', 'vocab:EX-11'],
   ['928f626685e020373cd414085e7a47ec0fc17598b14271ac29bb3f9aeb2c2bc3', 'vocab:EX-12'],
+  ['fcd4f6aa2cf3d48f9f4aaee4596bc0bc1c8d6e5bf1054dd0edb985bb0740e9d4', 'vocab:EX-13'],
 ]);
 
 // Only previously matched re-scans. Use the legacy progress identity while
@@ -151,9 +152,9 @@ const vocabularyAliases = new Map<string,[string,string]>([
   ['5da7f573c0b446700de393a194d88f01f555a1dc66c01626d9dc15bee4d91e6c',['7341eda0c7f9142e71c64be1ef65f1165668da87345e464cc96dcff6cf416d1b','인문 A형']],
 ]);
 
-function localIndex(pack:ExamPack, slot?:`vocab:${string}`): ExamPack {
+function localIndex(pack:ExamPack, slot?:`vocab:${string}`, persisted=true): ExamPack {
   if (!slot) return pack;
-  const lazy=slot.startsWith('vocab:EX-');
+  const lazy=persisted && slot.startsWith('vocab:EX-');
   return {sets:pack.sets.map((s,paper)=>{
     const alias=s.kind==='vocabulary' && vocabularyAliases.get(s.sourceSha256);
     return {...s, ...(alias ? {sourceSha256:alias[0],form:alias[1]} : {}),
@@ -236,7 +237,7 @@ export async function importExamPack(raw: string) {
     else await writePrivateExamContent(raw);
     return { pack:localIndex(pack,slot), persisted: true };
   } catch {
-    return { pack:slot ? localIndex({...pack,sets:pack.sets},slot.startsWith('vocab:EX-') ? undefined : slot) : pack, persisted: false };
+    return { pack:localIndex(pack,slot,false), persisted: false };
   }
 }
 

@@ -15,7 +15,7 @@ vi.mock('@/lib/learning-storage',()=>({default:{
 }}));
 vi.mock('@/lib/local-book-file',()=>({readPrivateExamContent:vi.fn(),writePrivateExamContent:vi.fn()}));
 import { emptyExamProgress, examProgressKey, importExamPack, readExamProgress, type ScannedExamSet,
-  writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, readRecentExamSchools, orderExamSchools, availableExamSets, isSchoolVocabularyTarget,
+  originalRound, writeExamPick, writeExamRecall, writeExamRevisit, readExamSummary, readRecentExamSchools, orderExamSchools, availableExamSets, isSchoolVocabularyTarget,
   SCHOOL_VOCABULARY_SETS, examSetId, schoolRound, drawSchoolBatch, schoolYearPool, toggleSchoolYear, schoolVocabularySourceYear, schoolVocabularyYearScopes,
   schoolVocabularyQuestionsForYear, schoolAnswerFamily, schoolChoiceGloss, schoolChoiceContrast, needsSchoolReview } from '@/lib/official-exam-images';
 
@@ -573,4 +573,14 @@ it('keeps extra papers, distinct forms and original numbers across repeated impo
   expect(combined.map(s=>s.questions.map(q=>q.number))).toEqual([[15,17],[15]]);
   expect(a.questions).toHaveLength(1);
   expect(()=>mergeExamSets([[a],[{...a,questions:[{...a.questions[0],answer:1}]}]])).toThrow();
+});
+
+it('retains paper identities when mixing original scopes and limits after filtering',async()=>{
+  const real={...set,kind:'vocabulary' as const};
+  const other={...real,school:'한성대',sourceSha256:'c'.repeat(64)};
+  const forecast={...real,school:'별도',questions:real.questions.map(q=>({...q,practice:true}))};
+  const all=await originalRound([real,real,other,forecast],0,true);
+  expect(all).toHaveLength(2);
+  expect(new Set(all.map(v=>v.set.school))).toEqual(new Set([real.school,other.school]));
+  expect(await originalRound([forecast,real,other],1,true)).toEqual(all.slice(0,1));
 });
